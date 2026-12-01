@@ -70,12 +70,15 @@ const LANGUAGES = [
 /* ---------- The frame: theme, the toast and the preview-state switcher ---------- */
 
 type Frame = {
+  modes: DemoMode[];
+  mode: DemoMode;
+  setMode: (mode: DemoMode) => void;
   theme: ShellTheme;
   preference: ThemePreference;
   setPreference: (next: ThemePreference, origin?: Element | null) => void;
   notify: (message: string) => void;
 };
-const FrameContext = createContext<Frame>({ theme: "light", preference: "system", setPreference: () => {}, notify: () => {} });
+const FrameContext = createContext<Frame>({ modes: [], mode: "data", setMode: () => {}, theme: "light", preference: "system", setPreference: () => {}, notify: () => {} });
 export const useFrame = () => useContext(FrameContext);
 
 function hostPreference(): ThemePreference {
@@ -98,7 +101,6 @@ function subscribeSystem(onChange: () => void) {
 
 const MODE_LABELS: Record<DemoMode, string> = { data: "Data", loading: "Loading", empty: "Empty" };
 
-/** The template's root: follows the site theme, offers Data / Loading (/ Empty) states under the app. */
 export function ChatFrame({ modes = ["data", "loading"], className, children }: {
   modes?: DemoMode[];
   className?: string;
@@ -113,8 +115,6 @@ export function ChatFrame({ modes = ["data", "loading"], className, children }: 
   const reveal = useThemeReveal();
   const [mode, setMode] = useState<DemoMode>("data");
   const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
-  const root = useRef<HTMLDivElement>(null);
-  const switcher = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!toast) return;
@@ -122,27 +122,10 @@ export function ChatFrame({ modes = ["data", "loading"], className, children }: 
     return () => window.clearTimeout(timer);
   }, [toast]);
 
-  // The switcher sits under the middle of the main sheet.
-  useLayoutEffect(() => {
-    const frame = root.current;
-    const main = frame?.querySelector<HTMLElement>(".ac-main");
-    const pill = switcher.current;
-    if (!frame || !main || !pill) return;
-    const place = () => {
-      const box = main.getBoundingClientRect();
-      pill.style.left = box.width ? `${Math.round(box.left - frame.getBoundingClientRect().left + box.width / 2)}px` : "50%";
-    };
-    place();
-    const observer = new ResizeObserver(place);
-    observer.observe(main);
-    window.addEventListener("resize", place);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", place);
-    };
-  }, [mode]);
-
   const frame: Frame = {
+    modes,
+    mode,
+    setMode,
     theme,
     preference,
     setPreference: (next, origin) => {
@@ -157,7 +140,7 @@ export function ChatFrame({ modes = ["data", "loading"], className, children }: 
   return (
     <FrameContext.Provider value={frame}>
       <ShellThemeContext.Provider value={theme}>
-        <div ref={root} className={["ac ac-frame", className].filter(Boolean).join(" ")} data-theme={theme} lang="zh-CN">
+        <div className={["ac ac-frame", className].filter(Boolean).join(" ")} data-theme={theme} lang="zh-CN">
           <div className="ac-stage">
             {children(mode)}
             {toast ? (
@@ -166,13 +149,6 @@ export function ChatFrame({ modes = ["data", "loading"], className, children }: 
                 <span>{toast.text}</span>
               </div>
             ) : null}
-          </div>
-          <div ref={switcher} className="ac-demo" role="radiogroup" aria-label="预览状态" lang="en">
-            {modes.map((item) => (
-              <button key={item} type="button" role="radio" aria-checked={mode === item} onClick={() => setMode(item)}>
-                {MODE_LABELS[item]}
-              </button>
-            ))}
           </div>
         </div>
       </ShellThemeContext.Provider>
@@ -320,7 +296,7 @@ export function AppShell({
   sideCards?: boolean;
   rail?: Rail;
 }) {
-  const { theme, preference, setPreference, notify } = useFrame();
+  const { theme, preference, setPreference, notify, modes, mode, setMode } = useFrame();
   const app = useRef<HTMLDivElement>(null);
   const userButton = useRef<HTMLButtonElement>(null);
   const overlayLayer = useRef<HTMLDivElement>(null);
@@ -548,6 +524,11 @@ export function AppShell({
             { label: "浅色", icon: "sun", checked: preference === "light", onSelect: () => setPreference("light", userButton.current) },
             { label: "深色", icon: "moon", checked: preference === "dark", onSelect: () => setPreference("dark", userButton.current) },
           ],
+        },
+        {
+          label: "预览状态",
+          icon: "monitor",
+          submenu: modes.map((value) => ({ label: MODE_LABELS[value], checked: value === mode, onSelect: () => setMode(value) })),
         },
         { label: "集成", icon: "plug", onSelect: () => go("集成") },
         { label: "设置", icon: "settings", onSelect: () => go("设置") },

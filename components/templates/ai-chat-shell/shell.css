@@ -807,14 +807,14 @@
   .ac-app > .ac-main { border-radius: 11px; }
 }
 
-/* ---------- The template's frame: the app over the preview-state switcher ---------- */
+/* ---------- Template frame ---------- */
 .ac-frame {
   position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100dvh;
-  min-height: 612px;
+  min-height: 560px;
   overflow: hidden;
   background: #f5f5f5;
   font-family: var(--ac-font);
@@ -823,36 +823,8 @@
   -webkit-font-smoothing: antialiased;
 }
 .ac-frame[data-theme="dark"] { background: #0c0c0d; }
-.ac-stage { position: relative; flex: none; height: calc(100% - 52px); min-height: 0; }
+.ac-stage { position: relative; flex: 1; min-height: 0; }
 .ac-stage > .ac-app { height: 100%; min-height: 0; }
-.ac-demo {
-  position: absolute;
-  z-index: 70;
-  bottom: 10px;
-  left: 50%;
-  display: flex;
-  gap: 2px;
-  max-width: calc(100% - 16px);
-  padding: 3px;
-  overflow-x: auto;
-  border-radius: 9px;
-  background: #e4e4e7;
-  font: 500 12px/1 var(--ac-font);
-  scrollbar-width: none;
-  translate: -50% 0;
-}
-.ac-demo button {
-  flex: none;
-  height: 26px;
-  padding: 0 10px;
-  border-radius: 6px;
-  color: #52525b;
-  white-space: nowrap;
-  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
-}
-.ac-demo button:hover { color: #18181b; }
-.ac-demo button[aria-checked="true"] { background: #ffffff; color: #18181b; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
-.ac-demo button:focus-visible { outline: 2px solid var(--ac-focus); outline-offset: -2px; }
 .ac-chats-skel { display: flex; flex-direction: column; }
 .ac-chats-skel .ac-label { display: flex; align-items: center; height: 16px; }
 .ac-chats-skel .ac-item:hover { background: none; }
