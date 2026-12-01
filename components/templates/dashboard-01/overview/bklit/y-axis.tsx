@@ -72,6 +72,8 @@ export interface YAxisProps {
    * Clamped to {@link Y_AXIS_MIN_TICK_COUNT}–{@link Y_AXIS_MAX_TICK_COUNT}. Default: 5.
    */
   numTicks?: number;
+  /** Explicit ascending tick values, useful when labels must match a companion grid. */
+  tickValues?: number[];
   /** Format large numbers (e.g. 1000 as "1k"). Default: true */
   formatLargeNumbers?: boolean;
   /** Custom formatter for tick labels (e.g. USD). Overrides formatLargeNumbers when set. */
@@ -137,6 +139,7 @@ const YAxisInner = memo(function YAxisInner({
   yAxisId,
   orientation = "left",
   numTicks = Y_AXIS_DEFAULT_TICK_COUNT,
+  tickValues: tickValuesProp,
   formatLargeNumbers = true,
   formatValue,
   container,
@@ -161,8 +164,8 @@ const YAxisInner = memo(function YAxisInner({
   }
 
   const tickValues = useMemo(
-    () => settledYScale.ticks(resolveYAxisTickCount(numTicks)),
-    [settledYScale, numTicks]
+    () => tickValuesProp ?? settledYScale.ticks(resolveYAxisTickCount(numTicks)),
+    [settledYScale, numTicks, tickValuesProp]
   );
 
   const ticks = useMemo(() => {

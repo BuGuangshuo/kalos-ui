@@ -25,8 +25,6 @@
   min-width: 0;
   gap: 12px;
 }
-.block-source pre { max-height: 580px; }
-.block-source-select { max-width: 360px; }
 
 .block-stage:is([data-block="logo-marquee"], [data-block="testimonial-wall"]) {
   overflow: clip;

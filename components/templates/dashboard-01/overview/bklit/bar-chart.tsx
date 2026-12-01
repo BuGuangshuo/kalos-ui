@@ -81,8 +81,8 @@ export interface BarChartProps {
   className?: string;
   /** Gap between bar groups as a fraction of band width (0-1). Default: 0.2 */
   barGap?: number;
-  /** Fixed bar width in pixels. If not set, bars auto-size to fill the band. */
-  barWidth?: number;
+  /** Category band thickness in pixels, or a function of the available category-axis length. */
+  barWidth?: number | ((axisLength: number) => number);
   /** Bar chart orientation. Default: "vertical" */
   orientation?: BarOrientation;
   /** Whether to stack bars instead of grouping them. Default: false */
@@ -174,7 +174,7 @@ interface ChartInnerProps {
   enterTransition?: Transition;
   revealSignature?: string;
   barGap: number;
-  barWidthProp?: number;
+  barWidthProp?: BarChartProps["barWidth"];
   orientation: BarOrientation;
   stacked: boolean;
   stackGap: number;
@@ -263,14 +263,18 @@ const ChartCore = memo(function ChartCore({
   // Category scale (band) - for the categorical axis
   const categoryScale = useMemo(() => {
     const domain = data.map((d) => categoryAccessor(d));
-    const range: [number, number] = isHorizontal
-      ? [0, innerHeight]
-      : [0, innerWidth];
-    return scaleBand<string>().domain(domain).range(range).padding(barGap);
-  }, [innerWidth, innerHeight, data, categoryAccessor, barGap, isHorizontal]);
+    const axisLength = Math.max(0, isHorizontal ? innerHeight : innerWidth);
+    const scale = scaleBand<string>().domain(domain).range([0, axisLength]);
+    if (barWidthProp === undefined) return scale.padding(barGap);
 
-  // Band width for bars - use prop if provided, otherwise use scale's bandwidth
-  const bandWidth = barWidthProp ?? categoryScale.bandwidth();
+    // Share the same centered band geometry with bars, axis labels and tooltip hit targets.
+    const step = scale.step();
+    const thickness = typeof barWidthProp === "function" ? barWidthProp(axisLength) : barWidthProp;
+    const padding = step > 0 ? 1 - Math.max(0, Math.min(thickness / step, 1)) : 0;
+    return scale.paddingInner(padding).paddingOuter(padding / 2);
+  }, [innerWidth, innerHeight, data, categoryAccessor, barGap, isHorizontal, barWidthProp]);
+
+  const bandWidth = categoryScale.bandwidth();
 
   const valueExtents = useMemo(
     () =>

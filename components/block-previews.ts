@@ -10,4 +10,5 @@ export const blockPreviews: Record<BlockSlug, ComponentType> = {
   "invoice-credit": dynamic(() => import("@/registry/kalos/blocks/invoice-credit").then(m => m.KalosInvoiceCreditPreview)),
   "testimonial-wall": dynamic(() => import("@/registry/kalos/blocks/testimonial-wall").then(m => m.KalosTestimonialWallPreview)),
   "task-board": dynamic(() => import("@/registry/kalos/blocks/task-board").then(m => m.KalosTaskBoardPreview)),
+  "agent-overview": dynamic(() => import("@/registry/kalos/blocks/agent-overview").then(m => m.KalosAgentOverviewPreview)),
 };

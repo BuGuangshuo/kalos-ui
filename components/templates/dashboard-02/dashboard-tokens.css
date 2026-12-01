@@ -1,0 +1,40 @@
+.dashboard02-shell {
+  --d02-module-gap: 16px;
+  --d02-content-top: 8px;
+  --d02-content-inset: 16px;
+  --d02-content-inset-wide: 24px;
+  --d02-tooltip-min-width: 144px;
+  --d02-tooltip-padding-inline: 12px;
+  --d02-tooltip-header-padding-block: 5px;
+  --d02-tooltip-body-padding-block: 8px;
+  --d02-tooltip-row-gap: 6px;
+  --d02-tooltip-column-gap: 16px;
+  --d02-metric-bar: rgba(0, 0, 0, .27);
+  --d02-chart-grid: rgba(0, 0, 0, .06);
+  --d02-page: #f8f8f8;
+  --d02-surface: #fff;
+  --d02-ink: #171717;
+  --d02-text: #666;
+  --d02-muted: #8c8c8c;
+  --d02-faint: #aaa;
+  --d02-hover: rgba(0, 0, 0, .035);
+  --d02-select: rgba(0, 0, 0, .06);
+  --d02-line: rgba(0, 0, 0, .06);
+  --d02-blue: #0070d6;
+  --d02-shadow: 0 0 0 .5px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .05);
+  --d02-ease: cubic-bezier(.22, 1, .36, 1);
+}
+.dashboard02-shell[data-theme="dark"] {
+  --d02-metric-bar: rgba(255, 255, 255, .27);
+  --d02-chart-grid: rgba(255, 255, 255, .08);
+  --d02-page: #191919;
+  --d02-surface: #242424;
+  --d02-ink: #ededed;
+  --d02-text: #aaa;
+  --d02-muted: #929292;
+  --d02-faint: #777;
+  --d02-hover: rgba(255, 255, 255, .06);
+  --d02-select: rgba(255, 255, 255, .1);
+  --d02-line: rgba(255, 255, 255, .09);
+  --d02-shadow: 0 0 0 .5px rgba(255, 255, 255, .12), 0 1px 2px rgba(0, 0, 0, .18);
+}

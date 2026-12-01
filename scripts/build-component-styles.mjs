@@ -595,3 +595,30 @@ const emptyStateCss = [
 const emptyStateStyleHref = `kalos-empty-state-${createHash("sha256").update(emptyStateCss).digest("hex").slice(0, 12)}`;
 const emptyStateLicense = await readFile("EMPTY-STATE-LICENSE.md", "utf8");
 await writeFile("components/ui/kalos-empty-state-styles.ts", `// Generated from design/component-tokens.json and design/empty-state.css.\n/*\n${emptyStateLicense}\n*/\nexport const emptyStateStyleHref = ${JSON.stringify(emptyStateStyleHref)};\nexport const emptyStateCss = ${JSON.stringify(emptyStateCss)};\n`);
+
+// Keep the distributable dashboard tokens in sync with the design inventory.
+await writeFile("components/templates/sidebar-resizer-colors.css", [
+  `.dashboard-sidebar-resizer { --dashboard-resizer-color: ${themeTokens.light["sidebar-scrollbar-thumb"]}; }`,
+  '.dark [data-template-layout] > .dashboard-sidebar-resizer,',
+  `.dashboard02-shell[data-theme="dark"] > .dashboard-sidebar-resizer { --dashboard-resizer-color: ${themeTokens.dark["sidebar-scrollbar-thumb"]}; }`,
+  "",
+].join("\n"));
+
+const dashboard02 = inventory.components["dashboard-02"];
+const dashboardVariables = (values) => Object.entries(values).map(([name, value]) => `  --d02-${name}: ${value};`).join("\n");
+await writeFile("components/templates/dashboard-02/dashboard-tokens.css", `.dashboard02-shell {\n${dashboardVariables({ ...dashboard02.layout, ...dashboard02.light })}\n}\n.dashboard02-shell[data-theme="dark"] {\n${dashboardVariables(dashboard02.dark)}\n}\n`);
+
+const aiChat = inventory.components["ai-chat"];
+const aiChatVariables = (values) => Object.entries(values).map(([name, value]) => `  --ac-${name}: ${value};`).join("\n");
+await writeFile("components/templates/ai-chat-shell/chat-tokens.css", `/* Generated from design/component-tokens.json – edit the ai-chat entry there. */\n.ac,\n.ac-layer {\n${aiChatVariables({ ...aiChat.layout, ...aiChat.light })}\n}\n:is(.ac, .ac-layer)[data-theme="dark"] {\n${aiChatVariables(aiChat.dark)}\n}\n`);
+
+const dashboardCharts = inventory.components["dashboard-charts"];
+function chartColorRule(selector, colors) {
+  const declarations = Object.entries(colors).map(([name, value]) => `  --${name}: ${value};`);
+  return [selector + " {", ...declarations, "}"].join("\n");
+}
+await writeFile("components/templates/dashboard-chart-colors.css", [
+  chartColorRule(":root:has(.dashboard-overview),\n.dashboard02-shell", dashboardCharts.light),
+  chartColorRule(':root.dark:has(.dashboard-overview),\n.dashboard02-shell[data-theme="dark"]', dashboardCharts.dark),
+  "",
+].join("\n"));

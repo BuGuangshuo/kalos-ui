@@ -53,6 +53,10 @@
     "kalos-invoice-credit",
     "kalos-testimonial-wall",
     "kalos-task-board",
-    "kalos-dashboard-01"
+    "kalos-agent-overview",
+    "kalos-dashboard-01",
+    "kalos-dashboard-02",
+    "kalos-ai-chat-01",
+    "kalos-ai-chat-02"
   ]
 }

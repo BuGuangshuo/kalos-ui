@@ -1,0 +1,25 @@
+.source-tree-grid > .code-block {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.source-tree-grid .code-header {
+  flex-shrink: 0;
+}
+
+.source-tree-grid pre {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.source-tree-grid .code-header [title] {
+  direction: rtl;
+  text-align: left;
+}

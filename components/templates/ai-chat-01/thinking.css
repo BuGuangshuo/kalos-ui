@@ -1,0 +1,94 @@
+/* AI-Chat-01 – the assistant's thinking steps */
+.ac-think {
+  --tk-ink: rgba(0, 0, 0, 0.88);
+  --tk-text: rgba(0, 0, 0, 0.61);
+  --tk-muted: rgba(0, 0, 0, 0.45);
+  --tk-faint: rgba(0, 0, 0, 0.27);
+  --tk-icon: rgba(0, 0, 0, 0.447);
+  --tk-rail: rgba(0, 0, 0, 0.08);
+  --tk-accent: rgba(0, 96, 226, 0.765);
+  --tk-shine: rgba(255, 255, 255, 0.82);
+  --tk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 440px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--tk-ink);
+}
+[data-theme="dark"] .ac-think {
+  --tk-ink: rgba(255, 255, 255, 0.9);
+  --tk-text: rgba(255, 255, 255, 0.62);
+  --tk-muted: rgba(255, 255, 255, 0.46);
+  --tk-faint: rgba(255, 255, 255, 0.3);
+  --tk-icon: rgba(255, 255, 255, 0.5);
+  --tk-rail: rgba(255, 255, 255, 0.1);
+  --tk-accent: #4fb0fe;
+  --tk-shine: #ffffff;
+}
+.ac-think-head { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; height: 36px; padding: 0 8px; border-radius: 8px; text-align: left; }
+.ac-think-mark { display: grid; grid-template-columns: repeat(3, 3px); grid-auto-rows: 3px; gap: 1.5px; place-content: center; width: 16px; height: 16px; }
+.ac-think-mark i { border-radius: 0.75px; background: var(--tk-accent); animation: ac-think-pixel 1.2s ease-in-out infinite both; }
+.ac-think[data-done] .ac-think-mark i { animation: ac-think-settle 420ms var(--tk-ease) both; }
+.ac-think-title { display: inline-flex; gap: 8px; min-width: 0; font-weight: 500; white-space: nowrap; color: var(--tk-ink); transition: color 160ms ease; animation: ac-think-in 420ms var(--tk-ease) both; }
+.ac-think-head:hover .ac-think-title { color: var(--tk-muted); }
+.ac-think-title .ac-think-shimmer { color: var(--tk-muted); }
+.ac-think-time { font-weight: 400; font-variant-numeric: tabular-nums; color: var(--tk-faint); }
+.ac-think-chevron { display: grid; place-items: center; width: 16px; height: 16px; margin-left: -4px; color: var(--tk-icon); opacity: 0; transition: opacity 160ms ease; }
+.ac-think-head:is(:hover, :focus-visible) .ac-think-chevron { opacity: 0.6; }
+.ac-think-chevron svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; transform: rotate(-90deg); transition: transform 260ms var(--tk-ease); }
+.ac-think-head[aria-expanded="true"] .ac-think-chevron svg { transform: none; }
+.ac-think-body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 360ms var(--tk-ease), opacity 260ms ease; }
+.ac-think-body[data-open="false"] { grid-template-rows: 0fr; opacity: 0; }
+.ac-think-clip { min-height: 0; overflow: visible; }
+.ac-think-body[data-open="false"] .ac-think-clip { overflow: hidden; }
+.ac-think-list { margin: 0; padding: 8px 8px 0; list-style: none; }
+.ac-think-item { position: relative; display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; padding-bottom: 12px; animation: ac-think-in 520ms var(--tk-ease) both; }
+.ac-think-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: 2px;
+  left: 7.5px;
+  width: 1px;
+  background: var(--tk-rail);
+  transform-origin: top;
+  animation: ac-think-line 520ms var(--tk-ease) both;
+}
+.ac-think-node { display: grid; place-items: center; width: 16px; height: 20px; }
+.ac-think-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--tk-faint); transition: background-color 300ms ease, border-radius 300ms ease; }
+.ac-think-item[data-active] .ac-think-dot { width: 6px; height: 6px; border-radius: 1.5px; background: var(--tk-accent); animation: ac-think-pulse 1s ease-in-out infinite; }
+.ac-think-check { width: 16px; height: 16px; animation: ac-think-pop 460ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.ac-think-check circle { fill: var(--tk-accent); }
+.ac-think-check path { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 9; stroke-dashoffset: 9; animation: ac-think-draw 360ms var(--tk-ease) 180ms forwards; }
+.ac-think-content { min-width: 0; }
+.ac-think-label { position: relative; display: inline-block; max-width: 100%; overflow-wrap: anywhere; white-space: pre-line; text-align: start; color: var(--tk-text); transition: color 300ms ease; }
+.ac-think-item[data-active] .ac-think-label { color: var(--tk-muted); }
+.ac-think-item[data-kind="done"] .ac-think-label { font-weight: 500; color: var(--tk-ink); }
+.ac-think-shimmer { position: relative; }
+.ac-think-shimmer::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  white-space: inherit;
+  overflow-wrap: inherit;
+  color: transparent;
+  background: linear-gradient(90deg, transparent 38%, var(--tk-shine) 50%, transparent 62%) 100% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: ac-think-sweep 1.6s linear infinite;
+  pointer-events: none;
+}
+@keyframes ac-think-in { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes ac-think-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes ac-think-pulse { 50% { transform: scale(0.7); opacity: 0.45; } }
+@keyframes ac-think-pixel { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes ac-think-settle { from { opacity: 0.2; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes ac-think-pop { 0% { transform: scale(0.5); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes ac-think-draw { to { stroke-dashoffset: 0; } }
+@keyframes ac-think-sweep { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+@media (pointer: coarse) {
+  .ac-think-head { height: 52px; }
+}

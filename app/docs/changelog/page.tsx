@@ -41,6 +41,29 @@ export default function ChangelogPage() {
           <p>组件、安装器与文档的更新。</p>
         </header>
 
+        <section id="v0-3-11" className="changelog-entry">
+          <h2>v0.3.11 — 收入分析仪表盘、AI Chat 模版与智能体概览</h2>
+          <ReleaseMeta version="0.3.11" />
+          <div className="changelog-block">
+            <h3><Link href="/templates/dashboard-02">dashboard-02 收入分析仪表盘</Link></h3>
+            <p>查看收入指标、商品排行和订单量趋势，比较新老客户的收入贡献，并追踪从加购到支付的转化。顶栏与侧栏「外观」同步支持浅色、深色和跟随系统。</p>
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/templates/ai-chat-01">AI-Chat-01 助手首页</Link></h3>
+            <p>从问候页开始对话：输入框带审批方式、模型、语音输入、文件夹与应用连接，快捷操作直接发起任务。发送后展示思考步骤和逐字回答，右侧工作区可打开文档和表格。</p>
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/templates/ai-chat-02">AI-Chat-02 图标栏对话工作台</Link></h3>
+            <p>左侧图标栏加项目侧栏，中间是带工具调用记录、流式回答、停止与跳到最新的对话，生成的文件在右侧工作区以表格或文档打开并可直接编辑。支持数据、加载和空状态。</p>
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/components/agent-overview#preview">Agent Overview 智能体概览</Link></h3>
+            <p>在一个面板中查看单个智能体的工具调用、时间分配、Token 用量、响应耗时、当前任务进度和下次运行时段。悬停或用方向键查看数据点，拖动即可调整运行窗口。</p>
+            <ChangelogPreview slug="agent-overview" caption={false} full />
+          </div>
+          <p>Block 的源码和手动安装改用与模版相同的文件树与代码并排视图，文件按 <code>components/blocks/</code> 下的完整路径展示。</p>
+        </section>
+
         <section id="v0-3-10" className="changelog-entry">
           <h2>v0.3.10 — 仪表盘模版、面包屑与空状态</h2>
           <ReleaseMeta version="0.3.10" />

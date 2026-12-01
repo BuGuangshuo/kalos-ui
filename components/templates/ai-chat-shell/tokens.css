@@ -1,0 +1,68 @@
+/* AI Chat templates – resets and shared helpers. Colours, shadows and motion come from chat-tokens.css (generated from design/component-tokens.json). */
+@import "./chat-tokens.css";
+.ac,
+.ac-layer {
+  font-family: var(--ac-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+:is(.ac, .ac-layer)[data-theme="dark"] { color-scheme: dark; }
+:is(.ac, .ac-layer),
+:is(.ac, .ac-layer) *,
+:is(.ac, .ac-layer) *::before,
+:is(.ac, .ac-layer) *::after { box-sizing: border-box; }
+:where(.ac, .ac-layer) button {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+:where(.ac, .ac-layer) svg { display: block; flex: none; }
+:where(.ac, .ac-layer) :is(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; }
+:where(.ac, .ac-layer) :is(ul, ol) { padding: 0; list-style: none; }
+:where(.ac, .ac-layer) kbd { font: inherit; }
+:is(.ac, .ac-layer) :where(:focus-visible) { outline: 2px solid var(--ac-focus); outline-offset: 2px; }
+:is(.ac, .ac-layer) :is(textarea, input):focus-visible { outline: none; }
+.ac-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.ac-num { font-variant-numeric: tabular-nums; }
+
+/* Skeleton: one sheen sweeps every placeholder at once */
+.ac-skel {
+  position: relative;
+  display: block;
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--ac-skel-fill);
+}
+.ac-skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--ac-skel-sheen), transparent);
+  translate: -100% 0;
+  animation: ac-skel-sweep 1.6s var(--ac-ease) infinite;
+}
+.ac-loading { animation: ac-skel-in 300ms ease 150ms both; }
+@keyframes ac-skel-sweep { 60%, 100% { translate: 100% 0; } }
+@keyframes ac-skel-in { from { opacity: 0; } }
+
+.ac-spin { display: inline-block; flex: none; vertical-align: middle; animation: ac-spin 800ms linear infinite; }
+@keyframes ac-spin { to { rotate: 360deg; } }

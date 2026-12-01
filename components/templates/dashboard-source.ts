@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import tokens from "@/design/tokens.json";
 import sitePackage from "@/package.json";
-import { dashboardTemplate } from "@/lib/templates";
+import { aiChat01Template, aiChat02Template, dashboardTemplate, dashboard02Template } from "@/lib/templates";
 import { templateSourceFile } from "@/lib/template-source";
 
 export type TemplateFile = { path: string; content: string };
@@ -20,7 +20,7 @@ function isPageSource(file: string, scope: DashboardPageScope) {
   return scope === "overview" && ["components/design-stack-table.tsx", "components/stack-brand-icons.tsx", "components/table-row-options.tsx"].includes(file);
 }
 
-function standalonePackage(files: TemplateFile[]) {
+function standalonePackage(files: TemplateFile[], slug = dashboardTemplate.slug) {
   const packages = new Set(["react", "react-dom", "next"]);
   // Read bare module specifiers from the same source the user will copy. CSS font
   // imports and scoped-package subpaths resolve to their own npm package.
@@ -42,7 +42,7 @@ function standalonePackage(files: TemplateFile[]) {
     (name.startsWith("@types/") && packages.has(name.slice("@types/".length)))
   );
   return JSON.stringify({
-    name: dashboardTemplate.slug,
+    name: slug,
     version: "0.1.0",
     private: true,
     type: "module",
@@ -105,10 +105,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 }
 `;
 
-const homePage = `import { KalosDashboard01 } from "@/components/templates/dashboard-01";
+const homePage = (template: typeof dashboardTemplate) => `import { ${template.componentName} } from "@/components/templates/${template.slug}";
 
 export default function Home() {
-  return <KalosDashboard01 />;
+  return <${template.componentName} />;
 }
 `;
 
@@ -125,19 +125,46 @@ const nextConfig: NextConfig = {
 export default nextConfig;
 `;
 
+async function standaloneFiles(files: TemplateFile[], template: typeof dashboardTemplate) {
+  const standalone = await Promise.all([
+    readFile(path.join(projectRoot, "lib/utils.ts"), "utf8").then(content => ({ path: "lib/utils.ts", content })),
+    readFile(path.join(projectRoot, "public/icon.svg"), "utf8").then(content => ({ path: "app/icon.svg", content })),
+    readFile(path.join(projectRoot, "tsconfig.json"), "utf8").then(content => ({ path: "tsconfig.json", content })),
+  ]);
+  files.push(...standalone,
+    { path: "app/layout.tsx", content: rootLayout },
+    { path: "app/page.tsx", content: homePage(template) },
+    { path: "app/globals.css", content: standaloneStyles },
+    { path: "next.config.ts", content: standaloneConfig },
+  );
+  return [...files, { path: "package.json", content: standalonePackage(files, template.slug) }];
+}
+
 export async function getDashboardSourceFiles(scope?: DashboardPageScope): Promise<TemplateFile[]> {
   const { default: item } = await import("@/public/r/base-ui/kalos-dashboard-01.json");
   // Show the same files as shadcn add, using the default standalone project's aliases.
   const files = item.files.map(templateSourceFile);
   if (scope) return files.filter(file => isPageSource(file.path, scope));
-  const standalone = await Promise.all([
-    ["lib/utils.ts", "lib/utils.ts"], ["app/icon.svg", "public/icon.svg"], ["tsconfig.json", "tsconfig.json"],
-  ].map(async ([target, source]) => ({ path: target, content: await readFile(path.join(projectRoot, source), "utf8") })));
-  files.push(...standalone,
-    { path: "app/layout.tsx", content: rootLayout },
-    { path: "app/page.tsx", content: homePage },
-    { path: "app/globals.css", content: standaloneStyles },
-    { path: "next.config.ts", content: standaloneConfig },
-  );
-  return [...files, { path: "package.json", content: standalonePackage(files) }];
+  return standaloneFiles(files, dashboardTemplate);
+}
+
+export async function getDashboard02SourceFiles(complete = false): Promise<TemplateFile[]> {
+  const { default: item } = await import("@/public/r/base-ui/kalos-dashboard-02.json");
+  const files = item.files.map(templateSourceFile);
+  if (complete) return standaloneFiles(files, dashboard02Template);
+  return files.filter(file => file.path.startsWith(`components/templates/${dashboard02Template.slug}/`) && !file.path.includes("/licenses/"));
+}
+
+const aiChatItems = {
+  "ai-chat-01": () => import("@/public/r/base-ui/kalos-ai-chat-01.json"),
+  "ai-chat-02": () => import("@/public/r/base-ui/kalos-ai-chat-02.json"),
+};
+
+/** The AI Chat templates: their own directory first, the shared chat shell after it. */
+export async function getAiChatSourceFiles(slug: keyof typeof aiChatItems, complete = false): Promise<TemplateFile[]> {
+  const { default: item } = await aiChatItems[slug]();
+  const template = slug === "ai-chat-01" ? aiChat01Template : aiChat02Template;
+  const files = item.files.map(templateSourceFile);
+  if (complete) return standaloneFiles(files, template);
+  return files.filter(file => file.path.startsWith("components/templates/") && !file.path.includes("/licenses/"));
 }

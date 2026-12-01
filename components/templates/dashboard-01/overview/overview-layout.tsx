@@ -1,4 +1,6 @@
 import type { ReactNode, Ref } from "react";
+import "../../dashboard-chart-colors.css";
+import "../../dashboard-chart-ui.css";
 import "./overview.css";
 
 type OverviewLayoutProps = {

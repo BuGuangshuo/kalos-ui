@@ -458,6 +458,7 @@ export function TooltipPanel({
       <m.div
         animate={{ opacity: 1 }}
         className={className}
+        data-slot="chart-tooltip-panel"
         initial={{ opacity: 0 }}
         ref={panelRef}
         style={{ ...style, ...ORIGIN_TOP_LEFT }}
@@ -516,8 +517,7 @@ function readPanelBoxSize(
   return changed;
 }
 
-/** Panel position beside the cursor: flips left near the right edge and is
- * clamped vertically inside the container. */
+/** Position beside the cursor when space permits, within the chart bounds. */
 function resolveTooltipTarget({
   x,
   flipX = x,
@@ -538,9 +538,10 @@ function resolveTooltipTarget({
   containerHeight: number;
 }) {
   const flipped = flipX + width + offset > containerWidth;
+  const preferredLeft = flipped ? x - offset - width : x + offset;
   return {
     flipped,
-    left: flipped ? x - offset - width : x + offset,
+    left: Math.max(0, Math.min(preferredLeft, containerWidth - width)),
     top: Math.max(
       offset,
       Math.min(y - height / 2, containerHeight - height - offset)
@@ -762,6 +763,7 @@ function TooltipBoxInner({
       >
         <div
           className={panelClassName}
+          data-slot="chart-tooltip-panel"
           style={{ transformOrigin, ...panelStyleResolved }}
         >
           <div className={TOOLTIP_PANEL_INNER_CLASS_NAME}>{children}</div>

@@ -1,0 +1,15 @@
+:where(.dashboard-overview, .dashboard02-shell) .text-chart-label { color: var(--chart-label); }
+
+:where(.dashboard-overview, .dashboard02-shell) .bg-chart-tooltip-background { background-color: var(--chart-tooltip-background); }
+
+:where(.dashboard-overview, .dashboard02-shell) .text-chart-tooltip-foreground { color: var(--chart-tooltip-foreground); }
+
+:where(.dashboard-overview, .dashboard02-shell) .text-chart-tooltip-muted { color: var(--chart-tooltip-muted); }
+
+:where(.dashboard-overview, .dashboard02-shell) .text-legend-foreground { color: var(--legend-foreground); }
+
+:where(.dashboard-overview, .dashboard02-shell) .text-legend-muted-foreground { color: var(--legend-muted-foreground); }
+
+:where(.dashboard-overview, .dashboard02-shell) .bg-legend-muted { background-color: var(--legend-muted); }
+
+:where(.dashboard-overview, .dashboard02-shell) .bg-legend-track { background-color: var(--legend-track); }

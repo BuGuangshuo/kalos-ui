@@ -1,7 +1,7 @@
 "use client";
 
 import { m, useReducedMotion, useSpring } from "motion/react";
-import { type CSSProperties, memo, useEffect, useMemo } from "react";
+import { type CSSProperties, memo, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import {
   resolveTooltipBoxMotion,
@@ -678,6 +678,7 @@ const ChartTooltipInner = memo(function ChartTooltipInner({
 
       {/* Date/Category Ticker - only show for vertical charts */}
       <DatePillTracker
+        container={container}
         animation={datePillAnimation}
         className={datePillClassName}
         currentIndex={tooltipData?.index ?? 0}
@@ -713,6 +714,7 @@ export function ChartTooltip(props: ChartTooltipProps) {
 ChartTooltip.displayName = "ChartTooltip";
 
 interface DatePillTrackerProps {
+  container: HTMLElement;
   enabled: boolean;
   visible: boolean;
   labels: string[];
@@ -739,6 +741,7 @@ function DatePillTracker(props: DatePillTrackerProps) {
 }
 
 function DatePillTrackerInner({
+  container,
   labels,
   currentIndex,
   xWithMargin,
@@ -764,22 +767,33 @@ function DatePillTrackerInner({
       : resolveDatePillVelocity(velocity)
   );
 
-  if (!discreteInteraction) {
-    animatedX.set(xWithMargin);
-  }
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: we need to jump the animatedX when the visible prop changes
-  useEffect(() => {
-    animatedX.set(xWithMargin);
-  }, [animatedX, visible, xWithMargin]);
+  const firstFrame = useRef(true);
+  useLayoutEffect(() => {
+    const firstLabel = currentIndex === 0
+      ? container.querySelector<HTMLElement>("[data-chart-start-label]")
+      : null;
+    const position = () => {
+      // Left-aligned first ticks have their text center half a label past the
+      // data point. Spring toward that center, just as for all other ticks.
+      const target = xWithMargin + (firstLabel?.getBoundingClientRect().width ?? 0) / 2;
+      if (firstFrame.current || discreteInteraction) animatedX.jump(target);
+      else animatedX.set(target);
+      firstFrame.current = false;
+    };
+    position();
+    if (!firstLabel) return;
+    const observer = new ResizeObserver(position);
+    observer.observe(firstLabel);
+    return () => observer.disconnect();
+  }, [animatedX, container, currentIndex, discreteInteraction, xWithMargin]);
 
   return (
     <m.div
       className="pointer-events-none absolute z-50 w-max"
       style={{
-        left: discreteInteraction ? xWithMargin : animatedX,
+        left: animatedX,
         transform: "translateX(-50%)",
-        bottom: 4,
+        bottom: "calc(4px - var(--chart-x-label-offset, 0px))",
       }}
     >
       <m.div style={{ scaleX: swell.scaleX, scaleY: swell.scaleY }}>

@@ -29,6 +29,7 @@ export interface TooltipHeaderProps {
 export function TooltipHeader({ children, className }: TooltipHeaderProps) {
   return (
     <div
+      data-slot="chart-tooltip-header"
       className={cn(
         "border-b px-3.5 py-2.5 text-left font-medium text-chart-tooltip-foreground text-sm",
         className
@@ -47,9 +48,9 @@ export function TooltipContent({ title, rows, children }: TooltipContentProps) {
     <div>
       {title && <TooltipHeader>{title}</TooltipHeader>}
       {hasBody && (
-        <div className="px-3.5 py-3">
+        <div data-slot="chart-tooltip-body" className="px-3.5 py-3">
           {rows.length > 0 && (
-            <div className="space-y-2">
+            <div data-slot="chart-tooltip-rows" className="flex flex-col gap-2">
               {rows.map((row) => (
                 <div
                   className="flex items-center justify-between gap-6"

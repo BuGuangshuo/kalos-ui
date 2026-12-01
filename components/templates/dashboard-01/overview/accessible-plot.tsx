@@ -19,12 +19,18 @@ export function AccessiblePlot({ label, values, children }: {
       onPointerDown={() => setIndex(null)}
       onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setIndex(null); }}
       onKeyDown={(event) => {
-        if (event.key === "Escape") setIndex(null);
-        if (values.length && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
-          event.preventDefault();
-          const step = event.key === "ArrowLeft" ? -1 : 1;
-          setIndex(current => ((current ?? 0) + step + values.length) % values.length);
+        if (event.target !== event.currentTarget || !values.length) return;
+        switch (event.key) {
+          case "ArrowUp":
+          case "ArrowRight": setIndex(current => ((current ?? 0) + 1) % values.length); break;
+          case "ArrowDown":
+          case "ArrowLeft": setIndex(current => ((current ?? 0) - 1 + values.length) % values.length); break;
+          case "Home": setIndex(0); break;
+          case "End": setIndex(values.length - 1); break;
+          case "Escape": setIndex(null); break;
+          default: return;
         }
+        event.preventDefault();
       }}
     >
       <figcaption className="sr-only">{values.join("；")}</figcaption>

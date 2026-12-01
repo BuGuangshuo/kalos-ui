@@ -5222,6 +5222,14 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
 .changelog-preview[data-component="task-board"] .component-preview {
   --changelog-preview-content-height: 688px;
 }
+.changelog-preview[data-component="agent-overview"] .component-preview {
+  --catalog-preview-width: 896px;
+  height: auto;
+  aspect-ratio: 896 / 556;
+}
+.changelog-preview[data-full-preview][data-component="agent-overview"] .catalog-preview-content {
+  width: var(--catalog-preview-width);
+}
 @container changelog-preview (width >= 740px) {
   .changelog-preview[data-component="pricing-plans"] .component-preview {
     --changelog-preview-content-height: 936px;

@@ -4,6 +4,7 @@ import { ChevronRight, Inbox, PanelLeftClose, PanelLeftOpen, X } from "lucide-re
 import { KalosEmptyState } from "@/registry/kalos/kalos-empty-state";
 import { KalosLoading, KalosSkeleton } from "@/registry/kalos/kalos-skeleton";
 import { DashboardHeader, type DashboardPreviewMode } from "./dashboard-header";
+import { SidebarResizer } from "../sidebar-resizer";
 import { TextMark, MotionMark } from "./navigation-icons";
 import { OverviewSkeleton } from "./overview/overview-skeleton";
 import { DashboardReplayContext } from "./preview-animation";
@@ -46,7 +47,7 @@ export default function DashboardTemplate({
   loginHref?: string;
   children: ReactNode;
 }) {
-  const [pinned, setPinned] = useState(false);
+  const [pinned, setPinned] = useState(true);
   const [keyboardWithin, setKeyboardWithin] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [preview, setPreview] = useState<{ mode: DashboardPreviewMode; replay: number }>({ mode: "data", replay: 0 });
@@ -162,7 +163,8 @@ export default function DashboardTemplate({
     >
       <div
         data-template-layout=""
-        className={`grid h-full min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_56px] @min-[1024px]/dashboard:grid-rows-[minmax(0,1fr)] transition-[grid-template-columns] duration-260 ease-[cubic-bezier(.4,0,.2,1)] ${pinned ? "@min-[1024px]/dashboard:grid-cols-[224px_minmax(0,1fr)]" : "@min-[1024px]/dashboard:grid-cols-[72px_minmax(0,1fr)]"}`}
+        data-sidebar-pinned={pinned}
+        className={`relative grid h-full min-h-0 min-w-0 [--dashboard-sidebar-width:224px] grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_56px] @min-[1024px]/dashboard:grid-rows-[minmax(0,1fr)] transition-[grid-template-columns] duration-260 ease-[cubic-bezier(.4,0,.2,1)] ${pinned ? "@min-[1024px]/dashboard:grid-cols-[var(--dashboard-sidebar-width)_minmax(0,1fr)]" : "@min-[1024px]/dashboard:grid-cols-[72px_minmax(0,1fr)]"}`}
       >
         {mobileOpen && (
           <button
@@ -191,7 +193,7 @@ export default function DashboardTemplate({
           }}
           className={`group/rail absolute inset-y-0 left-0 z-30 h-full min-h-0 flex-col overflow-hidden border-r border-(--rail-line) bg-background text-(--rail-ink) transition-[width,box-shadow,translate] duration-260 ease-[cubic-bezier(.4,0,.2,1)] @min-[1024px]/dashboard:relative @min-[1024px]/dashboard:flex
             ${mobileOpen ? "flex w-[min(280px,calc(100%-32px))] shadow-[12px_0_60px_#0002] duration-220 ease-[cubic-bezier(.22,1,.36,1)] starting:-translate-x-full" : "hidden"}
-            ${expanded ? "@min-[1024px]/dashboard:w-56" : "@min-[1024px]/dashboard:w-[72px] @min-[1024px]/dashboard:hover:w-56 delay-[40ms] hover:delay-200"}
+            ${expanded ? "@min-[1024px]/dashboard:w-(--dashboard-sidebar-width)" : "@min-[1024px]/dashboard:w-[72px] @min-[1024px]/dashboard:hover:w-(--dashboard-sidebar-width) delay-[40ms] hover:delay-200"}
             ${!pinned ? "[--rail-shadow:0_0_0_1px_rgb(23_27_38/0.07),0_2px_6px_-2px_rgb(23_27_38/0.05),0_16px_32px_-8px_rgb(23_27_38/0.07),0_40px_80px_-24px_rgb(23_27_38/0.1)] hover:shadow-(--rail-shadow) has-[:focus-visible]:shadow-(--rail-shadow)" : ""}`}
         >
           <div className="flex h-[62px] shrink-0 items-center justify-between px-3 pt-[13px] pb-[11px]">
@@ -303,6 +305,7 @@ export default function DashboardTemplate({
             </button>
           </div>
         </aside>
+        <SidebarResizer initialWidth={224} controls={railId} />
 
         <div
           inert={mobileOpen}

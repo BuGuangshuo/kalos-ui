@@ -2692,6 +2692,77 @@
       ]
     },
     {
+      "name": "kalos-agent-overview",
+      "type": "registry:block",
+      "title": "Agent Overview",
+      "description": "用六张图表卡片汇总单个智能体的工具调用、时间分配、每次运行的 Token 用量、响应耗时、当前任务进度和下次运行时段。悬停或用方向键查看各数据点，可拖动运行窗口调整时段。",
+      "files": [
+        {
+          "path": "registry/kalos/blocks/agent-overview/index.tsx",
+          "target": "@components/blocks/agent-overview/index.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/blocks/agent-overview/demo.ts",
+          "target": "@components/blocks/agent-overview/demo.ts",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/blocks/agent-overview/format.ts",
+          "target": "@components/blocks/agent-overview/format.ts",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/blocks/agent-overview/latency-range.tsx",
+          "target": "@components/blocks/agent-overview/latency-range.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/blocks/agent-overview/parts.tsx",
+          "target": "@components/blocks/agent-overview/parts.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/blocks/agent-overview/run-transit.tsx",
+          "target": "@components/blocks/agent-overview/run-transit.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/blocks/agent-overview/run-window.tsx",
+          "target": "@components/blocks/agent-overview/run-window.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/blocks/agent-overview/styles.css",
+          "target": "@components/blocks/agent-overview/styles.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/blocks/agent-overview/time-split.tsx",
+          "target": "@components/blocks/agent-overview/time-split.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/blocks/agent-overview/token-budget.tsx",
+          "target": "@components/blocks/agent-overview/token-budget.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/blocks/agent-overview/tool-activity.tsx",
+          "target": "@components/blocks/agent-overview/tool-activity.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/blocks/shared/inter.ts",
+          "target": "@components/blocks/shared/inter.ts",
+          "type": "registry:file"
+        }
+      ],
+      "dependencies": [
+        "@fontsource/inter"
+      ]
+    },
+    {
       "name": "kalos-dashboard-01",
       "type": "registry:block",
       "title": "dashboard-01",
@@ -3573,6 +3644,11 @@
           "type": "registry:component"
         },
         {
+          "path": "components/templates/sidebar-resizer.tsx",
+          "target": "@components/templates/sidebar-resizer.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/ui/empty.tsx",
           "target": "@ui/empty.tsx",
           "type": "registry:component"
@@ -3595,6 +3671,26 @@
         {
           "path": "components/ui/kalos-table-model.ts",
           "target": "@ui/kalos-table-model.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-chart-colors.css",
+          "target": "@components/templates/dashboard-chart-colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-chart-ui.css",
+          "target": "@components/templates/dashboard-chart-ui.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/theme-toggle-icon.tsx",
+          "target": "@components/theme-toggle-icon.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/use-theme-reveal.ts",
+          "target": "@components/use-theme-reveal.ts",
           "type": "registry:component"
         },
         {
@@ -3621,6 +3717,16 @@
           "path": "components/ui/kalos-loading-styles.ts",
           "target": "@ui/kalos-loading-styles.ts",
           "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-resizer-colors.css",
+          "target": "@components/templates/sidebar-resizer-colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-resizer.css",
+          "target": "@components/templates/sidebar-resizer.css",
+          "type": "registry:file"
         },
         {
           "path": "registry/kalos/kalos-table.tsx",
@@ -3715,6 +3821,950 @@
         {
           "path": "components/ui/input.tsx",
           "target": "@ui/input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kalos-dashboard-02",
+      "type": "registry:block",
+      "title": "dashboard-02",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "@number-flow/react@0.6.2",
+        "cn@^0.2.5",
+        "d3-array@3.2.4",
+        "d3-scale@4.0.3",
+        "d3-shape@3.2.0",
+        "lucide-react@^1.70.0",
+        "motion@^14.10.1"
+      ],
+      "devDependencies": [
+        "@types/d3-array@^3.2.2",
+        "@types/d3-scale@^4.0.9",
+        "@types/d3-shape@^3.2.0"
+      ],
+      "files": [
+        {
+          "path": "components/templates/dashboard-02/brand-icons.tsx",
+          "target": "@components/templates/dashboard-02/brand-icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-02/chart-data.ts",
+          "target": "@components/templates/dashboard-02/chart-data.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-02/dashboard-tokens.css",
+          "target": "@components/templates/dashboard-02/dashboard-tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-02/dashboard.css",
+          "target": "@components/templates/dashboard-02/dashboard.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-02/details.css",
+          "target": "@components/templates/dashboard-02/details.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-02/details.tsx",
+          "target": "@components/templates/dashboard-02/details.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-02/index.tsx",
+          "target": "@components/templates/dashboard-02/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-02/metrics.css",
+          "target": "@components/templates/dashboard-02/metrics.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-02/metrics.tsx",
+          "target": "@components/templates/dashboard-02/metrics.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-02/navigation-icons.tsx",
+          "target": "@components/templates/dashboard-02/navigation-icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-02/pie/pie-center.tsx",
+          "target": "@components/templates/dashboard-02/pie/pie-center.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-02/pie/pie-chart.tsx",
+          "target": "@components/templates/dashboard-02/pie/pie-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-02/pie/pie-context.tsx",
+          "target": "@components/templates/dashboard-02/pie/pie-context.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-02/pie/pie-slice.tsx",
+          "target": "@components/templates/dashboard-02/pie/pie-slice.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-02/sales-analysis.css",
+          "target": "@components/templates/dashboard-02/sales-analysis.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-02/sales-analysis.tsx",
+          "target": "@components/templates/dashboard-02/sales-analysis.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-02/shell.css",
+          "target": "@components/templates/dashboard-02/shell.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-02/shell.tsx",
+          "target": "@components/templates/dashboard-02/shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-02/trend-plot.tsx",
+          "target": "@components/templates/dashboard-02/trend-plot.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "LICENSE",
+          "target": "@components/templates/dashboard-02/licenses/LICENSE",
+          "type": "registry:file"
+        },
+        {
+          "path": "SHADCN-LICENSE.md",
+          "target": "@components/templates/dashboard-02/licenses/SHADCN-LICENSE.md",
+          "type": "registry:file"
+        },
+        {
+          "path": "AFFECTUI-LICENSE.md",
+          "target": "@components/templates/dashboard-02/licenses/AFFECTUI-LICENSE.md",
+          "type": "registry:file"
+        },
+        {
+          "path": "ROBOTO-LICENSE.txt",
+          "target": "@components/templates/dashboard-02/licenses/ROBOTO-LICENSE.txt",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/kalos-skeleton.tsx",
+          "target": "@components/kalos-skeleton.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/use-theme-reveal.ts",
+          "target": "@components/use-theme-reveal.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-chart-colors.css",
+          "target": "@components/templates/dashboard-chart-colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-chart-ui.css",
+          "target": "@components/templates/dashboard-chart-ui.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/chart-center-typography.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/chart-center-typography.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/chart-stat-flow.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/chart-stat-flow.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/arc-path.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/arc-path.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/chart-parent-size.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/chart-parent-size.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/use-enter-complete.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/use-enter-complete.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/use-mount-progress.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/use-mount-progress.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/accessible-plot.tsx",
+          "target": "@components/templates/dashboard-01/overview/accessible-plot.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/chart-controls.tsx",
+          "target": "@components/templates/dashboard-01/overview/chart-controls.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/bar.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/bar-chart.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/bar-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/bar-x-axis.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/bar-x-axis.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/chart-context.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/chart-context.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/grid.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/grid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/legend/legend.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/legend/legend.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/legend/legend-context.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/legend/legend-context.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/tooltip/chart-tooltip.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/tooltip/chart-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/tooltip/tooltip-content.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/tooltip/tooltip-content.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/y-axis.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/y-axis.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/y-domain-utils.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/y-domain-utils.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/theme-toggle-icon.tsx",
+          "target": "@components/theme-toggle-icon.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/theme-toggle.css",
+          "target": "@components/theme-toggle.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-resizer.tsx",
+          "target": "@components/templates/sidebar-resizer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/chart-legend-hover.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/chart-legend-hover.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/line-chart.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/line-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/x-axis.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/x-axis.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-loading-styles.ts",
+          "target": "@ui/kalos-loading-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/animation.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/animation.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/bar-depth-geometry.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/bar-depth-geometry.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/bar-value-label-layout.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/bar-value-label-layout.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/chart-formatters.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/chart-formatters.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/motion-utils.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/motion-utils.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/bar-squares-layout.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/bar-squares-layout.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/chart-child-passthrough.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/chart-child-passthrough.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/chart-defs.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/chart-defs.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/chart-phase.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/chart-phase.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/loading-sweep.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/loading-sweep.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/local-point.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/local-point.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/reference-area-config.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/reference-area-config.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/use-scheduled-tooltip.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/use-scheduled-tooltip.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/y-axis-scales.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/y-axis-scales.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/responsive-chart-label-count.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/responsive-chart-label-count.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/use-chart-interaction.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/use-chart-interaction.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/grid-lines.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/grid-lines.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/use-grid-shimmer.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/use-grid-shimmer.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/chart-config-context.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/chart-config-context.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/date-pill-store.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/date-pill-store.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/indicator-fade.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/indicator-fade.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/tooltip/date-ticker.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/tooltip/date-ticker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/tooltip/tooltip-box.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/tooltip/tooltip-box.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/tooltip/tooltip-dot.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/tooltip/tooltip-dot.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/tooltip/tooltip-indicator.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/tooltip/tooltip-indicator.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/tooltip/use-velocity-stretch.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/tooltip/use-velocity-stretch.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/crosshair-store.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/crosshair-store.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/reference-area-geometry.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/reference-area-geometry.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/y-axis-ticks.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/y-axis-ticks.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-resizer-colors.css",
+          "target": "@components/templates/sidebar-resizer-colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-resizer.css",
+          "target": "@components/templates/sidebar-resizer.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/chart-loading-label.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/chart-loading-label.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/line.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/line.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/time-series-chart-shell.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/time-series-chart-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/line-loading-timing.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/line-loading-timing.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/x-axis-hover.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/x-axis-hover.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/line-path.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/line-path.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/scatter-svg.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/scatter-svg.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/tooltip/liquid-glass.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/tooltip/liquid-glass.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/shimmering-text.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/shimmering-text.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/fade-edges.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/fade-edges.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/line-loading-pulse.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/line-loading-pulse.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/path-stroke-utils.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/path-stroke-utils.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/series-dash-tail-overlay.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/series-dash-tail-overlay.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/series-highlight-layer.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/series-highlight-layer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/series-hover-dim.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/series-hover-dim.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/series-markers.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/series-markers.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/series-point-marker.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/series-point-marker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/use-animated-series-path.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/use-animated-series-path.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/band-config.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/band-config.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/chart-reveal-clip.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/chart-reveal-clip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/decimate-time-series.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/decimate-time-series.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/filter-data-by-x-domain.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/filter-data-by-x-domain.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/generate-chart-skeleton-data.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/generate-chart-skeleton-data.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/projection-config.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/projection-config.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/reference-area-registration-context.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/reference-area-registration-context.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/series-bar-layout.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/series-bar-layout.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/static-chart-preview-context.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/static-chart-preview-context.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/use-animated-y-domains.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/use-animated-y-domains.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/use-chart-phase-orchestrator.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/use-chart-phase-orchestrator.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/fast-path.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/fast-path.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/dash-tail-stroke.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/dash-tail-stroke.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/highlight-segment.tsx",
+          "target": "@components/templates/dashboard-01/overview/bklit/highlight-segment.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/use-highlight-segment.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/use-highlight-segment.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/series-path-utils.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/series-path-utils.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/projection-utils.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/projection-utils.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/highlight-segment-bounds.ts",
+          "target": "@components/templates/dashboard-01/overview/bklit/highlight-segment-bounds.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-01/overview/bklit/LICENSE.txt",
+          "target": "@components/templates/dashboard-01/overview/bklit/LICENSE.txt",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "kalos-ai-chat-01",
+      "type": "registry:block",
+      "title": "AI-Chat-01",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "devDependencies": [],
+      "files": [
+        {
+          "path": "components/templates/ai-chat-01/data.ts",
+          "target": "@components/templates/ai-chat-01/data.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-01/index.tsx",
+          "target": "@components/templates/ai-chat-01/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-01/start.css",
+          "target": "@components/templates/ai-chat-01/start.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-01/thinking.css",
+          "target": "@components/templates/ai-chat-01/thinking.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-01/thinking.tsx",
+          "target": "@components/templates/ai-chat-01/thinking.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "LICENSE",
+          "target": "@components/templates/ai-chat-01/licenses/LICENSE",
+          "type": "registry:file"
+        },
+        {
+          "path": "AFFECTUI-LICENSE.md",
+          "target": "@components/templates/ai-chat-01/licenses/AFFECTUI-LICENSE.md",
+          "type": "registry:file"
+        },
+        {
+          "path": "ROBOTO-LICENSE.txt",
+          "target": "@components/templates/ai-chat-01/licenses/ROBOTO-LICENSE.txt",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tree.tsx",
+          "target": "@components/templates/ai-chat-shell/chat-tree.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/icons.tsx",
+          "target": "@components/templates/ai-chat-shell/icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/app-shell.tsx",
+          "target": "@components/templates/ai-chat-shell/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.tsx",
+          "target": "@components/templates/ai-chat-shell/workspace.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/brand.tsx",
+          "target": "@components/templates/ai-chat-shell/brand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/composer.tsx",
+          "target": "@components/templates/ai-chat-shell/composer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.tsx",
+          "target": "@components/templates/ai-chat-shell/menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/tokens.css",
+          "target": "@components/templates/ai-chat-shell/tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/shell.css",
+          "target": "@components/templates/ai-chat-shell/shell.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.css",
+          "target": "@components/templates/ai-chat-shell/menu.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.css",
+          "target": "@components/templates/ai-chat-shell/command.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.css",
+          "target": "@components/templates/ai-chat-shell/side-cards.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.css",
+          "target": "@components/templates/ai-chat-shell/workspace.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/composer.css",
+          "target": "@components/templates/ai-chat-shell/composer.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/use-theme-reveal.ts",
+          "target": "@components/use-theme-reveal.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.tsx",
+          "target": "@components/templates/ai-chat-shell/command.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.tsx",
+          "target": "@components/templates/ai-chat-shell/side-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/doc-editor.tsx",
+          "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/sheet.tsx",
+          "target": "@components/templates/ai-chat-shell/sheet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tokens.css",
+          "target": "@components/templates/ai-chat-shell/chat-tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/toolbar.tsx",
+          "target": "@components/templates/ai-chat-shell/toolbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/formula.ts",
+          "target": "@components/templates/ai-chat-shell/formula.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kalos-ai-chat-02",
+      "type": "registry:block",
+      "title": "AI-Chat-02",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "devDependencies": [],
+      "files": [
+        {
+          "path": "components/templates/ai-chat-02/data.ts",
+          "target": "@components/templates/ai-chat-02/data.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-02/index.tsx",
+          "target": "@components/templates/ai-chat-02/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-02/thread.css",
+          "target": "@components/templates/ai-chat-02/thread.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-02/thread.tsx",
+          "target": "@components/templates/ai-chat-02/thread.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "LICENSE",
+          "target": "@components/templates/ai-chat-02/licenses/LICENSE",
+          "type": "registry:file"
+        },
+        {
+          "path": "AFFECTUI-LICENSE.md",
+          "target": "@components/templates/ai-chat-02/licenses/AFFECTUI-LICENSE.md",
+          "type": "registry:file"
+        },
+        {
+          "path": "ROBOTO-LICENSE.txt",
+          "target": "@components/templates/ai-chat-02/licenses/ROBOTO-LICENSE.txt",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tree.tsx",
+          "target": "@components/templates/ai-chat-shell/chat-tree.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/icons.tsx",
+          "target": "@components/templates/ai-chat-shell/icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/app-shell.tsx",
+          "target": "@components/templates/ai-chat-shell/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.tsx",
+          "target": "@components/templates/ai-chat-shell/workspace.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/tokens.css",
+          "target": "@components/templates/ai-chat-shell/tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/shell.css",
+          "target": "@components/templates/ai-chat-shell/shell.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.css",
+          "target": "@components/templates/ai-chat-shell/menu.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.css",
+          "target": "@components/templates/ai-chat-shell/command.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.css",
+          "target": "@components/templates/ai-chat-shell/side-cards.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.css",
+          "target": "@components/templates/ai-chat-shell/workspace.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/composer.css",
+          "target": "@components/templates/ai-chat-shell/composer.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/composer.tsx",
+          "target": "@components/templates/ai-chat-shell/composer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.tsx",
+          "target": "@components/templates/ai-chat-shell/menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/use-theme-reveal.ts",
+          "target": "@components/use-theme-reveal.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.tsx",
+          "target": "@components/templates/ai-chat-shell/command.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.tsx",
+          "target": "@components/templates/ai-chat-shell/side-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/doc-editor.tsx",
+          "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/sheet.tsx",
+          "target": "@components/templates/ai-chat-shell/sheet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tokens.css",
+          "target": "@components/templates/ai-chat-shell/chat-tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/brand.tsx",
+          "target": "@components/templates/ai-chat-shell/brand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/toolbar.tsx",
+          "target": "@components/templates/ai-chat-shell/toolbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/formula.ts",
+          "target": "@components/templates/ai-chat-shell/formula.ts",
           "type": "registry:component"
         }
       ]

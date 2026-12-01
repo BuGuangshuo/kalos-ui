@@ -7,7 +7,11 @@ import pkg from "../package.json" with { type: "json" };
 
 const templateLicenses = {
   "dashboard-01": ["LICENSE", "SHADCN-LICENSE.md", "AFFECTUI-LICENSE.md", "BREADCRUMB-LICENSE.md", "EMPTY-STATE-LICENSE.md", "ROBOTO-LICENSE.txt"],
+  "dashboard-02": ["LICENSE", "SHADCN-LICENSE.md", "AFFECTUI-LICENSE.md", "ROBOTO-LICENSE.txt"],
+  "ai-chat-01": ["LICENSE", "AFFECTUI-LICENSE.md", "ROBOTO-LICENSE.txt"],
+  "ai-chat-02": ["LICENSE", "AFFECTUI-LICENSE.md", "ROBOTO-LICENSE.txt"],
 };
+const bklitDirectory = "components/templates/dashboard-01/overview/bklit/";
 
 async function directoryFiles(directory) {
   const entries = await readdir(directory, { recursive: true, withFileTypes: true });
@@ -56,6 +60,10 @@ export async function templateRegistryItem(template) {
         packages.add(name.split("/").slice(0, name.startsWith("@") ? 2 : 1).join("/"));
       }
     }
+  }
+  if ([...files.values()].some(file => file.path.startsWith(bklitDirectory))) {
+    const license = bklitDirectory + "LICENSE.txt";
+    add(license, templateFileTarget(license));
   }
   const dependencies = [];
   const devDependencies = [];

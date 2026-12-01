@@ -27,6 +27,7 @@ import {
 import { Line, type LineProps } from "./line";
 import {
   TimeSeriesChartInner,
+  type TimeSeriesChartInnerProps,
   timeSeriesChartHasRoom,
 } from "./time-series-chart-shell";
 
@@ -67,6 +68,7 @@ export interface LineChartProps {
    * leave headroom above the series. Default: data max.
    */
   yScaleDomainMax?: number;
+  yDomainOverrides?: TimeSeriesChartInnerProps["yDomainOverrides"];
   /** Inline container styles (e.g. fixed height for brush strip). */
   style?: CSSProperties;
   /** Fires when the internal chart phase changes (e.g. OG capture readiness). */
@@ -168,6 +170,7 @@ export function LineChart({
   xDomainSlotCount,
   tweenYDomainOnXDomainChange = false,
   yScaleDomainMax,
+  yDomainOverrides,
   style,
   onPhaseChange,
   children,
@@ -230,6 +233,7 @@ export function LineChart({
                 yDomainTween={yDomainTween}
                 yDomainTweenDuration={yDomainTweenDuration}
                 yScaleDomainMax={yScaleDomainMax}
+                yDomainOverrides={yDomainOverrides}
               >
                 {children}
               </TimeSeriesChartInner>

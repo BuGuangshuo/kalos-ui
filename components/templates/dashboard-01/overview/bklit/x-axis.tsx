@@ -41,6 +41,8 @@ export type XAxisHoverEffect = "auto" | "fade" | "highlight" | "none";
 export interface XAxisProps {
   /** Number of ticks to show (including first and last). Default: 5. */
   numTicks?: ChartLabelCount;
+  /** Place the first label’s left edge at its tick instead of centering it. */
+  alignFirstLabel?: boolean;
   /** Half the date pill's width (px) — the `"fade"` hide zone. Default: 50 */
   tickerHalfWidth?: number;
   /** Label reaction to the crosshair. Default: `"auto"`. */
@@ -75,6 +77,7 @@ interface AxisTick {
 }
 
 interface XAxisLabelProps {
+  alignStart: boolean;
   label: string;
   x: number;
   /** Fades out near the crosshair; see {@link xAxisLabelOpacity}. */
@@ -88,6 +91,7 @@ interface XAxisLabelProps {
 // Memoised on its resolved opacity / color: a pointer move re-renders only
 // the labels whose fade or highlight changes, not every label.
 const XAxisLabel = memo(function XAxisLabel({
+  alignStart,
   label,
   x,
   opacity,
@@ -100,10 +104,10 @@ const XAxisLabel = memo(function XAxisLabel({
       className="absolute"
       style={{
         left: x,
-        bottom: 12,
+        bottom: "calc(12px - var(--chart-x-label-offset, 0px))",
         width: 0,
         display: "flex",
-        justifyContent: "center",
+        justifyContent: alignStart ? "flex-start" : "center",
         transition: animatePosition
           ? `left ${X_AXIS_POSITION_TWEEN_MS}ms cubic-bezier(${LINE_LOADING_PULSE_EASE.join(", ")})`
           : undefined,
@@ -111,6 +115,7 @@ const XAxisLabel = memo(function XAxisLabel({
     >
       <span
         className={cn("whitespace-nowrap text-chart-label text-xs", className)}
+        data-chart-start-label={alignStart || undefined}
         style={{
           opacity,
           color,
@@ -602,6 +607,7 @@ export function XAxis(props: XAxisProps) {
 }
 
 const XAxisInner = memo(function XAxisInner({
+  alignFirstLabel = false,
   numTicks = 5,
   tickerHalfWidth = 50,
   tickMode = "data",
@@ -696,8 +702,9 @@ const XAxisInner = memo(function XAxisInner({
 
   return createPortal(
     <div className="pointer-events-none absolute inset-0">
-      {labelsToShow.map((item) => (
+      {labelsToShow.map((item, index) => (
         <XAxisLabel
+          alignStart={alignFirstLabel && index === 0}
           animatePosition={xDomain == null}
           className={labelClassName}
           color={
