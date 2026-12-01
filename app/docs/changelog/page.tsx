@@ -42,19 +42,27 @@ export default function ChangelogPage() {
         </header>
 
         <section id="v0-3-11" className="changelog-entry">
-          <h2>v0.3.11 — 收入分析仪表盘、AI Chat 模版与智能体概览</h2>
+          <h2>v0.3.11 — 仪表盘、AI Chat 模版与智能体概览</h2>
           <ReleaseMeta version="0.3.11" />
           <div className="changelog-block">
+            <h3><Link href="/templates/dashboard-01">dashboard-01 基础仪表盘</Link></h3>
+            <p>查看流量概览、渠道表现和价格走势。</p>
+            <ChangelogPreview slug="dashboard-01" caption={false} full />
+          </div>
+          <div className="changelog-block">
             <h3><Link href="/templates/dashboard-02">dashboard-02 收入分析仪表盘</Link></h3>
-            <p>查看收入指标、商品排行和订单量趋势，比较新老客户的收入贡献，并追踪从加购到支付的转化。顶栏与侧栏「外观」同步支持浅色、深色和跟随系统。</p>
+            <p>比较新老客户的收入贡献，查看商品排行和订单转化。</p>
+            <ChangelogPreview slug="dashboard-02" caption={false} full />
           </div>
           <div className="changelog-block">
             <h3><Link href="/templates/ai-chat-01">AI-Chat-01 助手首页</Link></h3>
-            <p>从问候页开始对话：输入框带审批方式、模型、语音输入、文件夹与应用连接，快捷操作直接发起任务。发送后展示思考步骤和逐字回答，右侧工作区可打开文档和表格。</p>
+            <p>从输入框或快捷操作发起对话，在右侧工作区查看生成的文档和表格。</p>
+            <ChangelogPreview slug="ai-chat-01" caption={false} full />
           </div>
           <div className="changelog-block">
             <h3><Link href="/templates/ai-chat-02">AI-Chat-02 图标栏对话工作台</Link></h3>
-            <p>左侧图标栏加项目侧栏，中间是带工具调用记录、流式回答、停止与跳到最新的对话，生成的文件在右侧工作区以表格或文档打开并可直接编辑。支持数据、加载和空状态。</p>
+            <p>在侧栏切换对话，查看工具调用记录并编辑生成的文件。</p>
+            <ChangelogPreview slug="ai-chat-02" caption={false} full />
           </div>
           <div className="changelog-block">
             <h3><Link href="/components/agent-overview#preview">Agent Overview 智能体概览</Link></h3>
@@ -65,13 +73,8 @@ export default function ChangelogPage() {
         </section>
 
         <section id="v0-3-10" className="changelog-entry">
-          <h2>v0.3.10 — 仪表盘模版、面包屑与空状态</h2>
+          <h2>v0.3.10 — 面包屑与空状态</h2>
           <ReleaseMeta version="0.3.10" />
-          <div className="changelog-block">
-            <h3><Link href="/templates/dashboard-01">dashboard-01 基础仪表盘</Link></h3>
-            <p>模版与组件共用安装命令。将 dashboard-01 添加到 Next.js、Vite 或 React Router 项目后，即可在自己的页面中渲染仪表盘。</p>
-            <p>从<Link href="/templates">模版目录</Link>查看流量概览、渠道对比和价格走势蜡烛图。顶栏可切换数据、加载骨架和空状态，切回数据时重播图表入场与指标计数。内嵌预览保留桌面布局，全屏按钮在新标签页打开当前页面。源码文件树随当前预览页切换，支持逐文件复制。</p>
-          </div>
           <div className="changelog-block">
             <h3><Link href="/components/kalos-breadcrumb">Breadcrumb 面包屑</Link></h3>
             <p>沿路径返回任一上级页面，可用品牌图标标记工作区。容器变窄时，中间层级自动折入可用键盘操作的省略菜单。</p>

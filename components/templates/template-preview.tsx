@@ -1,15 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Code2, Eye } from "lucide-react";
 import { ComponentToolbar } from "@/components/component-toolbar";
 import { DocTabsList, DocTabsTrigger } from "@/components/doc-tabs";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import type { TemplateSources } from "@/lib/templates";
 
-const desktopWidth = 1440;
-const previewScale = 2 / 3;
+import { TemplatePreviewFrame } from "./template-preview-frame";
 
 const TemplateSourceViewer = dynamic(() => import("./template-source-viewer"));
 
@@ -28,7 +27,6 @@ export function TemplatePreview({ name, previewHref, sourceHref, sources, prompt
   const [view, setView] = useState("preview");
   const [openedSourcePage, setOpenedSourcePage] = useState<string | null>(null);
   const [activeHref, setActiveHref] = useState(previewHref);
-  const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const activePage = activeHref.slice(previewHref.length + 1) || sources.defaultPage;
   const sourceView = sources.pages[activePage] ?? sources.fallback;
@@ -38,22 +36,6 @@ export function TemplatePreview({ name, previewHref, sourceHref, sources, prompt
     if (!response.ok) throw new Error("模版源码加载失败");
     return response.text();
   }
-
-  useLayoutEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-
-    function resize(width: number) {
-      if (width > 0) {
-        stage?.style.setProperty("--template-preview-scale", String(Math.min(previewScale, width / desktopWidth)));
-      }
-    }
-
-    resize(stage.clientWidth);
-    const sizes = new ResizeObserver(([entry]) => resize(entry.contentRect.width));
-    sizes.observe(stage);
-    return () => sizes.disconnect();
-  }, []);
 
   useEffect(() => {
     function receiveRoute(event: MessageEvent) {
@@ -89,11 +71,7 @@ export function TemplatePreview({ name, previewHref, sourceHref, sources, prompt
       <ComponentToolbar source={loadCompleteSource} prompt={prompt} copyLabel="复制模版全部源码" onRefresh={refresh} previewHref={activeHref} />
     </div>
     <TabsContent value="preview" keepMounted>
-      <div ref={stageRef} className="block-stage template-preview-stage" role="region" aria-label={`${name} 模版预览`}>
-        <div className="template-preview-viewport">
-          <iframe ref={frameRef} key={revision} src={previewHref} title={`${name} 交互预览`} className="block size-full border-0" />
-        </div>
-      </div>
+      <TemplatePreviewFrame key={revision} name={name} previewHref={previewHref} frameRef={frameRef} />
     </TabsContent>
     <TabsContent value="code" keepMounted>
       {(view === "code" || openedSourcePage === activePage) && (
