@@ -16,7 +16,7 @@
   line-height: 20px;
   color: var(--ac-ink);
 }
-[data-theme="dark"] .ac-cmc {
+:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) .ac-cmc {
   --ac-cmc-tile: #2a2a2d;
   --ac-cmc-tile-ring: rgba(255, 255, 255, 0.12);
   --ac-cmc-mark: rgba(77, 141, 255, 0.24);
@@ -26,7 +26,7 @@
   --ac-cmc-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
 }
 .ac-cmc-card { overflow: hidden; border-radius: 12px; background: var(--ac-card); box-shadow: var(--ac-cmc-shadow); }
-[data-theme="dark"] .ac-cmc-card { background: #1c1c1e; }
+:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) .ac-cmc-card { background: #1c1c1e; }
 .ac-cmc-search {
   display: flex;
   align-items: center;

@@ -24,7 +24,7 @@
   --d02-shadow: 0 0 0 .5px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .05);
   --d02-ease: cubic-bezier(.22, 1, .36, 1);
 }
-.dashboard02-shell[data-theme="dark"] {
+.dashboard02-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) {
   --d02-metric-bar: rgba(255, 255, 255, .27);
   --d02-chart-grid: rgba(255, 255, 255, .08);
   --d02-page: #191919;

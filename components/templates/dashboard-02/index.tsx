@@ -54,7 +54,8 @@ function subscribeSystem(onChange: () => void) {
 export function KalosDashboard02() {
   const range: DashboardRange = 7;
   const [mode, setMode] = useState<Mode>("Data");
-  const host = useSyncExternalStore(subscribeHost, hostPreference, () => "light" as const);
+  const hostTheme = useSyncExternalStore(subscribeHost, hostPreference, () => null);
+  const host = hostTheme ?? "system";
   const systemDark = useSyncExternalStore(subscribeSystem, () => window.matchMedia(systemQuery).matches, () => false);
   const [selection, setSelection] = useState({ host, preference: host });
   if (selection.host !== host) setSelection({ host, preference: host });
@@ -74,6 +75,7 @@ export function KalosDashboard02() {
     <div className="d02-app" lang="zh-CN">
       <Dashboard02Shell
         preference={preference}
+        inheritTheme={hostTheme === null}
         theme={theme}
         onThemeChange={changeTheme}
         stateSwitcher={

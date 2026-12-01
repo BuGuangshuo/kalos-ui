@@ -183,6 +183,6 @@
 .dashboard02-search-dialog[data-theme="dark"] .dashboard02-search-logo { border-color: #444; background: #303030; }
 
 .dashboard02-shell { --theme-dark: 0; }
-.dashboard02-shell[data-theme="dark"] { --theme-dark: 1; }
+.dashboard02-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) { --theme-dark: 1; }
 .dashboard02-theme-picker .theme-toggle-icon { width: 15px; height: 15px; }
 .dashboard02-menu-item [data-slot="theme-check"] { flex: none; margin-left: auto; }

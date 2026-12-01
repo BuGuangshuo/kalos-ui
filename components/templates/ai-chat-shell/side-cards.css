@@ -14,7 +14,7 @@
   line-height: 20px;
   color: var(--ac-ink);
 }
-[data-theme="dark"] .ac-sg {
+:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) .ac-sg {
   --ac-sg-icon: rgba(255, 255, 255, 0.5);
   --ac-sg-fill: rgba(255, 255, 255, 0.08);
   --ac-sg-ring: rgba(255, 255, 255, 0.26);

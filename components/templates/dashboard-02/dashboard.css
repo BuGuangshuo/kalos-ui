@@ -96,8 +96,8 @@
 .d02-empty button:hover { background: var(--d02-hover); }
 .d02-empty button:active { transform: scale(.98); }
 
-.d02-app:has(.dashboard02-shell[data-theme="dark"]) { background: #191919; }
-.dashboard02-shell[data-theme="dark"] .d02-empty { background: rgba(255, 255, 255, .03); }
+.d02-app:has(.dashboard02-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"])) { background: #191919; }
+.dashboard02-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) .d02-empty { background: rgba(255, 255, 255, .03); }
 
 .d02-app > .dashboard02-shell:not([data-collapsed]) { grid-template-columns: var(--dashboard-sidebar-width) minmax(0, 1fr); }
 .dashboard02-shell[data-collapsed] .dashboard-sidebar-resizer { display: none; }

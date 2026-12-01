@@ -1,4 +1,4 @@
-.dashboard02-shell[data-theme="dark"] {
+.dashboard02-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) {
   --d02-foreground: rgba(255, 255, 255, .88);
   --d02-card-edge: rgba(255, 255, 255, .08);
   --d02-subtle: rgba(255, 255, 255, .45);

@@ -7,7 +7,7 @@
   line-height: 18.571px;
 }
 
-.dashboard02-shell[data-theme="dark"] .d02-breakdown {
+.dashboard02-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) .d02-breakdown {
   --d02-row: rgba(255, 255, 255, .035);
 }
 

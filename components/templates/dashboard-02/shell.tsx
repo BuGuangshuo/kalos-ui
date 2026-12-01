@@ -73,6 +73,7 @@ export type ThemePreference = (typeof themeOptions)[number]["value"];
 type DashboardShellProps = {
   children: React.ReactNode | ((notify: (message: string) => void) => React.ReactNode);
   stateSwitcher: React.ReactNode;
+  inheritTheme: boolean;
   preference: ThemePreference;
   theme: "light" | "dark";
   onThemeChange: (theme: ThemePreference, origin: Element) => void;
@@ -271,7 +272,7 @@ function GettingStarted() {
   </div>;
 }
 
-export function Dashboard02Shell({ children, stateSwitcher, preference, theme, onThemeChange }: DashboardShellProps) {
+export function Dashboard02Shell({ children, stateSwitcher, preference, theme, inheritTheme, onThemeChange }: DashboardShellProps) {
   const [collapsed, setCollapsed] = React.useState(false);
   const shell = React.useRef<HTMLDivElement>(null);
   const [drawer, setDrawer] = React.useState(false);
@@ -304,7 +305,7 @@ export function Dashboard02Shell({ children, stateSwitcher, preference, theme, o
     <button key={name} className="dashboard02-nav-item" aria-label={name} title={collapsed ? name : undefined} aria-current={name === "营收" ? "page" : undefined}
       onClick={() => setDrawer(false)}><Icon size={16} /><span>{name}</span>{count && <small>{count}</small>}</button>);
 
-  return <ShellThemeContext.Provider value={theme}><div ref={shell} className="dashboard02-shell" data-collapsed={collapsed || undefined} data-drawer={drawer || undefined} data-theme={theme}>
+  return <ShellThemeContext.Provider value={theme}><div ref={shell} className="dashboard02-shell" data-collapsed={collapsed || undefined} data-drawer={drawer || undefined} data-theme={inheritTheme ? "inherit" : theme}>
     <button className="dashboard02-mobile-open dashboard02-icon-button" aria-label="打开侧栏" onClick={() => { setCollapsed(false); setDrawer(true); }}><SidebarIcon size={16} /></button>
     <button className="dashboard02-scrim" aria-label="关闭侧栏" onClick={() => setDrawer(false)} />
     <aside className="dashboard02-sidebar">

@@ -32,3 +32,8 @@
   /* Fit the desktop canvas to its container from the first paint. */
   transform: scale(min(2 / 3, tan(atan2(100cqw, 1440px))));
 }
+
+.template-preview-viewport iframe {
+  color-scheme: inherit;
+  background: var(--background);
+}

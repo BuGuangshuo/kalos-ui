@@ -106,7 +106,8 @@ export function ChatFrame({ modes = ["data", "loading"], className, children }: 
   className?: string;
   children: (mode: DemoMode) => ReactNode;
 }) {
-  const host = useSyncExternalStore(subscribeHost, hostPreference, () => "system" as const);
+  const hostTheme = useSyncExternalStore(subscribeHost, hostPreference, () => null);
+  const host = hostTheme ?? "system";
   const systemDark = useSyncExternalStore(subscribeSystem, () => window.matchMedia(systemQuery).matches, () => false);
   const [selection, setSelection] = useState({ host, preference: host });
   if (selection.host !== host) setSelection({ host, preference: host });
@@ -140,7 +141,7 @@ export function ChatFrame({ modes = ["data", "loading"], className, children }: 
   return (
     <FrameContext.Provider value={frame}>
       <ShellThemeContext.Provider value={theme}>
-        <div className={["ac ac-frame", className].filter(Boolean).join(" ")} data-theme={theme} lang="zh-CN">
+        <div className={["ac ac-frame", className].filter(Boolean).join(" ")} data-theme={hostTheme === null ? "inherit" : theme} lang="zh-CN">
           <div className="ac-stage">
             {children(mode)}
             {toast ? (

@@ -29,7 +29,7 @@
   width: 100%;
   max-width: 560px;
 }
-[data-theme="dark"] .ac-cc {
+:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) .ac-cc {
   --cc-card: #1c1c1e;
   --cc-strong: #ffffff;
   --cc-ink: rgba(255, 255, 255, 0.9);

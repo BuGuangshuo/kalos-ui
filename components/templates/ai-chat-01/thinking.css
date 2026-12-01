@@ -17,7 +17,7 @@
   line-height: 20px;
   color: var(--tk-ink);
 }
-[data-theme="dark"] .ac-think {
+:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) .ac-think {
   --tk-ink: rgba(255, 255, 255, 0.9);
   --tk-text: rgba(255, 255, 255, 0.62);
   --tk-muted: rgba(255, 255, 255, 0.46);

@@ -8,7 +8,7 @@
   --th-c-purple: #a651f0;
   --th-c-pink: #ee3e9e;
 }
-[data-theme="dark"] .ac-th {
+:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) .ac-th {
   --th-c-blue: #4fb0fe;
   --th-c-green: #7dcf9f;
   --th-c-red: #ff6b5f;

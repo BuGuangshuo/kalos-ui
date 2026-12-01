@@ -64,7 +64,7 @@
   --ac-skel-fill: rgba(0, 0, 0, 0.06);
   --ac-skel-sheen: rgba(255, 255, 255, 0.7);
 }
-:is(.ac, .ac-layer)[data-theme="dark"] {
+:is(.ac, .ac-layer):is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) {
   --ac-tray: #1d1d20;
   --ac-card: #1b1b1e;
   --ac-page: #0e0e10;

@@ -23,7 +23,7 @@ import { templates } from "@/lib/templates";
 import { installerCommand, type InstallationMode } from "@/lib/installer";
 import { CopyButton } from "@/components/copy-button";
 import { BrandLogo, GithubIcon } from "@/components/brand";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { PreviewThemeSetter, ThemeToggle } from "@/components/theme-toggle";
 import { KalosTooltipProvider } from "@/registry/kalos/kalos-tooltip";
 import { GlobalSearch } from "@/components/global-search";
 import { MobileNavTrigger, SiteNavigation } from "@/components/site-navigation";
@@ -111,6 +111,21 @@ function focusPreview(main: HTMLElement | null) {
   }
 }
 
+function PreviewThemeProvider({ children }: { children: React.ReactNode }) {
+  const [override, setOverride] = useState<"light" | "dark">();
+  useEffect(() => {
+    const followSite = (event: StorageEvent) => {
+      if (event.key === "theme" || event.key === null) setOverride(undefined);
+    };
+    window.addEventListener("storage", followSite);
+    return () => window.removeEventListener("storage", followSite);
+  }, []);
+
+  return <ThemeProvider attribute="class" defaultTheme="light" enableSystem forcedTheme={override}>
+    <PreviewThemeSetter.Provider value={setOverride}>{children}</PreviewThemeSetter.Provider>
+  </ThemeProvider>;
+}
+
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isTemplatePreview = templates.some(({ previewHref }) =>
@@ -121,24 +136,24 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       window.parent.postMessage({ type: "kalos-template-route", pathname }, window.location.origin);
     }
   }, [isTemplatePreview, pathname]);
+  if (isTemplatePreview) return <PreviewThemeProvider>
+    <main id="main-content" ref={focusPreview}>{children}</main>
+  </PreviewThemeProvider>;
+
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
-      {isTemplatePreview ? (
-        <main id="main-content" ref={focusPreview}>{children}</main>
-      ) : (
-        <KalosTooltipProvider>
-          {pathname === "/" ? (
-            <HomeShell>{children}</HomeShell>
-          ) : (
-            <>
-              <Header />
-              <main id="main-content">{children}</main>
-            </>
-          )}
-          <Toaster position="bottom-right" />
-          <KalosToaster />
-        </KalosTooltipProvider>
-      )}
+      <KalosTooltipProvider>
+        {pathname === "/" ? (
+          <HomeShell>{children}</HomeShell>
+        ) : (
+          <>
+            <Header />
+            <main id="main-content">{children}</main>
+          </>
+        )}
+        <Toaster position="bottom-right" />
+        <KalosToaster />
+      </KalosTooltipProvider>
     </ThemeProvider>
   );
 }
