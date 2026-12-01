@@ -5,7 +5,7 @@ type Release = {
 
 // Keep releases newest first. Set releasedOn after verifying the production deployment.
 export const changelogReleases = {
-  "0.3.11": { releasedOn: null, newComponents: ["agent-overview"] },
+  "0.3.11": { releasedOn: "2026-12-01", newComponents: ["agent-overview"] },
   "0.3.10": { releasedOn: "2026-11-27", newComponents: ["kalos-breadcrumb", "kalos-empty-state"] },
   "0.3.8": {
     releasedOn: "2026-11-24",
