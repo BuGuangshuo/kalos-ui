@@ -25,9 +25,10 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: calc(100% / var(--template-preview-scale, 1));
-  height: calc(100% / var(--template-preview-scale, 1));
+  width: max(1440px, 150%);
+  aspect-ratio: 1440 / 900;
   isolation: isolate;
   transform-origin: top left;
-  transform: scale(var(--template-preview-scale, 1));
+  /* Fit the desktop canvas to its container from the first paint. */
+  transform: scale(min(2 / 3, tan(atan2(100cqw, 1440px))));
 }
