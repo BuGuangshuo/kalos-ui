@@ -9,16 +9,16 @@ Kalos UI is a Base UI React source registry for Next.js, Vite and React Router. 
 
 ## Unified installer
 
-The website serves `https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.11.tgz`.
+The website serves `https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.12.tgz`.
 
-- **New project:** `npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.11.tgz init`. Select the scaffold (Next.js, Vite or React Router), project name and package manager. In automation, supply `init my-app --template vite --package-manager npm --yes`. The installer creates a new subdirectory and configures TypeScript, Tailwind CSS, aliases, all components and the Kalos theme. Existing destinations are refused.
-- **Existing project:** `npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.11.tgz add [components...]`. Detect the framework and preserve the existing theme, directories and aliases. Use `add button card` for individual components. Interactive and noninteractive installs default to Base UI. Do not apply the optional theme unless requested.
+- **New project:** `npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.12.tgz init`. Select the scaffold (Next.js, Vite or React Router), project name and package manager. In automation, supply `init my-app --template vite --package-manager npm --yes`. The installer creates a new subdirectory and configures TypeScript, Tailwind CSS, aliases, all components and the Kalos theme. Existing destinations are refused.
+- **Existing project:** `npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.12.tgz add [components...]`. Detect the framework and preserve the existing theme, directories and aliases. Use `add button card` for individual components. Interactive and noninteractive installs default to Base UI. Do not apply the optional theme unless requested.
 
 Without a subcommand, the terminal offers both modes. `--dry-run` previews without modifying files or creating directories. Never run `init` to add components to an existing app; do not change frameworks or silently migrate primitive bases.
 
 Direct registry URLs below remain supported for explicit installs and advanced configuration.
 
-Templates use the same `add` command as components and Blocks. Use `add dashboard-01` for the overview, `add dashboard-02` for revenue analytics, `add ai-chat-01` for an assistant home page or `add ai-chat-02` for an agent chat workspace with an icon rail. In Next.js, Vite or React Router, import `KalosDashboard01`, `KalosDashboard02`, `KalosAiChat01` or `KalosAiChat02` from the matching template directory and render it on the desired page.
+Templates use the same `add` command as components and Blocks. Use `add dashboard-01` for the overview, `add dashboard-02` for revenue analytics, `add ai-chat-01` for an assistant home page, `add ai-chat-02` for an agent chat workspace with an icon rail, or `add ai-chat-03` for an orchestrator thread with task and decision cards. In Next.js, Vite or React Router, import `KalosDashboard01`, `KalosDashboard02`, `KalosAiChat01`, `KalosAiChat02` or `KalosAiChat03` from the matching template directory and render it on the desired page.
 
 ## Detect the project, then choose its registry
 

@@ -2,8 +2,7 @@
 
 // Layout and demo data reference https://www.affectui.com/screens/analytics/full.
 import { useState, useSyncExternalStore } from "react";
-import { RadioGroup } from "@base-ui/react/radio-group";
-import { Radio } from "@base-ui/react/radio";
+import { useTemplateMode } from "../template-mode-context";
 import { ChartNoAxesColumn, Link2 } from "lucide-react";
 import { Dashboard02Shell, type ThemePreference } from "./shell";
 import { useThemeReveal } from "@/components/use-theme-reveal";
@@ -13,9 +12,6 @@ import { SalesAnalysis, TopProducts } from "./sales-analysis";
 import "../dashboard-chart-colors.css";
 import "../dashboard-chart-ui.css";
 import "./dashboard.css";
-
-const modes = ["Data", "Loading", "Empty"] as const;
-type Mode = (typeof modes)[number];
 
 function EmptyRevenue({ onConnect }: { onConnect: () => void }) {
   return (
@@ -53,7 +49,7 @@ function subscribeSystem(onChange: () => void) {
 
 export function KalosDashboard02() {
   const range: DashboardRange = 7;
-  const [mode, setMode] = useState<Mode>("Data");
+  const { mode } = useTemplateMode();
   const hostTheme = useSyncExternalStore(subscribeHost, hostPreference, () => null);
   const host = hostTheme ?? "system";
   const systemDark = useSyncExternalStore(subscribeSystem, () => window.matchMedia(systemQuery).matches, () => false);
@@ -62,7 +58,7 @@ export function KalosDashboard02() {
   const preference = selection.host === host ? selection.preference : host;
   const theme = preference === "system" ? (systemDark ? "dark" : "light") : preference;
   const revealTheme = useThemeReveal();
-  const loading = mode === "Loading";
+  const loading = mode === "loading";
 
   function changeTheme(next: ThemePreference, origin: Element) {
     const nextDark = next === "system" ? systemDark : next === "dark";
@@ -78,13 +74,8 @@ export function KalosDashboard02() {
         inheritTheme={hostTheme === null}
         theme={theme}
         onThemeChange={changeTheme}
-        stateSwitcher={
-          <RadioGroup value={mode} onValueChange={setMode} className="d02-mode" aria-label="预览状态">
-            {modes.map((value) => <Radio.Root key={value} value={value} lang="en">{value}</Radio.Root>)}
-          </RadioGroup>
-        }
       >
-        {(notify) => mode === "Empty" ? <EmptyRevenue onConnect={() => notify("店铺已连接")} /> : (
+        {(notify) => mode === "empty" ? <EmptyRevenue onConnect={() => notify("店铺已连接")} /> : (
           <div className="d02-content">
             <DashboardStats range={range} loading={loading} />
             <div className="d02-main-grid">

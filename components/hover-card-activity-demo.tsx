@@ -1,6 +1,6 @@
 "use client";
 
-// Activity example adapted from affectUI (MIT). See AFFECTUI-LICENSE.md.
+// See the Kalos UI LICENSE.
 import { useState, type ComponentType, type MouseEvent, type ReactNode } from "react";
 import { hoverCardDemoCss } from "@/components/hover-card-demo-styles";
 import type { KalosHoverCardProps } from "@/components/ui/kalos-hover-card-shared";

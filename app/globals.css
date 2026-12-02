@@ -25,6 +25,8 @@
   --accent-foreground: #1f1f1f;
   --selection-background: #b3d4fc;
   --selection-foreground: #14253d;
+  --preview-orb-background: #363636;
+  --preview-orb-foreground: #fcfcfc;
   --sidebar-scrollbar-thumb: #d6d6d6;
   --destructive: #c4320a;
   --border: #00000014;
@@ -77,6 +79,8 @@
   --accent-foreground: #ededed;
   --selection-background: #264c73;
   --selection-foreground: #f5f9ff;
+  --preview-orb-background: #363636;
+  --preview-orb-foreground: #fcfcfc;
   --sidebar-scrollbar-thumb: #666666;
   --destructive: #ff8a7a;
   --border: #ffffff1a;
@@ -2854,7 +2858,7 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
   }
 }
 
-/* Homepage motion study, adapted for Kalos UI. See ANIMATE-UI-LICENSE.md. */
+/* Homepage motion study, adapted for Kalos UI. See LICENSE. */
 .kalos-motion-home {
   --background: #fff;
   --foreground: #0a0a0a;

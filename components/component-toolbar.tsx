@@ -22,11 +22,12 @@ function PreviewAction({ label, children, ...props }: React.ComponentProps<typeo
   </ToolHint>;
 }
 
-export function ComponentToolbar({ source, prompt, onRefresh, previewHref, copyLabel = "复制组件源码" }: {
+export function ComponentToolbar({ source, prompt, onRefresh, previewHref, previewControl, copyLabel = "复制组件源码" }: {
   source: string | (() => Promise<string>);
   prompt: string;
   onRefresh: () => void;
   previewHref?: string;
+  previewControl?: ReactNode;
   copyLabel?: string;
 }) {
   const [copiedTool, setCopiedTool] = useState<AITool | null>(null);
@@ -43,6 +44,7 @@ export function ComponentToolbar({ source, prompt, onRefresh, previewHref, copyL
 
   return <>
     <div className={`component-toolbar-controls ${controlStyles.previewToolbar}`} role="group" aria-label="预览设置">
+      {previewControl}
       <div className="component-toolbar-theme" role="group" aria-label="主题">
         <ToolHint label="切换深浅主题"><ThemeToggle className="component-toolbar-control" /></ToolHint>
       </div>

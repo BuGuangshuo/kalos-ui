@@ -41,9 +41,20 @@ export default function ChangelogPage() {
           <p>组件、安装器与文档的更新。</p>
         </header>
 
+        <section id="v0-3-12" className="changelog-entry">
+          <h2>v0.3.12 — 智能体会话模版</h2>
+          <ReleaseMeta version="0.3.12" />
+          <div className="changelog-block">
+            <h3><Link href="/templates/ai-chat-03">AI-Chat-03 智能体会话</Link></h3>
+            <p>在会话中查看工具调用和任务进度，并为智能体选择下一步操作。任务抽屉显示等待决定的步骤，作答后同步更新进度和决策记录。</p>
+            <ChangelogPreview slug="ai-chat-03" caption={false} full />
+          </div>
+        </section>
+
         <section id="v0-3-11" className="changelog-entry">
           <h2>v0.3.11 — 仪表盘、AI Chat 模版与智能体概览</h2>
           <ReleaseMeta version="0.3.11" />
+          <p>模版详情可在主题按钮左侧选择预览状态。全屏预览沿用当前选择，点击右下角可拖动的显示器按钮即可切换。</p>
           <div className="changelog-block">
             <h3><Link href="/templates/dashboard-01">dashboard-01 基础仪表盘</Link></h3>
             <p>查看流量概览、渠道表现和价格走势。</p>
@@ -60,7 +71,7 @@ export default function ChangelogPage() {
             <ChangelogPreview slug="ai-chat-01" caption={false} full />
           </div>
           <div className="changelog-block">
-            <h3><Link href="/templates/ai-chat-02">AI-Chat-02 图标栏对话工作台</Link></h3>
+            <h3><Link href="/templates/ai-chat-02">AI-Chat-02 双侧边栏AI对话</Link></h3>
             <p>在侧栏切换对话，查看工具调用记录并编辑生成的文件。</p>
             <ChangelogPreview slug="ai-chat-02" caption={false} full />
           </div>

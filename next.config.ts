@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { blocks } from "./lib/blocks";
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
   redirects() {
     return [
       { source: "/templates/dashboard/:path*", destination: "/templates/dashboard-01/:path*", permanent: true },

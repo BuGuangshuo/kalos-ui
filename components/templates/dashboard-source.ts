@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import tokens from "@/design/tokens.json";
 import sitePackage from "@/package.json";
-import { aiChat01Template, aiChat02Template, dashboardTemplate, dashboard02Template } from "@/lib/templates";
+import { aiChat01Template, aiChat02Template, aiChat03Template, dashboardTemplate, dashboard02Template } from "@/lib/templates";
 import { templateSourceFile } from "@/lib/template-source";
 
 export type TemplateFile = { path: string; content: string };
@@ -156,14 +156,15 @@ export async function getDashboard02SourceFiles(complete = false): Promise<Templ
 }
 
 const aiChatItems = {
-  "ai-chat-01": () => import("@/public/r/base-ui/kalos-ai-chat-01.json"),
-  "ai-chat-02": () => import("@/public/r/base-ui/kalos-ai-chat-02.json"),
+  "ai-chat-01": { template: aiChat01Template, load: () => import("@/public/r/base-ui/kalos-ai-chat-01.json") },
+  "ai-chat-02": { template: aiChat02Template, load: () => import("@/public/r/base-ui/kalos-ai-chat-02.json") },
+  "ai-chat-03": { template: aiChat03Template, load: () => import("@/public/r/base-ui/kalos-ai-chat-03.json") },
 };
 
 /** The AI Chat templates: their own directory first, the shared chat shell after it. */
 export async function getAiChatSourceFiles(slug: keyof typeof aiChatItems, complete = false): Promise<TemplateFile[]> {
-  const { default: item } = await aiChatItems[slug]();
-  const template = slug === "ai-chat-01" ? aiChat01Template : aiChat02Template;
+  const { template, load } = aiChatItems[slug];
+  const { default: item } = await load();
   const files = item.files.map(templateSourceFile);
   if (complete) return standaloneFiles(files, template);
   return files.filter(file => file.path.startsWith("components/templates/") && !file.path.includes("/licenses/"));

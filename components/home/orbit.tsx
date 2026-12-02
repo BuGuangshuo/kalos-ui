@@ -1,6 +1,6 @@
 "use client";
 
-// Adapted from Animate UI's website. See ANIMATE-UI-LICENSE.md.
+// See the Kalos UI LICENSE.
 import { easeOut, useViewport } from "./runtime";
 const ease = { out: easeOut };
 import {

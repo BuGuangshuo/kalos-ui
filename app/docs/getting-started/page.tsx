@@ -92,13 +92,7 @@ export default function DocsPage() {
           </section>
           <section id="license">
             <h2>开源许可</h2>
-            <p>
-              Kalos UI 使用 MIT 许可证，支持个人与商业项目。组件交互基础来自 Base UI，源码分发使用{" "}
-              <a href="https://ui.shadcn.com/" target="_blank" rel="noreferrer">
-                shadcn/ui
-              </a>
-              。
-            </p>
+            <p>Kalos UI 注册表组件使用 MIT 许可。shadcn/ui 基础组件保留其原有开源授权</p>
           </section>
         <DocsPagination current="/docs/getting-started" />
       </article>

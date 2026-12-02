@@ -1,3 +1,5 @@
+import { previewModes, threadPreviewModes, type TemplatePreviewMode } from "./template-preview-modes.ts";
+
 export type TemplateSourceView = { scope: string; file: string };
 export type TemplateSources = {
   defaultPage: string;
@@ -14,6 +16,7 @@ type Template = {
   title: string;
   description?: string;
   componentName: string;
+  modes: readonly TemplatePreviewMode[];
   sources: TemplateSources;
 };
 
@@ -29,6 +32,7 @@ export const dashboardTemplate: Template = {
   english: slug,
   title: "基础仪表盘",
   componentName: "KalosDashboard01",
+  modes: previewModes,
   sources: {
     defaultPage: "overview",
     pages: { overview: { scope: "overview", file: `${components}/overview/overview.tsx` } },
@@ -44,6 +48,7 @@ export const dashboard02Template: Template = {
   english: "dashboard-02",
   title: "收入分析仪表盘",
   componentName: "KalosDashboard02",
+  modes: previewModes,
   sources: {
     defaultPage: "overview",
     pages: { overview: { scope: "overview", file: "components/templates/dashboard-02/index.tsx" } },
@@ -59,6 +64,7 @@ export const aiChat01Template: Template = {
   english: "AI-Chat-01",
   title: "助手首页",
   componentName: "KalosAiChat01",
+  modes: ["data", "loading"],
   sources: {
     defaultPage: "overview",
     pages: { overview: { scope: "overview", file: "components/templates/ai-chat-01/index.tsx" } },
@@ -72,8 +78,9 @@ export const aiChat02Template: Template = {
   href: "/templates/ai-chat-02",
   previewHref: "/templates/ai-chat-02/preview",
   english: "AI-Chat-02",
-  title: "图标栏对话工作台",
+  title: "双侧边栏AI对话",
   componentName: "KalosAiChat02",
+  modes: previewModes,
   sources: {
     defaultPage: "overview",
     pages: { overview: { scope: "overview", file: "components/templates/ai-chat-02/index.tsx" } },
@@ -81,4 +88,20 @@ export const aiChat02Template: Template = {
   },
 };
 
-export const templates = [dashboardTemplate, dashboard02Template, aiChat01Template, aiChat02Template] as const;
+export const aiChat03Template: Template = {
+  slug: "ai-chat-03",
+  category: "AI Chat",
+  href: "/templates/ai-chat-03",
+  previewHref: "/templates/ai-chat-03/preview",
+  english: "AI-Chat-03",
+  title: "智能体会话",
+  componentName: "KalosAiChat03",
+  modes: threadPreviewModes,
+  sources: {
+    defaultPage: "overview",
+    pages: { overview: { scope: "overview", file: "components/templates/ai-chat-03/index.tsx" } },
+    fallback: { scope: "overview", file: "components/templates/ai-chat-03/index.tsx" },
+  },
+};
+
+export const templates = [dashboardTemplate, dashboard02Template, aiChat01Template, aiChat02Template, aiChat03Template] as const;

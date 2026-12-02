@@ -1,42 +1,4 @@
-import type { Chat } from "../ai-chat-shell/chat-tree";
-import type { IconName } from "../ai-chat-shell/icons";
-import type { NavItem } from "../ai-chat-shell/app-shell";
 import type { Artifact, Source, Tool } from "../ai-chat-shell/workspace";
-
-export const NAV: NavItem[] = [
-  { label: "新对话", icon: "pencil" },
-  { label: "文件夹", icon: "folder" },
-  { label: "集成", icon: "apps" },
-];
-
-export const PROJECTS = ["Q3 营销活动", "品牌素材", "招聘", "市场调研"];
-
-export const CHATS: Chat[] = [
-  { id: "c-q3-messaging", title: "Q3 发布文案", pinned: true, folder: "Q3 营销活动" },
-  { id: "c-ad-hooks", title: "亚麻衬衫的广告开场", unread: true, folder: "Q3 营销活动" },
-  { id: "c-budget", title: "Q3 各渠道预算分配", folder: "Q3 营销活动" },
-  { id: "c-logo", title: "合作网站上的 Logo 使用", folder: "品牌素材" },
-  { id: "c-interview", title: "设计师面试问题", folder: "招聘" },
-  { id: "c-pricing", title: "竞品价格对比", folder: "市场调研" },
-  { id: "c-reviews", title: "上周评价摘要", folder: "市场调研" },
-  { id: "c-onboarding", title: "新手引导邮件草稿" },
-  { id: "c-calendar", title: "八月内容日历" },
-];
-
-export const CHIPS: { label: string; icon: IconName }[][] = [
-  [
-    { label: "公司知识库", icon: "database" },
-    { label: "创建文档", icon: "note" },
-    { label: "创建演示文稿", icon: "presentation" },
-    { label: "创建表格", icon: "sheet" },
-  ],
-  [
-    { label: "生成图片", icon: "image" },
-    { label: "深度研究", icon: "telescope" },
-    { label: "可视化数据", icon: "chartColumn" },
-  ],
-];
-export const CHIP_SKELETONS = [[104, 92, 114, 70], [88, 80, 82]];
 
 export const TOOLS: Tool[] = [
   { id: "terminal", label: "终端", icon: "terminal", shortcut: "⌃`" },
@@ -140,8 +102,3 @@ export function replyTo(message: string): Reply {
     ],
   };
 }
-
-export const greeting = () => {
-  const hour = new Date().getHours();
-  return hour < 11 ? "早上好！" : hour < 18 ? "下午好！" : "晚上好！";
-};

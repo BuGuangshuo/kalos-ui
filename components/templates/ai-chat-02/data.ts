@@ -1,5 +1,6 @@
 import type { Chat } from "../ai-chat-shell/chat-tree";
-import type { IconName } from "../ai-chat-shell/icons";
+import type { ToolRun } from "../ai-chat-shell/thread-ui";
+export type { ToolRun } from "../ai-chat-shell/thread-ui";
 import type { NavItem, Rail } from "../ai-chat-shell/app-shell";
 import type { Artifact } from "../ai-chat-shell/workspace";
 
@@ -63,7 +64,6 @@ export const ARTIFACTS: Record<string, Artifact> = {
 };
 export const OPEN_ARTIFACTS = ["fabric-comparison.csv", "sources.md"];
 
-export type ToolRun = { id: string; label: string; icon?: IconName; status: "running" | "done" | "stopped" | "failed"; ms?: number; startedAt?: number };
 export type Attachment = { id: string; name: string; size: number };
 export type Part = { kind: "tools"; id: string; tools: ToolRun[] } | { kind: "text"; text: string } | { kind: "artifacts"; names: string[] };
 export type Message =

@@ -73,6 +73,7 @@ for (const { slug, english, description } of blocks) {
   const files = names.map(name => ({
     path: `${root}/${name}`, target: `@components/blocks/${slug}/${name}`, type: "registry:file",
   }));
+  files.push({ path: "LICENSE", target: "@components/kalos-ui/LICENSE", type: "registry:file" });
   const included = new Set(files.map(file => file.path));
   // Follow shared file imports too, so a single Block can be installed in isolation.
   for (const file of files) {

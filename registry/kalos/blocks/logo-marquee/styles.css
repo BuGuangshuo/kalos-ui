@@ -1,4 +1,4 @@
-/* Adapted from affectUI, MIT. See LICENSE.txt. */
+/* See the Kalos UI LICENSE. */
 .kalos-logo-marquee--classic {
   --ui-lm-h: 28px;
   --ui-lm-g: var(--ui-lm-gap, 56px);

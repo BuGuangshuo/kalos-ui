@@ -1,0 +1,62 @@
+.picker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding-inline: 10px;
+  border-radius: 8px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.picker:hover, .picker[data-popup-open] {
+  background: var(--border);
+}
+
+.field {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.orb {
+  --size: 38px;
+  --inset-x: max(16px, env(safe-area-inset-right));
+  --inset-y: max(16px, env(safe-area-inset-bottom));
+  position: fixed;
+  z-index: 40;
+  left: clamp(8px, var(--orb-left, calc(100% - var(--size) - var(--inset-x))), calc(100% - var(--size) - 8px));
+  top: clamp(8px, var(--orb-top, calc(100% - var(--size) - var(--inset-y))), calc(100% - var(--size) - 8px));
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--preview-orb-background);
+  color: var(--preview-orb-foreground);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent), 0 2px 6px #0002;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.orb:active { cursor: grabbing; }
+.orb svg { pointer-events: none; }
+
+/* Reserve the corner only when the standalone thread has a floating switcher
+   and its composer spans the available column. Embedded previews use their toolbar. */
+@container ac-th (max-width: 756px) {
+  :global(.at-frame):has(~ .orb) :global(.ac-th-foot) {
+    padding-bottom: max(56px, calc(40px + env(safe-area-inset-bottom)));
+  }
+}
+.orb:focus-visible, .picker:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.menu { width: 160px; max-height: var(--available-height); overflow-y: auto; }
+
+@media (max-width: 600px) {
+  .picker { gap: 4px; padding-inline: 7px; }
+  .field { display: none; }
+}

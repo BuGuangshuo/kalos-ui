@@ -28,6 +28,17 @@ import {
 } from "./brand";
 
 export type ComposerApp = { id: string; name: string; Logo: () => ReactNode };
+export type ComposerSettings = {
+  model: string;
+  approval: string;
+  plan: boolean;
+  folder: string | null;
+  linked: string[];
+};
+export const DEFAULT_COMPOSER_SETTINGS: ComposerSettings = {
+  model: "claude-fable-5-1", approval: "ask", plan: false, folder: null, linked: ["gmail"],
+};
+
 type Model = { id: string; name: string; description?: string; Logo?: () => ReactNode };
 type Row = { id: string; label: string; description?: string; icon?: ReactNode; tone?: "alert"; checked?: boolean };
 type Section = { title?: string; rows: Row[] };
@@ -88,10 +99,20 @@ export function Composer({
   onSend,
   folders = COMPOSER_FOLDERS,
   apps = COMPOSER_APPS,
-  connected = ["gmail"],
+  connected,
+  defaultSettings = DEFAULT_COMPOSER_SETTINGS,
+  startTop,
+  settings,
+  onSettingsChange,
   foot,
   tray = true,
   onAttach,
+  value,
+  onValueChange,
+  onVoiceInput,
+  hasAttachment = false,
+  sendDisabled = false,
+  maxLines = MAX_LINES,
 }: {
   placeholder?: string;
   dictation?: string;
@@ -99,19 +120,39 @@ export function Composer({
   folders?: string[];
   apps?: ComposerApp[];
   connected?: string[];
+  defaultSettings?: ComposerSettings;
+  /** Viewport position of the welcome composer before the first message was sent. */
+  startTop?: number;
+  settings?: ComposerSettings;
+  onSettingsChange?: (settings: ComposerSettings) => void;
   /** Replaces the tray's folder and apps row. */
   foot?: ReactNode;
   tray?: boolean;
   /** A choice from the + menu, e.g. "files". */
   onAttach?: (id: string) => void;
+  value?: string;
+  onValueChange?: (value: string) => void;
+  onVoiceInput?: () => void;
+  hasAttachment?: boolean;
+  sendDisabled?: boolean;
+  maxLines?: number;
 }) {
-  const [approval, setApproval] = useState("ask");
+  const [localSettings, setLocalSettings] = useState(() => ({ ...defaultSettings, linked: connected ?? defaultSettings.linked }));
+  const currentSettings = settings ?? localSettings;
+  const { approval, plan, folder, linked } = currentSettings;
+  const model = MODELS.find((item) => item.id === currentSettings.model) ?? MODELS[0];
+  function changeSettings(change: Partial<ComposerSettings>) {
+    const next = { ...currentSettings, ...change };
+    if (!settings) setLocalSettings(next);
+    onSettingsChange?.(next);
+  }
   const [approvalMorph, setApprovalMorph] = useState(false);
-  const [plan, setPlan] = useState(false);
-  const [text, setText] = useState("");
-  const [folder, setFolder] = useState<string | null>(null);
-  const [linked, setLinked] = useState(connected);
-  const [model, setModel] = useState(() => MODELS.find((item) => item.id === "claude-fable-5-1") ?? MODELS[0]);
+  const [draftText, setDraftText] = useState("");
+  const text = value ?? draftText;
+  function setText(next: string) {
+    if (value === undefined) setDraftText(next);
+    onValueChange?.(next);
+  }
   const [modelMorph, setModelMorph] = useState(false);
   const [menu, setMenu] = useState<MenuId | null>(null);
   const [recording, setRecording] = useState(false);
@@ -130,6 +171,19 @@ export function Composer({
   const appsButton = useRef<HTMLButtonElement>(null);
   const modelWidth = useRef(0);
 
+  useLayoutEffect(() => {
+    const card = body.current?.parentElement;
+    if (startTop === undefined || !card || !card.offsetWidth) return;
+    const box = card.getBoundingClientRect();
+    const scale = box.width / card.offsetWidth || 1;
+    const motion = card.animate(
+      [{ transform: `translateY(${(startTop - box.top) / scale}px)` }, { transform: "none" }],
+      { duration: 720, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
+    field.current?.focus({ preventScroll: true });
+    return () => motion.cancel();
+  }, [startTop]);
+
   const toggle = (id: MenuId) => setMenu((current) => (current === id ? null : id));
   const arrowOpens = (id: MenuId) => (event: KeyboardEvent) => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
@@ -146,8 +200,8 @@ export function Composer({
     copy.style.width = `${element.offsetWidth}px`;
     const height = Math.max(copy.scrollHeight, heard ? (draft.current?.scrollHeight ?? 0) : 0);
     const line = parseFloat(getComputedStyle(element).lineHeight) || 1;
-    setLines(Math.min(MAX_LINES, Math.max(MIN_LINES, Math.round(height / line))));
-  }, [text, heard]);
+    setLines(Math.min(maxLines, Math.max(MIN_LINES, Math.round(height / line))));
+  }, [text, heard, maxLines]);
 
   // A new model's name slides in and the button eases to its new width.
   useLayoutEffect(() => {
@@ -182,21 +236,21 @@ export function Composer({
 
   const pickFolder = (name: string) => {
     const next = folder === name ? null : name;
-    setFolder(next);
+    changeSettings({ folder: next });
     setMenu(null);
     setStatus(next ? `正在 ${next} 中工作。` : "未选择文件夹。");
     folderButton.current?.focus();
   };
   const toggleApp = (id: string) => {
     const on = !linked.includes(id);
-    setLinked(on ? [...linked, id] : linked.filter((item) => item !== id));
+    changeSettings({ linked: on ? [...linked, id] : linked.filter((item) => item !== id) });
     setMenu(null);
     setStatus(`${apps.find((app) => app.id === id)?.name} ${on ? "已连接" : "已断开"}。`);
     (tray ? appsButton : addButton).current?.focus();
   };
   const pickApproval = (id: string) => {
     if (id !== approval) setApprovalMorph(true);
-    setApproval(id);
+    changeSettings({ approval: id });
     setMenu(null);
     setStatus(`已选择“${APPROVALS.find((item) => item.id === id)?.label}”。`);
     approvalButton.current?.focus();
@@ -207,14 +261,14 @@ export function Composer({
     onAttach?.(id);
     if (id === "plan") {
       setStatus(plan ? "计划模式已关闭。" : "计划模式已开启。");
-      setPlan(!plan);
+      changeSettings({ plan: !plan });
     }
     if (id === "folder" && folders.length > 0 && !foot) return setMenu("folder");
     addButton.current?.focus();
   };
   const pickModel = (next: Model) => {
     if (next.id !== model.id) setModelMorph(true);
-    setModel(next);
+    changeSettings({ model: next.id });
     setMenu(null);
     setStatus(`已选择 ${next.name}。`);
     modelButton.current?.focus();
@@ -229,13 +283,13 @@ export function Composer({
   const stopRecording = (keep: boolean) => {
     setRecording(false);
     if (keep && heard) {
-      setText((value) => (value.trim() ? `${value.trimEnd()}${heard}` : heard));
+      setText(text.trim() ? `${text.trimEnd()}${heard}` : heard);
       setStatus("录音已添加到消息中。");
     } else setStatus("录音已放弃。");
     setHeard("");
     field.current?.focus();
   };
-  const ready = text.trim().length > 0;
+  const ready = !sendDisabled && (hasAttachment || text.trim().length > 0);
   const send = () => {
     if (!ready) return;
     onSend?.(text.trim());
@@ -344,7 +398,7 @@ export function Composer({
                   </span>
                   <span className="ac-cc-chevron" aria-hidden="true"><ChevronGlyph /></span>
                 </button>
-                <button type="button" className="ac-cc-icon-btn" aria-label="语音输入" onClick={record}>
+                <button type="button" className="ac-cc-icon-btn" aria-label="语音输入" onClick={onVoiceInput ?? record}>
                   <MicGlyph />
                 </button>
                 <button type="button" className="ac-cc-send" aria-label="发送消息" disabled={!ready} onClick={send}>

@@ -3,7 +3,8 @@
 import { ChevronRight, Inbox, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 import { KalosEmptyState } from "@/registry/kalos/kalos-empty-state";
 import { KalosLoading, KalosSkeleton } from "@/registry/kalos/kalos-skeleton";
-import { DashboardHeader, type DashboardPreviewMode } from "./dashboard-header";
+import { DashboardHeader } from "./dashboard-header";
+import { useTemplateMode } from "../template-mode-context";
 import { SidebarResizer } from "../sidebar-resizer";
 import { TextMark, MotionMark } from "./navigation-icons";
 import { OverviewSkeleton } from "./overview/overview-skeleton";
@@ -50,7 +51,7 @@ export default function DashboardTemplate({
   const [pinned, setPinned] = useState(true);
   const [keyboardWithin, setKeyboardWithin] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [preview, setPreview] = useState<{ mode: DashboardPreviewMode; replay: number }>({ mode: "data", replay: 0 });
+  const preview = useTemplateMode();
   const [settingsChoice, setSettingsChoice] = useState<{
     page: DashboardPageId;
     open: boolean;
@@ -141,13 +142,6 @@ export default function DashboardTemplate({
     event.preventDefault();
     closeMenu(true);
     onNavigate(id);
-  }
-
-  function changePreviewMode(mode: DashboardPreviewMode) {
-    setPreview(current => current.mode === mode ? current : {
-      mode,
-      replay: mode === "data" ? current.replay + 1 : current.replay,
-    });
   }
 
   return (
@@ -316,8 +310,6 @@ export default function DashboardTemplate({
             overviewHref={hrefForPage("overview")}
             openOverview={event => navigate(event, "overview")}
             loginHref={loginHref}
-            previewMode={preview.mode}
-            onPreviewModeChange={changePreviewMode}
             menuTriggerRef={menuTrigger}
             menuOpen={mobileOpen}
             menuId={railId}

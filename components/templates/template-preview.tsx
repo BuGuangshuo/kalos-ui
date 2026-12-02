@@ -1,13 +1,15 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Code2, Eye } from "lucide-react";
 import { ComponentToolbar } from "@/components/component-toolbar";
 import { DocTabsList, DocTabsTrigger } from "@/components/doc-tabs";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import type { TemplateSources } from "@/lib/templates";
 
+import type { TemplatePreviewMode } from "@/lib/template-preview-modes";
+import { TemplateModePicker } from "./template-mode-picker";
 import { TemplatePreviewFrame } from "./template-preview-frame";
 
 const TemplateSourceViewer = dynamic(() => import("./template-source-viewer"));
@@ -16,13 +18,15 @@ export function TemplateManualSource({ href, entry }: { href: string; entry: str
   return <TemplateSourceViewer href={href} defaultPath={entry} visible registry />;
 }
 
-export function TemplatePreview({ name, previewHref, sourceHref, sources, prompt }: {
+export function TemplatePreview({ name, previewHref, sourceHref, sources, modes, prompt }: {
   name: string;
   previewHref: string;
   sourceHref: string;
   sources: TemplateSources;
+  modes: readonly TemplatePreviewMode[];
   prompt: string;
 }) {
+  const [mode, setMode] = useState<TemplatePreviewMode>(modes[0]);
   const [revision, setRevision] = useState(0);
   const [view, setView] = useState("preview");
   const [openedSourcePage, setOpenedSourcePage] = useState<string | null>(null);
@@ -37,10 +41,17 @@ export function TemplatePreview({ name, previewHref, sourceHref, sources, prompt
     return response.text();
   }
 
+  function sendMode(value: TemplatePreviewMode) {
+    frameRef.current?.contentWindow?.postMessage({ type: "kalos-template-mode", mode: value }, window.location.origin);
+  }
+
+  const syncMode = useEffectEvent(() => sendMode(mode));
+
   useEffect(() => {
     function receiveRoute(event: MessageEvent) {
       if (!frameRef.current || event.source !== frameRef.current.contentWindow || event.origin !== window.location.origin) return;
       const data = event.data;
+      if (data?.type === "kalos-template-ready") return syncMode();
       if (data?.type !== "kalos-template-route" || typeof data.pathname !== "string") return;
       const { pathname } = data;
       if (pathname !== previewHref && !pathname.startsWith(`${previewHref}/`)) return;
@@ -51,6 +62,7 @@ export function TemplatePreview({ name, previewHref, sourceHref, sources, prompt
   }, [previewHref]);
 
   function refresh() {
+    setMode(modes[0]);
     setActiveHref(previewHref);
     setOpenedSourcePage(null);
     setRevision(value => value + 1);
@@ -68,7 +80,12 @@ export function TemplatePreview({ name, previewHref, sourceHref, sources, prompt
         <DocTabsTrigger value="preview"><Eye data-icon="inline-start" />预览</DocTabsTrigger>
         <DocTabsTrigger value="code"><Code2 data-icon="inline-start" />源码</DocTabsTrigger>
       </DocTabsList>
-      <ComponentToolbar source={loadCompleteSource} prompt={prompt} copyLabel="复制模版全部源码" onRefresh={refresh} previewHref={activeHref} />
+      <ComponentToolbar source={loadCompleteSource} prompt={prompt} copyLabel="复制模版全部源码" onRefresh={refresh} previewHref={`${activeHref}#state=${mode}`}
+        previewControl={view === "preview" && <TemplateModePicker mode={mode} modes={modes} onChange={value => {
+          setMode(value);
+          sendMode(value);
+        }} />}
+      />
     </div>
     <TabsContent value="preview" keepMounted>
       <TemplatePreviewFrame key={revision} name={name} previewHref={previewHref} frameRef={frameRef} />

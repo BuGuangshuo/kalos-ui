@@ -1970,6 +1970,8 @@
           "selection-foreground": "#14253d",
           "skeleton-fill": "rgba(0, 0, 0, 0.06)",
           "skeleton-sheen": "rgba(255, 255, 255, 0.7)",
+          "preview-orb-background": "#363636",
+          "preview-orb-foreground": "#fcfcfc",
           "sidebar-scrollbar-thumb": "#d6d6d6",
           "radius": "0.75rem"
         },
@@ -1994,6 +1996,8 @@
           "selection-foreground": "#f5f9ff",
           "skeleton-fill": "rgba(255, 255, 255, 0.09)",
           "skeleton-sheen": "rgba(255, 255, 255, 0.06)",
+          "preview-orb-background": "#363636",
+          "preview-orb-foreground": "#fcfcfc",
           "sidebar-scrollbar-thumb": "#666666"
         }
       }
@@ -2517,6 +2521,11 @@
           "type": "registry:file"
         },
         {
+          "path": "LICENSE",
+          "target": "@components/kalos-ui/LICENSE",
+          "type": "registry:file"
+        },
+        {
           "path": "registry/kalos/blocks/shared/inter.ts",
           "target": "@components/blocks/shared/inter.ts",
           "type": "registry:file"
@@ -2540,11 +2549,6 @@
           "type": "registry:file"
         },
         {
-          "path": "registry/kalos/blocks/logo-marquee/LICENSE.txt",
-          "target": "@components/blocks/logo-marquee/LICENSE.txt",
-          "type": "registry:file"
-        },
-        {
           "path": "registry/kalos/blocks/logo-marquee/logos.tsx",
           "target": "@components/blocks/logo-marquee/logos.tsx",
           "type": "registry:file"
@@ -2552,6 +2556,11 @@
         {
           "path": "registry/kalos/blocks/logo-marquee/styles.css",
           "target": "@components/blocks/logo-marquee/styles.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "LICENSE",
+          "target": "@components/kalos-ui/LICENSE",
           "type": "registry:file"
         },
         {
@@ -2591,6 +2600,11 @@
           "type": "registry:file"
         },
         {
+          "path": "LICENSE",
+          "target": "@components/kalos-ui/LICENSE",
+          "type": "registry:file"
+        },
+        {
           "path": "registry/kalos/blocks/shared/inter.ts",
           "target": "@components/blocks/shared/inter.ts",
           "type": "registry:file"
@@ -2614,11 +2628,6 @@
           "type": "registry:file"
         },
         {
-          "path": "registry/kalos/blocks/testimonial-wall/LICENSE.txt",
-          "target": "@components/blocks/testimonial-wall/LICENSE.txt",
-          "type": "registry:file"
-        },
-        {
           "path": "registry/kalos/blocks/testimonial-wall/styles.css",
           "target": "@components/blocks/testimonial-wall/styles.css",
           "type": "registry:file"
@@ -2626,6 +2635,11 @@
         {
           "path": "registry/kalos/blocks/testimonial-wall/testimonials.ts",
           "target": "@components/blocks/testimonial-wall/testimonials.ts",
+          "type": "registry:file"
+        },
+        {
+          "path": "LICENSE",
+          "target": "@components/kalos-ui/LICENSE",
           "type": "registry:file"
         },
         {
@@ -2677,6 +2691,11 @@
         {
           "path": "registry/kalos/blocks/task-board/task-board.css",
           "target": "@components/blocks/task-board/task-board.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "LICENSE",
+          "target": "@components/kalos-ui/LICENSE",
           "type": "registry:file"
         },
         {
@@ -2750,6 +2769,11 @@
         {
           "path": "registry/kalos/blocks/agent-overview/tool-activity.tsx",
           "target": "@components/blocks/agent-overview/tool-activity.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "LICENSE",
+          "target": "@components/kalos-ui/LICENSE",
           "type": "registry:file"
         },
         {
@@ -2827,11 +2851,6 @@
           "path": "components/templates/dashboard-01/overview/accessible-plot.tsx",
           "target": "@components/templates/dashboard-01/overview/accessible-plot.tsx",
           "type": "registry:component"
-        },
-        {
-          "path": "components/templates/dashboard-01/overview/bklit/LICENSE.txt",
-          "target": "@components/templates/dashboard-01/overview/bklit/LICENSE.txt",
-          "type": "registry:file"
         },
         {
           "path": "components/templates/dashboard-01/overview/bklit/animation.ts",
@@ -3570,32 +3589,7 @@
         },
         {
           "path": "LICENSE",
-          "target": "@components/templates/dashboard-01/licenses/LICENSE",
-          "type": "registry:file"
-        },
-        {
-          "path": "SHADCN-LICENSE.md",
-          "target": "@components/templates/dashboard-01/licenses/SHADCN-LICENSE.md",
-          "type": "registry:file"
-        },
-        {
-          "path": "AFFECTUI-LICENSE.md",
-          "target": "@components/templates/dashboard-01/licenses/AFFECTUI-LICENSE.md",
-          "type": "registry:file"
-        },
-        {
-          "path": "BREADCRUMB-LICENSE.md",
-          "target": "@components/templates/dashboard-01/licenses/BREADCRUMB-LICENSE.md",
-          "type": "registry:file"
-        },
-        {
-          "path": "EMPTY-STATE-LICENSE.md",
-          "target": "@components/templates/dashboard-01/licenses/EMPTY-STATE-LICENSE.md",
-          "type": "registry:file"
-        },
-        {
-          "path": "ROBOTO-LICENSE.txt",
-          "target": "@components/templates/dashboard-01/licenses/ROBOTO-LICENSE.txt",
+          "target": "@components/kalos-ui/LICENSE",
           "type": "registry:file"
         },
         {
@@ -3629,11 +3623,6 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/kalos/kalos-segmented-control.tsx",
-          "target": "@components/kalos-segmented-control.tsx",
-          "type": "registry:component"
-        },
-        {
           "path": "registry/kalos/kalos-empty-state.tsx",
           "target": "@components/kalos-empty-state.tsx",
           "type": "registry:component"
@@ -3641,6 +3630,11 @@
         {
           "path": "registry/kalos/kalos-skeleton.tsx",
           "target": "@components/kalos-skeleton.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/template-mode-context.ts",
+          "target": "@components/templates/template-mode-context.ts",
           "type": "registry:component"
         },
         {
@@ -3704,11 +3698,6 @@
           "type": "registry:component"
         },
         {
-          "path": "components/ui/kalos-segmented-control-view.tsx",
-          "target": "@ui/kalos-segmented-control-view.tsx",
-          "type": "registry:component"
-        },
-        {
           "path": "components/ui/kalos-empty-state-styles.ts",
           "target": "@ui/kalos-empty-state-styles.ts",
           "type": "registry:component"
@@ -3716,6 +3705,11 @@
         {
           "path": "components/ui/kalos-loading-styles.ts",
           "target": "@ui/kalos-loading-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/template-preview-modes.ts",
+          "target": "@lib/template-preview-modes.ts",
           "type": "registry:component"
         },
         {
@@ -3942,27 +3936,17 @@
         },
         {
           "path": "LICENSE",
-          "target": "@components/templates/dashboard-02/licenses/LICENSE",
-          "type": "registry:file"
-        },
-        {
-          "path": "SHADCN-LICENSE.md",
-          "target": "@components/templates/dashboard-02/licenses/SHADCN-LICENSE.md",
-          "type": "registry:file"
-        },
-        {
-          "path": "AFFECTUI-LICENSE.md",
-          "target": "@components/templates/dashboard-02/licenses/AFFECTUI-LICENSE.md",
-          "type": "registry:file"
-        },
-        {
-          "path": "ROBOTO-LICENSE.txt",
-          "target": "@components/templates/dashboard-02/licenses/ROBOTO-LICENSE.txt",
+          "target": "@components/kalos-ui/LICENSE",
           "type": "registry:file"
         },
         {
           "path": "registry/kalos/kalos-skeleton.tsx",
           "target": "@components/kalos-skeleton.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/template-mode-context.ts",
+          "target": "@components/templates/template-mode-context.ts",
           "type": "registry:component"
         },
         {
@@ -4108,6 +4092,11 @@
         {
           "path": "components/ui/kalos-loading-styles.ts",
           "target": "@ui/kalos-loading-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/template-preview-modes.ts",
+          "target": "@lib/template-preview-modes.ts",
           "type": "registry:component"
         },
         {
@@ -4444,11 +4433,6 @@
           "path": "components/templates/dashboard-01/overview/bklit/highlight-segment-bounds.ts",
           "target": "@components/templates/dashboard-01/overview/bklit/highlight-segment-bounds.ts",
           "type": "registry:component"
-        },
-        {
-          "path": "components/templates/dashboard-01/overview/bklit/LICENSE.txt",
-          "target": "@components/templates/dashboard-01/overview/bklit/LICENSE.txt",
-          "type": "registry:file"
         }
       ]
     },
@@ -4488,27 +4472,17 @@
         },
         {
           "path": "LICENSE",
-          "target": "@components/templates/ai-chat-01/licenses/LICENSE",
+          "target": "@components/kalos-ui/LICENSE",
           "type": "registry:file"
         },
         {
-          "path": "AFFECTUI-LICENSE.md",
-          "target": "@components/templates/ai-chat-01/licenses/AFFECTUI-LICENSE.md",
-          "type": "registry:file"
-        },
-        {
-          "path": "ROBOTO-LICENSE.txt",
-          "target": "@components/templates/ai-chat-01/licenses/ROBOTO-LICENSE.txt",
-          "type": "registry:file"
-        },
-        {
-          "path": "components/templates/ai-chat-shell/chat-tree.tsx",
-          "target": "@components/templates/ai-chat-shell/chat-tree.tsx",
+          "path": "components/templates/ai-chat-shell/workspace.tsx",
+          "target": "@components/templates/ai-chat-shell/workspace.tsx",
           "type": "registry:component"
         },
         {
-          "path": "components/templates/ai-chat-shell/icons.tsx",
-          "target": "@components/templates/ai-chat-shell/icons.tsx",
+          "path": "components/templates/template-mode-context.ts",
+          "target": "@components/templates/template-mode-context.ts",
           "type": "registry:component"
         },
         {
@@ -4517,13 +4491,8 @@
           "type": "registry:component"
         },
         {
-          "path": "components/templates/ai-chat-shell/workspace.tsx",
-          "target": "@components/templates/ai-chat-shell/workspace.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "components/templates/ai-chat-shell/brand.tsx",
-          "target": "@components/templates/ai-chat-shell/brand.tsx",
+          "path": "components/templates/ai-chat-shell/assistant-shell.tsx",
+          "target": "@components/templates/ai-chat-shell/assistant-shell.tsx",
           "type": "registry:component"
         },
         {
@@ -4532,8 +4501,8 @@
           "type": "registry:component"
         },
         {
-          "path": "components/templates/ai-chat-shell/menu.tsx",
-          "target": "@components/templates/ai-chat-shell/menu.tsx",
+          "path": "components/templates/ai-chat-shell/chat-start.tsx",
+          "target": "@components/templates/ai-chat-shell/chat-start.tsx",
           "type": "registry:component"
         },
         {
@@ -4572,18 +4541,8 @@
           "type": "registry:file"
         },
         {
-          "path": "components/use-theme-reveal.ts",
-          "target": "@components/use-theme-reveal.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "components/templates/ai-chat-shell/command.tsx",
-          "target": "@components/templates/ai-chat-shell/command.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "components/templates/ai-chat-shell/side-cards.tsx",
-          "target": "@components/templates/ai-chat-shell/side-cards.tsx",
+          "path": "components/templates/ai-chat-shell/icons.tsx",
+          "target": "@components/templates/ai-chat-shell/icons.tsx",
           "type": "registry:component"
         },
         {
@@ -4595,6 +4554,46 @@
           "path": "components/templates/ai-chat-shell/sheet.tsx",
           "target": "@components/templates/ai-chat-shell/sheet.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "lib/template-preview-modes.ts",
+          "target": "@lib/template-preview-modes.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/use-theme-reveal.ts",
+          "target": "@components/use-theme-reveal.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tree.tsx",
+          "target": "@components/templates/ai-chat-shell/chat-tree.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.tsx",
+          "target": "@components/templates/ai-chat-shell/command.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.tsx",
+          "target": "@components/templates/ai-chat-shell/menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.tsx",
+          "target": "@components/templates/ai-chat-shell/side-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/brand.tsx",
+          "target": "@components/templates/ai-chat-shell/brand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-start.css",
+          "target": "@components/templates/ai-chat-shell/chat-start.css",
+          "type": "registry:file"
         },
         {
           "path": "components/templates/ai-chat-shell/chat-tokens.css",
@@ -4644,17 +4643,7 @@
         },
         {
           "path": "LICENSE",
-          "target": "@components/templates/ai-chat-02/licenses/LICENSE",
-          "type": "registry:file"
-        },
-        {
-          "path": "AFFECTUI-LICENSE.md",
-          "target": "@components/templates/ai-chat-02/licenses/AFFECTUI-LICENSE.md",
-          "type": "registry:file"
-        },
-        {
-          "path": "ROBOTO-LICENSE.txt",
-          "target": "@components/templates/ai-chat-02/licenses/ROBOTO-LICENSE.txt",
+          "target": "@components/kalos-ui/LICENSE",
           "type": "registry:file"
         },
         {
@@ -4663,13 +4652,245 @@
           "type": "registry:component"
         },
         {
-          "path": "components/templates/ai-chat-shell/icons.tsx",
-          "target": "@components/templates/ai-chat-shell/icons.tsx",
+          "path": "components/templates/ai-chat-shell/thread-ui.tsx",
+          "target": "@components/templates/ai-chat-shell/thread-ui.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/templates/ai-chat-shell/app-shell.tsx",
           "target": "@components/templates/ai-chat-shell/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.tsx",
+          "target": "@components/templates/ai-chat-shell/workspace.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/template-mode-context.ts",
+          "target": "@components/templates/template-mode-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/template-preview-modes.ts",
+          "target": "@lib/template-preview-modes.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/tokens.css",
+          "target": "@components/templates/ai-chat-shell/tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/shell.css",
+          "target": "@components/templates/ai-chat-shell/shell.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.css",
+          "target": "@components/templates/ai-chat-shell/menu.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.css",
+          "target": "@components/templates/ai-chat-shell/command.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.css",
+          "target": "@components/templates/ai-chat-shell/side-cards.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.css",
+          "target": "@components/templates/ai-chat-shell/workspace.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/composer.css",
+          "target": "@components/templates/ai-chat-shell/composer.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/thread.css",
+          "target": "@components/templates/ai-chat-shell/thread.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/composer.tsx",
+          "target": "@components/templates/ai-chat-shell/composer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-start.tsx",
+          "target": "@components/templates/ai-chat-shell/chat-start.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/icons.tsx",
+          "target": "@components/templates/ai-chat-shell/icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.tsx",
+          "target": "@components/templates/ai-chat-shell/menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/use-theme-reveal.ts",
+          "target": "@components/use-theme-reveal.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.tsx",
+          "target": "@components/templates/ai-chat-shell/command.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.tsx",
+          "target": "@components/templates/ai-chat-shell/side-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/doc-editor.tsx",
+          "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/sheet.tsx",
+          "target": "@components/templates/ai-chat-shell/sheet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tokens.css",
+          "target": "@components/templates/ai-chat-shell/chat-tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/brand.tsx",
+          "target": "@components/templates/ai-chat-shell/brand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-start.css",
+          "target": "@components/templates/ai-chat-shell/chat-start.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/toolbar.tsx",
+          "target": "@components/templates/ai-chat-shell/toolbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/formula.ts",
+          "target": "@components/templates/ai-chat-shell/formula.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kalos-ai-chat-03",
+      "type": "registry:block",
+      "title": "AI-Chat-03",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "lucide-react@^1.70.0"
+      ],
+      "devDependencies": [],
+      "files": [
+        {
+          "path": "components/templates/ai-chat-03/connection.tsx",
+          "target": "@components/templates/ai-chat-03/connection.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-03/decision-dock.css",
+          "target": "@components/templates/ai-chat-03/decision-dock.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-03/decision-dock.tsx",
+          "target": "@components/templates/ai-chat-03/decision-dock.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-03/index.tsx",
+          "target": "@components/templates/ai-chat-03/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-03/story.ts",
+          "target": "@components/templates/ai-chat-03/story.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-03/task-panel.tsx",
+          "target": "@components/templates/ai-chat-03/task-panel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-03/task-ring.tsx",
+          "target": "@components/templates/ai-chat-03/task-ring.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-03/thread-composer.tsx",
+          "target": "@components/templates/ai-chat-03/thread-composer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-03/thread-types.ts",
+          "target": "@components/templates/ai-chat-03/thread-types.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-03/thread.css",
+          "target": "@components/templates/ai-chat-03/thread.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-03/thread.tsx",
+          "target": "@components/templates/ai-chat-03/thread.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-03/workspace.css",
+          "target": "@components/templates/ai-chat-03/workspace.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "LICENSE",
+          "target": "@components/kalos-ui/LICENSE",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/icons.tsx",
+          "target": "@components/templates/ai-chat-shell/icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/template-preview-modes.ts",
+          "target": "@lib/template-preview-modes.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/template-mode-context.ts",
+          "target": "@components/templates/template-mode-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/app-shell.tsx",
+          "target": "@components/templates/ai-chat-shell/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/assistant-shell.tsx",
+          "target": "@components/templates/ai-chat-shell/assistant-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-start.tsx",
+          "target": "@components/templates/ai-chat-shell/chat-start.tsx",
           "type": "registry:component"
         },
         {
@@ -4713,14 +4934,24 @@
           "type": "registry:file"
         },
         {
+          "path": "components/templates/ai-chat-shell/chat-tree.tsx",
+          "target": "@components/templates/ai-chat-shell/chat-tree.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/thread-ui.tsx",
+          "target": "@components/templates/ai-chat-shell/thread-ui.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/ai-chat-shell/composer.tsx",
           "target": "@components/templates/ai-chat-shell/composer.tsx",
           "type": "registry:component"
         },
         {
-          "path": "components/templates/ai-chat-shell/menu.tsx",
-          "target": "@components/templates/ai-chat-shell/menu.tsx",
-          "type": "registry:component"
+          "path": "components/templates/ai-chat-shell/thread.css",
+          "target": "@components/templates/ai-chat-shell/thread.css",
+          "type": "registry:file"
         },
         {
           "path": "components/use-theme-reveal.ts",
@@ -4733,9 +4964,24 @@
           "type": "registry:component"
         },
         {
+          "path": "components/templates/ai-chat-shell/menu.tsx",
+          "target": "@components/templates/ai-chat-shell/menu.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/ai-chat-shell/side-cards.tsx",
           "target": "@components/templates/ai-chat-shell/side-cards.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/brand.tsx",
+          "target": "@components/templates/ai-chat-shell/brand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-start.css",
+          "target": "@components/templates/ai-chat-shell/chat-start.css",
+          "type": "registry:file"
         },
         {
           "path": "components/templates/ai-chat-shell/doc-editor.tsx",
@@ -4751,11 +4997,6 @@
           "path": "components/templates/ai-chat-shell/chat-tokens.css",
           "target": "@components/templates/ai-chat-shell/chat-tokens.css",
           "type": "registry:file"
-        },
-        {
-          "path": "components/templates/ai-chat-shell/brand.tsx",
-          "target": "@components/templates/ai-chat-shell/brand.tsx",
-          "type": "registry:component"
         },
         {
           "path": "components/templates/ai-chat-shell/toolbar.tsx",

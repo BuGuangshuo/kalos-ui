@@ -37,34 +37,6 @@
 }
 
 .d02-filters { display: flex; flex: none; align-items: center; gap: 6px; }
-.d02-mode {
-  display: flex;
-  flex: none;
-  gap: 2px;
-  padding: 2px;
-  border-radius: 8px;
-  background: var(--d02-select);
-}
-.d02-mode [role="radio"] {
-  display: grid;
-  place-items: center;
-  height: 24px;
-  padding: 0 8px;
-  border-radius: 6px;
-  color: var(--d02-text);
-  background: transparent;
-  font: 500 12px/1 Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 150ms, color 150ms, box-shadow 150ms;
-}
-.d02-mode [role="radio"]:hover { color: var(--d02-ink); background: var(--d02-hover); }
-.d02-mode [role="radio"][aria-checked="true"] {
-  color: var(--d02-ink);
-  background: var(--d02-surface);
-  box-shadow: var(--d02-shadow);
-}
-.d02-mode [role="radio"]:focus-visible { outline: 2px solid var(--d02-blue); outline-offset: -2px; }
 @container dashboard02 (min-width: 600.01px) {
   @container d02-content (max-width: 660px) {
     .dashboard02-header { flex-wrap: wrap; row-gap: 8px; height: auto; padding-block: 12px; }

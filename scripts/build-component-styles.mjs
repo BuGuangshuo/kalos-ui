@@ -261,8 +261,8 @@ const styles = {
 await writeFile("components/ui/kalos-styles.ts", `// Generated from design/component-tokens.json by scripts/build-component-styles.mjs.\nimport "@fontsource/roboto/latin-400.css";\nimport "@fontsource/roboto/latin-500.css";\nexport const controlStyles = ${JSON.stringify(styles, null, 2)} as const;\nexport const hoverCardDefaults = ${JSON.stringify(hoverCard)} as const;\nexport const fieldMessageMotion = ${JSON.stringify(fieldMessageMotion)} as const;\nexport const textAreaDefaults = ${JSON.stringify(textArea)} as const;\nexport const numberInputSettings = ${JSON.stringify(numberInput)} as const;\nexport const avatarCss = ${JSON.stringify(avatarCss)};\nexport const segmentedControlCss = ${JSON.stringify(segmentedControlCss)};\n`);
 await writeFile("components/hover-card-demo-styles.ts", `// Generated from design/component-tokens.json and design/hover-card-demo.css.\nexport const hoverCardDemoCss = ${JSON.stringify(hoverCardDemoCss)};\n`);
 await writeFile("components/command-menu-demo-styles.ts", `// Generated from design/component-tokens.json.\nexport const commandMenuDemoStyles = ${JSON.stringify(commandMenuDemoStyles, null, 2)} as const;\n`);
-const loadingLicense = await readFile("AFFECTUI-LICENSE.md", "utf8");
-await writeFile("components/ui/kalos-loading-styles.ts", `// Generated from design/component-tokens.json, design/skeleton.css and design/spinner.css.\n/*\n${loadingLicense}\n*/\nexport const skeletonDefaults = ${JSON.stringify(skeleton)} as const;\nexport const spinnerDefaults = ${JSON.stringify(spinner)} as const;\nexport const skeletonCss = ${JSON.stringify(skeletonCss)};\nexport const spinnerCss = ${JSON.stringify(spinnerCss)};\n`);
+const [componentLicense] = (await readFile("LICENSE", "utf8")).split("\n\nFonts:");
+await writeFile("components/ui/kalos-loading-styles.ts", `// Generated from design/component-tokens.json, design/skeleton.css and design/spinner.css.\n/*\n${componentLicense}\n*/\nexport const skeletonDefaults = ${JSON.stringify(skeleton)} as const;\nexport const spinnerDefaults = ${JSON.stringify(spinner)} as const;\nexport const skeletonCss = ${JSON.stringify(skeletonCss)};\nexport const spinnerCss = ${JSON.stringify(spinnerCss)};\n`);
 await writeFile("components/loading-demo-styles.ts", `// Generated from design/component-tokens.json.\nexport const loadingDemoSettings = ${JSON.stringify(loadingDemo)} as const;\n`);
 const badgeTokens = mode => ({ ...Object.fromEntries(Object.entries(inventory.components.badge.toneMapping).flatMap(([tone, source]) => ["ink", "wash"].map(part => [`${tone}-${part}`, inventory.components[inventory.components.badge.tokensFrom][mode][`${source}-${part}`]]))), ...Object.fromEntries(Object.entries(inventory.components.badge.toneMapping).map(([tone, source]) => [`${tone}-solid`, tone === "warning" ? inventory.components.table.warningBase : inventory.components[inventory.components.badge.tokensFrom].light[`${source}-ink`]])), "danger-solid": inventory.components.badge.light["danger-ink"], "on-solid": inventory.components.badge.onSolid, "warning-base": inventory.components.table.warningBase, ...inventory.components.badge[mode] });
 const badgeCss = [
@@ -270,7 +270,7 @@ const badgeCss = [
   `:where(.dark,[data-theme=dark]) .kalos-badge{${Object.entries(badgeTokens("dark")).map(([key, value]) => `--badge-${key}:${value}`).join(";")}}`,
   await readFile("design/badge.css", "utf8"),
 ].join("\n");
-await writeFile("components/ui/kalos-badge-styles.ts", `// Generated from design/component-tokens.json and design/badge.css.\n/*\n${loadingLicense}\n*/\nexport const badgeCss = ${JSON.stringify(badgeCss)};\n`);
+await writeFile("components/ui/kalos-badge-styles.ts", `// Generated from design/component-tokens.json and design/badge.css.\n/*\n${componentLicense}\n*/\nexport const badgeCss = ${JSON.stringify(badgeCss)};\n`);
 console.log("Generated shared component styles from measured tokens.");
 const pagination = inventory.defaults.pagination;
 const paginationCss = [
@@ -278,14 +278,14 @@ const paginationCss = [
   `:where(.dark,[data-theme=dark]) .kalos-pagination{${Object.entries(inventory.components.pagination.dark).map(([key, value]) => `--pg-${key}:${value}`).join(";")}}`,
   (await readFile("design/pagination.css", "utf8")).replace("max-width:520px", `max-width:${pagination.collapseWidth}px`),
 ].join("\n");
-await writeFile("components/ui/kalos-pagination-styles.ts", `// Generated from design/component-tokens.json and design/pagination.css.\n/*\n${loadingLicense}\n*/\nexport const paginationCss = ${JSON.stringify(paginationCss)};\n`);
+await writeFile("components/ui/kalos-pagination-styles.ts", `// Generated from design/component-tokens.json and design/pagination.css.\n/*\n${componentLicense}\n*/\nexport const paginationCss = ${JSON.stringify(paginationCss)};\n`);
 const picker = inventory.defaults.picker;
 const pickerCss = [
   `.kalos-picker,.kalos-picker-popup{font-family:${inventory.font.family};font-size:${inventory.font.controlSize}px;line-height:${inventory.font.controlLineHeight}px;${Object.entries(inventory.components.picker.light).map(([key, value]) => `--picker-${key}:${value}`).join(";")};--picker-cell:${picker.cell}px;--picker-radius:${picker.radius}px;--picker-duration:${picker.duration}ms;--picker-range-width:${picker.rangeWidth}px;--picker-layer:${picker.layer}}`,
   `:where(.dark,[data-theme=dark]) :is(.kalos-picker,.kalos-picker-popup){${Object.entries(inventory.components.picker.dark).map(([key, value]) => `--picker-${key}:${value}`).join(";")}}`,
   await readFile("design/picker.css", "utf8"),
 ].join("\n");
-await writeFile("components/ui/kalos-picker-styles.ts", `// Generated from design/component-tokens.json and design/picker.css.\n/*\n${loadingLicense}\n*/\nexport const pickerCss = ${JSON.stringify(pickerCss)};\n`);
+await writeFile("components/ui/kalos-picker-styles.ts", `// Generated from design/component-tokens.json and design/picker.css.\n/*\n${componentLicense}\n*/\nexport const pickerCss = ${JSON.stringify(pickerCss)};\n`);
 
 const drawer = inventory.defaults.drawer;
 const drawerTokens = Object.fromEntries(["light", "dark"].map(mode => [mode, {
@@ -316,7 +316,7 @@ const notificationCss = [
   await readFile("design/notification.css", "utf8"),
 ].join("\n");
 const notificationStyleHref = `kalos-notification-${createHash("sha256").update(notificationCss).digest("hex").slice(0, 12)}`;
-await writeFile("components/ui/kalos-notification-styles.ts", `// Generated from design/component-tokens.json and design/notification.css.\n/*\n${loadingLicense}\n*/\nexport const notificationDefaults = ${JSON.stringify(notification)} as const;\nexport const notificationStyleHref = ${JSON.stringify(notificationStyleHref)};\nexport const notificationCss = ${JSON.stringify(notificationCss)};\n`);
+await writeFile("components/ui/kalos-notification-styles.ts", `// Generated from design/component-tokens.json and design/notification.css.\n/*\n${componentLicense}\n*/\nexport const notificationDefaults = ${JSON.stringify(notification)} as const;\nexport const notificationStyleHref = ${JSON.stringify(notificationStyleHref)};\nexport const notificationCss = ${JSON.stringify(notificationCss)};\n`);
 
 const otp = inventory.defaults["otp-input"];
 const otpField = inventory.defaults["text-field"];
@@ -330,7 +330,7 @@ const otpCss = [
   await readFile("design/otp-input.css", "utf8"),
 ].join("\n");
 const otpStyleHref = `kalos-otp-input-${createHash("sha256").update(otpCss).digest("hex").slice(0, 12)}`;
-await writeFile("components/ui/kalos-otp-input-styles.ts", `// Generated from design/component-tokens.json and design/otp-input.css.\n/*\n${loadingLicense}\n*/\nimport "@fontsource/roboto/latin-400.css";\nexport const otpDefaults = ${JSON.stringify(otp)} as const;\nexport const otpStyleHref = ${JSON.stringify(otpStyleHref)};\nexport const otpCss = ${JSON.stringify(otpCss)};\n`);
+await writeFile("components/ui/kalos-otp-input-styles.ts", `// Generated from design/component-tokens.json and design/otp-input.css.\n/*\n${componentLicense}\n*/\nimport "@fontsource/roboto/latin-400.css";\nexport const otpDefaults = ${JSON.stringify(otp)} as const;\nexport const otpStyleHref = ${JSON.stringify(otpStyleHref)};\nexport const otpCss = ${JSON.stringify(otpCss)};\n`);
 
 const colorPicker = inventory.defaults["color-picker"];
 const colorPickerCss = [
@@ -580,8 +580,7 @@ const breadcrumbCss = [
   `:where(.dark,[data-theme=dark]) .kalos-breadcrumb{${breadcrumbVars(breadcrumbTheme.dark)}}`,
   await readFile("design/breadcrumb.css", "utf8"),
 ].join("\n");
-const breadcrumbLicense = await readFile("BREADCRUMB-LICENSE.md", "utf8");
-await writeFile("components/ui/kalos-breadcrumb-styles.ts", `// Generated from design/component-tokens.json and design/breadcrumb.css.\n/*\n${breadcrumbLicense}\n*/\nexport const breadcrumbCss = ${JSON.stringify(breadcrumbCss)};\nexport const breadcrumbMaxItems = ${breadcrumb.maxItems};\n`);
+await writeFile("components/ui/kalos-breadcrumb-styles.ts", `// Generated from design/component-tokens.json and design/breadcrumb.css.\n/*\n${componentLicense}\n*/\nexport const breadcrumbCss = ${JSON.stringify(breadcrumbCss)};\nexport const breadcrumbMaxItems = ${breadcrumb.maxItems};\n`);
 
 const emptyState = inventory.components["empty-state"];
 const { compactBreakpoint, ...emptyMetrics } = inventory.defaults["empty-state"];
@@ -593,8 +592,7 @@ const emptyStateCss = [
   (await readFile("design/empty-state.css", "utf8")).replace("EMPTY_STATE_COMPACT_WIDTH", `${compactBreakpoint}px`),
 ].join("\n");
 const emptyStateStyleHref = `kalos-empty-state-${createHash("sha256").update(emptyStateCss).digest("hex").slice(0, 12)}`;
-const emptyStateLicense = await readFile("EMPTY-STATE-LICENSE.md", "utf8");
-await writeFile("components/ui/kalos-empty-state-styles.ts", `// Generated from design/component-tokens.json and design/empty-state.css.\n/*\n${emptyStateLicense}\n*/\nexport const emptyStateStyleHref = ${JSON.stringify(emptyStateStyleHref)};\nexport const emptyStateCss = ${JSON.stringify(emptyStateCss)};\n`);
+await writeFile("components/ui/kalos-empty-state-styles.ts", `// Generated from design/component-tokens.json and design/empty-state.css.\n/*\n${componentLicense}\n*/\nexport const emptyStateStyleHref = ${JSON.stringify(emptyStateStyleHref)};\nexport const emptyStateCss = ${JSON.stringify(emptyStateCss)};\n`);
 
 // Keep the distributable dashboard tokens in sync with the design inventory.
 await writeFile("components/templates/sidebar-resizer-colors.css", [

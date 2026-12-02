@@ -72,7 +72,6 @@ export type ThemePreference = (typeof themeOptions)[number]["value"];
 
 type DashboardShellProps = {
   children: React.ReactNode | ((notify: (message: string) => void) => React.ReactNode);
-  stateSwitcher: React.ReactNode;
   inheritTheme: boolean;
   preference: ThemePreference;
   theme: "light" | "dark";
@@ -272,7 +271,7 @@ function GettingStarted() {
   </div>;
 }
 
-export function Dashboard02Shell({ children, stateSwitcher, preference, theme, inheritTheme, onThemeChange }: DashboardShellProps) {
+export function Dashboard02Shell({ children, preference, theme, inheritTheme, onThemeChange }: DashboardShellProps) {
   const [collapsed, setCollapsed] = React.useState(false);
   const shell = React.useRef<HTMLDivElement>(null);
   const [drawer, setDrawer] = React.useState(false);
@@ -352,7 +351,6 @@ export function Dashboard02Shell({ children, stateSwitcher, preference, theme, i
       <header className="dashboard02-header"><div className="dashboard02-path"><span>数据分析</span><i>/</i><strong>营收</strong></div>
         <div className="dashboard02-actions">
           <div className="d02-filters">
-            {stateSwitcher}
             <ShellMenu className="dashboard02-theme-menu" trigger={
               <button className="dashboard02-theme-picker theme-toggle" aria-label="选择主题">
                 <ThemeToggleIcon />{themeOptions.find(option => option.value === preference)?.label}<ChevronDown size={12} />

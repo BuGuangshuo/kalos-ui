@@ -8,18 +8,9 @@ import { controlStyles } from "@/components/ui/kalos-styles";
 import { cn } from "@/lib/utils";
 import { KalosBreadcrumb } from "@/registry/kalos/kalos-breadcrumb";
 import { KalosButton } from "@/registry/kalos/kalos-button";
-import { KalosSegmentedControl, type KalosSegmentOption } from "@/registry/kalos/kalos-segmented-control";
 import { useRef, type MouseEvent, type RefObject } from "react";
 import { dashboardPages, type DashboardPageId } from "./navigation";
 import { MotionMark } from "./navigation-icons";
-
-export type DashboardPreviewMode = "data" | "loading" | "empty";
-
-const previewModes: KalosSegmentOption<DashboardPreviewMode>[] = [
-  { value: "data", label: "Data" },
-  { value: "loading", label: "Loading" },
-  { value: "empty", label: "Empty" },
-];
 
 const loginShape = "rounded-full @min-[360px]/dashboard:@max-[480px]/dashboard:size-8 @min-[360px]/dashboard:@max-[480px]/dashboard:p-0";
 const loginLabel = <>
@@ -31,8 +22,6 @@ export function DashboardHeader({
   page,
   overviewHref,
   openOverview,
-  previewMode,
-  onPreviewModeChange,
   loginHref,
   onOpenMenu,
   menuId,
@@ -42,8 +31,6 @@ export function DashboardHeader({
   page: DashboardPageId;
   overviewHref: string;
   openOverview: (event: MouseEvent<HTMLElement>) => void;
-  previewMode: DashboardPreviewMode;
-  onPreviewModeChange: (mode: DashboardPreviewMode) => void;
   loginHref?: string;
   onOpenMenu: () => void;
   menuId: string;
@@ -77,15 +64,6 @@ export function DashboardHeader({
       />
       <div className="ms-auto flex min-w-0 shrink-0 items-center gap-2 @max-[520px]/dashboard:gap-1 @max-[390px]/dashboard:gap-0.5 @max-[360px]/dashboard:col-span-full @max-[360px]/dashboard:max-w-full">
         <ThemeToggle aria-label="切换工作台主题" title="切换主题" />
-        <KalosSegmentedControl
-          aria-label="预览状态"
-          options={previewModes}
-          value={previewMode}
-          onChange={onPreviewModeChange}
-          variant="tray"
-          size="md"
-          className="@max-[520px]/dashboard:[--segment-padding-x:7px]! @min-[360px]/dashboard:@max-[390px]/dashboard:[--segment-padding-x:4px]!"
-        />
         {loginHref ? (
           <a href={loginHref} title="登录账号" className={cn(buttonVariants(), controlStyles.button, controlStyles.buttonSolid, loginShape)}>
             {loginLabel}

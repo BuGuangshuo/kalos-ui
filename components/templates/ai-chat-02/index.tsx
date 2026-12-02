@@ -2,7 +2,9 @@
 
 // Layout, states and interactions reference https://www.affectui.com/screens/agent-chat-rail.
 import { useState } from "react";
-import { AppShell, ChatFrame, useFrame, type DemoMode } from "../ai-chat-shell/app-shell";
+import { useTemplateMode } from "../template-mode-context";
+import type { TemplatePreviewMode } from "@/lib/template-preview-modes";
+import { AppShell, ChatFrame, useFrame } from "../ai-chat-shell/app-shell";
 import { FileGlyph, useWorkArea } from "../ai-chat-shell/workspace";
 import { AgentThread } from "./thread";
 import { ARTIFACTS, CHATS, NAV, OPEN_ARTIFACTS, PROJECTS, RAIL, TITLE, conversation } from "./data";
@@ -17,20 +19,28 @@ import "./thread.css";
 
 const sources = Object.keys(ARTIFACTS).map((name) => ({ id: name, title: name, source: "文件", mark: <FileGlyph name={name} />, artifact: name }));
 
-function AgentChat({ mode }: { mode: DemoMode }) {
+function AgentChat({ mode }: { mode: TemplatePreviewMode }) {
   const { notify } = useFrame();
   const loading = mode === "loading";
   const empty = mode === "empty";
   const [rail, setRail] = useState(RAIL.active);
   const [active, setActive] = useState<string | undefined>(empty ? undefined : TITLE);
   const [initial] = useState(() => conversation(Date.now()));
+  const [session, setSession] = useState(0);
   const workArea = useWorkArea({
     artifacts: empty ? {} : ARTIFACTS,
     initialTabs: empty ? undefined : OPEN_ARTIFACTS,
     sources: empty ? [] : sources,
     loading,
   });
+  const newChat = () => {
+    for (const tab of workArea.tabs) workArea.close(tab.key);
+    setRail(RAIL.active);
+    setActive("新对话");
+    setSession((value) => value + 1);
+  };
   const navigate = (label: string) => {
+    if (label === "新对话") return newChat();
     if (RAIL.items.some((item) => item.label === label) || RAIL.bottom?.some((item) => item.label === label)) setRail(label);
     else setActive(label);
     notify(`已打开“${label}”`);
@@ -51,13 +61,25 @@ function AgentChat({ mode }: { mode: DemoMode }) {
       defaultPanelOpen={!empty}
       panelWidth={{ default: 420, min: 300, max: 640 }}
       onNavigate={navigate}
-      onOpenChat={(chat) => setActive(chat.title)}
+      onOpenChat={(chat) => {
+        setActive(chat.title);
+        setSession(0);
+      }}
     >
-      <AgentThread initial={empty ? [] : initial} title={empty ? "新对话" : TITLE} loading={loading} empty={empty && !loading} onNewChat={() => navigate("新对话")} />
+      <AgentThread
+        key={session}
+        initial={empty || session ? [] : initial}
+        title={session || empty ? "新对话" : TITLE}
+        start={session !== 0}
+        loading={loading && session === 0}
+        empty={empty && session === 0}
+        onNewChat={newChat}
+      />
     </AppShell>
   );
 }
 
 export function KalosAiChat02() {
-  return <ChatFrame modes={["data", "loading", "empty"]}>{(mode) => <AgentChat key={mode === "empty" ? "empty" : "data"} mode={mode} />}</ChatFrame>;
+  const { mode } = useTemplateMode();
+  return <ChatFrame><AgentChat key={mode === "empty" ? "empty" : "data"} mode={mode} /></ChatFrame>;
 }

@@ -11,10 +11,10 @@
 - 基础组件及交互预览、源码展示、Props 说明
 - 可搜索、可筛选的组件目录
 - 组件目录的 Block 分组支持独立安装：[定价方案](https://kalos-ui-six.vercel.app/components/pricing-plans)、[品牌滚动条](https://kalos-ui-six.vercel.app/components/logo-marquee)、[发票与贷项通知单](https://kalos-ui-six.vercel.app/components/invoice-credit)、[客户评价墙](https://kalos-ui-six.vercel.app/components/testimonial-wall)、[任务看板](https://kalos-ui-six.vercel.app/components/task-board)、[智能体概览](https://kalos-ui-six.vercel.app/components/agent-overview)
-- Affect UI Clean 风格、标准尺寸、中文界面、浅色与深色主题、响应式布局、键盘快捷搜索
+- 标准尺寸、中文界面、浅色与深色主题、响应式布局、键盘快捷搜索
 - 符合官方 schema 的 shadcn 注册表、整库安装、可选 Kalos 主题
 - Base UI 组件共用设计变量；可安装的 Kalos UI AI Skill
-- Animate UI 风格首页：Logo 描边入场与归位、文字轮播、滚动环绕卡片、交互演示
+- 首页动效：Logo 描边入场与归位、文字轮播、滚动环绕卡片、交互演示
 - AnimateIcons Disc3 圆盘标志与 Outfit SemiBold（600）字标；界面与正文采用 Roboto，控件与正文为 13px / 20px、400 字重，标题 500–600
 - GitHub + Vercel 持续部署
 
@@ -54,7 +54,7 @@ Logo 使用 `pnpm dlx shadcn@latest add @animateicons/lu-disc-3` 安装的圆盘
 在准备存放项目的目录运行：
 
 ```bash
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.11.tgz init
+npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.12.tgz init
 ```
 
 依次选择 Next.js、Vite 或 React Router 脚手架、项目名和包管理器，默认使用 Base UI。安装器自动配置 TypeScript、Tailwind CSS 与路径别名，并安装完整组件库和 Kalos 主题。新项目创建在独立子目录中，已有目录不会被覆盖。
@@ -62,7 +62,7 @@ npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.11.tgz init
 脚本中可直接指定全部选项：
 
 ```bash
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.11.tgz init my-app --template vite --package-manager npm --yes
+npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.12.tgz init my-app --template vite --package-manager npm --yes
 ```
 
 完成后进入项目目录并运行 `npm run dev`，或所选包管理器对应的开发命令。
@@ -72,21 +72,21 @@ npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.11.tgz init my-app --templa
 在项目根目录运行，安装全部组件或按需安装：
 
 ```bash
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.11.tgz add
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.11.tgz add button card
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.11.tgz add dashboard-02
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.11.tgz add ai-chat-01
+npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.12.tgz add
+npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.12.tgz add button card
+npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.12.tgz add dashboard-02
+npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.12.tgz add ai-chat-03
 ```
 
 自动识别 Next.js、React + Vite 和 React Router 以及包管理器，保留主题、目录和别名，统一使用 Base UI。尚无组件配置时先引导配置；项目需已具备 TypeScript、Tailwind CSS 与路径别名。组件以源码形式安装，不会迁移宿主框架或基础库。
 
 ```bash
 # 脚本和 CI 默认使用 Base UI
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.11.tgz add --yes
+npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.12.tgz add --yes
 # 只预览，不创建目录或修改项目
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.11.tgz add --dry-run
+npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.12.tgz add --dry-run
 # 可选 Kalos 主题
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.11.tgz add theme
+npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.12.tgz add theme
 ```
 
 不带子命令时，终端会提供“新建项目”和“安装到已有项目”两种入口。`init` 使用 `--template next|vite|react-router` 指定脚手架；`add` 可使用 `--framework next|vite|react-router` 覆盖自动识别。
@@ -117,8 +117,8 @@ npx shadcn@latest add https://kalos-ui-six.vercel.app/r/kalos-all.json
 需要手动指定项目类型时：
 
 ```bash
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.11.tgz add --framework vite
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.11.tgz add --framework react-router
+npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.12.tgz add --framework vite
+npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.12.tgz add --framework react-router
 ```
 
 ## AI Skill
@@ -172,28 +172,8 @@ Vercel 导入此 GitHub 仓库，框架选择 Next.js，Node.js 选择 24.x；�
 
 组件使用 Base UI API，包括 render 组合、indeterminate 复选框状态和 NumberField 原生回调。
 
-组件与详情页视觉规范参考 [Affect UI](https://www.affectui.com/components/text-field)，采用细边框、轻阴影与紧凑圆角。首页参考 [Animate UI](https://animate-ui.com/)，滚动轨道及开场动画适配其公开网站实现，保留许可于 `ANIMATE-UI-LICENSE.md`。动画代码仅用于网站展示，不包含在 Kalos UI 的组件注册表中。注册表协议遵循 [shadcn 官方文档](https://ui.shadcn.com/docs/registry)。
+组件与详情页采用细边框、轻阴影与紧凑圆角。首页开场动画仅用于站点展示。注册表协议遵循 [shadcn 官方文档](https://ui.shadcn.com/docs/registry)。
 
 ## License
 
-Kalos UI 注册表组件使用 MIT 许可。shadcn/ui 基础组件保留其原有开源授权；Skeleton、Spinner 及部分预览适配自 Affect UI，授权见 `AFFECTUI-LICENSE.md`；首页适配代码遵循 `ANIMATE-UI-LICENSE.md`，品牌字标采用的 Outfit 字体遵循 `OUTFIT-LICENSE.txt`；界面 Roboto 字体遵循 `ROBOTO-LICENSE.txt`。
-
-AI Answer 的里斯本团建预览参考 [Affect UI 的公开演示](https://www.affectui.com/components/ai-answer)。预览使用的站点图标来自各站点的 favicon 和 [Simple Icons 的维基百科标志](https://github.com/simple-icons/simple-icons/blob/develop/icons/wikipedia.svg)，商标归各权利方所有。
-
-Context Window 的 token 网格与交互参考 [Affect UI 的公开演示](https://www.affectui.com/components/context-window)。预览中的 Claude 图标来自 [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/claude.svg)，商标归 Anthropic 所有。
-
-Decision Card 的决策模式和会话预览参考 [Affect UI 的公开演示](https://www.affectui.com/components/decision-card)。Claude 图标来自 [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/claude.svg)，OpenAI、Gemini、Grok 和 Kimi 图标来自 [Lobe Icons](https://github.com/lobehub/lobe-icons)，商标归各权利方所有。
-
-Permission Request 的授权流程和 API 参考 Affect UI 的公开演示与文档，使用 Base UI、Kalos 设计变量和 Lucide 图标独立实现。[Affect UI Permission Request](https://www.affectui.com/components/permission-request)
-
-Permission Request 预览复用现有的 OpenAI 和 Claude 图标。Gemini 使用旧版品牌图形，授权保留在 SVG 内。Gmail、Stripe、Gemini 商标归各权利方所有。[SVG Logos](https://github.com/gilbarbara/logos/blob/main/logos/google-gmail.svg) · [Simple Icons](https://simpleicons.org/) · [Lobe Icons](https://github.com/lobehub/lobe-icons/blob/v1.50.0/packages/static-svg/icons/gemini-color.svg)
-
-Response Stream 参考公开预览中的生成、停止、重试和排队流程，使用 Kalos UI 的样式与控件独立实现。[Affect UI Response Stream](https://www.affectui.com/components/response-stream)
-
-Collaboration Stream 的参与者聚焦、交接、附件和回复交互参考公开预览，使用 Base UI 和 Kalos UI 的样式独立实现。示例中的 Notion、Figma、GitHub 与 Stripe 标志用于标识对应服务，商标归各权利方所有。[Affect UI Collaboration Stream](https://www.affectui.com/components/collaboration-stream)
-
-Usage Meter 的周期切换、分类读数、每日趋势和额度预警参考公开演示与 API，使用 Base UI 独立实现。[Affect UI Usage Meter](https://www.affectui.com/components/usage-meter)
-
-Thinking State 的时间轴、来源交互和动效参考公开预览与 API，使用 Base UI 和 Kalos 设计变量独立实现。预览中的 X、Booking.com 和 Airbnb 标志来自 Simple Icons，Google 标志来自 SVG Logos，商标归各权利方所有。[Affect UI Thinking State](https://www.affectui.com/components/thinking-state) · [Simple Icons](https://simpleicons.org/) · [SVG Logos](https://github.com/gilbarbara/logos/blob/main/logos/google-icon.svg)
-
-Pricing Plans、Invoice & Credit Note、Task Board 和 Agent Overview（Clean 样式）根据原站公开预览与 API 独立实现。Logo Marquee 与 Testimonial Wall 基于 MIT 授权的版本，单独安装时也会附带原许可证。品牌商标归各自权利方所有，预览通过 Fontsource 自托管 OFL 授权的 Inter 字体。[Affect UI Blocks](https://www.affectui.com/blocks)
+Kalos UI 注册表组件使用 MIT 许可。shadcn/ui 基础组件保留其原有开源授权

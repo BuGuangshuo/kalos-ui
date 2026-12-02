@@ -19,6 +19,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { KalosToaster } from "@/registry/kalos/kalos-toast";
 import { catalog } from "@/lib/catalog";
 import { site } from "@/lib/site";
+import { TemplatePreviewHost } from "@/components/templates/template-preview-host";
 import { templates } from "@/lib/templates";
 import { installerCommand, type InstallationMode } from "@/lib/installer";
 import { CopyButton } from "@/components/copy-button";
@@ -128,16 +129,18 @@ function PreviewThemeProvider({ children }: { children: React.ReactNode }) {
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isTemplatePreview = templates.some(({ previewHref }) =>
+  const previewTemplate = templates.find(({ previewHref }) =>
     pathname === previewHref || pathname.startsWith(`${previewHref}/`),
   );
   useEffect(() => {
-    if (isTemplatePreview && window.parent !== window) {
+    if (previewTemplate && window.parent !== window) {
       window.parent.postMessage({ type: "kalos-template-route", pathname }, window.location.origin);
     }
-  }, [isTemplatePreview, pathname]);
-  if (isTemplatePreview) return <PreviewThemeProvider>
-    <main id="main-content" ref={focusPreview}>{children}</main>
+  }, [previewTemplate, pathname]);
+  if (previewTemplate) return <PreviewThemeProvider>
+    <main id="main-content" ref={focusPreview}>
+      <TemplatePreviewHost key={previewTemplate.slug} modes={previewTemplate.modes}>{children}</TemplatePreviewHost>
+    </main>
   </PreviewThemeProvider>;
 
   return (

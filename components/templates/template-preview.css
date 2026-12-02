@@ -37,3 +37,15 @@
   color-scheme: inherit;
   background: var(--background);
 }
+
+@media (max-width: 440px) {
+  .template-detail-page .detail-preview-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .template-detail-page .detail-view-tabs {
+    margin-inline-end: auto;
+  }
+}

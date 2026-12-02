@@ -10,6 +10,7 @@ export type Artifact = {
   doc?: DocContent;
   table?: string[][];
   sheet?: SheetMeta;
+  code?: string;
 };
 export type Source = { id: string; title: string; source: string; mark: ReactNode; artifact?: string };
 export type Tool = { id: string; label: string; icon: IconName; shortcut?: string };
@@ -141,6 +142,8 @@ export function useWorkArea({ pages = [], artifacts = {}, initialTabs, sources, 
 const WorkAreaContext = createContext<WorkArea | null>(null);
 export const WorkAreaProvider = WorkAreaContext.Provider;
 export const useWorkAreaContext = () => useContext(WorkAreaContext);
+// A work page can return to the conversation when the panel is a mobile sheet.
+export const DismissWorkSheet = createContext<() => void>(() => {});
 
 function describe(area: WorkArea, tab: Tab): { title: string; label?: ReactNode; glyph: ReactNode } {
   if (tab.artifact !== undefined) {
@@ -376,6 +379,8 @@ function ArtifactView({ area, name, from }: { area: WorkArea; name: string; from
           onMemo={(value) => area.setMemo(name, value)}
           onChange={(table, sheet) => area.change(name, { ...artifact, table, sheet })}
         />
+      ) : artifact.code !== undefined ? (
+        <pre className="ac-art-code"><code>{artifact.code}</code></pre>
       ) : (
         <p className="ac-art-none">这个文件暂时无法预览。</p>
       )}

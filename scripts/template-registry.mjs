@@ -5,14 +5,6 @@ import ts from "typescript";
 import { templateFileTarget } from "../lib/template-source.ts";
 import pkg from "../package.json" with { type: "json" };
 
-const templateLicenses = {
-  "dashboard-01": ["LICENSE", "SHADCN-LICENSE.md", "AFFECTUI-LICENSE.md", "BREADCRUMB-LICENSE.md", "EMPTY-STATE-LICENSE.md", "ROBOTO-LICENSE.txt"],
-  "dashboard-02": ["LICENSE", "SHADCN-LICENSE.md", "AFFECTUI-LICENSE.md", "ROBOTO-LICENSE.txt"],
-  "ai-chat-01": ["LICENSE", "AFFECTUI-LICENSE.md", "ROBOTO-LICENSE.txt"],
-  "ai-chat-02": ["LICENSE", "AFFECTUI-LICENSE.md", "ROBOTO-LICENSE.txt"],
-};
-const bklitDirectory = "components/templates/dashboard-01/overview/bklit/";
-
 async function directoryFiles(directory) {
   const entries = await readdir(directory, { recursive: true, withFileTypes: true });
   return entries.filter(entry => entry.isFile() && !entry.name.startsWith("."))
@@ -41,7 +33,7 @@ export async function templateRegistryItem(template) {
   };
 
   for (const path of await directoryFiles(components)) add(path, templateFileTarget(path));
-  for (const license of templateLicenses[slug] ?? ["LICENSE"]) add(license, `@components/templates/${slug}/licenses/${license}`);
+  add("LICENSE", "@components/kalos-ui/LICENSE");
 
   // Walk the imported shared components as well as the template's own files.
   for (const { path } of files.values()) {
@@ -60,10 +52,6 @@ export async function templateRegistryItem(template) {
         packages.add(name.split("/").slice(0, name.startsWith("@") ? 2 : 1).join("/"));
       }
     }
-  }
-  if ([...files.values()].some(file => file.path.startsWith(bklitDirectory))) {
-    const license = bklitDirectory + "LICENSE.txt";
-    add(license, templateFileTarget(license));
   }
   const dependencies = [];
   const devDependencies = [];

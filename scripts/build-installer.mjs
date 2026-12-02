@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile, chmod } from "node:fs/promises";
+import { cp, copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile, chmod } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { resolve, join } from "node:path";
 import { blocks } from "../lib/blocks.ts";
@@ -14,11 +14,15 @@ await writeFile(join(directory, "manifest.json"), JSON.stringify({
   registry: site.url.replace(/\/$/, ""),
   components: [...catalog.map(item => item.slug), ...[...blocks, ...templates].map(item => `kalos-${item.slug}`)],
 }, null, 2) + "\n");
-await copyFile("LICENSE", join(directory, "LICENSE"));
 await chmod(join(directory, "bin/kalos-ui.mjs"), 0o755);
 const temporary = await mkdtemp(join(tmpdir(), "kalos-installer-"));
 try {
-  const { stdout } = await promisify(execFile)("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", temporary], { cwd: directory });
+  const staging = join(temporary, "package");
+  await mkdir(staging);
+  for (const file of ["package.json", ...pkg.files]) {
+    await cp(file === "LICENSE" ? file : join(directory, file), join(staging, file), { recursive: true });
+  }
+  const { stdout } = await promisify(execFile)("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", temporary], { cwd: staging });
   const [{ filename }] = JSON.parse(stdout);
   await mkdir("public/cli", { recursive: true });
   const output = `public/cli/kalos-ui-${pkg.version}.tgz`;

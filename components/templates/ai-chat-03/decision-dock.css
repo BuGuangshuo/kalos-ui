@@ -1,0 +1,186 @@
+.at-decision-dock { min-width: 0; }
+.at-decision-track {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-inline: -4px;
+  overflow: hidden;
+  opacity: 0;
+  transition: grid-template-rows 420ms var(--ac-out), opacity 260ms;
+}
+.at-decision-track[data-visible] { grid-template-rows: 1fr; opacity: 1; }
+@starting-style {
+  .at-decision-track[data-visible] { grid-template-rows: 0fr; opacity: 0; }
+}
+.at-decision-clip { min-height: 0; padding-inline: 4px; }
+.at-decision-track[data-visible] { overflow: visible; }
+.at-decision-clip { overflow: hidden; }
+.at-decision,
+.at-decision-folded {
+  margin: 1px 0 7px;
+  border-radius: 16px;
+  background: var(--ac-card);
+  box-shadow: var(--ac-card-shadow);
+  color: var(--ac-text);
+  transition: background-color 400ms;
+  animation: at-decision-fade 260ms both;
+}
+@keyframes at-decision-fade { from { opacity: 0; } }
+.at-decision {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: min(48dvh, 400px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 8px 6px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.at-decision-head,
+.at-decision-actions,
+.at-decision-pager,
+.at-decision-row,
+.at-decision-custom,
+.at-decision-folded { display: flex; align-items: center; }
+.at-decision-head { gap: 8px; padding-inline: 4px; }
+.at-decision-badge,
+.at-decision-tag {
+  flex: none;
+  padding-inline: 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.at-decision-badge { color: var(--ac-decision-ink); background: var(--ac-decision-wash); }
+.at-decision-tag { color: var(--ac-muted); background: var(--ac-chip); }
+.at-decision-task,
+.at-decision-title,
+.at-decision-facts dd { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.at-decision-task { color: var(--ac-muted); font-size: 12px; }
+.at-decision-actions { margin-left: auto; gap: 4px; flex: none; }
+.at-decision-pager { gap: 2px; color: var(--ac-muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+.at-decision-pager button,
+.at-decision-link {
+  border-radius: 6px;
+  transition: color 140ms, background-color 140ms;
+}
+.at-decision-pager button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+}
+.at-decision-prev { rotate: 180deg; }
+button.at-decision-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding-inline: 6px;
+  color: var(--ac-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+.at-decision-pager button:hover,
+.at-decision-dock .at-decision-link:hover { color: var(--ac-ink); background: var(--ac-chip); }
+p.at-decision-question { padding-inline: 4px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ac-ink); }
+.at-decision-facts { display: grid; gap: 2px; padding-inline: 4px; }
+.at-decision-facts > div {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 8px;
+  line-height: 20px;
+}
+.at-decision-facts dt { color: var(--ac-muted); }
+.at-decision-facts dd { color: var(--ac-ink); }
+.at-decision-list { display: grid; }
+button.at-decision-option {
+  border-radius: 8px;
+  color: var(--ac-ink);
+  transition: background-color 120ms;
+}
+.at-decision-list .at-decision-option { min-height: 36px; padding: 4px 8px 4px 4px; }
+.at-decision-list .at-decision-option:hover { background: var(--ac-chip); }
+.at-decision-custom:hover,
+.at-decision-custom:focus-within { background: var(--ac-hover); }
+.at-decision-row { gap: 10px; }
+.at-decision-number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  color: var(--ac-muted);
+  background: var(--ac-chip);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.at-decision-copy { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.at-decision-title { font-weight: 500; line-height: 20px; }
+.at-decision-summary { color: var(--ac-muted); font-size: 12px; line-height: 16px; }
+.at-decision-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.at-decision-tiles .at-decision-option { display: flex; min-width: 0; flex-direction: column; gap: 6px; border-radius: 10px; }
+.at-decision-tiles .at-decision-row { gap: 6px; padding: 0 2px 2px; }
+.at-decision-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--ac-hover);
+  box-shadow: inset 0 0 0 .5px var(--ac-line);
+  transition: background-color 120ms;
+}
+.at-decision-option:hover .at-decision-frame { background: var(--ac-chip); }
+.at-decision-frame .at-decision-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  box-shadow: var(--ac-card-shadow);
+  background: var(--ac-card);
+}
+.at-wireframe { display: block; width: 100%; height: 80px; fill: var(--ac-edge-active); }
+.at-wireframe-sheet { fill: var(--ac-card); }
+.at-wireframe-soft { fill: var(--ac-chip-hover); }
+.at-wireframe-bold { fill: var(--ac-faint); }
+.at-decision-custom { min-height: 36px; padding: 2px 4px; gap: 10px; border-radius: 8px; transition: background-color 120ms; }
+.at-decision-custom input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ac-ink);
+  outline: 0;
+  font: inherit;
+}
+.at-decision-custom input::placeholder { color: var(--ac-placeholder); }
+button.at-decision-send {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--ac-on-ink);
+  background: var(--ac-ink);
+  transition: opacity 140ms, transform 140ms var(--ac-out);
+}
+.at-decision-send:disabled { opacity: 0; pointer-events: none; }
+.at-decision-send:active { transform: scale(.94); }
+.at-decision-folded {
+  min-height: 36px;
+  padding: 0 8px 0 14px;
+  gap: 8px;
+  color: var(--ac-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.at-decision-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ac-c-amber); }

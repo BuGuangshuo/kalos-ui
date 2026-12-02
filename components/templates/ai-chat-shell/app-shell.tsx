@@ -7,12 +7,11 @@ import { CommandDialog, baseCommands, goCommands } from "./command";
 import { Icon, type IconName } from "./icons";
 import { Flag, ShellMenu, ShellThemeContext, type MenuEntry, type ShellTheme } from "./menu";
 import { GettingStarted, NewsCards, type GuideGroup } from "./side-cards";
-import { WorkAreaProvider, WorkPanes, WorkTabs, type WorkArea } from "./workspace";
+import { DismissWorkSheet, WorkAreaProvider, WorkPanes, WorkTabs, type WorkArea } from "./workspace";
 
 export type NavItem = { label: string; icon: IconName; count?: number };
 export type Rail = { items: NavItem[]; bottom?: NavItem[]; active?: string };
 export type ThemePreference = "system" | "light" | "dark";
-export type DemoMode = "data" | "loading" | "empty";
 
 const NARROW = 900;
 const WIDE = 1440;
@@ -67,18 +66,15 @@ const LANGUAGES = [
   { label: "Español", flag: "es" as const },
 ];
 
-/* ---------- The frame: theme, the toast and the preview-state switcher ---------- */
+/* ---------- Theme and notifications ---------- */
 
 type Frame = {
-  modes: DemoMode[];
-  mode: DemoMode;
-  setMode: (mode: DemoMode) => void;
   theme: ShellTheme;
   preference: ThemePreference;
   setPreference: (next: ThemePreference, origin?: Element | null) => void;
   notify: (message: string) => void;
 };
-const FrameContext = createContext<Frame>({ modes: [], mode: "data", setMode: () => {}, theme: "light", preference: "system", setPreference: () => {}, notify: () => {} });
+const FrameContext = createContext<Frame>({ theme: "light", preference: "system", setPreference: () => {}, notify: () => {} });
 export const useFrame = () => useContext(FrameContext);
 
 function hostPreference(): ThemePreference {
@@ -99,12 +95,9 @@ function subscribeSystem(onChange: () => void) {
   return () => media.removeEventListener("change", onChange);
 }
 
-const MODE_LABELS: Record<DemoMode, string> = { data: "Data", loading: "Loading", empty: "Empty" };
-
-export function ChatFrame({ modes = ["data", "loading"], className, children }: {
-  modes?: DemoMode[];
+export function ChatFrame({ className, children }: {
   className?: string;
-  children: (mode: DemoMode) => ReactNode;
+  children: ReactNode;
 }) {
   const hostTheme = useSyncExternalStore(subscribeHost, hostPreference, () => null);
   const host = hostTheme ?? "system";
@@ -114,7 +107,6 @@ export function ChatFrame({ modes = ["data", "loading"], className, children }: 
   const preference = selection.host === host ? selection.preference : host;
   const theme: ShellTheme = preference === "system" ? (systemDark ? "dark" : "light") : preference;
   const reveal = useThemeReveal();
-  const [mode, setMode] = useState<DemoMode>("data");
   const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
 
   useEffect(() => {
@@ -124,9 +116,6 @@ export function ChatFrame({ modes = ["data", "loading"], className, children }: 
   }, [toast]);
 
   const frame: Frame = {
-    modes,
-    mode,
-    setMode,
     theme,
     preference,
     setPreference: (next, origin) => {
@@ -143,7 +132,7 @@ export function ChatFrame({ modes = ["data", "loading"], className, children }: 
       <ShellThemeContext.Provider value={theme}>
         <div className={["ac ac-frame", className].filter(Boolean).join(" ")} data-theme={hostTheme === null ? "inherit" : theme} lang="zh-CN">
           <div className="ac-stage">
-            {children(mode)}
+            {children}
             {toast ? (
               <div key={toast.id} className="ac-toast" role="status">
                 <Icon name="tick" size={14} />
@@ -297,7 +286,7 @@ export function AppShell({
   sideCards?: boolean;
   rail?: Rail;
 }) {
-  const { theme, preference, setPreference, notify, modes, mode, setMode } = useFrame();
+  const { theme, preference, setPreference, notify } = useFrame();
   const app = useRef<HTMLDivElement>(null);
   const userButton = useRef<HTMLButtonElement>(null);
   const overlayLayer = useRef<HTMLDivElement>(null);
@@ -525,11 +514,6 @@ export function AppShell({
             { label: "浅色", icon: "sun", checked: preference === "light", onSelect: () => setPreference("light", userButton.current) },
             { label: "深色", icon: "moon", checked: preference === "dark", onSelect: () => setPreference("dark", userButton.current) },
           ],
-        },
-        {
-          label: "预览状态",
-          icon: "monitor",
-          submenu: modes.map((value) => ({ label: MODE_LABELS[value], checked: value === mode, onSelect: () => setMode(value) })),
         },
         { label: "集成", icon: "plug", onSelect: () => go("集成") },
         { label: "设置", icon: "settings", onSelect: () => go("设置") },
@@ -793,7 +777,9 @@ export function AppShell({
               </button>
             </header>
             <div className="ac-panel-body">
-              <WorkPanes area={workArea} />
+              <DismissWorkSheet.Provider value={() => { if (narrow) setPanelOpen(false); }}>
+                <WorkPanes area={workArea} />
+              </DismissWorkSheet.Provider>
             </div>
           </aside>
         ) : null}
