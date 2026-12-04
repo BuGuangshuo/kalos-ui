@@ -1,6 +1,5 @@
-import { redirect } from "next/navigation";
-import { dashboardTemplate } from "@/lib/templates";
+import { KalosDashboard01 } from "@/components/templates/dashboard-01";
 
-export default function DashboardIndexPage() {
-  redirect(`${dashboardTemplate.previewHref}/overview`);
+export default function Dashboard01Preview() {
+  return <KalosDashboard01 />;
 }

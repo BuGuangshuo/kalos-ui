@@ -74,7 +74,7 @@ npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz init my-app --templa
 ```bash
 npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz add
 npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz add button card
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz add dashboard-02
+npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz add dashboard-01
 npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz add ai-chat-03
 ```
 

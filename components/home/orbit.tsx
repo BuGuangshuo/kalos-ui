@@ -15,15 +15,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import {
-  createContext,
-  use,
-  useCallback,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type ComponentType,
-} from "react";
+import { createContext, use, useCallback, useLayoutEffect, useRef, useState, type ComponentType } from "react";
 
 import { cn } from "cn";
 
@@ -41,23 +33,18 @@ const VignettesContext = createContext<Vignettes>(VIGNETTES);
 const columnsOf = (count: number) => (count === 4 ? 2 : 3);
 
 /** How many cards sit in a row: the last one may be shorter, and centered. */
-const rowLength = (count: number, columns: number, row: number) =>
-  Math.min(columns, count - row * columns);
+const rowLength = (count: number, columns: number, row: number) => Math.min(columns, count - row * columns);
 
 // A short last row of a 3-column grid starts one or two half-columns in.
 const LAST_ROW_START = ["", "md:col-start-3", "md:col-start-2"];
 
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const clamp = (t: number) => Math.min(1, Math.max(0, t));
-const round = (value: number, digits: number) =>
-  Math.round(value * 10 ** digits) / 10 ** digits;
+const round = (value: number, digits: number) => Math.round(value * 10 ** digits) / 10 ** digits;
 
 function useStageScale() {
   const { width, height } = useViewport();
-  return Math.max(
-    0.1,
-    Math.min(1, width / STAGE.width, (height - 80) / STAGE.height),
-  );
+  return Math.max(0.1, Math.min(1, width / STAGE.width, (height - 80) / STAGE.height));
 }
 
 const OnScreenContext = createContext(true);
@@ -72,15 +59,12 @@ function Card({ title, Vignette }: { title: string; Vignette: ComponentType }) {
       onPointerLeave={() => setHovered(false)}
       onFocusCapture={() => setHovered(true)}
       onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget))
-          setHovered(false);
+        if (!event.currentTarget.contains(event.relatedTarget)) setHovered(false);
       }}
       className="flex size-full flex-col rounded-xl bg-accent p-1"
     >
       <div className="relative flex flex-1 flex-col rounded-lg bg-(--preview-background)">
-        <span className="absolute top-2.5 left-3.5 text-xs font-medium text-muted-foreground">
-          {title}
-        </span>
+        <span className="absolute top-2.5 left-3.5 text-xs font-medium text-muted-foreground">{title}</span>
         <div className="flex flex-1 items-center justify-center p-4 pt-7">
           <AutoplayScope paused={hovered || !onScreen}>
             <Vignette />
@@ -126,32 +110,29 @@ function OrbitCard({
     y: (row - (rows - 1) / 2) * (CARD.height + GAP) + 40,
   };
 
-  const place = useTransform(
-    [enter, settle, turn, drift] as MotionValue<number>[],
-    ([e, s, t, d]: number[]) => {
-      const angle = (index / count) * Math.PI * 2 + t! + d! * (1 - s!);
-      const depth = (Math.sin(angle) + 1) / 2;
-      const reach = 0.3 + 0.7 * e!;
-      const orbit = {
-        x: Math.cos(angle) * RADIUS.x * reach,
-        y: Math.sin(angle) * RADIUS.y * reach + 30,
-        scale: 0.7 + 0.3 * depth,
-        blur: (1 - depth) * 1.6 + (1 - e!) * 8,
-        opacity: (0.55 + 0.45 * depth) * e!,
-        rotateY: -Math.cos(angle) * 24,
-      };
-      const k = smooth(s!);
-      return {
-        x: orbit.x + (slot.x - orbit.x) * k,
-        y: orbit.y + (slot.y - orbit.y) * k,
-        scale: orbit.scale + (1 - orbit.scale) * k,
-        blur: orbit.blur * (1 - k),
-        opacity: orbit.opacity + (1 - orbit.opacity) * k,
-        rotateY: orbit.rotateY * (1 - k),
-        z: k > 0.5 ? 30 : depth > 0.5 ? 20 : 5,
-      };
-    },
-  );
+  const place = useTransform([enter, settle, turn, drift] as MotionValue<number>[], ([e, s, t, d]: number[]) => {
+    const angle = (index / count) * Math.PI * 2 + t! + d! * (1 - s!);
+    const depth = (Math.sin(angle) + 1) / 2;
+    const reach = 0.3 + 0.7 * e!;
+    const orbit = {
+      x: Math.cos(angle) * RADIUS.x * reach,
+      y: Math.sin(angle) * RADIUS.y * reach + 30,
+      scale: 0.7 + 0.3 * depth,
+      blur: (1 - depth) * 1.6 + (1 - e!) * 8,
+      opacity: (0.55 + 0.45 * depth) * e!,
+      rotateY: -Math.cos(angle) * 24,
+    };
+    const k = smooth(s!);
+    return {
+      x: orbit.x + (slot.x - orbit.x) * k,
+      y: orbit.y + (slot.y - orbit.y) * k,
+      scale: orbit.scale + (1 - orbit.scale) * k,
+      blur: orbit.blur * (1 - k),
+      opacity: orbit.opacity + (1 - orbit.opacity) * k,
+      rotateY: orbit.rotateY * (1 - k),
+      z: k > 0.5 ? 30 : depth > 0.5 ? 20 : 5,
+    };
+  });
 
   const ref = useRef<HTMLDivElement>(null);
   const apply = useCallback((p: Placement) => {
@@ -159,8 +140,7 @@ function OrbitCard({
     if (!element) return;
     element.style.transform = `perspective(900px) translate(${round(p.x, 1)}px, ${round(p.y, 1)}px) scale(${round(p.scale, 3)}) rotateY(${round(p.rotateY, 2)}deg)`;
     element.style.opacity = String(round(p.opacity, 3));
-    element.style.filter =
-      p.blur > 0.05 ? `blur(${round(p.blur, 1)}px)` : "none";
+    element.style.filter = p.blur > 0.05 ? `blur(${round(p.blur, 1)}px)` : "none";
     element.style.zIndex = String(p.z);
   }, []);
   useMotionValueEvent(place, "change", apply);
@@ -194,12 +174,7 @@ function Headline({
 }) {
   const opacity = useTransform(progress, range, [0, 1, 1, 0]);
   const y = useTransform(progress, range, [24, 0, 0, -24]);
-  const filter = useTransform(progress, range, [
-    "blur(8px)",
-    "blur(0px)",
-    "blur(0px)",
-    "blur(8px)",
-  ]);
+  const filter = useTransform(progress, range, ["blur(8px)", "blur(0px)", "blur(0px)", "blur(8px)"]);
   return (
     <motion.h2
       style={{ opacity, y, filter }}
@@ -232,15 +207,10 @@ function OrbitStage() {
   const settle = useTransform(progress, (p) => clamp((p - 0.86) / 0.12));
   const turn = useTransform(progress, (p) => clamp(p / 0.86) * Math.PI * 1.1);
   useAnimationFrame((_, delta) => {
-    if (onScreen && entered && settle.get() === 0)
-      drift.set(drift.get() + delta * 0.00008);
+    if (onScreen && entered && settle.get() === 0) drift.set(drift.get() + delta * 0.00008);
   });
 
-  const logoScale = useTransform(
-    progress,
-    [0, 0.3, 0.86, 0.95],
-    [0.8, 1, 1, 0.3],
-  );
+  const logoScale = useTransform(progress, [0, 0.3, 0.86, 0.95], [0.8, 1, 1, 0.3]);
   const logoOpacity = useTransform(progress, [0, 0.86, 0.94], [1, 1, 0]);
   const logoRotate = useTransform(progress, [0, 0.95], [-60, 240]);
   const logoTilt = useTransform(progress, [0, 0.48, 0.95], [24, -12, 24]);
@@ -248,11 +218,7 @@ function OrbitStage() {
 
   return (
     <OnScreenContext value={onScreen && entered}>
-      <section
-        ref={ref}
-        data-slot="home-orbit"
-        className="relative mt-24 h-[300vh]"
-      >
+      <section ref={ref} data-slot="home-orbit" className="relative mt-24 h-[300vh]">
         <div className="sticky top-20 flex h-[calc(100dvh-5rem)] items-center justify-center overflow-hidden">
           <div
             className="relative shrink-0"
@@ -266,7 +232,7 @@ function OrbitStage() {
               常用组件，随取随用。
             </Headline>
             <Headline progress={progress} range={[0.9, 0.97, 1, 1.01]}>
-              先试试，再装进项目。
+              常用组件，随取随用。
             </Headline>
 
             <motion.div
@@ -289,14 +255,7 @@ function OrbitStage() {
             </motion.div>
 
             {vignettes.map(({ title }, index) => (
-              <OrbitCard
-                key={title}
-                index={index}
-                enter={enter}
-                settle={settle}
-                turn={turn}
-                drift={drift}
-              />
+              <OrbitCard key={title} index={index} enter={enter} settle={settle} turn={turn} drift={drift} />
             ))}
           </div>
         </div>
@@ -326,12 +285,7 @@ function StaticGrid() {
         >
           常用组件，随取随用。
         </motion.h2>
-        <div
-          className={cn(
-            "grid gap-4",
-            columns === 2 ? "md:grid-cols-2" : "md:grid-cols-6",
-          )}
-        >
+        <div className={cn("grid gap-4", columns === 2 ? "md:grid-cols-2" : "md:grid-cols-6")}>
           {vignettes.map(({ title, Vignette }, index) => (
             <motion.div
               key={title}
@@ -364,12 +318,6 @@ function StaticGrid() {
 export function Orbit({ only }: { only?: string[] }) {
   const wide = useViewport().width >= 768;
   const reduce = useReducedMotion();
-  const vignettes = only
-    ? VIGNETTES.filter(({ title }) => only.includes(title))
-    : VIGNETTES;
-  return (
-    <VignettesContext value={vignettes}>
-      {wide && !reduce ? <OrbitStage /> : <StaticGrid />}
-    </VignettesContext>
-  );
+  const vignettes = only ? VIGNETTES.filter(({ title }) => only.includes(title)) : VIGNETTES;
+  return <VignettesContext value={vignettes}>{wide && !reduce ? <OrbitStage /> : <StaticGrid />}</VignettesContext>;
 }

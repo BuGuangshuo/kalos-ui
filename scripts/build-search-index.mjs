@@ -69,12 +69,13 @@ export async function buildSearchIndex() {
     entries.push(...extractPageParagraphs(await readFile(file, "utf8"), { path, title, section }));
   }
   for (const template of templates) {
-    if (!template.description) continue;
+    const title = `${template.english} ${template.title}`;
+    const identity = `${template.title} · ${template.category} · ${template.english} · ${template.componentName}`;
     entries.push({
-      title: `${template.english} ${template.title}`,
+      title,
       href: template.href,
       section: "模版",
-      paragraphs: [template.description],
+      paragraphs: [...(template.description ? [template.description] : []), identity],
     });
   }
   for (const item of catalog) {

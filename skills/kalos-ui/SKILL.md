@@ -18,7 +18,7 @@ Without a subcommand, the terminal offers both modes. `--dry-run` previews witho
 
 Direct registry URLs below remain supported for explicit installs and advanced configuration.
 
-Templates use the same `add` command as components and Blocks. Use `add dashboard-01` for the overview, `add dashboard-02` for revenue analytics, `add ai-chat-01` for an assistant home page, `add ai-chat-02` for an agent chat workspace with an icon rail, or `add ai-chat-03` for an orchestrator thread with task and decision cards. In Next.js, Vite or React Router, import `KalosDashboard01`, `KalosDashboard02`, `KalosAiChat01`, `KalosAiChat02` or `KalosAiChat03` from the matching template directory and render it on the desired page.
+Templates use the same `add` command as components and Blocks. Use `add dashboard-01` for the dashboard, `add ai-chat-01` for an assistant home page, `add ai-chat-02` for an agent chat workspace with an icon rail, or `add ai-chat-03` for an orchestrator thread with task and decision cards. In Next.js, Vite or React Router, import `KalosDashboard01`, `KalosAiChat01`, `KalosAiChat02` or `KalosAiChat03` from the matching template directory and render it on the desired page.
 
 ## Detect the project, then choose its registry
 

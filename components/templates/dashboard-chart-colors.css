@@ -1,5 +1,5 @@
 :root:has(.dashboard-overview),
-.dashboard02-shell {
+.dashboard01-shell {
   --chart-1: #165dff;
   --chart-2: #3bb6ff;
   --chart-3: #7cdcf7;
@@ -42,7 +42,7 @@
   --legend-track: oklch(0.92 0.004 286.32);
 }
 :root.dark:has(.dashboard-overview),
-.dashboard02-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) {
+.dashboard01-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) {
   --chart-1: #2f6fef;
   --chart-2: #3bb6ff;
   --chart-3: #88e4ff;

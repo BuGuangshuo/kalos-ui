@@ -20,39 +20,19 @@ type Template = {
   sources: TemplateSources;
 };
 
-const slug = "dashboard-01";
-const dashboardHref = `/templates/${slug}`;
-const components = `components/templates/${slug}`;
-
 export const dashboardTemplate: Template = {
-  slug,
+  slug: "dashboard-01",
   category: "仪表盘",
-  href: dashboardHref,
-  previewHref: `${dashboardHref}/preview`,
-  english: slug,
-  title: "基础仪表盘",
+  href: "/templates/dashboard-01",
+  previewHref: "/templates/dashboard-01/preview",
+  english: "dashboard-01",
+  title: "仪表盘",
   componentName: "KalosDashboard01",
   modes: previewModes,
   sources: {
     defaultPage: "overview",
-    pages: { overview: { scope: "overview", file: `${components}/overview/overview.tsx` } },
-    fallback: { scope: "empty", file: `${components}/empty-page.tsx` },
-  },
-};
-
-export const dashboard02Template: Template = {
-  slug: "dashboard-02",
-  category: "仪表盘",
-  href: "/templates/dashboard-02",
-  previewHref: "/templates/dashboard-02/preview",
-  english: "dashboard-02",
-  title: "收入分析仪表盘",
-  componentName: "KalosDashboard02",
-  modes: previewModes,
-  sources: {
-    defaultPage: "overview",
-    pages: { overview: { scope: "overview", file: "components/templates/dashboard-02/index.tsx" } },
-    fallback: { scope: "overview", file: "components/templates/dashboard-02/index.tsx" },
+    pages: { overview: { scope: "overview", file: "components/templates/dashboard-01/index.tsx" } },
+    fallback: { scope: "overview", file: "components/templates/dashboard-01/index.tsx" },
   },
 };
 
@@ -104,7 +84,12 @@ export const aiChat03Template: Template = {
   },
 };
 
-export const templates = [dashboardTemplate, dashboard02Template, aiChat01Template, aiChat02Template, aiChat03Template] as const;
+export const templates = [
+  dashboardTemplate,
+  aiChat01Template,
+  aiChat02Template,
+  aiChat03Template,
+] as const;
 
 // 模版首页每个类型只展示一个代表模版
-export const featuredTemplates = [dashboard02Template, aiChat01Template] as const;
+export const featuredTemplates = [dashboardTemplate, aiChat01Template] as const;

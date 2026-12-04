@@ -1,7 +1,7 @@
 import { blocks } from "@/lib/blocks";
 import { catalog } from "@/lib/catalog";
 
-export const libraryTypes = ["Components", "Agent", "Blocks"] as const;
+export const libraryTypes = ["Agent", "Blocks", "Components"] as const;
 export type LibraryType = (typeof libraryTypes)[number];
 
 const blockSlugs = new Set<string>(["kalos-breakdown-chart", "kalos-usage-meter"]);

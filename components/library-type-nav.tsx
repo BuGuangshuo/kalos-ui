@@ -11,7 +11,7 @@ import type { libraryItems } from "@/components/library-items";
 import { newComponentSlugs } from "@/lib/changelog-releases";
 
 export type LibraryTab = "All" | LibraryType;
-const tabs: LibraryTab[] = ["All", "Agent", "Components", "Blocks"];
+const tabs: LibraryTab[] = ["All", "Agent", "Blocks", "Components"];
 let savedTab: LibraryTab = "All";
 
 export function useLibraryTab() {

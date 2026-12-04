@@ -1,24 +1,8 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useInView,
-  useReducedMotion,
-} from "motion/react";
-import {
-  ArrowRight,
-  Bell,
-  Check,
-  CircleCheck,
-  Loader2,
-  Plus,
-  Save,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { AnimatePresence, LayoutGroup, motion, useInView, useReducedMotion } from "motion/react";
+import { ArrowRight, Bell, Check, CircleCheck, Loader2, Plus, Save, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -45,34 +29,19 @@ const scenes = [
     id: "bell",
     label: "图标按钮",
     prompt: "做个通知按钮，支持点击和键盘操作。",
-    steps: [
-      "使用带有清晰标签的图标按钮。",
-      "保留键盘操作和焦点提示。",
-      "点击时提供轻量反馈。",
-      "适配浅色与深色主题。",
-    ],
+    steps: ["使用带有清晰标签的图标按钮。", "保留键盘操作和焦点提示。", "点击时提供轻量反馈。", "适配浅色与深色主题。"],
   },
   {
     id: "list",
     label: "待办清单",
     prompt: "做个待办清单，可以添加和删除任务。",
-    steps: [
-      "用列表呈现每一条任务。",
-      "加入新增和删除操作。",
-      "让内容变化保持清楚。",
-      "点点加号和关闭按钮，试试看。",
-    ],
+    steps: ["用列表呈现每一条任务。", "加入新增和删除操作。", "让内容变化保持清楚。", "点点加号和关闭按钮，试试看。"],
   },
   {
     id: "form",
     label: "设置表单",
     prompt: "做个偏好设置表单，能填写邮箱、选择通知方式。",
-    steps: [
-      "为输入项配好标签和提示。",
-      "用复选框选择通知方式。",
-      "提交后给出完成反馈。",
-      "浅色、深色主题都能用。",
-    ],
+    steps: ["为输入项配好标签和提示。", "用复选框选择通知方式。", "提交后给出完成反馈。", "浅色、深色主题都能用。"],
   },
 ];
 
@@ -83,10 +52,7 @@ function SavePreview({ playing }: { playing: boolean }) {
     if (state === "loading") return;
     timers.current.forEach(clearTimeout);
     setState("loading");
-    timers.current = [
-      setTimeout(() => setState("saved"), 1360),
-      setTimeout(() => setState("idle"), 2800),
-    ];
+    timers.current = [setTimeout(() => setState("saved"), 1360), setTimeout(() => setState("idle"), 2800)];
   };
   useAutoplay(
     () => {
@@ -96,12 +62,7 @@ function SavePreview({ playing }: { playing: boolean }) {
     300,
   );
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
-  const label =
-    state === "loading"
-      ? "正在保存…"
-      : state === "saved"
-        ? "已保存"
-        : "保存更改";
+  const label = state === "loading" ? "正在保存…" : state === "saved" ? "已保存" : "保存更改";
   const Icon = state === "loading" ? Loader2 : state === "saved" ? Check : Save;
   return (
     <Button
@@ -118,10 +79,7 @@ function SavePreview({ playing }: { playing: boolean }) {
           exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
           transition={{ duration: 0.3, ease: easeOut }}
         >
-          <Icon
-            data-icon="inline-start"
-            className={state === "loading" ? "animate-spin" : undefined}
-          />
+          <Icon data-icon="inline-start" className={state === "loading" ? "animate-spin" : undefined} />
           {label}
         </motion.span>
       </AnimatePresence>
@@ -143,11 +101,7 @@ function BellPreview({ playing }: { playing: boolean }) {
       >
         <motion.span
           key={rings}
-          animate={
-            (playing || rings > 0) && !reduce
-              ? { rotate: [0, -20, 16, -12, 8, 0] }
-              : { rotate: 0 }
-          }
+          animate={(playing || rings > 0) && !reduce ? { rotate: [0, -20, 16, -12, 8, 0] } : { rotate: 0 }}
           transition={{
             duration: 0.8,
             ease: "easeInOut",
@@ -162,13 +116,7 @@ function BellPreview({ playing }: { playing: boolean }) {
   );
 }
 
-const allTasks = [
-  "撰写更新说明",
-  "发布你的作品",
-  "评审合并请求",
-  "回复团队反馈",
-  "完善设计规范",
-];
+const allTasks = ["撰写更新说明", "发布你的作品", "评审合并请求", "回复团队反馈", "完善设计规范"];
 function TodoPreview() {
   const [tasks, setTasks] = useState([allTasks[0], allTasks[2]]);
   const next = useRef(0);
@@ -177,9 +125,7 @@ function TodoPreview() {
       const n = next.current++;
       setTasks((list) =>
         n % 2 === 0
-          ? [...list, allTasks[(n + 1) % 5]].filter(
-              (x, i, a) => a.indexOf(x) === i,
-            )
+          ? [...list, allTasks[(n + 1) % 5]].filter((x, i, a) => a.indexOf(x) === i)
           : list.filter((_, i) => i !== 0),
       );
     },
@@ -201,12 +147,7 @@ function TodoPreview() {
             >
               <span className="motion-todo-checkbox" />
               <span>{task}</span>
-              <button
-                aria-label={`移除${task}`}
-                onClick={() =>
-                  setTasks((list) => list.filter((t) => t !== task))
-                }
-              >
+              <button aria-label={`移除${task}`} onClick={() => setTasks((list) => list.filter((t) => t !== task))}>
                 <X />
               </button>
             </motion.li>
@@ -239,12 +180,7 @@ function FormPreview() {
         toast.success("偏好已保存");
       }}
     >
-      <KalosInput
-        label="邮箱地址"
-        type="email"
-        placeholder="you@example.com"
-        required
-      />
+      <KalosInput label="邮箱地址" type="email" placeholder="you@example.com" required />
       <KalosCheckbox label="接收活动动态" defaultChecked />
       <Button type="submit">保存偏好</Button>
     </form>
@@ -287,18 +223,9 @@ function ScenarioPane({
   useEffect(() => {
     if (!running || reduce) return;
     const typed = scene.prompt.length * 26 + 450;
-    const timers = scene.steps.map((_, i) =>
-      setTimeout(() => setStep(i), typed + i * 750),
-    );
-    timers.push(
-      setTimeout(
-        () => setStep(scene.steps.length),
-        typed + scene.steps.length * 750,
-      ),
-    );
-    timers.push(
-      setTimeout(() => advance(), typed + scene.steps.length * 750 + 5600),
-    );
+    const timers = scene.steps.map((_, i) => setTimeout(() => setStep(i), typed + i * 750));
+    timers.push(setTimeout(() => setStep(scene.steps.length), typed + scene.steps.length * 750));
+    timers.push(setTimeout(() => advance(), typed + scene.steps.length * 750 + 5600));
     return () => timers.forEach(clearTimeout);
   }, [running, reduce, scene]);
   const progress = reduce ? scene.steps.length : step;
@@ -319,11 +246,7 @@ function ScenarioPane({
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ duration: 0.35, ease: easeOut }}
               >
-                {progress > i ? (
-                  <CircleCheck />
-                ) : (
-                  <Loader2 className="animate-spin" />
-                )}
+                {progress > i ? <CircleCheck /> : <Loader2 className="animate-spin" />}
                 <span>{text}</span>
               </motion.li>
             ) : null,
@@ -371,11 +294,9 @@ export function ExamplesSection() {
         <Sparkles />
         Kalos UI · Skills
       </motion.span>
-      <motion.h2 {...reveal(1)}>让 AI 帮你搭界面。</motion.h2>
+      <motion.h2 {...reveal(1)}>借助 AI 搭建界面。</motion.h2>
       <motion.p {...reveal(2)} className="motion-examples-subtitle">
-        把需求告诉 AI，让它帮你选组件、搭界面。
-        <br className="motion-desktop-break" />
-        支持多种 React 项目，沿用项目里已有的样式。
+        支持Codex、Claude Code、Cursor等主流AI平台，自动选取所需要的组件。
       </motion.p>
       <motion.div {...reveal(2)} className="motion-skill-command">
         <CopyCommand kind="skill" id="skill-command" />
@@ -390,11 +311,7 @@ export function ExamplesSection() {
               setActive(value);
             }}
           >
-            <TabsList
-              aria-label="交互示例"
-              variant="line"
-              className="motion-scenario-tabs"
-            >
+            <TabsList aria-label="交互示例" variant="line" className="motion-scenario-tabs">
               {scenes.map((scene) => (
                 <TabsTrigger key={scene.id} value={scene.id}>
                   {scene.id === active ? (
@@ -425,13 +342,7 @@ export function ExamplesSection() {
                     scene={scene}
                     running={visible && active === scene.id}
                     onDone={() => {
-                      if (auto)
-                        setActive(
-                          scenes[
-                            (scenes.findIndex((s) => s.id === active) + 1) %
-                              scenes.length
-                          ].id,
-                        );
+                      if (auto) setActive(scenes[(scenes.findIndex((s) => s.id === active) + 1) % scenes.length].id);
                     }}
                   />
                 </TabsContent>

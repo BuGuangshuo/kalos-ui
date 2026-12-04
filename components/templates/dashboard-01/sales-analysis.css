@@ -1,0 +1,34 @@
+.d01-sales-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 16px 16px;
+}
+.d01-sales-card h2 { font-weight: 400; }
+.d01-sales-value {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 2px 0 0;
+  color: var(--d01-ink);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  font-variant-numeric: tabular-nums;
+}
+.d01-sales-value small { color: var(--d01-muted); font-size: 12px; font-weight: 400; line-height: 18px; }
+.d01-sales-plot { position: relative; flex: 1; min-width: 0; min-height: 140px; margin-top: 12px; }
+.d01-sales-plot > figure { position: absolute; inset: 0; margin: 0; }
+.d01-sales-bar-labels { fill: var(--chart-label); font-size: 12px; font-variant-numeric: tabular-nums; }
+.d01-sales-bar-value { fill: var(--d01-ink); font-weight: 500; }
+.d01-customers { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 4px; }
+.d01-customer-ring { width: min(100%, 174px); aspect-ratio: 1; margin: auto; }
+.d01-customer-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.d01-customer-legend button {
+  display: grid; justify-items: center; justify-content: center; gap: 2px; padding: 4px;
+  color: var(--chart-foreground-muted); font-size: 12px; font-variant-numeric: tabular-nums;
+  border-radius: 6px; background: transparent; transition: background 140ms;
+}
+.d01-customer-legend button:hover, .d01-customer-legend button:focus-visible { background: var(--d01-hover); }
+.d01-customer-legend strong { color: var(--d01-ink); font-weight: 500; }
+.d01-sales-loading { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding-top: 6px; }

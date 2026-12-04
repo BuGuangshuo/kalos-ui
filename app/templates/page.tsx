@@ -25,7 +25,7 @@ export default function TemplatesPage() {
         </div>
       </section>
       <section className={styles.gallery} aria-label="模版">
-        <p className={styles.lead}>每个模版对应一类应用，只包含所需的页面。</p>
+        <p className={styles.lead}>浏览不同类型的模版页面，快速搭建您的应用。</p>
         <TemplateGallery />
       </section>
     </div>

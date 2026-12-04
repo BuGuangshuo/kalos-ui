@@ -598,13 +598,13 @@ await writeFile("components/ui/kalos-empty-state-styles.ts", `// Generated from 
 await writeFile("components/templates/sidebar-resizer-colors.css", [
   `.dashboard-sidebar-resizer { --dashboard-resizer-color: ${themeTokens.light["sidebar-scrollbar-thumb"]}; }`,
   '.dark [data-template-layout] > .dashboard-sidebar-resizer,',
-  `.dashboard02-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) > .dashboard-sidebar-resizer { --dashboard-resizer-color: ${themeTokens.dark["sidebar-scrollbar-thumb"]}; }`,
+  `.dashboard01-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) > .dashboard-sidebar-resizer { --dashboard-resizer-color: ${themeTokens.dark["sidebar-scrollbar-thumb"]}; }`,
   "",
 ].join("\n"));
 
-const dashboard02 = inventory.components["dashboard-02"];
-const dashboardVariables = (values) => Object.entries(values).map(([name, value]) => `  --d02-${name}: ${value};`).join("\n");
-await writeFile("components/templates/dashboard-02/dashboard-tokens.css", `.dashboard02-shell {\n${dashboardVariables({ ...dashboard02.layout, ...dashboard02.light })}\n}\n.dashboard02-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) {\n${dashboardVariables(dashboard02.dark)}\n}\n`);
+const dashboard01 = inventory.components["dashboard-01"];
+const dashboardVariables = (values) => Object.entries(values).map(([name, value]) => `  --d01-${name}: ${value};`).join("\n");
+await writeFile("components/templates/dashboard-01/dashboard-tokens.css", `.dashboard01-shell {\n${dashboardVariables({ ...dashboard01.layout, ...dashboard01.light })}\n}\n.dashboard01-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) {\n${dashboardVariables(dashboard01.dark)}\n}\n`);
 
 const aiChat = inventory.components["ai-chat"];
 const aiChatVariables = (values) => Object.entries(values).map(([name, value]) => `  --ac-${name}: ${value};`).join("\n");
@@ -616,7 +616,7 @@ function chartColorRule(selector, colors) {
   return [selector + " {", ...declarations, "}"].join("\n");
 }
 await writeFile("components/templates/dashboard-chart-colors.css", [
-  chartColorRule(":root:has(.dashboard-overview),\n.dashboard02-shell", dashboardCharts.light),
-  chartColorRule(':root.dark:has(.dashboard-overview),\n.dashboard02-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"])', dashboardCharts.dark),
+  chartColorRule(":root:has(.dashboard-overview),\n.dashboard01-shell", dashboardCharts.light),
+  chartColorRule(':root.dark:has(.dashboard-overview),\n.dashboard01-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"])', dashboardCharts.dark),
   "",
 ].join("\n"));
