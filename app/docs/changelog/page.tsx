@@ -41,6 +41,16 @@ export default function ChangelogPage() {
           <p>组件、安装器与文档的更新。</p>
         </header>
 
+        <section id="v0-3-13" className="changelog-entry">
+          <h2>v0.3.13 — 文件树</h2>
+          <ReleaseMeta version="0.3.13" />
+          <div className="changelog-block">
+            <h3><Link href="/components/kalos-file-tree">File Tree 文件树</Link></h3>
+            <p>以缩进和引导线呈现文件夹层级，展开、收起时带有过渡动画。选中背景随悬停与键盘焦点连续滑动，文件图标按后缀自动匹配。可编辑模式支持新建、重命名、删除和拖拽移动。</p>
+            <ChangelogPreview slug="kalos-file-tree" caption={false} full />
+          </div>
+        </section>
+
         <section id="v0-3-12" className="changelog-entry">
           <h2>v0.3.12 — 智能体会话模版</h2>
           <ReleaseMeta version="0.3.12" />

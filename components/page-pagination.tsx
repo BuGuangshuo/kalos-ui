@@ -22,6 +22,6 @@ export function DocsPagination({ current }: { current: string }) {
   const index = docsPages.findIndex(page => page.href === current);
   return <PagePagination
     previous={index > 0 ? docsPages[index - 1] : { href: "/", title: "首页" }}
-    next={docsPages[index + 1] ?? { href: "/components", title: "全部组件" }}
+    next={docsPages[index + 1] ?? { href: "/components", title: "组件库" }}
   />;
 }

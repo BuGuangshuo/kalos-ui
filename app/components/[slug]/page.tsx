@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { catalog } from "@/lib/catalog";
+import { libraryItems, typeHref, typeLabel } from "@/components/library-items";
 import { blocks } from "@/lib/blocks";
 import { BlockDetails } from "@/components/block-details";
 import { PagePagination } from "@/components/page-pagination";
@@ -33,7 +34,7 @@ import { site } from "@/lib/site";
 
 const componentPages = [...catalog, ...blocks];
 
-function chapterLink(item: (typeof componentPages)[number]) {
+function chapterLink(item: { slug: string; title: string }) {
   return { href: `/components/${item.slug}`, title: item.title };
 }
 
@@ -53,11 +54,13 @@ export default async function DetailPage({ params }: PageProps<"/components/[slu
   const { slug } = await params;
   const index = componentPages.findIndex(item => item.slug === slug);
   if (index === -1) notFound();
+  const order = libraryItems.findIndex(item => item.slug === slug);
   const pagination = <PagePagination
-    previous={index > 0 ? chapterLink(componentPages[index - 1]) : { href: "/components", title: "全部组件" }}
-    next={index + 1 < componentPages.length ? chapterLink(componentPages[index + 1]) : { href: "/docs/getting-started", title: "安装" }}
+    previous={order > 0 ? chapterLink(libraryItems[order - 1]) : { href: "/components", title: "组件库" }}
+    next={order + 1 < libraryItems.length ? chapterLink(libraryItems[order + 1]) : { href: "/docs/getting-started", title: "安装" }}
   />;
   const item = componentPages[index];
+  const type = libraryItems.find((entry) => entry.slug === slug)?.type ?? "Components";
   if (!("category" in item)) return <BlockDetails item={item} pagination={pagination} />;
   const [source, hoverCardDemoSource, tableDemoSource, tableOptionsSource, tablePaginationSource, tableIconsSource, designStackSource, stepperDemoSource, contextWindowDemoSource] = await Promise.all([
     slug === "kalos-command-menu"
@@ -82,7 +85,7 @@ export default async function DetailPage({ params }: PageProps<"/components/[slu
       <nav className="breadcrumbs" aria-label="面包屑导航">
         <Link href="/components">组件</Link>
         <ChevronRight />
-        <span>{item.category}</span>
+        <Link href={typeHref(type)}>{typeLabel(type)}</Link>
         <ChevronRight />
         <span>{item.title}</span>
       </nav>

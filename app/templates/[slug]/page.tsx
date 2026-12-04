@@ -62,7 +62,7 @@ export default async function TemplatePage({ params }: PageProps) {
     <div className="detail-content">
       <ComponentInstallation slug={registryName} manualContent={<TemplateManualSource href={registryPath} entry={`components/templates/${slug}/index.tsx`} />} />
       <section id="usage"><h2>使用</h2><CodeBlock code={usage} language="tsx" /></section>
-      <PagePagination previous={{ href: "/templates", title: "全部模版" }} />
+      <PagePagination previous={{ href: "/templates", title: "模版首页" }} />
     </div>
   </article>;
 }

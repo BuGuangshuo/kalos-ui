@@ -70,6 +70,7 @@ import { PermissionRequestDemo } from "@/components/permission-request-demo";
 import { ResponseStreamDemo } from "@/components/response-stream-demo";
 import { ThinkingStateDemo } from "@/components/thinking-state-demo";
 import { UsageMeterDemo } from "@/components/usage-meter-demo";
+import { FileTreeDemo } from "@/components/file-tree-demo";
 import type { KalosNumberInputProps } from "@/components/ui/kalos-number-input-model";
 
 const formFields: KalosFormField[] = [
@@ -434,6 +435,8 @@ export function DemoContent({
       );
     case "kalos-avatar-stack":
       return <AvatarDemo KalosAvatar={KalosAvatar} KalosAvatarStack={KalosAvatarStack} compact={compact} />;
+    case "kalos-file-tree":
+      return <FileTreeDemo />;
     default:
       return null;
   }

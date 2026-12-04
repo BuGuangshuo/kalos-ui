@@ -487,6 +487,18 @@ export const catalog = [
     usage:
       '<KalosAvatarStack people={[{ name: "Alan Bu" }, { name: "陈晓" }]} />',
   },
+  {
+    slug: "kalos-file-tree",
+    title: "文件树",
+    english: "File Tree",
+    category: "导航",
+    description: "以缩进和引导线呈现文件夹层级，选中背景随悬停与键盘焦点连续滑动，展开、收起时带有过渡动画。可编辑模式支持新建、双击重命名、删除和拖拽移动，文件图标按后缀自动匹配。",
+    dependencies: [],
+    props:
+      "KalosFileTree：value?；defaultValue?；onValueChange?；expandedIds?；defaultExpandedIds?；onExpandedChange?；ariaLabel?；indent?；className?；classNames?。KalosFileTreeFolder：value、name、icon?、disabled?；KalosFileTreeFile：value、name、icon?、disabled?。",
+    usage:
+      '<KalosFileTree defaultExpandedIds={["app"]} defaultValue="page"><KalosFileTreeFolder value="app" name="app"><KalosFileTreeFile value="page" name="page.tsx" /></KalosFileTreeFolder></KalosFileTree>',
+  },
 ] as const;
 export type Item = (typeof catalog)[number];
 export const categories = [

@@ -4,15 +4,15 @@ import type { ComponentType } from "react";
 import type { KalosAvatarPerson, KalosAvatarProps, KalosAvatarStackProps } from "@/components/ui/kalos-avatar-shared";
 
 const contacts: KalosAvatarPerson[] = [
-  { name: "林舟", seed: "lin-zhou", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop&crop=faces", status: "online" },
+  { name: "林舟", seed: "lin-zhou", image: "/avatars/combobox/lin.webp", status: "online" },
   { name: "文档助手", seed: "document-agent", kind: "agent", working: true },
-  { name: "陈晓", seed: "chen-xiao", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=faces", status: "away" },
-  { name: "周宁", seed: "zhou-ning", status: "busy" },
-  { name: "吴昕", seed: "wu-xin" },
-  { name: "许知" },
-  { name: "沈言" },
-  { name: "苏晴" },
-  { name: "陆川" },
+  { name: "陈晓", seed: "chen-xiao", image: "/avatars/combobox/chen.webp", status: "away" },
+  { name: "周宁", seed: "zhou-ning", image: "/avatars/combobox/zhou.webp", status: "busy" },
+  { name: "吴昕", seed: "wu-xin", image: "/avatars/combobox/gu.webp" },
+  { name: "许知", image: "/avatars/combobox/wen.webp" },
+  { name: "沈言", image: "/avatars/combobox/shen.webp" },
+  { name: "苏晴", image: "/avatars/combobox/su.webp" },
+  { name: "陆川", image: "/avatars/combobox/lu.webp" },
 ];
 const rows = [
   { person: contacts[0], detail: "设计师" },
@@ -20,7 +20,7 @@ const rows = [
   { person: contacts[3], detail: "正在通话" },
   { person: contacts[4], detail: "编辑者" },
   { person: contacts[1], detail: "正在整理 14 份文档" },
-  { person: { name: "设计团队", seed: "design-team", shape: "square" } as KalosAvatarPerson, detail: "24 位成员" },
+  { person: { name: "何川", seed: "he-chuan", image: "/avatars/combobox/he.webp" } as KalosAvatarPerson, detail: "移动端工程师" },
 ];
 
 export function AvatarDemo({ KalosAvatar, KalosAvatarStack, compact }: {

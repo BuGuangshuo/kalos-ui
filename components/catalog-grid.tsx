@@ -3,8 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { ArrowUpRight, Layers } from "lucide-react";
-import { catalog } from "@/lib/catalog";
-import { filterLibraryItems, libraryCategories } from "@/components/library-items";
+import { filterLibraryItems, libraryItems, libraryTypes, typeLabel, type LibraryType } from "@/components/library-items";
 import { CatalogBlockPreview } from "@/components/catalog-block-preview";
 import { CatalogPreview } from "@/components/catalog-preview";
 import { DropdownMenuPanelPreview } from "@/components/dropdown-menu-demo";
@@ -17,13 +16,14 @@ import {
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
-export function CatalogGrid() {
+export function CatalogGrid({ type }: { type?: LibraryType }) {
   const [query, setQuery] = useState("");
-  const items = filterLibraryItems(query);
+  const items = filterLibraryItems(query).filter((item) => !type || item.type === type);
   return (
     <div className="workbench">
       <LibrarySidebar
         active="overview"
+        activeType={type}
         query={query}
         onQueryChange={setQuery}
       />
@@ -42,16 +42,16 @@ export function CatalogGrid() {
           </div>
         ) : null}
         {items.length ? (
-          libraryCategories.map((category) => {
-            const group = items.filter((item) => item.category === category);
-            return group.length ? (
-              <section className="catalog-section" id={category === "Block" ? "block" : undefined} key={category}>
+          libraryTypes.map((group) => {
+            const entries = items.filter((item) => item.type === group);
+            return entries.length ? (
+              <section className="catalog-section" data-type={group} key={group}>
                 <h2>
-                  {category}
-                  <span>{group.length}</span>
+                  {typeLabel(group)}
+                  <span>{entries.length}</span>
                 </h2>
                 <div className="component-grid">
-                  {group.map((item) => (
+                  {entries.map((item) => (
                     <article className="component-card" key={item.slug}>
                       {item.category === "Block" ? <CatalogBlockPreview slug={item.slug} /> : <CatalogPreview slug={item.slug} compact={item.slug !== "kalos-otp-input"}>
                         {item.slug === "kalos-dropdown-menu" ? <DropdownMenuPanelPreview /> : null}
@@ -85,7 +85,7 @@ export function CatalogGrid() {
             </EmptyHeader>
           </Empty>
         )}
-        <PagePagination previous={{ href: "/docs/getting-started", title: "安装" }} next={{ href: `/components/${catalog[0].slug}`, title: catalog[0].title }} />
+        {type ? null : <PagePagination previous={{ href: "/docs/getting-started", title: "安装" }} next={{ href: `/components/${libraryItems[0].slug}`, title: libraryItems[0].title }} />}
       </div>
     </div>
   );

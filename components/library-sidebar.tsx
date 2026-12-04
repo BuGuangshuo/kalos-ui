@@ -5,13 +5,12 @@ import { Search, ChevronDown, ArrowUpRight } from "lucide-react";
 import { useNavigationHighlight } from "@/components/navigation-highlight";
 import { Input } from "@/components/ui/input";
 import { slidingHighlightClasses } from "@/components/ui/kalos-highlight";
-import { filterLibraryItems, libraryCategories, libraryItems } from "@/components/library-items";
+import { filterLibraryItems, type LibraryType } from "@/components/library-items";
+import { ComponentLinks, LibraryTypeTabs, useLibraryTab } from "@/components/library-type-nav";
 import "./library-browser.css";
-import { newComponentSlugs } from "@/lib/changelog-releases";
 import { site } from "@/lib/site";
 import { designSections } from "@/lib/docs-navigation";
 import { cn } from "@/lib/utils";
-import { KalosBadge } from "@/registry/kalos/kalos-badge";
 
 const sidebarScrollPositions: Record<"components" | "docs", number | null> = { components: null, docs: null };
 
@@ -35,46 +34,8 @@ function DesignSectionLinks({ active }: { active: boolean }) {
     aria-current={active && (hash || designSections[0].id) === section.id ? "location" : undefined}
   >{section.title}</SectionLink>);
 }
-function ComponentLinks({ active, items }: { active?: string; items: typeof libraryItems }) {
-  return <>
-    <Link
-      className="sidebar-overview"
-      href="/components"
-      aria-current={active === "overview" ? "page" : undefined}
-    >
-      全部组件 <span>{libraryItems.length}</span>
-    </Link>
-    {libraryCategories.map((category) => {
-      const group = items.filter((item) => item.category === category);
-      return group.length ? (
-        <div className="sidebar-group" key={category}>
-          <span>{category}</span>
-          {group.map((item) => (
-            <Link
-              key={item.slug}
-              href={`/components/${item.slug}`}
-              aria-current={active === item.slug ? "page" : undefined}
-            >
-              <span>{item.english}</span>
-              <small title={item.title}>{item.title}</small>
-              {newComponentSlugs.has(item.slug) ? (
-                <>
-                  <KalosBadge tone="info" variant="ghost" size="sm" dot className="px-0!" aria-hidden="true" />
-                  <span className="sr-only">新增组件</span>
-                </>
-              ) : null}
-            </Link>
-          ))}
-        </div>
-      ) : null;
-    })}
-    {items.length === 0 ? (
-      <p className="sidebar-empty">没有匹配的组件</p>
-    ) : null}
-  </>;
-}
-
-function MobileComponentNavigation({ active }: { active?: string }) {
+function MobileComponentNavigation({ active, activeType }: { active?: string; activeType?: LibraryType }) {
+  const [tab, setTab] = useLibraryTab();
   const [query, setQuery] = useState("");
   const nav = useRef<HTMLElement>(null);
   return <details className="mobile-component-directory" onToggle={event => {
@@ -86,18 +47,21 @@ function MobileComponentNavigation({ active }: { active?: string }) {
   }}>
     <summary>组件目录 <ChevronDown size={14} aria-hidden="true" /></summary>
     <Input aria-label="搜索目录中的组件" placeholder="搜索组件…" value={query} onChange={event => setQuery(event.target.value)} />
+    <LibraryTypeTabs value={tab} onChange={setTab} />
     <nav className="sidebar-navigation" ref={nav} aria-label="移动组件导航">
-      <div className="sidebar-list"><ComponentLinks active={active} items={filterLibraryItems(query)} /></div>
+      <div className="sidebar-list"><ComponentLinks active={active} activeType={activeType} items={filterLibraryItems(query)} tab={tab} /></div>
     </nav>
   </details>;
 }
 
 export function LibrarySidebar({
   active,
+  activeType,
   query,
   onQueryChange,
 }: {
   active?: string;
+  activeType?: LibraryType;
   query?: string;
   onQueryChange?: (value: string) => void;
 }) {
@@ -107,7 +71,7 @@ export function LibrarySidebar({
     active === "docs" || active === "tokens" || active === "skills" || active === "registry" || active === "mcp" || active === "changelog";
   const scrollKey = isDocs ? "docs" : "components";
   const navigationRef = useRef<HTMLElement>(null);
-  const { highlight, ...pointerHandlers } = useNavigationHighlight("a[href]");
+  const { highlight, ...pointerHandlers } = useNavigationHighlight("a[href]:not(.sidebar-type)");
   useLayoutEffect(() => {
     const navigation = navigationRef.current;
     if (!navigation) return;
@@ -123,6 +87,7 @@ export function LibrarySidebar({
     if (row.bottom > viewport.bottom) navigation.scrollTop += row.bottom - viewport.bottom;
     else if (row.top < viewport.top) navigation.scrollTop -= viewport.top - row.top;
   }, [active, scrollKey]);
+  const [tab, setTab] = useLibraryTab();
   const filtered = filterLibraryItems(term);
   return <>
     <aside className="library-sidebar">
@@ -141,6 +106,7 @@ export function LibrarySidebar({
           />
         </div>
       )}
+      {!isDocs && <div className="sidebar-tabs"><LibraryTypeTabs value={tab} onChange={setTab} /></div>}
       <nav
         ref={navigationRef}
         className="sidebar-navigation"
@@ -150,7 +116,7 @@ export function LibrarySidebar({
       >
         <div ref={highlight} className={cn(slidingHighlightClasses, "navigation-highlight sidebar-list")} {...pointerHandlers}>
           {!isDocs ? (
-            <ComponentLinks active={active} items={filtered} />
+            <ComponentLinks active={active} activeType={activeType} items={filtered} tab={tab} />
           ) : (
             <>
               <div className="sidebar-section">使用指南</div>
@@ -176,6 +142,6 @@ export function LibrarySidebar({
         </div>
       </nav>
     </aside>
-    {!isDocs && active !== "overview" && <MobileComponentNavigation key={active} active={active} />}
+    {!isDocs && active !== "overview" && <MobileComponentNavigation key={active} active={active} activeType={activeType} />}
   </>;
 }

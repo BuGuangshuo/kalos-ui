@@ -33,7 +33,7 @@ export async function BlockDetails({ item, pagination }: { item: BlockDoc; pagin
       <nav className="breadcrumbs" aria-label="面包屑导航">
         <Link href="/components">组件</Link>
         <ChevronRight aria-hidden="true" />
-        <Link href="/components#block">Block</Link>
+        <Link href="/components/type/blocks">Blocks</Link>
         <ChevronRight aria-hidden="true" />
         <span>{title}</span>
       </nav>

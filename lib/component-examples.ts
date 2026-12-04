@@ -9,6 +9,7 @@ import { notificationExample } from "@/lib/notification-examples";
 import { badgeExample } from "@/lib/badge-examples";
 import { paginationExample } from "@/lib/pagination-examples";
 import { avatarExample } from "@/lib/avatar-examples";
+import { fileTreeExample } from "@/lib/file-tree-examples";
 import { dropdownMenuExample } from "@/lib/dropdown-menu-examples";
 import type { Item } from "@/lib/catalog";
 import { segmentedControlExample } from "@/lib/segmented-control-examples";
@@ -487,6 +488,7 @@ export default function Example() {
   </KalosTooltipProvider>;
 }`;
   if (item.slug === "kalos-avatar-stack") return avatarExample();
+  if (item.slug === "kalos-file-tree") return fileTreeExample();
   if (item.slug === "kalos-dropdown-menu") return dropdownMenuExample();
   if (item.slug === "kalos-card") return `"use client";
 

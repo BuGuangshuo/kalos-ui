@@ -105,3 +105,6 @@ export const aiChat03Template: Template = {
 };
 
 export const templates = [dashboardTemplate, dashboard02Template, aiChat01Template, aiChat02Template, aiChat03Template] as const;
+
+// 模版首页每个类型只展示一个代表模版
+export const featuredTemplates = [dashboard02Template, aiChat01Template] as const;

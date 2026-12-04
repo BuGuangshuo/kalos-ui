@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { controlStyles, avatarCss } from "@/components/ui/kalos-styles";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
@@ -14,6 +15,8 @@ export function KalosAvatar({
   color, working, className, style, ...props
 }: KalosAvatarProps) {
   const label = avatarLabel(name, status);
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const showGlyph = !src || failedSrc === src;
   return (
     <Avatar
       role={label ? "img" : undefined}
@@ -28,9 +31,9 @@ export function KalosAvatar({
       style={avatarStyle(size, color, style)}
     >
       <style>{avatarCss}</style>
-      {src ? <AvatarImage key={src} src={src} alt="" aria-hidden="true" /> : null}
+      {src ? <AvatarImage key={src} src={src} alt="" aria-hidden="true" onLoadingStatusChange={state => setFailedSrc(state === "error" ? src : undefined)} /> : null}
       <AvatarFallback aria-hidden="true">
-        <AvatarGlyph name={name} kind={kind} seed={seed} working={working} />
+        {showGlyph ? <AvatarGlyph name={name} kind={kind} seed={seed} working={working} /> : null}
       </AvatarFallback>
       {status ? <span className="kalos-avatar-status" data-status={status} aria-hidden="true" /> : null}
     </Avatar>
