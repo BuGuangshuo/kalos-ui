@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "npm run search:build && npm run cli:build && next dev",
-    "build": "npm run brand:build && npm run registry:build && npm run search:build && npm run cli:build && next build",
+    "dev": "pnpm run search:build && pnpm run cli:build && next dev",
+    "build": "pnpm run brand:build && pnpm run registry:build && pnpm run search:build && pnpm run cli:build && next build",
     "start": "next start",
     "lint": "eslint",
     "mcp": "shadcn mcp",
@@ -13,7 +13,7 @@
     "brand:build": "node scripts/build-brand.mjs",
     "cli:build": "node scripts/build-installer.mjs",
     "cli:test": "node --test packages/cli/test/*.test.mjs",
-    "registry:build": "npm run styles:build && node scripts/prepare-registry.mjs && shadcn build && node scripts/verify-registry.mjs && node scripts/build-base-registry.mjs",
+    "registry:build": "pnpm run styles:build && node scripts/prepare-registry.mjs && shadcn build && node scripts/verify-registry.mjs && node scripts/build-base-registry.mjs",
     "typecheck": "tsc --noEmit",
     "styles:build": "node scripts/build-component-styles.mjs",
     "search:build": "node scripts/build-search-index.mjs",
@@ -65,6 +65,6 @@
   "engines": {
     "node": "24.x"
   },
-  "packageManager": "npm@11.16.0",
+  "packageManager": "pnpm@10.27.0",
   "type": "module"
 }

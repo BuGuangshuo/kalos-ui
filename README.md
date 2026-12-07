@@ -20,11 +20,11 @@
 
 ## 本地运行
 
-需要 Node.js 24 LTS 和 npm。
+需要 Node.js 24 LTS 和 pnpm 10。
 
 ```bash
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
 访问 http://localhost:3000。
@@ -32,16 +32,16 @@ npm run dev
 ## 构建与验证
 
 ```bash
-npm run registry:build
-npm run typecheck
-npm run build
+pnpm registry:build
+pnpm typecheck
+pnpm build
 ```
 
 Logo 使用 `pnpm dlx shadcn@latest add @animateicons/lu-disc-3` 安装的圆盘图标，支持悬停旋转与减少动态效果偏好。开场时图标和字标同步缓慢描出空心轮廓，再填实笔画，完成后归位到导航栏。`lib/brand-icon.ts` 统一维护动画图标、描边动画与静态导出使用的路径。
 
-构建会从 `lib/brand.ts`、`lib/brand-icon.ts` 同步生成黑白 Logo、独立圆盘标志与自适应深色模式的浏览器图标。也可单独运行 `npm run brand:build`。
+构建会从 `lib/brand.ts`、`lib/brand-icon.ts` 同步生成黑白 Logo、独立圆盘标志与自适应深色模式的浏览器图标。也可单独运行 `pnpm brand:build`。
 
-字标路径由 `scripts/generate-wordmark.py` 生成，先合并重叠轮廓，再转成 SVG，保证开场描边只显示字母外缘与字腔。需要重新生成字形时，按脚本开头的命令执行，然后运行 `npm run brand:build`。
+字标路径由 `scripts/generate-wordmark.py` 生成，先合并重叠轮廓，再转成 SVG，保证开场描边只显示字母外缘与字腔。需要重新生成字形时，按脚本开头的命令执行，然后运行 `pnpm brand:build`。
 
 图标的可填充轮廓由 `scripts/generate-icon-outline.py` 将原图标笔画扩展生成，填实后保持 Disc3 的形状。修改原图标路径时，按脚本开头的命令重新生成。
 
@@ -65,7 +65,7 @@ npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz init
 npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz init my-app --template vite --package-manager npm --yes
 ```
 
-完成后进入项目目录并运行 `npm run dev`，或所选包管理器对应的开发命令。
+完成后进入项目目录并运行所选包管理器对应的开发命令。
 
 ### 已有项目
 
@@ -91,7 +91,7 @@ npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz add theme
 
 不带子命令时，终端会提供“新建项目”和“安装到已有项目”两种入口。`init` 使用 `--template next|vite|react-router` 指定脚手架；`add` 可使用 `--framework next|vite|react-router` 覆盖自动识别。
 
-安装器随站点构建为可通过 npx 执行的包，无需单独发布 npm。开发预览的命令自动带上当前注册表站点。运行 `npm run cli:build` 打包、`npm run cli:test` 验证。发布新的安装器版本时递增 `packages/cli/package.json` 版本号。
+安装器随站点构建为可通过 npx 执行的包，无需单独发布 npm。开发预览的命令自动带上当前注册表站点。运行 `pnpm cli:build` 打包、`pnpm cli:test` 验证。发布新的安装器版本时递增 `packages/cli/package.json` 版本号。
 
 ## 高级：直接使用注册表
 
@@ -136,7 +136,7 @@ Skill 位于 `skills/kalos-ui/`，帮助支持 Agent Skills 的工具识别 Next
 本仓库提供 `.mcp.json`、`.cursor/mcp.json` 和 `.codex/config.toml` 项目级配置。更新注册表地址与客户端配置：
 
 ```bash
-npm run mcp:config
+pnpm mcp:config
 ```
 
 注册表地址统一读取 `lib/site.ts`；自定义地址使用 `NEXT_PUBLIC_SITE_URL`。配置保留其他 MCP 服务和已有的自定义 shadcn 入口。
@@ -146,7 +146,7 @@ npm run mcp:config
 1. 在 `registry/kalos/` 添加组件源码。
 2. 在 `lib/catalog.ts` 中添加描述、shadcn 依赖、Props 与使用示例。
 3. 在 `components/demos.tsx` 添加交互预览。
-4. 执行 `npm run build` 并整理更新清单；完成必要验证后，按用户要求直接推送或部署。
+4. 执行 `pnpm build` 并整理更新清单；完成必要验证后，按用户要求直接推送或部署。
 
 `registry.json`、`public/registry*.json`、`public/r/**/*.json` 由构建生成，请勿直接修改生成文件。源码只需要维护一份。
 
@@ -166,7 +166,7 @@ design/tokens.json    共享语义设计变量
 
 ## 部署
 
-Vercel 导入此 GitHub 仓库，框架选择 Next.js，Node.js 选择 24.x；默认构建命令为 `npm run build`。站点与注册表地址统一读取 `lib/site.ts`，默认使用 `https://kalos-ui-six.vercel.app`；自定义域名时设置 `NEXT_PUBLIC_SITE_URL`。
+Vercel 导入此 GitHub 仓库，框架选择 Next.js，Node.js 选择 24.x；默认构建命令为 `pnpm build`。站点与注册表地址统一读取 `lib/site.ts`，默认使用 `https://kalos-ui-six.vercel.app`；自定义域名时设置 `NEXT_PUBLIC_SITE_URL`。
 
 每次部署前，完成本地验证，整理版本更新清单、兼容性影响与验证结果，并将内容列入[更新日志](app/docs/changelog/page.tsx)的“待发布”部分。用户要求提交、推送或部署时直接执行，无需额外人工审核或再次确认；会触发 Vercel 自动部署的推送或合并同样适用。部署成功后再记录实际部署日期；完整规范见 [AGENTS.md](AGENTS.md#更新日志与部署)。
 

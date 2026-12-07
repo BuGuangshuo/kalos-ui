@@ -14,7 +14,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - Kalos UI 是可安装源码的 React 组件库，支持 Next.js、Vite 和 React Router，网站提供组件预览、源码、安装入口和中文文档。
 - 使用 Next.js App Router、React、TypeScript、Tailwind CSS v4 和 shadcn/ui。以 `package.json` 中的实际版本为准；修改 Next.js 代码前先读上方要求的本地文档。
-- 本仓库使用 Node.js 24.x 与 npm，安装依赖使用 `npm ci`。不要混入其他包管理器的锁文件；产品文档和安装器仍支持 npm、pnpm、yarn、bun。
+- 本仓库使用 Node.js 24.x 与 pnpm 10，安装依赖使用 `pnpm install --frozen-lockfile`。仓库只维护 `pnpm-lock.yaml`；产品文档和安装器仍支持 npm、pnpm、yarn、bun。
 - 统一使用 Base UI，保留其原生 API；不再提供其他基础库的实现或切换入口。
 
 ## 设计与文案
@@ -94,7 +94,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - init 支持 Next.js、Vite、React Router，在新目录中创建脚手架和完整组件库；add 识别已有框架与包管理器并检查 Base UI 配置，保留宿主项目的主题、目录和别名；不静默迁移基础库。交互及非交互运行默认使用 Base UI，拒绝向其他基础库配置中静默安装。
 - 站点 URL 统一读取 `lib/site.ts`，自定义部署使用 `NEXT_PUBLIC_SITE_URL`。生成脚本必须使用相同来源，不写入本机路径或遗留域名。
 - `registry.json`、`public/registry*.json`、`public/r/**`、`packages/cli/manifest.json` 和 `public/cli/*.tgz` 都是生成产物。修改源组件、目录或生成脚本后重新生成，不直接修补产物。
-- 品牌 SVG 和 favicon 同样由脚本生成；修改共享路径后运行 `npm run brand:build`。
+- 品牌 SVG 和 favicon 同样由脚本生成；修改共享路径后运行 `pnpm brand:build`。
 - 发布新的安装器版本时递增 `packages/cli/package.json` 版本，并同步文档中的版本命令。不要在既有版本上悄悄发布不同实现。
 - 保留上方 Next.js 自动管理的规则块和仓库中的授权文件。
 
@@ -119,9 +119,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 验证与交付
 
-- 修改正文后运行 `npm run search:build`；修改索引提取或检索逻辑后运行 `npm run search:test`。`lib/search-content.json` 是生成产物，不手工维护正文副本。
-- 代码修改运行 `npm run lint`；类型验证使用 `npm run typecheck`。`npm run build` 包含注册表生成、schema/源码校验、安装包生成、Next.js 类型检查与生产构建。
-- 修改注册表或分发组件后运行 `npm run registry:build`，或直接运行完整构建。修改安装器逻辑后运行 `npm run cli:test`，并验证实际命令或 `--dry-run`。
+- 修改正文后运行 `pnpm search:build`；修改索引提取或检索逻辑后运行 `pnpm search:test`。`lib/search-content.json` 是生成产物，不手工维护正文副本。
+- 代码修改运行 `pnpm lint`；类型验证使用 `pnpm typecheck`。`pnpm build` 包含注册表生成、schema/源码校验、安装包生成、Next.js 类型检查与生产构建。
+- 修改注册表或分发组件后运行 `pnpm registry:build`，或直接运行完整构建。修改安装器逻辑后运行 `pnpm cli:test`，并验证实际命令或 `--dry-run`。
 - 文案、样式等低风险改动无需添加机械复述实现的测试；按受影响的行为选择验证，避免无意义重复运行检查。
 - UI 改动在浏览器查看真实页面：检查 Base UI 组件、窄屏布局和相关交互。涉及对话框时验证标题、打开、关闭与 Escape；涉及表单时验证标签不会激活或聚焦 Input / Select，以及输入和错误反馈。
 - 以截图核对布局，不只凭编译通过判断视觉结果。精简文案后检查是否出现空白占位、错误引用或可访问性警告。
