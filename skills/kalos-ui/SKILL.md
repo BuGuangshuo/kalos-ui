@@ -1,6 +1,8 @@
 ---
 name: kalos-ui
 description: Install, compose, and customize Kalos UI components in Next.js, Vite or React Router projects, including forms, settings panels, dialogs, and restrained UI motion. Use when a project uses Kalos UI or the user asks to build with Kalos UI.
+agents:
+  - claude-code
 ---
 
 # Kalos UI
