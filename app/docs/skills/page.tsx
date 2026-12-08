@@ -25,18 +25,12 @@ export default function SkillsPage() {
           <p>需要让 AI 工具直接检索和读取注册表时，查看<Link href="/docs/mcp">MCP 配置</Link>。</p>
           <section id="install">
             <h2>安装 Skill</h2>
-            <p>在你的项目目录运行，默认安装到 Claude Code：</p>
-            <CodeBlock language="bash" code="npx skills add BuGuangshuo/kalos-ui --skill kalos-ui --agent claude-code" />
-            <p>安装到其他工具，或同时安装多个：</p>
-            <CodeBlock
-              language="bash" code={
-                "npx skills add BuGuangshuo/kalos-ui --skill kalos-ui --agent cursor\nnpx skills add BuGuangshuo/kalos-ui --skill kalos-ui --agent claude-code cursor codex"
-              }
-            />
+            <p>在你的项目目录运行，按提示选择使用的 AI 工具：</p>
+            <CodeBlock language="bash" code="npx skills add BuGuangshuo/kalos-ui --skill kalos-ui" />
             <p>也可以使用你的包管理器：</p>
             <CodeBlock
               language="bash" code={
-                "pnpm dlx skills add BuGuangshuo/kalos-ui --skill kalos-ui --agent claude-code\nyarn dlx skills add BuGuangshuo/kalos-ui --skill kalos-ui --agent claude-code\nbun x skills add BuGuangshuo/kalos-ui --skill kalos-ui --agent claude-code"
+                "pnpm dlx skills add BuGuangshuo/kalos-ui --skill kalos-ui\nyarn dlx skills add BuGuangshuo/kalos-ui --skill kalos-ui\nbun x skills add BuGuangshuo/kalos-ui --skill kalos-ui"
               }
             />
             <p>
