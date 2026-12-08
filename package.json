@@ -17,7 +17,8 @@
     "typecheck": "tsc --noEmit",
     "styles:build": "node scripts/build-component-styles.mjs",
     "search:build": "node scripts/build-search-index.mjs",
-    "search:test": "node --test scripts/search.test.mjs"
+    "search:test": "node --test scripts/search.test.mjs",
+    "registry:sync": "node scripts/sync-registry.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
