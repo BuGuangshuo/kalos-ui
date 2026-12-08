@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = { title: "MCP 配置" };
 const links = [
   { id: "registry", title: "配置注册表" },
+  { id: "prompt", title: "让 AI 帮你配置" },
   { id: "claude", title: "Claude Code" },
   { id: "codex", title: "Codex" },
   { id: "cursor", title: "Cursor" },
@@ -34,6 +35,24 @@ export default function McpPage() {
           </p>
           <CodeBlock filename="components.json" language="json" code={JSON.stringify(mcpRegistry(site.url), null, 2)} />
           <p>选择下面对应的客户端配置。MCP 服务会读取当前项目的注册表、路径别名与安装目录。</p>
+        </section>
+        <section id="prompt">
+          <h2>让 AI 帮你配置</h2>
+          <p>将下面的提示词发给你的 AI 助手，它会自动完成注册表和 MCP 客户端配置：</p>
+          <CodeBlock
+            filename="发给 AI 助手的提示词"
+            language="text"
+            code={`帮我配置 Kalos UI MCP。
+
+1. 将以下 registries 合并到项目根目录的 components.json（保留文件中的其他字段）：
+${JSON.stringify({ registries: mcpRegistry(site.url).registries }, null, 2)}
+
+2. 将以下内容写入项目根目录的 .mcp.json（如已存在则合并 mcpServers 字段）：
+${mcpJson}
+
+完成后告诉我 MCP 是否配置成功，以及需要重启哪个工具。`}
+          />
+          <p>也可以参照下方针对各工具的具体步骤手动完成配置。</p>
         </section>
         <section id="claude">
           <h2>Claude Code</h2>
