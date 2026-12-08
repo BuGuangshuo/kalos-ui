@@ -7,6 +7,7 @@ import spawn from "cross-spawn";
 
 const CSS_VARS = `@import "tailwindcss";
 @import "tw-animate-css";
+@source "../components";
 
 :root {
   --background: #ffffff;
@@ -83,7 +84,7 @@ const TSCONFIG_BASE = (extra = {}) => JSON.stringify({
 }, null, 2) + "\n";
 
 function pkgJson(name, scripts, deps, devDeps) {
-  return JSON.stringify({ name, version: "0.1.0", private: true, scripts, dependencies: deps, devDependencies: devDeps }, null, 2) + "\n";
+  return JSON.stringify({ name, version: "0.1.0", private: true, scripts, dependencies: deps, devDependencies: devDeps, pnpm: { onlyBuiltDependencies: ["esbuild", "@tailwindcss/oxide"] } }, null, 2) + "\n";
 }
 
 const SHARED_DEPS = {
@@ -433,9 +434,10 @@ export async function createInstallPlan(options = {}, hooks = {}) {
 
 export function runCommand({ command, args, manager }, cwd) {
   return new Promise((done, reject) => {
+    const { npm_config_allow_scripts: _, ...baseEnv } = process.env;
     const child = spawn(command, args, {
       cwd, stdio: "inherit",
-      env: { ...process.env, SHADCN_GITHUB_URL: "https://gitee.com/shadcn-ui/ui.git", ...(manager ? { npm_config_user_agent: `${manager}/kalos-ui` } : {}) },
+      env: { ...baseEnv, SHADCN_GITHUB_URL: "https://gitee.com/shadcn-ui/ui.git", ...(manager ? { npm_config_user_agent: `${manager}/kalos-ui` } : {}) },
     });
     child.once("error", reject);
     child.once("close", (code, signal) => {

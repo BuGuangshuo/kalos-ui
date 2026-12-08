@@ -5,7 +5,7 @@ const npmPackage = "kalosui";
 const runners: Record<string, string> = {
   npm: "npx",
   pnpm: "pnpm dlx",
-  yarn: "yarn dlx",
+  yarn: "npx",
   bun: "bun x",
 };
 
