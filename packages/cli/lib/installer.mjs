@@ -1,7 +1,238 @@
-import { readFile, lstat, mkdtemp, rename, rm } from "node:fs/promises";
-import { resolve, join } from "node:path";
+import { readFile, writeFile, mkdir, lstat, mkdtemp, rename, rm } from "node:fs/promises";
+import { resolve, join, dirname } from "node:path";
 import prompts from "prompts";
 import spawn from "cross-spawn";
+
+// ─── Scaffold templates (no shadcn / no GitHub clone) ────────────────────────
+
+const CSS_VARS = `@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --background: #ffffff;
+  --foreground: rgba(0, 0, 0, 0.88);
+  --card: #ffffff;
+  --card-foreground: rgba(0, 0, 0, 0.88);
+  --popover: #ffffff;
+  --popover-foreground: rgba(0, 0, 0, 0.88);
+  --primary: rgba(0, 0, 0, 0.88);
+  --primary-foreground: #fcfcfc;
+  --secondary: #ffffff;
+  --secondary-foreground: rgba(0, 0, 0, 0.88);
+  --muted: rgba(0, 0, 0, 0.04);
+  --muted-foreground: rgba(0, 0, 0, 0.61);
+  --accent: rgba(0, 0, 0, 0.045);
+  --accent-foreground: #1f1f1f;
+  --destructive: #c4320a;
+  --border: #00000014;
+  --input: rgba(0, 0, 0, 0.12);
+  --ring: #1f1f1f;
+  --radius: 0.75rem;
+  --font-ui: Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+.dark {
+  --background: #161616;
+  --foreground: rgba(255, 255, 255, 0.9);
+  --card: #1c1c1e;
+  --card-foreground: rgba(255, 255, 255, 0.9);
+  --popover: #1f1f22;
+  --popover-foreground: rgba(255, 255, 255, 0.9);
+  --primary: rgba(255, 255, 255, 0.9);
+  --primary-foreground: #161618;
+  --secondary: #1c1c1e;
+  --secondary-foreground: rgba(255, 255, 255, 0.9);
+  --muted: rgba(255, 255, 255, 0.05);
+  --muted-foreground: rgba(255, 255, 255, 0.62);
+  --accent: rgba(255, 255, 255, 0.07);
+  --accent-foreground: #ededed;
+  --destructive: #ff8a7a;
+  --border: #ffffff1a;
+  --input: rgba(255, 255, 255, 0.16);
+  --ring: #ededed;
+}
+`;
+
+const COMPONENTS_JSON = (css, rsc) => JSON.stringify({
+  "$schema": "https://ui.shadcn.com/schema.json",
+  style: "base-nova",
+  rsc,
+  tsx: true,
+  tailwind: { config: "", css, baseColor: "neutral", cssVariables: true, prefix: "" },
+  iconLibrary: "lucide",
+  rtl: false,
+  aliases: { components: "@/components", utils: "@/lib/utils", ui: "@/components/ui", lib: "@/lib", hooks: "@/hooks" },
+}, null, 2) + "\n";
+
+const TSCONFIG_BASE = (extra = {}) => JSON.stringify({
+  compilerOptions: {
+    target: "ES2020",
+    lib: ["dom", "dom.iterable", "esnext"],
+    allowJs: true,
+    skipLibCheck: true,
+    strict: true,
+    noEmit: true,
+    esModuleInterop: true,
+    module: "esnext",
+    moduleResolution: "bundler",
+    resolveJsonModule: true,
+    isolatedModules: true,
+    jsx: "react-jsx",
+    paths: { "@/*": ["./*"] },
+    ...extra,
+  },
+}, null, 2) + "\n";
+
+function pkgJson(name, scripts, deps, devDeps) {
+  return JSON.stringify({ name, version: "0.1.0", private: true, scripts, dependencies: deps, devDependencies: devDeps }, null, 2) + "\n";
+}
+
+const SHARED_DEPS = {
+  "@base-ui/react": "^1.0.0",
+  "@fontsource/roboto": "^5.0.0",
+  "class-variance-authority": "^0.7.1",
+  "cn": "^0.2.5",
+  "lucide-react": "^0.400.0",
+  "react": "19.0.0",
+  "react-dom": "19.0.0",
+  "tailwindcss": "^4",
+  "tw-animate-css": "^1.0.0",
+  "typescript": "^5",
+};
+
+const TEMPLATES = {
+  next: [
+    { path: "package.json", content: pkgJson("my-app",
+      { dev: "next dev", build: "next build", start: "next start" },
+      { ...SHARED_DEPS, next: "^15.0.0" },
+      { "@types/node": "^20", "@types/react": "^19", "@types/react-dom": "^19" },
+    )},
+    { path: "tsconfig.json", content: JSON.stringify({
+      compilerOptions: {
+        target: "ES2017", lib: ["dom","dom.iterable","esnext"], allowJs: true, skipLibCheck: true,
+        strict: true, noEmit: true, allowImportingTsExtensions: true, esModuleInterop: true,
+        module: "esnext", moduleResolution: "bundler", resolveJsonModule: true, isolatedModules: true,
+        jsx: "react-jsx", incremental: true, plugins: [{ name: "next" }], paths: { "@/*": ["./*"] },
+      },
+      include: ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
+      exclude: ["node_modules"],
+    }, null, 2) + "\n" },
+    { path: "next.config.ts", content: 'import type { NextConfig } from "next";\nconst config: NextConfig = {};\nexport default config;\n' },
+    { path: "app/globals.css", content: CSS_VARS },
+    { path: "app/layout.tsx", content: `import type { Metadata } from "next";\nimport "@fontsource/roboto";\nimport "./globals.css";\nexport const metadata: Metadata = { title: "My App" };\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return <html lang="zh"><body style={{ fontFamily: "var(--font-ui)" }}>{children}</body></html>;\n}\n` },
+    { path: "app/page.tsx", content: `export default function Home() {\n  return <h1>Hello Kalos UI</h1>;\n}\n` },
+    { path: "components.json", content: COMPONENTS_JSON("app/globals.css", true) },
+    { path: "lib/utils.ts", content: `export { cn } from "cn";\n` },
+  ],
+  vite: [
+    { path: "package.json", content: pkgJson("my-app",
+      { dev: "vite", build: "vite build", preview: "vite preview" },
+      { ...SHARED_DEPS },
+      { "@types/react": "^19", "@types/react-dom": "^19", "@vitejs/plugin-react": "^4.0.0", vite: "^6.0.0" },
+    )},
+    { path: "tsconfig.json", content: TSCONFIG_BASE() },
+    { path: "vite.config.ts", content: `import { defineConfig } from "vite";\nimport react from "@vitejs/plugin-react";\nimport path from "path";\nexport default defineConfig({\n  plugins: [react()],\n  resolve: { alias: { "@": path.resolve(__dirname, ".") } },\n});\n` },
+    { path: "index.html", content: `<!DOCTYPE html>\n<html lang="zh">\n  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>My App</title></head>\n  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>\n</html>\n` },
+    { path: "src/globals.css", content: CSS_VARS },
+    { path: "src/main.tsx", content: `import "@fontsource/roboto";\nimport "./globals.css";\nimport { StrictMode } from "react";\nimport { createRoot } from "react-dom/client";\nimport App from "./App";\ncreateRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);\n` },
+    { path: "src/App.tsx", content: `export default function App() {\n  return <h1>Hello Kalos UI</h1>;\n}\n` },
+    { path: "components.json", content: COMPONENTS_JSON("src/globals.css", false) },
+    { path: "lib/utils.ts", content: `export { cn } from "cn";\n` },
+  ],
+  "react-router": [
+    { path: "package.json", content: pkgJson("my-app",
+      { dev: "react-router dev", build: "react-router build", start: "react-router-serve ./build/server/index.js" },
+      { ...SHARED_DEPS, "react-router": "^7.0.0" },
+      { "@react-router/dev": "^7.0.0", "@types/react": "^19", "@types/react-dom": "^19", vite: "^6.0.0" },
+    )},
+    { path: "tsconfig.json", content: JSON.stringify({
+      ...JSON.parse(TSCONFIG_BASE()),
+      include: ["app"],
+      exclude: ["node_modules"],
+    }, null, 2) + "\n" },
+    { path: "react-router.config.ts", content: `import type { Config } from "@react-router/dev/config";\nexport default { ssr: false } satisfies Config;\n` },
+    { path: "vite.config.ts", content: `import { defineConfig } from "vite";\nimport { reactRouter } from "@react-router/dev/vite";\nimport path from "path";\nexport default defineConfig({\n  plugins: [reactRouter()],\n  resolve: { alias: { "@": path.resolve(__dirname, ".") } },\n});\n` },
+    { path: "app/globals.css", content: CSS_VARS },
+    { path: "app/root.tsx", content: `import { Outlet, Links, Meta, Scripts } from "react-router";\nimport "@fontsource/roboto";\nimport "./globals.css";\nexport default function Root() {\n  return <html lang="zh"><head><meta charSet="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><Meta /><Links /></head><body style={{ fontFamily: "var(--font-ui)" }}><Outlet /><Scripts /></body></html>;\n}\n` },
+    { path: "app/routes/home.tsx", content: `export default function Home() {\n  return <h1>Hello Kalos UI</h1>;\n}\n` },
+    { path: "app/routes.ts", content: `import { type RouteConfig, index } from "@react-router/dev/routes";\nexport default [index("routes/home.tsx")] satisfies RouteConfig;\n` },
+    { path: "components.json", content: COMPONENTS_JSON("app/globals.css", false) },
+    { path: "lib/utils.ts", content: `export { cn } from "cn";\n` },
+  ],
+};
+
+async function writeTemplateFiles(files, dir) {
+  for (const { path: filePath, content } of files) {
+    const full = join(dir, filePath);
+    await mkdir(dirname(full), { recursive: true });
+    await writeFile(full, content, "utf8");
+  }
+}
+
+export async function fetchRegistryItems(urls) {
+  const items = [];
+  for (const url of urls) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`无法获取注册表条目 ${url}：${res.status}`);
+    items.push(await res.json());
+  }
+  return items;
+}
+
+export function planRegistryWrites(items, projectDir, existingConfig) {
+  const files = [];
+  const deps = new Set();
+  const seen = new Set();
+  for (const item of items) {
+    for (const dep of item.dependencies || []) deps.add(dep);
+    if (item.type === "registry:theme") continue; // theme handled separately
+    for (const f of item.files || []) {
+      if (seen.has(f.path)) continue;
+      seen.add(f.path);
+      // Map registry paths: registry/kalos/X.tsx → components/ui/X.tsx; others keep path
+      const targetPath = f.path.startsWith("registry/kalos/")
+        ? f.path.replace("registry/kalos/", "components/ui/")
+        : f.path;
+      files.push({ path: join(projectDir, targetPath), content: f.content });
+    }
+  }
+  return { files, dependencies: [...deps] };
+}
+
+export async function mergeThemeVars(projectDir, existingConfig, items) {
+  // For add mode: inject CSS vars from theme items into existing globals.css if needed
+  const themeItem = items.find(i => i.type === "registry:theme");
+  if (!themeItem?.cssVars) return;
+  const cssPath = existingConfig?.tailwind?.css;
+  if (!cssPath) return;
+  const full = join(projectDir, cssPath);
+  try {
+    const css = await readFile(full, "utf8");
+    if (css.includes("--kalos-installed")) return; // already merged
+    const { light = {}, dark = {} } = themeItem.cssVars;
+    const toVars = (obj) => Object.entries(obj).map(([k, v]) => `  --${k}: ${v};`).join("\n");
+    const patch = `\n/* Kalos UI */\n:root {\n  --kalos-installed: 1;\n${toVars(light)}\n}\n.dark {\n${toVars(dark)}\n}\n`;
+    await writeFile(full, css + patch, "utf8");
+  } catch { /* non-fatal if css file not found */ }
+}
+
+export async function mergeDependencies(pkgPath, deps) {
+  try {
+    const pkg = JSON.parse(await readFile(pkgPath, "utf8"));
+    const existing = { ...pkg.dependencies, ...pkg.devDependencies };
+    const added = deps.filter(d => !existing[d]);
+    if (!added.length) return [];
+    pkg.dependencies = { ...pkg.dependencies };
+    for (const d of added) pkg.dependencies[d] = "latest";
+    await writeFile(pkgPath, JSON.stringify(pkg, null, 2) + "\n", "utf8");
+    return added;
+  } catch { return []; }
+}
+
+function installCommand(manager) {
+  const cmds = { npm: ["npm", ["install"]], pnpm: ["pnpm", ["install"]], yarn: ["yarn", []], bun: ["bun", ["install"]] };
+  const [command, args] = cmds[manager] || cmds.npm;
+  return { command, args, manager };
+}
 
 export const manifest = JSON.parse(await readFile(new URL("../manifest.json", import.meta.url), "utf8"));
 function requireBase(value) {
@@ -88,15 +319,7 @@ export async function input({ message, initial, validate }) {
   return answer.value;
 }
 
-function runner(manager, tool, args) {
-  const prefix = {
-    npm: ["npx", "--yes"],
-    pnpm: ["pnpm", "dlx"],
-    yarn: ["yarn", "dlx"],
-    bun: ["bun", "x"],
-  }[manager];
-  return { command: prefix[0], args: [...prefix.slice(1), `${tool}@latest`, ...args], manager };
-}
+
 
 export async function selectMode(options = {}, hooks = {}) {
   if (options.mode) {
@@ -161,11 +384,9 @@ async function createProjectPlan(options, hooks) {
   manager ??= "npm";
   if (!managers.includes(manager)) throw new Error("--package-manager 仅支持 npm、pnpm、yarn 或 bun。");
   const urls = components.map(component => `${registry}/r/${component}.json`);
-  const init = ["init", ...urls, "--name", name, "--template", framework, "--base", base, "--preset", "nova", "--no-monorepo", "--no-reinstall"];
-  if (options.yes) init.push("--yes");
   return {
-    mode: "init", cwd, projectDir, name, framework, base, manager, registry, components,
-    commands: [{ ...runner(manager, "shadcn", init), cwd }],
+    mode: "init", cwd, projectDir, name, framework, base, manager, registry, components, urls,
+    commands: [installCommand(manager)],
   };
 }
 
@@ -202,16 +423,8 @@ export async function createInstallPlan(options = {}, hooks = {}) {
 
   const registry = registryOrigin(options.registry);
   const manager = await detectManager(cwd, pkg);
-  const commands = [];
-  if (!config) {
-    const init = ["init", "--base", base, "--preset", "nova", "--no-reinstall"];
-    init.push("--template", framework);
-    if (options.yes) init.push("--yes");
-    commands.push(runner(manager, "shadcn", init));
-  }
   const urls = components.map((name) => `${registry}/r/${name}.json`);
-  commands.push(runner(manager, "shadcn", ["add", ...urls, ...(options.yes ? ["--yes"] : [])]));
-  return { mode: "add", cwd, framework, base, manager, registry, components, commands };
+  return { mode: "add", cwd, framework, base, manager, registry, components, urls, config, commands: [installCommand(manager)] };
 }
 
 export function runCommand({ command, args, manager }, cwd) {
@@ -235,16 +448,33 @@ export async function install(options = {}, hooks = {}) {
   if (plan.mode === "init") log(`新建项目：${plan.projectDir}\n`);
   let staging;
   try {
-    if (!options.dryRun && plan.mode === "init") {
-      // An empty staging directory keeps shadcn from initializing the parent project.
-      staging = await mkdtemp(join(plan.cwd, ".kalos-init-"));
-    }
-    for (const [index, command] of plan.commands.entries()) {
-      log([command.command, ...command.args.map((arg) => /\s/.test(arg) ? JSON.stringify(arg) : arg)].join(" "));
-      if (!options.dryRun) {
-        const cwd = staging ? (index === 0 ? staging : join(staging, plan.name)) : plan.cwd;
-        await (hooks.run || runCommand)(command, cwd);
+    let target;
+    if (!options.dryRun) {
+      if (plan.mode === "init") {
+        staging = await mkdtemp(join(plan.cwd, ".kalos-init-"));
+        target = join(staging, plan.name);
+        await mkdir(target, { recursive: true });
+        await writeTemplateFiles(TEMPLATES[plan.framework], target);
+        log(`写入 ${plan.framework} 脚手架模板`);
+      } else {
+        target = plan.cwd;
       }
+      const items = await (hooks.fetchRegistry || fetchRegistryItems)(plan.urls);
+      const { files, dependencies } = planRegistryWrites(items, target, plan.config);
+      for (const file of files) {
+        await mkdir(dirname(file.path), { recursive: true });
+        await writeFile(file.path, file.content, "utf8");
+      }
+      log(`写入 ${files.length} 个组件文件`);
+      if (plan.mode === "add") await mergeThemeVars(target, plan.config, items);
+      const added = await mergeDependencies(join(target, "package.json"), dependencies);
+      if (added.length) log(`新增依赖：${added.join(", ")}`);
+    } else if (plan.mode === "init") {
+      log(`将创建 ${plan.framework} 脚手架并写入注册表中的组件文件`);
+    }
+    for (const command of plan.commands) {
+      log([command.command, ...command.args.map((arg) => /\s/.test(arg) ? JSON.stringify(arg) : arg)].join(" "));
+      if (!options.dryRun) await (hooks.run || runCommand)(command, target);
     }
     if (staging) {
       if (await exists(plan.projectDir)) throw new Error(`目标目录 ${plan.projectDir} 已存在，未覆盖。`);

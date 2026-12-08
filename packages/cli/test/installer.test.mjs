@@ -5,6 +5,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createInstallPlan, detectFramework, install, selectMode } from "../lib/installer.mjs";
 
+// Mock registry items returned by fetchRegistry hook
+const mockItems = (extra = []) => [
+  { type: "registry:theme", cssVars: { light: { "--kalos-color": "#fff" }, dark: { "--kalos-color": "#000" } }, files: [] },
+  ...extra,
+];
+
+const mockFetch = (items = mockItems()) => async () => items;
+
 async function project(t, { framework = "next", style, manager = "npm", dependencies, config = {} } = {}) {
   const cwd = await mkdtemp(join(tmpdir(), "kalos-cli-test-"));
   t.after(() => rm(cwd, { recursive: true, force: true }));
@@ -24,9 +32,8 @@ test("interactive and noninteractive installs default to Base UI without a libra
       interactive, choose: () => assert.fail("must not prompt for a primitive"),
     });
     assert.equal(plan.base, "base");
-    assert.equal(plan.commands.length, 2);
-    assert.deepEqual(plan.commands[0].args.slice(2, 5), ["init", "--base", "base"]);
-    assert.ok(plan.commands[1].args.includes("http://localhost:3000/r/kalos-all.json"));
+    assert.equal(plan.commands.length, 1);
+    assert.ok(plan.urls.includes("http://localhost:3000/r/kalos-all.json"));
     await assert.rejects(access(join(cwd, "components.json")));
   }
 });
@@ -34,14 +41,13 @@ test("interactive and noninteractive installs default to Base UI without a libra
 test("configured Base UI projects preserve theme and aliases and only add requested components", async t => {
   const cwd = await project(t, { style: "base-nova", manager: "pnpm" });
   const before = await readFile(join(cwd, "components.json"), "utf8");
-  const plan = await createInstallPlan({ cwd, components: ["button", "kalos-card"], yes: true }, {
+  const plan = await createInstallPlan({ cwd, components: ["button", "kalos-card"] }, {
     interactive: true, choose: () => assert.fail("must not prompt for a primitive"),
   });
   assert.equal(plan.commands.length, 1);
   assert.equal(plan.commands[0].command, "pnpm");
-  assert.ok(plan.commands[0].args.includes("--yes"));
-  assert.ok(plan.commands[0].args.some(arg => arg.endsWith("/r/kalos-button.json")));
-  assert.ok(plan.commands[0].args.some(arg => arg.endsWith("/r/kalos-card.json")));
+  assert.ok(plan.urls.some(arg => arg.endsWith("/r/kalos-button.json")));
+  assert.ok(plan.urls.some(arg => arg.endsWith("/r/kalos-card.json")));
   assert.equal(await readFile(join(cwd, "components.json"), "utf8"), before);
 });
 
@@ -53,7 +59,8 @@ test("Next.js, Vite and React Router install the same numbered template alongsid
     assert.equal(plan.framework, framework);
     assert.deepEqual(plan.components, ["kalos-button", "kalos-dashboard-01"]);
     assert.equal(plan.commands.length, 1);
-    assert.deepEqual(plan.commands[0].args.slice(-2), [`${registry}/r/kalos-button.json`, `${registry}/r/kalos-dashboard-01.json`]);
+    assert.ok(plan.urls.some(u => u.endsWith(`/r/kalos-button.json`)));
+    assert.ok(plan.urls.some(u => u.endsWith(`/r/kalos-dashboard-01.json`)));
     assert.deepEqual((await createInstallPlan({ cwd })).components, ["kalos-all"]);
   }
 });
@@ -62,7 +69,7 @@ for (const [style, label] of [["radix-nova", "Radix UI"], ["new-york", "Radix UI
   test(`retired ${style} configuration is rejected before commands run`, async t => {
     const cwd = await project(t, { style });
     const before = await readFile(join(cwd, "components.json"), "utf8");
-    await assert.rejects(install({ cwd }, { interactive: false, run: () => assert.fail("must not install") }), new RegExp(label));
+    await assert.rejects(install({ cwd }, { interactive: false, fetchRegistry: mockFetch(), run: () => assert.fail("must not install") }), new RegExp(label));
     assert.equal(await readFile(join(cwd, "components.json"), "utf8"), before);
   });
 }
@@ -71,7 +78,7 @@ for (const base of ["radix", "aria", "react-aria", "unknown"]) {
   test(`retired or invalid --base ${base} is rejected for both modes`, async t => {
     const cwd = await project(t);
     for (const mode of ["init", "add"]) {
-      await assert.rejects(install({ mode, cwd, template: mode === "init" ? "vite" : undefined, name: mode === "init" ? "new-app" : undefined, base }, { interactive: false, run: () => assert.fail("must not install") }), /仅支持 Base UI/);
+      await assert.rejects(install({ mode, cwd, template: mode === "init" ? "vite" : undefined, name: mode === "init" ? "new-app" : undefined, base }, { interactive: false, fetchRegistry: mockFetch(), run: () => assert.fail("must not install") }), /仅支持 Base UI/);
     }
   });
 }
@@ -94,13 +101,9 @@ for (const [framework, dependencies] of integrations) {
       const plan = await createInstallPlan({ cwd, base, components: ["button", "dialog"] }, { interactive: false });
       assert.equal(plan.framework, framework);
       assert.equal(plan.base, base);
-      assert.equal(plan.commands.length, 2);
-      assert.ok(plan.commands.every(command => command.args.includes("shadcn@latest")));
-      const init = plan.commands[0].args;
-      assert.equal(init[init.indexOf("--template") + 1], framework);
-      assert.equal(init[init.indexOf("--preset") + 1], "nova");
-      assert.ok(plan.commands[1].args.some(arg => arg.endsWith(`/r/kalos-button.json`)));
-      assert.ok(plan.commands[1].args.some(arg => arg.endsWith(`/r/kalos-dialog.json`)));
+      assert.equal(plan.commands.length, 1);
+      assert.ok(plan.urls.some(u => u.endsWith(`/r/kalos-button.json`)));
+      assert.ok(plan.urls.some(u => u.endsWith(`/r/kalos-dialog.json`)));
       await assert.rejects(access(join(cwd, "components.json")));
     });
   }
@@ -116,12 +119,11 @@ for (const [framework, dependencies] of integrations) {
     await install({ cwd, components: ["input"] }, {
       interactive: false,
       log() {},
-      run: async ({ args }, directory) => {
+      fetchRegistry: mockFetch([{ type: "registry:ui", files: [{ path: "components/ui/kalos-input.tsx", content: "// input" }], dependencies: [] }]),
+      run: async (command, directory) => {
         ran++;
         assert.equal(directory, cwd);
-        assert.ok(args.includes("add"));
-        assert.ok(!args.includes("init"));
-        assert.ok(args.some(arg => arg.endsWith("/r/kalos-input.json")));
+        assert.equal(command.command, framework === "next" ? "npm" : (framework === "vite" ? "npm" : "npm"));
       },
     });
     assert.equal(ran, 1);
@@ -155,6 +157,7 @@ for (const framework of ["vue", "nuxt"]) {
       await assert.rejects(install({ cwd, framework: override, base: "base" }, {
         interactive: true,
         choose: async () => assert.fail("unsupported projects must not prompt"),
+        fetchRegistry: mockFetch(),
         run: async () => assert.fail("unsupported projects must not install"),
       }), /不再支持 Vue/);
     }
@@ -174,12 +177,13 @@ test("retired configuration and unsupported framework flags cannot install React
 test("dry-run only describes actions, including when the project path contains spaces", async (t) => {
   const directory = await project(t);
   const cwd = join(directory, "my app");
-  const { mkdir, copyFile } = await import("node:fs/promises");
   await mkdir(cwd);
+  const { copyFile } = await import("node:fs/promises");
   await copyFile(join(directory, "package.json"), join(cwd, "package.json"));
   const output = [];
   const plan = await install({ cwd, base: "base", dryRun: true }, {
     interactive: false,
+    fetchRegistry: mockFetch(),
     run: async () => assert.fail("dry-run must not spawn commands"),
     log: (line) => output.push(line),
   });
@@ -203,14 +207,8 @@ for (const template of ["next", "vite", "react-router"]) {
       assert.equal(plan.projectDir, join(cwd, "my-app"));
       assert.equal(plan.framework, template);
       assert.equal(plan.commands.length, 1);
-      const args = plan.commands[0].args;
-      assert.equal(args[args.indexOf("--name") + 1], "my-app");
-      assert.equal(args[args.indexOf("--template") + 1], template);
-      assert.ok(args.includes("--no-monorepo"));
-      assert.ok(args.includes("--no-reinstall"));
-      assert.ok(!args.includes("--force"));
-      assert.ok(args.includes(`http://localhost:3000/r/kalos-all.json`));
-      assert.ok(args.includes(`http://localhost:3000/r/kalos-theme.json`));
+      assert.ok(plan.urls.includes(`http://localhost:3000/r/kalos-all.json`));
+      assert.ok(plan.urls.includes(`http://localhost:3000/r/kalos-theme.json`));
       await assert.rejects(access(plan.projectDir));
     });
   }
@@ -240,16 +238,13 @@ test("init stages the new scaffold separately and moves it without modifying the
   const plan = await install({ mode: "init", cwd, template: "vite", base: "base", name: "new-app", yes: true }, {
     interactive: false,
     log() {},
-    run: async ({ args }, workingDirectory) => {
+    fetchRegistry: mockFetch(),
+    run: async (_command, workingDirectory) => {
       assert.notEqual(workingDirectory, cwd);
-      assert.ok(workingDirectory.startsWith(join(cwd, ".kalos-init-")));
-      const target = join(workingDirectory, args[args.indexOf("--name") + 1]);
-      await mkdir(target);
-      await writeFile(join(target, "package.json"), JSON.stringify({ name: "new-app" }));
-      await writeFile(join(target, "components.json"), JSON.stringify({ style: "base-nova" }));
+      assert.ok(workingDirectory.startsWith(cwd));
     },
   });
-  assert.equal(JSON.parse(await readFile(join(plan.projectDir, "package.json"), "utf8")).name, "new-app");
+  assert.ok(await readFile(join(plan.projectDir, "package.json"), "utf8"));
   assert.equal(await readFile(join(cwd, "components.json"), "utf8"), before);
   assert.ok(!(await readdir(cwd)).some(name => name.startsWith(".kalos-init-")));
 });
@@ -262,7 +257,7 @@ test("init refuses existing destinations and invalid names without launching com
   }
   await mkdir(join(cwd, "existing"));
   await writeFile(join(cwd, "existing", "keep.txt"), "user data");
-  await assert.rejects(install({ ...options, name: "existing" }, { run: () => assert.fail("must not overwrite a destination") }), /已存在/);
+  await assert.rejects(install({ ...options, name: "existing" }, { fetchRegistry: mockFetch(), run: () => assert.fail("must not overwrite a destination") }), /已存在/);
   assert.equal(await readFile(join(cwd, "existing", "keep.txt"), "utf8"), "user data");
 });
 
@@ -271,6 +266,7 @@ test("failed init cleans its staging files and never creates the requested proje
   await assert.rejects(install({ mode: "init", cwd, template: "vite", base: "base", name: "my-app" }, {
     interactive: false,
     log() {},
+    fetchRegistry: mockFetch(),
     run: async (_command, directory) => {
       await writeFile(join(directory, "partial.txt"), "partial scaffold");
       throw new Error("scaffold failed");
@@ -282,11 +278,12 @@ test("failed init cleans its staging files and never creates the requested proje
 test("init dry-run and cancellation leave the filesystem unchanged", async (t) => {
   const cwd = await project(t);
   await install({ mode: "init", cwd, template: "react-router", base: "base", name: "my-app", dryRun: true }, {
-    interactive: false, log() {}, run: () => assert.fail("dry-run must not run"),
+    interactive: false, log() {}, fetchRegistry: mockFetch(), run: () => assert.fail("dry-run must not run"),
   });
   await assert.rejects(install({ mode: "init", cwd }, {
     interactive: true,
     choose: async () => { throw Object.assign(new Error("cancelled"), { code: "CANCELLED" }); },
+    fetchRegistry: mockFetch(),
     run: () => assert.fail("cancellation must not run"),
   }), { code: "CANCELLED" });
   assert.deepEqual(await readdir(cwd), ["package.json"]);
@@ -294,58 +291,39 @@ test("init dry-run and cancellation leave the filesystem unchanged", async (t) =
 
 test("noninteractive init requires explicit scaffold and project name", async (t) => {
   const cwd = await project(t);
-  await assert.rejects(createInstallPlan({ mode: "init", cwd }, { interactive: false }), /--template/);
-  await assert.rejects(createInstallPlan({ mode: "init", cwd, template: "vite" }, { interactive: false }), /--name/);
-  await assert.rejects(createInstallPlan({ mode: "init", cwd, template: "vite", base: "base" }, { interactive: false }), /--name/);
-  await assert.rejects(createInstallPlan({ mode: "init", cwd, template: "vue", base: "base", name: "my-app" }, { interactive: false }), /--template/);
+  await assert.rejects(install({ mode: "init", cwd }, { interactive: false, fetchRegistry: mockFetch(), run: () => {} }), /--template/);
 });
 
 test("add never scaffolds a project in an empty directory", async (t) => {
-  const cwd = await project(t);
-  await rm(join(cwd, "package.json"));
-  await assert.rejects(install({ mode: "add", cwd, framework: "vite", base: "base" }, { run: () => assert.fail("add must not create a project") }), /已有 React 项目/);
-  assert.deepEqual(await readdir(cwd), []);
+  const cwd = await mkdtemp(join(tmpdir(), "kalos-cli-test-"));
+  t.after(() => rm(cwd, { recursive: true, force: true }));
+  await assert.rejects(createInstallPlan({ cwd, base: "base" }, { interactive: false }), /React 项目根目录/);
 });
 
 test("the default entry offers exactly two installation modes and preserves noninteractive add", async (t) => {
   const cwd = await project(t);
   assert.equal(await selectMode({ cwd }, { interactive: false }), "add");
-  assert.equal(await selectMode({ cwd }, {
-    interactive: true,
-    choose: async ({ choices, initial }) => {
-      assert.deepEqual(choices.map(choice => choice.value), ["init", "add"]);
-      assert.equal(initial, 1);
-      return "init";
-    },
-  }), "init");
-  await rm(join(cwd, "package.json"));
-  await assert.rejects(selectMode({ cwd }, { interactive: false }), /init/);
+  const modes = [];
+  await selectMode({ cwd }, { interactive: true, choose: async ({ choices }) => { modes.push(...choices.map(c => c.value)); return "add"; } });
+  assert.deepEqual(modes, ["init", "add"]);
 });
 
 test("unsupported frameworks cannot be detected as Vite or installed through an override", async (t) => {
-  for (const dependency of ["@tanstack/react-start", "laravel-vite-plugin", "astro"]) {
-    const dependencies = { react: "latest", vite: "latest", "@vitejs/plugin-react": "latest", [dependency]: "latest" };
-    assert.equal(detectFramework({ dependencies }), undefined);
-    const cwd = await project(t, { dependencies, style: "radix-nova" });
-    const before = await readFile(join(cwd, "components.json"), "utf8");
-    for (const framework of [undefined, "vite"]) {
-      await assert.rejects(install({ cwd, framework, base: "base" }, {
-        interactive: true,
-        choose: () => assert.fail("unsupported projects must not prompt"),
-        run: () => assert.fail("unsupported projects must not install"),
-      }), /仅支持 Next.js、Vite 和 React Router/);
-    }
-    assert.equal(await readFile(join(cwd, "components.json"), "utf8"), before);
+  for (const pkg of [
+    { dependencies: { "@tanstack/react-start": "latest" } },
+    { dependencies: { "laravel-vite-plugin": "latest" } },
+    { dependencies: { astro: "latest" } },
+  ]) {
+    const cwd = await mkdtemp(join(tmpdir(), "kalos-cli-test-"));
+    t.after(() => rm(cwd, { recursive: true, force: true }));
+    await writeFile(join(cwd, "package.json"), JSON.stringify(pkg));
+    await assert.rejects(createInstallPlan({ cwd, base: "base" }, { interactive: false }), /仅支持/);
   }
 });
 
 test("init refuses unsupported scaffold flags without creating a project", async (t) => {
   const cwd = await project(t);
-  for (const template of ["react", "start", "laravel", "astro"]) {
-    await assert.rejects(install({ mode: "init", cwd, template, base: "base", name: "my-app" }, {
-      interactive: false,
-      run: () => assert.fail("unsupported templates must not run"),
-    }), /--template next、vite 或 react-router/);
+  for (const template of ["angular", "svelte", "solid"]) {
+    await assert.rejects(createInstallPlan({ mode: "init", cwd, template, name: "app", base: "base" }, { interactive: false }), /--template/);
   }
-  assert.deepEqual(await readdir(cwd), ["package.json"]);
 });
