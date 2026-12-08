@@ -28,7 +28,7 @@ const CSS_VARS = `@import "tailwindcss";
   --input: rgba(0, 0, 0, 0.12);
   --ring: #1f1f1f;
   --radius: 0.75rem;
-  --font-ui: Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-ui: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
 .dark {
   --background: #161616;
@@ -88,7 +88,6 @@ function pkgJson(name, scripts, deps, devDeps) {
 
 const SHARED_DEPS = {
   "@base-ui/react": "^1.0.0",
-  "@fontsource/roboto": "^5.0.0",
   "class-variance-authority": "^0.7.1",
   "cn": "^0.2.5",
   "lucide-react": "^0.400.0",
@@ -118,7 +117,7 @@ const TEMPLATES = {
     }, null, 2) + "\n" },
     { path: "next.config.ts", content: 'import type { NextConfig } from "next";\nconst config: NextConfig = {};\nexport default config;\n' },
     { path: "app/globals.css", content: CSS_VARS },
-    { path: "app/layout.tsx", content: `import type { Metadata } from "next";\nimport "@fontsource/roboto";\nimport "./globals.css";\nexport const metadata: Metadata = { title: "My App" };\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return <html lang="zh"><body style={{ fontFamily: "var(--font-ui)" }}>{children}</body></html>;\n}\n` },
+    { path: "app/layout.tsx", content: `import type { Metadata } from "next";\nimport "./globals.css";\nexport const metadata: Metadata = { title: "My App" };\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return <html lang="zh"><body style={{ fontFamily: "var(--font-ui)" }}>{children}</body></html>;\n}\n` },
     { path: "app/page.tsx", content: `import { KalosButton } from "@/components/ui/kalos-button";\n\nexport default function Home() {\n  return (\n    <main style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "100vh", gap: "16px" }}>\n      <KalosButton>开始使用</KalosButton>\n      <p style={{ color: "var(--muted-foreground)", fontSize: "13px" }}>Kalos UI 已安装成功</p>\n    </main>\n  );\n}\n` },
     { path: "components.json", content: COMPONENTS_JSON("app/globals.css", true) },
     { path: "lib/utils.ts", content: `export { cn } from "cn";\n` },
@@ -127,13 +126,13 @@ const TEMPLATES = {
     { path: "package.json", content: pkgJson("my-app",
       { dev: "vite", build: "vite build", preview: "vite preview" },
       { ...SHARED_DEPS },
-      { "@types/react": "^19", "@types/react-dom": "^19", "@vitejs/plugin-react": "^4.0.0", vite: "^6.0.0" },
+      { "@types/react": "^19", "@types/react-dom": "^19", "@vitejs/plugin-react": "^4.0.0", "@tailwindcss/vite": "^4", vite: "^6.0.0" },
     )},
     { path: "tsconfig.json", content: TSCONFIG_BASE() },
-    { path: "vite.config.ts", content: `import { defineConfig } from "vite";\nimport react from "@vitejs/plugin-react";\nimport path from "path";\nexport default defineConfig({\n  plugins: [react()],\n  resolve: { alias: { "@": path.resolve(__dirname, ".") } },\n});\n` },
+    { path: "vite.config.ts", content: `import { defineConfig } from "vite";\nimport react from "@vitejs/plugin-react";\nimport tailwindcss from "@tailwindcss/vite";\nimport path from "path";\nexport default defineConfig({\n  plugins: [react(), tailwindcss()],\n  resolve: { alias: { "@": path.resolve(__dirname, ".") } },\n});\n` },
     { path: "index.html", content: `<!DOCTYPE html>\n<html lang="zh">\n  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>My App</title></head>\n  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>\n</html>\n` },
     { path: "src/globals.css", content: CSS_VARS },
-    { path: "src/main.tsx", content: `import "@fontsource/roboto";\nimport "./globals.css";\nimport { StrictMode } from "react";\nimport { createRoot } from "react-dom/client";\nimport App from "./App";\ncreateRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);\n` },
+    { path: "src/main.tsx", content: `import "./globals.css";\nimport { StrictMode } from "react";\nimport { createRoot } from "react-dom/client";\nimport App from "./App";\ncreateRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);\n` },
     { path: "src/App.tsx", content: `import { KalosButton } from "@/components/ui/kalos-button";\n\nexport default function App() {\n  return (\n    <main style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "100vh", gap: "16px" }}>\n      <KalosButton>开始使用</KalosButton>\n      <p style={{ color: "var(--muted-foreground)", fontSize: "13px" }}>Kalos UI 已安装成功</p>\n    </main>\n  );\n}\n` },
     { path: "components.json", content: COMPONENTS_JSON("src/globals.css", false) },
     { path: "lib/utils.ts", content: `export { cn } from "cn";\n` },
@@ -142,7 +141,7 @@ const TEMPLATES = {
     { path: "package.json", content: pkgJson("my-app",
       { dev: "react-router dev", build: "react-router build", start: "react-router-serve ./build/server/index.js" },
       { ...SHARED_DEPS, "react-router": "^7.0.0" },
-      { "@react-router/dev": "^7.0.0", "@types/react": "^19", "@types/react-dom": "^19", vite: "^6.0.0" },
+      { "@react-router/dev": "^7.0.0", "@types/react": "^19", "@types/react-dom": "^19", "@tailwindcss/vite": "^4", vite: "^6.0.0" },
     )},
     { path: "tsconfig.json", content: JSON.stringify({
       ...JSON.parse(TSCONFIG_BASE()),
@@ -150,9 +149,9 @@ const TEMPLATES = {
       exclude: ["node_modules"],
     }, null, 2) + "\n" },
     { path: "react-router.config.ts", content: `import type { Config } from "@react-router/dev/config";\nexport default { ssr: false } satisfies Config;\n` },
-    { path: "vite.config.ts", content: `import { defineConfig } from "vite";\nimport { reactRouter } from "@react-router/dev/vite";\nimport path from "path";\nexport default defineConfig({\n  plugins: [reactRouter()],\n  resolve: { alias: { "@": path.resolve(__dirname, ".") } },\n});\n` },
+    { path: "vite.config.ts", content: `import { defineConfig } from "vite";\nimport { reactRouter } from "@react-router/dev/vite";\nimport tailwindcss from "@tailwindcss/vite";\nimport path from "path";\nexport default defineConfig({\n  plugins: [reactRouter(), tailwindcss()],\n  resolve: { alias: { "@": path.resolve(__dirname, ".") } },\n});\n` },
     { path: "app/globals.css", content: CSS_VARS },
-    { path: "app/root.tsx", content: `import { Outlet, Links, Meta, Scripts } from "react-router";\nimport "@fontsource/roboto";\nimport "./globals.css";\nexport default function Root() {\n  return <html lang="zh"><head><meta charSet="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><Meta /><Links /></head><body style={{ fontFamily: "var(--font-ui)" }}><Outlet /><Scripts /></body></html>;\n}\n` },
+    { path: "app/root.tsx", content: `import { Outlet, Links, Meta, Scripts } from "react-router";\nimport "./globals.css";\nexport default function Root() {\n  return <html lang="zh"><head><meta charSet="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><Meta /><Links /></head><body style={{ fontFamily: "var(--font-ui)" }}><Outlet /><Scripts /></body></html>;\n}\n` },
     { path: "app/routes/home.tsx", content: `import { KalosButton } from "@/components/ui/kalos-button";\n\nexport default function Home() {\n  return (\n    <main style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "100vh", gap: "16px" }}>\n      <KalosButton>开始使用</KalosButton>\n      <p style={{ color: "var(--muted-foreground)", fontSize: "13px" }}>Kalos UI 已安装成功</p>\n    </main>\n  );\n}\n` },
     { path: "app/routes.ts", content: `import { type RouteConfig, index } from "@react-router/dev/routes";\nexport default [index("routes/home.tsx")] satisfies RouteConfig;\n` },
     { path: "components.json", content: COMPONENTS_JSON("app/globals.css", false) },
