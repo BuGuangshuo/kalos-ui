@@ -1,11 +1,10 @@
 {
-  "name": "@kalos-ui/cli",
-  "version": "0.3.13",
-  "private": true,
+  "name": "kalosui",
+  "version": "0.3.14",
   "description": "Interactive installer for Kalos UI components",
   "type": "module",
   "bin": {
-    "kalos-ui": "./bin/kalos-ui.mjs"
+    "kalosui": "bin/kalosui.js"
   },
   "files": [
     "bin",
