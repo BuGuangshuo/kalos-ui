@@ -258,7 +258,7 @@ const styles = {
   tabsList: `${font} ${tabVars} h-7! rounded-[8px] border-0 bg-[var(--k-track)] p-0.5 text-[color:var(--k-text)] before:rounded-[6px] before:bg-[var(--k-card)] before:shadow-[var(--k-card-shadow)] before:duration-200 before:ease-[var(--k-ease)]`,
   tabsTrigger: `${focus} relative z-10 h-6 min-h-0 rounded-[6px] border-0 bg-transparent! px-2.5 py-0 text-[13px] font-normal leading-5 text-[color:var(--k-text)] data-active:text-[color:var(--k-ink)] data-selected:text-[color:var(--k-ink)] data-[state=active]:text-[color:var(--k-ink)] data-active:bg-transparent! data-selected:bg-transparent! data-[state=active]:bg-transparent! data-active:shadow-none! data-selected:shadow-none! data-[state=active]:shadow-none!`,
 };
-await writeFile("components/ui/kalos-styles.ts", `// Generated from design/component-tokens.json by scripts/build-component-styles.mjs.\nimport "@fontsource/roboto/latin-400.css";\nimport "@fontsource/roboto/latin-500.css";\nexport const controlStyles = ${JSON.stringify(styles, null, 2)} as const;\nexport const hoverCardDefaults = ${JSON.stringify(hoverCard)} as const;\nexport const fieldMessageMotion = ${JSON.stringify(fieldMessageMotion)} as const;\nexport const textAreaDefaults = ${JSON.stringify(textArea)} as const;\nexport const numberInputSettings = ${JSON.stringify(numberInput)} as const;\nexport const avatarCss = ${JSON.stringify(avatarCss)};\nexport const segmentedControlCss = ${JSON.stringify(segmentedControlCss)};\n`);
+await writeFile("components/ui/kalos-styles.ts", `// Generated from design/component-tokens.json by scripts/build-component-styles.mjs.\nexport const controlStyles = ${JSON.stringify(styles, null, 2)} as const;\nexport const hoverCardDefaults = ${JSON.stringify(hoverCard)} as const;\nexport const fieldMessageMotion = ${JSON.stringify(fieldMessageMotion)} as const;\nexport const textAreaDefaults = ${JSON.stringify(textArea)} as const;\nexport const numberInputSettings = ${JSON.stringify(numberInput)} as const;\nexport const avatarCss = ${JSON.stringify(avatarCss)};\nexport const segmentedControlCss = ${JSON.stringify(segmentedControlCss)};\n`);
 await writeFile("components/hover-card-demo-styles.ts", `// Generated from design/component-tokens.json and design/hover-card-demo.css.\nexport const hoverCardDemoCss = ${JSON.stringify(hoverCardDemoCss)};\n`);
 await writeFile("components/command-menu-demo-styles.ts", `// Generated from design/component-tokens.json.\nexport const commandMenuDemoStyles = ${JSON.stringify(commandMenuDemoStyles, null, 2)} as const;\n`);
 const [componentLicense] = (await readFile("LICENSE", "utf8")).split("\n\nFonts:");
@@ -307,7 +307,7 @@ const toastCss = [
   `:where(.dark,[data-theme=dark]) .kalos-toast{${Object.entries(inventory.components.toast.dark).map(([key, value]) => `--kalos-toast-${key}:${value}`).join(";")}}`,
   await readFile("design/toast.css", "utf8"),
 ].join("\n");
-await writeFile("components/ui/kalos-toast-styles.ts", `// Generated from design/component-tokens.json and design/toast.css.\nimport "@fontsource/roboto/latin-400.css";\nexport const toastDefaults = ${JSON.stringify(toast)} as const;\nexport const toastCss = ${JSON.stringify(toastCss)};\n`);
+await writeFile("components/ui/kalos-toast-styles.ts", `// Generated from design/component-tokens.json and design/toast.css.\nexport const toastDefaults = ${JSON.stringify(toast)} as const;\nexport const toastCss = ${JSON.stringify(toastCss)};\n`);
 
 const notification = inventory.defaults.notification;
 const notificationCss = [
@@ -330,7 +330,7 @@ const otpCss = [
   await readFile("design/otp-input.css", "utf8"),
 ].join("\n");
 const otpStyleHref = `kalos-otp-input-${createHash("sha256").update(otpCss).digest("hex").slice(0, 12)}`;
-await writeFile("components/ui/kalos-otp-input-styles.ts", `// Generated from design/component-tokens.json and design/otp-input.css.\n/*\n${componentLicense}\n*/\nimport "@fontsource/roboto/latin-400.css";\nexport const otpDefaults = ${JSON.stringify(otp)} as const;\nexport const otpStyleHref = ${JSON.stringify(otpStyleHref)};\nexport const otpCss = ${JSON.stringify(otpCss)};\n`);
+await writeFile("components/ui/kalos-otp-input-styles.ts", `// Generated from design/component-tokens.json and design/otp-input.css.\n/*\n${componentLicense}\n*/\nexport const otpDefaults = ${JSON.stringify(otp)} as const;\nexport const otpStyleHref = ${JSON.stringify(otpStyleHref)};\nexport const otpCss = ${JSON.stringify(otpCss)};\n`);
 
 const colorPicker = inventory.defaults["color-picker"];
 const colorPickerCss = [
@@ -545,7 +545,7 @@ const dropzoneCss = [
   await readFile("design/dropzone.css", "utf8"),
 ].join("\n");
 const dropzoneStyleHref = `kalos-dropzone-${createHash("sha256").update(dropzoneCss).digest("hex").slice(0, 12)}`;
-await writeFile("components/ui/kalos-dropzone-styles.ts", `// Generated from design tokens and design/dropzone.css.\nimport "@fontsource/roboto/latin-400.css";\nimport "@fontsource/roboto/latin-500.css";\nexport const dropzoneDefaults = ${JSON.stringify(dropzone)} as const;\nexport const dropzoneStyleHref = ${JSON.stringify(dropzoneStyleHref)};\nexport const dropzoneCss = ${JSON.stringify(dropzoneCss)};\n`);
+await writeFile("components/ui/kalos-dropzone-styles.ts", `// Generated from design tokens and design/dropzone.css.\nexport const dropzoneDefaults = ${JSON.stringify(dropzone)} as const;\nexport const dropzoneStyleHref = ${JSON.stringify(dropzoneStyleHref)};\nexport const dropzoneCss = ${JSON.stringify(dropzoneCss)};\n`);
 
 const stepper = inventory.defaults["stepper-form"];
 const stepperColors = inventory.components["stepper-form"];

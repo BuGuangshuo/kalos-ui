@@ -1,7 +1,7 @@
 /* Generated from design/component-tokens.json – edit the ai-chat entry there. */
 .ac,
 .ac-layer {
-  --ac-font: Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --ac-font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
   --ac-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --ac-radius-panel: 12px;
   --ac-frame-gap: 8px;

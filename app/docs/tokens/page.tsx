@@ -120,7 +120,7 @@ export default function TokensPage() {
           <section id="typography">
             <h2>排版</h2>
             <p>
-              界面与标题使用 Roboto，中文按系统字体回退。正文与按钮为 400 字重，标题为 500–600；代码使用系统等宽字体。
+              界面与标题使用系统字体，中文依次回退 PingFang SC、Hiragino Sans GB、Microsoft YaHei。正文与按钮为 400 字重，标题为 500–600；代码使用系统等宽字体。
             </p>
             <TokenTable
               rows={[

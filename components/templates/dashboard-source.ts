@@ -46,9 +46,6 @@ const colorVariables = (colors: typeof tokens.light) =>
 
 const standaloneStyles = `@import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource/roboto/latin-400.css";
-@import "@fontsource/roboto/latin-500.css";
-@import "@fontsource/roboto/latin-600.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

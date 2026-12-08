@@ -5,7 +5,7 @@
     "captured": "2026-11-10"
   },
   "font": {
-    "family": "Roboto, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", ByteSans, Arial, \"Helvetica Neue\", -apple-system, BlinkMacSystemFont, \"noto sans\", Helvetica, sans-serif",
+    "family": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", ByteSans, Arial, \"Helvetica Neue\", -apple-system, BlinkMacSystemFont, \"noto sans\", Helvetica, sans-serif",
     "controlSize": 13,
     "controlLineHeight": 20,
     "controlWeight": 400,
@@ -2121,7 +2121,7 @@
     "ai-chat": {
       "source": "https://www.affectui.com/screens/assistant-home, https://www.affectui.com/screens/agent-chat-rail",
       "layout": {
-        "font": "Roboto, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", ui-sans-serif, system-ui, sans-serif",
+        "font": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", ui-sans-serif, system-ui, sans-serif",
         "mono": "ui-monospace, SFMono-Regular, Menlo, monospace",
         "radius-panel": "12px",
         "frame-gap": "8px",
@@ -2906,7 +2906,7 @@
     }
   },
   "measuredFont": {
-    "family": "Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "family": "Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
     "controlSize": 13,
     "controlLineHeight": 20,
     "controlWeight": 500

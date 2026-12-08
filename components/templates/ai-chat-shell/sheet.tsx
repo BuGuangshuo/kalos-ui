@@ -263,7 +263,7 @@ export function SheetEditor({ name, table, meta, width, memo, onMemo, onChange }
   };
   const cellId = (r: number, c: number) => `${id}-${r}-${c}`;
   const area = range(sel);
-  const font = () => (gridRef.current ? getComputedStyle(gridRef.current).fontFamily : "Roboto, sans-serif");
+  const font = () => (gridRef.current ? getComputedStyle(gridRef.current).fontFamily : "sans-serif");
   const fitColumn = (target: Grid, column: number, min = 40) => {
     const compute = evaluator((r, c) => target.data[r]?.[c] ?? "");
     return fit(

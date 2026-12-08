@@ -1,9 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource/roboto/latin-400.css";
-@import "@fontsource/roboto/latin-500.css";
-@import "@fontsource/roboto/latin-600.css";
 @import "../components/theme-toggle.css";
 @custom-variant dark (&:is(.dark *));
 :root {
@@ -46,7 +43,7 @@
   --duration-medium: 200ms;
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --font-ui:
-    Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ByteSans, Arial, "Helvetica Neue", -apple-system,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ByteSans, Arial, "Helvetica Neue", -apple-system,
     BlinkMacSystemFont, "noto sans", Helvetica, sans-serif;
   --font-code: "SF Mono", Consolas, monospace;
   --hero-background: #f7f5f1;
@@ -4690,7 +4687,7 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
 .workbench,
 .docs-layout {
   --font-ui:
-    Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ByteSans, Arial, "Helvetica Neue", -apple-system,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ByteSans, Arial, "Helvetica Neue", -apple-system,
     BlinkMacSystemFont, "noto sans", Helvetica, sans-serif;
   font-family: var(--font-ui);
 }

@@ -53,7 +53,7 @@
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
-/* Reserve the reference numeral measure while rendering the Kalos Roboto face. */
+/* Reserve the reference numeral measure while rendering the UI face. */
 .d01-stat .d01-metric-value { max-width: 90%; }
 .d01-metric-meta {
   display: flex;
