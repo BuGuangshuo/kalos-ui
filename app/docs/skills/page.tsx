@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsPagination } from "@/components/page-pagination";
-import { Sidebar, CodeBlock, OnThisPage } from "@/components/docs-parts";
+import { CodeBlock, OnThisPage } from "@/components/docs-parts";
 export const metadata: Metadata = { title: "Skills" };
 const links = [
   { id: "install", title: "安装 Skill" },
@@ -11,9 +11,7 @@ const links = [
 ];
 export default function SkillsPage() {
   return (
-    <div className="workbench">
-      <Sidebar active="skills" />
-      <div className="docs-grid">
+    <div className="docs-grid">
         <article className="docs-content">
           <header className="docs-title">
             <h1>Skills</h1>
@@ -105,6 +103,5 @@ export default function SkillsPage() {
         </article>
         <OnThisPage links={links} />
       </div>
-    </div>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Sidebar, CodeBlock, OnThisPage } from "@/components/docs-parts";
+import { CodeBlock, OnThisPage } from "@/components/docs-parts";
 import { DocsPagination } from "@/components/page-pagination";
 import { site } from "@/lib/site";
 
@@ -13,9 +13,7 @@ const links = [
 
 export default function RegistryPage() {
   const configuration = JSON.stringify({ registries: { "@kalos-ui": `${site.url}/r/{name}.json` } }, null, 2);
-  return <div className="workbench">
-    <Sidebar active="registry" />
-    <div className="docs-grid">
+  return <div className="docs-grid">
       <article className="docs-content">
         <header className="docs-title"><h1>注册表配置</h1></header>
         <section id="configuration">
@@ -62,6 +60,5 @@ export default function RegistryPage() {
         <DocsPagination current="/docs/registry" />
       </article>
       <OnThisPage links={links} />
-    </div>
-  </div>;
+    </div>;
 }

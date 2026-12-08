@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Sidebar, CodeBlock, OnThisPage } from "@/components/docs-parts";
+import { CodeBlock, OnThisPage } from "@/components/docs-parts";
 import { InstallCommand } from "@/components/site-shell";
 import { DocsPagination } from "@/components/page-pagination";
 import { FrameworkCards } from "@/components/framework-cards";
@@ -16,9 +16,7 @@ const links = [
   { id: "license", title: "开源许可" },
 ];
 export default function DocsPage() {
-  return <div className="workbench">
-    <Sidebar active="docs" />
-    <div className="docs-grid">
+  return <div className="docs-grid">
       <article className="docs-content">
         <header className="docs-title"><h1>快速开始</h1></header>
         <section id="installation">
@@ -97,6 +95,5 @@ export default function DocsPage() {
         <DocsPagination current="/docs/getting-started" />
       </article>
       <OnThisPage links={links} />
-    </div>
-  </div>;
+    </div>;
 }

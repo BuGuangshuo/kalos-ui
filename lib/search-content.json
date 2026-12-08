@@ -158,7 +158,7 @@
       "首次启动超时：先在终端执行 npx shadcn@latest --help 完成 CLI 下载，再重新连接 MCP。",
       "Codex 未显示服务：确认项目已受信任、TOML 格式正确，并重新打开项目。",
       "组件未安装：MCP 提供组件信息和安装命令；在 AI 工具中确认实际安装操作，并查看终端结果。",
-      "协议与客户端配置参考 shadcn MCP 和 OpenAI Docs。"
+      "协议与客户端配置参考 shadcn MCP 和 OpenAI Docs 。"
     ]
   },
   {

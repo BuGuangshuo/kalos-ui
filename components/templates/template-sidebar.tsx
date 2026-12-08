@@ -1,19 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useNavigationHighlight } from "@/components/navigation-highlight";
-import { slidingHighlightClasses } from "@/components/ui/kalos-highlight";
+import { SidebarList } from "@/components/sidebar-list";
 import { templates } from "@/lib/templates";
-import { cn } from "@/lib/utils";
 
 const categories = [...new Set(templates.map((template) => template.category))];
 
 export function TemplateSidebar({ active }: { active: string }) {
-  const { highlight, ...pointerHandlers } = useNavigationHighlight("a[href]");
   return (
     <aside className="library-sidebar">
       <nav className="sidebar-navigation" aria-label="模版导航">
-        <div ref={highlight} className={cn(slidingHighlightClasses, "navigation-highlight sidebar-list")} {...pointerHandlers}>
+        <SidebarList>
           {categories.map((category) => (
             <div className="sidebar-group" key={category}>
               <span>{category}</span>
@@ -25,7 +22,7 @@ export function TemplateSidebar({ active }: { active: string }) {
               ))}
             </div>
           ))}
-        </div>
+        </SidebarList>
       </nav>
     </aside>
   );

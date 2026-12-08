@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { DocsPagination } from "@/components/page-pagination";
-import { Sidebar, CodeBlock, OnThisPage } from "@/components/docs-parts";
+import { CodeBlock, OnThisPage } from "@/components/docs-parts";
 import tokens from "@/design/tokens.json";
 import { designSections } from "@/lib/docs-navigation";
 export const metadata: Metadata = { title: "设计系统" };
@@ -32,9 +32,7 @@ function TokenTable({ rows }: { rows: [string, string, string?][] }) {
 }
 export default function TokensPage() {
   return (
-    <div className="workbench">
-      <Sidebar active="tokens" />
-      <div className="docs-grid">
+    <div className="docs-grid">
         <article className="docs-content">
           <header className="docs-title">
             <h1>设计系统</h1>
@@ -163,6 +161,5 @@ export default function TokensPage() {
         </article>
         <OnThisPage links={designSections} />
       </div>
-    </div>
   );
 }

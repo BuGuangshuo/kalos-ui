@@ -2,15 +2,13 @@
 import Link from "next/link";
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Search, ChevronDown, ArrowUpRight } from "lucide-react";
-import { useNavigationHighlight } from "@/components/navigation-highlight";
+import { SidebarList } from "@/components/sidebar-list";
 import { Input } from "@/components/ui/input";
-import { slidingHighlightClasses } from "@/components/ui/kalos-highlight";
 import { filterLibraryItems, type LibraryType } from "@/components/library-items";
 import { ComponentLinks, LibraryTypeTabs, useLibraryTab } from "@/components/library-type-nav";
 import "./library-browser.css";
 import { site } from "@/lib/site";
 import { designSections } from "@/lib/docs-navigation";
-import { cn } from "@/lib/utils";
 
 const sidebarScrollPositions: Record<"components" | "docs", number | null> = { components: null, docs: null };
 
@@ -71,7 +69,6 @@ export function LibrarySidebar({
     active === "docs" || active === "tokens" || active === "skills" || active === "registry" || active === "mcp" || active === "changelog";
   const scrollKey = isDocs ? "docs" : "components";
   const navigationRef = useRef<HTMLElement>(null);
-  const { highlight, ...pointerHandlers } = useNavigationHighlight("a[href]:not(.sidebar-type)");
   useLayoutEffect(() => {
     const navigation = navigationRef.current;
     if (!navigation) return;
@@ -114,7 +111,7 @@ export function LibrarySidebar({
         onScroll={event => { sidebarScrollPositions[scrollKey] = event.currentTarget.scrollTop; }}
         onClickCapture={event => { sidebarScrollPositions[scrollKey] = event.currentTarget.scrollTop; }}
       >
-        <div ref={highlight} className={cn(slidingHighlightClasses, "navigation-highlight sidebar-list")} {...pointerHandlers}>
+        <SidebarList>
           {!isDocs ? (
             <ComponentLinks active={active} activeType={activeType} items={filtered} tab={tab} />
           ) : (
@@ -139,7 +136,7 @@ export function LibrarySidebar({
               </a>
             </>
           )}
-        </div>
+        </SidebarList>
       </nav>
     </aside>
     {!isDocs && active !== "overview" && <MobileComponentNavigation key={active} active={active} activeType={activeType} />}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Sidebar, CodeBlock, OnThisPage } from "@/components/docs-parts";
+import { CodeBlock, OnThisPage } from "@/components/docs-parts";
 import { DocsPagination } from "@/components/page-pagination";
 import { mcpJson, mcpRegistry, mcpToml } from "@/lib/mcp-config";
 import { site } from "@/lib/site";
@@ -16,15 +16,22 @@ const links = [
 ];
 
 export default function McpPage() {
-  return <div className="workbench">
-    <Sidebar active="mcp" />
+  return (
     <div className="docs-grid">
       <article className="docs-content">
-        <header className="docs-title"><h1>MCP 配置</h1></header>
-        <p>Kalos UI 通过 shadcn MCP 接入 AI 编程工具，可检索组件、查看组件信息与依赖并生成安装命令。MCP 服务在你的项目目录中运行，组件统一使用 Base UI。</p>
+        <header className="docs-title">
+          <h1>MCP 配置</h1>
+        </header>
+        <p>
+          Kalos UI 通过 shadcn MCP 接入 AI 编程工具，可检索组件、查看组件信息与依赖并生成安装命令。MCP
+          服务在你的项目目录中运行，组件统一使用 Base UI。
+        </p>
         <section id="registry">
           <h2>配置注册表</h2>
-          <p>先完成<Link href="/docs/getting-started">快速开始</Link>中的项目配置，再将以下命名空间合并到项目根目录的 components.json，保留其他字段。</p>
+          <p>
+            先完成<Link href="/docs/getting-started">快速开始</Link>中的项目配置，再将以下命名空间合并到项目根目录的
+            components.json，保留其他字段。
+          </p>
           <CodeBlock filename="components.json" language="json" code={JSON.stringify(mcpRegistry(site.url), null, 2)} />
           <p>选择下面对应的客户端配置。MCP 服务会读取当前项目的注册表、路径别名与安装目录。</p>
         </section>
@@ -37,7 +44,10 @@ export default function McpPage() {
         </section>
         <section id="codex">
           <h2>Codex</h2>
-          <p>将以下配置合并到项目的 .codex/config.toml。Codex 仅在受信任项目中加载项目级 MCP 配置；重新打开项目后，通过 /mcp 检查连接。</p>
+          <p>
+            将以下配置合并到项目的 .codex/config.toml。Codex 仅在受信任项目中加载项目级 MCP 配置；重新打开项目后，通过
+            /mcp 检查连接。
+          </p>
           <CodeBlock filename=".codex/config.toml" language="toml" code={mcpToml} />
         </section>
         <section id="cursor">
@@ -49,9 +59,21 @@ export default function McpPage() {
         </section>
         <section id="use">
           <h2>验证与使用</h2>
-          <p>连接后可以检索组件和 Block，查看条目类型、文件数量与依赖，再生成安装命令。确认宿主使用 Base UI 后执行命令。Block 的源码、样式和共享文件会安装到组件目录的 blocks 子目录。</p>
-          <CodeBlock language="text" filename="给 AI 的提示词" code={"列出 @kalos-ui 注册表中的组件。\n\n在 @kalos-ui 搜索 task-board，查看 @kalos-ui/kalos-task-board 的文件数量与依赖，生成安装命令。\n\n安装 @kalos-ui/kalos-dialog 和 @kalos-ui/kalos-input，添加一个包含姓名和邮箱地址的联系人对话框。保留现有主题、目录和路径别名。"} />
-          <p>已克隆本仓库时，也可以运行 npm run mcp:config，生成三个客户端的项目级配置并更新 Kalos UI 注册表地址；已有其他 MCP 服务和自定义 shadcn 配置会保留。</p>
+          <p>
+            连接后可以检索组件和 Block，查看条目类型、文件数量与依赖，再生成安装命令。确认宿主使用 Base UI
+            后执行命令。Block 的源码、样式和共享文件会安装到组件目录的 blocks 子目录。
+          </p>
+          <CodeBlock
+            language="text"
+            filename="给 AI 的提示词"
+            code={
+              "列出 @kalos-ui 注册表中的组件。\n\n在 @kalos-ui 搜索 task-board，查看 @kalos-ui/kalos-task-board 的文件数量与依赖，生成安装命令。\n\n安装 @kalos-ui/kalos-dialog 和 @kalos-ui/kalos-input，添加一个包含姓名和邮箱地址的联系人对话框。保留现有主题、目录和路径别名。"
+            }
+          />
+          <p>
+            已克隆本仓库时，也可以运行 npm run mcp:config，生成三个客户端的项目级配置并更新 Kalos UI
+            注册表地址；已有其他 MCP 服务和自定义 shadcn 配置会保留。
+          </p>
         </section>
         <section id="troubleshooting">
           <h2>连接排查</h2>
@@ -61,11 +83,21 @@ export default function McpPage() {
             <li>Codex 未显示服务：确认项目已受信任、TOML 格式正确，并重新打开项目。</li>
             <li>组件未安装：MCP 提供组件信息和安装命令；在 AI 工具中确认实际安装操作，并查看终端结果。</li>
           </ul>
-          <p>协议与客户端配置参考 <a href="https://ui.shadcn.com/docs/mcp" target="_blank" rel="noreferrer">shadcn MCP</a> 和 <a href="https://developers.openai.com/codex/mcp" target="_blank" rel="noreferrer">OpenAI Docs</a>。</p>
+          <p>
+            协议与客户端配置参考{" "}
+            <a href="https://ui.shadcn.com/docs/mcp" target="_blank" rel="noreferrer">
+              shadcn MCP
+            </a>{" "}
+            和{" "}
+            <a href="https://developers.openai.com/codex/mcp" target="_blank" rel="noreferrer">
+              OpenAI Docs
+            </a>
+            。
+          </p>
         </section>
         <DocsPagination current="/docs/mcp" />
       </article>
       <OnThisPage links={links} />
     </div>
-  </div>;
+  );
 }

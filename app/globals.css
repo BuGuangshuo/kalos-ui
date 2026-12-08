@@ -4922,8 +4922,34 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
 .sidebar-list a[aria-current] {
   font-weight: 500;
 }
-.sidebar-list:not(:has([data-highlighted])) a[aria-current] {
+.sidebar-list:not([data-positioned]) a[aria-current] {
   background: var(--muted);
+}
+.sidebar-highlight {
+  position: relative;
+  isolation: isolate;
+}
+@media (hover: hover) {
+  .sidebar-highlight a:not(.sidebar-type, [aria-current]):hover {
+    background: color-mix(in srgb, var(--muted) 60%, transparent);
+  }
+}
+.sidebar-highlight::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: var(--row-top);
+  left: var(--row-left);
+  width: var(--row-width);
+  height: var(--row-height);
+  border-radius: var(--radius-inner);
+  background: var(--muted);
+  visibility: hidden;
+}
+.sidebar-highlight[data-positioned]::before {
+  visibility: visible;
+  transition: top 180ms var(--ease-standard), left 180ms var(--ease-standard),
+    width 180ms var(--ease-standard), height 180ms var(--ease-standard);
 }
 .sidebar-group > a > small {
   display: inline;
