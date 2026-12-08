@@ -95,7 +95,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - 站点 URL 统一读取 `lib/site.ts`，自定义部署使用 `NEXT_PUBLIC_SITE_URL`。生成脚本必须使用相同来源，不写入本机路径或遗留域名。
 - `registry.json`、`public/registry*.json`、`public/r/**`、`packages/cli/manifest.json` 和 `public/cli/*.tgz` 都是生成产物。修改源组件、目录或生成脚本后重新生成，不直接修补产物。
 - 品牌 SVG 和 favicon 同样由脚本生成；修改共享路径后运行 `pnpm brand:build`。
-- 发布新的安装器版本时递增 `packages/cli/package.json` 版本，并同步文档中的版本命令。不要在既有版本上悄悄发布不同实现。
+- 发布新的安装器版本时递增 `packages/cli/package.json` 版本，运行 `pnpm build` 重新生成安装包，并在完成 git 提交和部署后执行 `cd packages/cli && npm publish --access public` 将新版本同步到 npm registry。不要在既有版本上悄悄发布不同实现。
 - 保留上方 Next.js 自动管理的规则块和仓库中的授权文件。
 
 ## 更新日志与部署

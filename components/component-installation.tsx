@@ -30,8 +30,8 @@ export function ComponentInstallation({ slug, manualContent }: { slug: string; m
       <TabsList variant="line" aria-label="安装方式"><TabsTrigger line value="cli">CLI</TabsTrigger><TabsTrigger line value="manual">手动</TabsTrigger></TabsList>
       <TabsContent value="cli">
         <Tabs defaultValue="npm" className="installation-command-panel">
-          <TabsList aria-label="安装包管理器">{["npm", "pnpm", "yarn", "bun"].map(manager => <TabsTrigger key={manager} value={manager}>{manager}</TabsTrigger>)}</TabsList>
-          {["npm", "pnpm", "yarn", "bun"].map(manager => <TabsContent key={manager} value={manager}><InstallCommand slug={slug} manager={manager} /></TabsContent>)}
+          <TabsList aria-label="安装包管理器">{["npm", "pnpm", "bun"].map(manager => <TabsTrigger key={manager} value={manager}>{manager}</TabsTrigger>)}</TabsList>
+          {["npm", "pnpm", "bun"].map(manager => <TabsContent key={manager} value={manager}><InstallCommand slug={slug} manager={manager} /></TabsContent>)}
         </Tabs>
       </TabsContent>
       <TabsContent value="manual">

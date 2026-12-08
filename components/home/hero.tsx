@@ -13,11 +13,10 @@ import { site } from "@/lib/site";
 import { installerCommand, type InstallationMode } from "@/lib/installer";
 import { easeOut, PackageManagerContext, useIntro } from "./runtime";
 
-const managers = ["npm", "pnpm", "yarn", "bun"] as const;
+const managers = ["npm", "pnpm", "bun"] as const;
 const runners = {
   npm: "npx",
   pnpm: "pnpm dlx",
-  yarn: "yarn dlx",
   bun: "bun x",
 };
 const subscribeOrigin = () => () => {};
