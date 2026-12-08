@@ -471,7 +471,7 @@ export async function install(options = {}, hooks = {}) {
         await writeFile(file.path, file.content, "utf8");
       }
       log(`写入 ${files.length} 个组件文件`);
-      if (plan.mode === "add") await mergeThemeVars(target, plan.config, items);
+      await mergeThemeVars(target, plan.config, items);
       const added = await mergeDependencies(join(target, "package.json"), dependencies);
       if (added.length) log(`新增依赖：${added.join(", ")}`);
     } else if (plan.mode === "init") {
