@@ -207,7 +207,7 @@ for (const template of ["next", "vite", "react-router"]) {
       assert.equal(plan.projectDir, join(cwd, "my-app"));
       assert.equal(plan.framework, template);
       assert.equal(plan.commands.length, 1);
-      assert.ok(plan.urls.includes(`http://localhost:3000/r/kalos-all.json`));
+      assert.ok(plan.urls.includes(`http://localhost:3000/r/kalos-button.json`));
       assert.ok(plan.urls.includes(`http://localhost:3000/r/kalos-theme.json`));
       await assert.rejects(access(plan.projectDir));
     });

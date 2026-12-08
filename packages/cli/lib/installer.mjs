@@ -119,7 +119,7 @@ const TEMPLATES = {
     { path: "next.config.ts", content: 'import type { NextConfig } from "next";\nconst config: NextConfig = {};\nexport default config;\n' },
     { path: "app/globals.css", content: CSS_VARS },
     { path: "app/layout.tsx", content: `import type { Metadata } from "next";\nimport "@fontsource/roboto";\nimport "./globals.css";\nexport const metadata: Metadata = { title: "My App" };\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return <html lang="zh"><body style={{ fontFamily: "var(--font-ui)" }}>{children}</body></html>;\n}\n` },
-    { path: "app/page.tsx", content: `export default function Home() {\n  return <h1>Hello Kalos UI</h1>;\n}\n` },
+    { path: "app/page.tsx", content: `import { KalosButton } from "@/components/ui/kalos-button";\n\nexport default function Home() {\n  return (\n    <main style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "100vh", gap: "16px" }}>\n      <KalosButton>开始使用</KalosButton>\n      <p style={{ color: "var(--muted-foreground)", fontSize: "13px" }}>Kalos UI 已安装成功</p>\n    </main>\n  );\n}\n` },
     { path: "components.json", content: COMPONENTS_JSON("app/globals.css", true) },
     { path: "lib/utils.ts", content: `export { cn } from "cn";\n` },
   ],
@@ -134,7 +134,7 @@ const TEMPLATES = {
     { path: "index.html", content: `<!DOCTYPE html>\n<html lang="zh">\n  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>My App</title></head>\n  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>\n</html>\n` },
     { path: "src/globals.css", content: CSS_VARS },
     { path: "src/main.tsx", content: `import "@fontsource/roboto";\nimport "./globals.css";\nimport { StrictMode } from "react";\nimport { createRoot } from "react-dom/client";\nimport App from "./App";\ncreateRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);\n` },
-    { path: "src/App.tsx", content: `export default function App() {\n  return <h1>Hello Kalos UI</h1>;\n}\n` },
+    { path: "src/App.tsx", content: `import { KalosButton } from "@/components/ui/kalos-button";\n\nexport default function App() {\n  return (\n    <main style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "100vh", gap: "16px" }}>\n      <KalosButton>开始使用</KalosButton>\n      <p style={{ color: "var(--muted-foreground)", fontSize: "13px" }}>Kalos UI 已安装成功</p>\n    </main>\n  );\n}\n` },
     { path: "components.json", content: COMPONENTS_JSON("src/globals.css", false) },
     { path: "lib/utils.ts", content: `export { cn } from "cn";\n` },
   ],
@@ -153,7 +153,7 @@ const TEMPLATES = {
     { path: "vite.config.ts", content: `import { defineConfig } from "vite";\nimport { reactRouter } from "@react-router/dev/vite";\nimport path from "path";\nexport default defineConfig({\n  plugins: [reactRouter()],\n  resolve: { alias: { "@": path.resolve(__dirname, ".") } },\n});\n` },
     { path: "app/globals.css", content: CSS_VARS },
     { path: "app/root.tsx", content: `import { Outlet, Links, Meta, Scripts } from "react-router";\nimport "@fontsource/roboto";\nimport "./globals.css";\nexport default function Root() {\n  return <html lang="zh"><head><meta charSet="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><Meta /><Links /></head><body style={{ fontFamily: "var(--font-ui)" }}><Outlet /><Scripts /></body></html>;\n}\n` },
-    { path: "app/routes/home.tsx", content: `export default function Home() {\n  return <h1>Hello Kalos UI</h1>;\n}\n` },
+    { path: "app/routes/home.tsx", content: `import { KalosButton } from "@/components/ui/kalos-button";\n\nexport default function Home() {\n  return (\n    <main style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "100vh", gap: "16px" }}>\n      <KalosButton>开始使用</KalosButton>\n      <p style={{ color: "var(--muted-foreground)", fontSize: "13px" }}>Kalos UI 已安装成功</p>\n    </main>\n  );\n}\n` },
     { path: "app/routes.ts", content: `import { type RouteConfig, index } from "@react-router/dev/routes";\nexport default [index("routes/home.tsx")] satisfies RouteConfig;\n` },
     { path: "components.json", content: COMPONENTS_JSON("app/globals.css", false) },
     { path: "lib/utils.ts", content: `export { cn } from "cn";\n` },
@@ -171,7 +171,12 @@ async function writeTemplateFiles(files, dir) {
 export async function fetchRegistryItems(urls) {
   const items = [];
   for (const url of urls) {
-    const res = await fetch(url);
+    let res;
+    try {
+      res = await fetch(url);
+    } catch (err) {
+      throw new Error(`无法获取注册表条目 ${url}：${err.message}`);
+    }
     if (!res.ok) throw new Error(`无法获取注册表条目 ${url}：${res.status}`);
     items.push(await res.json());
   }
@@ -366,7 +371,7 @@ async function createProjectPlan(options, hooks) {
   const interactive = hooks.interactive ?? Boolean(process.stdin.isTTY && process.stdout.isTTY);
   const select = hooks.choose || choose;
   const registry = registryOrigin(options.registry);
-  const components = registryNames(options.components);
+  const components = registryNames(options.components?.length ? options.components : ["kalos-button"]);
   if (!components.includes("kalos-theme")) components.push("kalos-theme");
   let framework = options.template || options.framework;
   if (!framework && interactive) framework = await select({ message: "选择前端脚手架", choices: frameworks });
