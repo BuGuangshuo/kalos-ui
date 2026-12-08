@@ -218,7 +218,7 @@ export function runCommand({ command, args, manager }, cwd) {
   return new Promise((done, reject) => {
     const child = spawn(command, args, {
       cwd, stdio: "inherit",
-      env: manager ? { ...process.env, npm_config_user_agent: `${manager}/kalos-ui` } : process.env,
+      env: { ...process.env, SHADCN_GITHUB_URL: "https://gitee.com/shadcn-ui/ui.git", ...(manager ? { npm_config_user_agent: `${manager}/kalos-ui` } : {}) },
     });
     child.once("error", reject);
     child.once("close", (code, signal) => {
