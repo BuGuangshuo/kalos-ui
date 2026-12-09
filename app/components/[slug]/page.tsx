@@ -9,7 +9,6 @@ import { blocks } from "@/lib/blocks";
 import { BlockDetails } from "@/components/block-details";
 import { PagePagination } from "@/components/page-pagination";
 import { ComponentDetails, ComponentInstallation, ComponentReference } from "@/components/component-details";
-import { InstallCommand } from "@/components/site-shell";
 import { CodeBlock } from "@/components/code-block";
 import { reactExample } from "@/lib/component-examples";
 import { hoverCardActivityExample } from "@/lib/hover-card-examples";
@@ -95,7 +94,6 @@ export default async function DetailPage({ params }: PageProps<"/components/[slu
           <span>{item.title}</span>
         </h1>
         <p>{item.description}</p>
-        <InstallCommand slug={slug} />
       </header>
       <section id="preview">
         <ComponentDetails

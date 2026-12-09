@@ -5,7 +5,6 @@ import { ChevronRight } from "lucide-react";
 import { CodeBlock } from "@/components/code-block";
 import { ComponentInstallation } from "@/components/component-installation";
 import { PagePagination } from "@/components/page-pagination";
-import { InstallCommand } from "@/components/site-shell";
 import { TemplateManualSource, TemplatePreview } from "@/components/templates/template-preview";
 import { componentPrompt } from "@/lib/component-prompt";
 import { installerCommand } from "@/lib/installer";
@@ -54,7 +53,6 @@ export default async function TemplatePage({ params }: PageProps) {
     <header className="detail-title">
       <h1 className="component-title">{english}<span>{title}</span></h1>
       {description && <p>{description}</p>}
-      <InstallCommand slug={registryName} />
     </header>
     <section id="preview" aria-label={`${english} 预览和源码`}>
       <TemplatePreview key={slug} modes={modes} name={english} previewHref={previewHref} sourceHref={`${href}/source`} sources={sources} prompt={prompt} />

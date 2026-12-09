@@ -2,7 +2,7 @@
 
 从组件开始，构建你的界面。
 
-[在线网站](https://kalos-ui-six.vercel.app) · [组件目录](https://kalos-ui-six.vercel.app/components) · [中文文档](https://kalos-ui-six.vercel.app/docs/getting-started) · [Skills](https://kalos-ui-six.vercel.app/docs/skills)
+[在线网站](https://kalosui.vercel.app) · [组件目录](https://kalosui.vercel.app/components) · [中文文档](https://kalosui.vercel.app/docs/getting-started) · [Skills](https://kalosui.vercel.app/docs/skills)
 
 一套支持 Next.js、Vite 和 React Router 的 React UI 组件注册表，采用 Next.js App Router、TypeScript、Tailwind CSS v4、shadcn/ui 与 Base UI。
 
@@ -10,7 +10,7 @@
 
 - 基础组件及交互预览、源码展示、Props 说明
 - 可搜索、可筛选的组件目录
-- 组件目录的 Block 分组支持独立安装：[定价方案](https://kalos-ui-six.vercel.app/components/pricing-plans)、[品牌滚动条](https://kalos-ui-six.vercel.app/components/logo-marquee)、[发票与贷项通知单](https://kalos-ui-six.vercel.app/components/invoice-credit)、[客户评价墙](https://kalos-ui-six.vercel.app/components/testimonial-wall)、[任务看板](https://kalos-ui-six.vercel.app/components/task-board)、[智能体概览](https://kalos-ui-six.vercel.app/components/agent-overview)
+- 组件目录的 Block 分组支持独立安装：[定价方案](https://kalosui.vercel.app/components/pricing-plans)、[品牌滚动条](https://kalosui.vercel.app/components/logo-marquee)、[发票与贷项通知单](https://kalosui.vercel.app/components/invoice-credit)、[客户评价墙](https://kalosui.vercel.app/components/testimonial-wall)、[任务看板](https://kalosui.vercel.app/components/task-board)、[智能体概览](https://kalosui.vercel.app/components/agent-overview)
 - 标准尺寸、中文界面、浅色与深色主题、响应式布局、键盘快捷搜索
 - 符合官方 schema 的 shadcn 注册表、整库安装、可选 Kalos 主题
 - Base UI 组件共用设计变量；可安装的 Kalos UI AI Skill
@@ -54,7 +54,7 @@ Logo 使用 `pnpm dlx shadcn@latest add @animateicons/lu-disc-3` 安装的圆盘
 在准备存放项目的目录运行：
 
 ```bash
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz init
+npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz init
 ```
 
 依次选择 Next.js、Vite 或 React Router 脚手架、项目名和包管理器，默认使用 Base UI。安装器自动配置 TypeScript、Tailwind CSS 与路径别名，并安装完整组件库和 Kalos 主题。新项目创建在独立子目录中，已有目录不会被覆盖。
@@ -62,7 +62,7 @@ npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz init
 脚本中可直接指定全部选项：
 
 ```bash
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz init my-app --template vite --package-manager npm --yes
+npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz init my-app --template vite --package-manager npm --yes
 ```
 
 完成后进入项目目录并运行所选包管理器对应的开发命令。
@@ -72,21 +72,21 @@ npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz init my-app --templa
 在项目根目录运行，安装全部组件或按需安装：
 
 ```bash
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz add
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz add button card
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz add dashboard-01
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz add ai-chat-03
+npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add
+npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add button card
+npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add dashboard-01
+npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add pricing-plans
 ```
 
 自动识别 Next.js、React + Vite 和 React Router 以及包管理器，保留主题、目录和别名，统一使用 Base UI。尚无组件配置时先引导配置；项目需已具备 TypeScript、Tailwind CSS 与路径别名。组件以源码形式安装，不会迁移宿主框架或基础库。
 
 ```bash
 # 脚本和 CI 默认使用 Base UI
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz add --yes
+npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add --yes
 # 只预览，不创建目录或修改项目
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz add --dry-run
+npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add --dry-run
 # 可选 Kalos 主题
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz add theme
+npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add theme
 ```
 
 不带子命令时，终端会提供“新建项目”和“安装到已有项目”两种入口。`init` 使用 `--template next|vite|react-router` 指定脚手架；`add` 可使用 `--framework next|vite|react-router` 覆盖自动识别。
@@ -99,7 +99,7 @@ npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz add theme
 
 ```bash
 npx shadcn@latest init --base base
-npx shadcn@latest add https://kalos-ui-six.vercel.app/r/kalos-all.json
+npx shadcn@latest add https://kalosui.vercel.app/r/kalos-all.json
 ```
 
 注册表包含匹配的基础组件源码和依赖，提供单组件、整库和可选主题入口。`/r/base-ui/` 保留为同一份源码的兼容地址。已有其他基础库的项目需先完成迁移，安装器不会自动改写组件配置。
@@ -112,13 +112,13 @@ npx shadcn@latest add https://kalos-ui-six.vercel.app/r/kalos-all.json
 | React + Vite | 在 `src/App.tsx` 或其他组件中导入 | TypeScript 与 Vite 同时配置路径别名，入口导入全局 CSS |
 | React Router | 框架模式 / 路由库 | 在路由组件中导入，保留现有 `~/` 或 `@/` 别名 |
 
-这些项目共用 React 组件源码，统一使用 Base UI。`init` 自动配置新项目；已有项目的接入步骤见[安装文档](https://kalos-ui-six.vercel.app/docs/getting-started#frameworks)。
+这些项目共用 React 组件源码，统一使用 Base UI。`init` 自动配置新项目；已有项目的接入步骤见[安装文档](https://kalosui.vercel.app/docs/getting-started#frameworks)。
 
 需要手动指定项目类型时：
 
 ```bash
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz add --framework vite
-npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz add --framework react-router
+npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add --framework vite
+npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add --framework react-router
 ```
 
 ## AI Skill
@@ -127,11 +127,11 @@ npx https://kalos-ui-six.vercel.app/cli/kalos-ui-0.3.13.tgz add --framework reac
 npx skills add BuGuangshuo/kalos-ui --skill kalos-ui
 ```
 
-Skill 位于 `skills/kalos-ui/`，帮助支持 Agent Skills 的工具识别 Next.js、Vite 和 React Router 项目、选择注册表、组合组件并调整动效。完整说明见[Skill 文档](https://kalos-ui-six.vercel.app/docs/skills)。
+Skill 位于 `skills/kalos-ui/`，帮助支持 Agent Skills 的工具识别 Next.js、Vite 和 React Router 项目、选择注册表、组合组件并调整动效。完整说明见[Skill 文档](https://kalosui.vercel.app/docs/skills)。
 
 ## MCP
 
-通过 shadcn MCP 在 Claude Code、Codex 和 Cursor 中检索 Kalos UI、查看组件信息与依赖并生成安装命令。完整步骤见 [MCP 配置](https://kalos-ui-six.vercel.app/docs/mcp)。
+通过 shadcn MCP 在 Claude Code、Codex 和 Cursor 中检索 Kalos UI、查看组件信息与依赖并生成安装命令。完整步骤见 [MCP 配置](https://kalosui.vercel.app/docs/mcp)。
 
 本仓库提供 `.mcp.json`、`.cursor/mcp.json` 和 `.codex/config.toml` 项目级配置。更新注册表地址与客户端配置：
 
@@ -166,7 +166,7 @@ design/tokens.json    共享语义设计变量
 
 ## 部署
 
-Vercel 导入此 GitHub 仓库，框架选择 Next.js，Node.js 选择 24.x；默认构建命令为 `pnpm build`。站点与注册表地址统一读取 `lib/site.ts`，默认使用 `https://kalos-ui-six.vercel.app`；自定义域名时设置 `NEXT_PUBLIC_SITE_URL`。
+Vercel 导入此 GitHub 仓库，框架选择 Next.js，Node.js 选择 24.x；默认构建命令为 `pnpm build`。站点与注册表地址统一读取 `lib/site.ts`，默认使用 `https://kalosui.vercel.app`；自定义域名时设置 `NEXT_PUBLIC_SITE_URL`。
 
 每次部署前，完成本地验证，整理版本更新清单、兼容性影响与验证结果，并将内容列入[更新日志](app/docs/changelog/page.tsx)的“待发布”部分。用户要求提交、推送或部署时直接执行，无需额外人工审核或再次确认；会触发 Vercel 自动部署的推送或合并同样适用。部署成功后再记录实际部署日期；完整规范见 [AGENTS.md](AGENTS.md#更新日志与部署)。
 
