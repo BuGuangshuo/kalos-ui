@@ -199,7 +199,7 @@ const TEMPLATES = {
     { path: "package.json", content: pkgJson("my-app",
       { dev: "next dev", build: "next build", start: "next start" },
       { ...SHARED_DEPS, next: "^15.0.0" },
-      { "@types/node": "^20", "@types/react": "^19", "@types/react-dom": "^19" },
+      { "@tailwindcss/postcss": "^4", "@types/node": "^20", "@types/react": "^19", "@types/react-dom": "^19" },
     )},
     { path: "pnpm-workspace.yaml", content: PNPM_WORKSPACE },
     { path: "tsconfig.json", content: JSON.stringify({
@@ -213,6 +213,7 @@ const TEMPLATES = {
       exclude: ["node_modules"],
     }, null, 2) + "\n" },
     { path: "next.config.ts", content: 'import type { NextConfig } from "next";\nconst config: NextConfig = {};\nexport default config;\n' },
+    { path: "postcss.config.mjs", content: 'export default {\n  plugins: { "@tailwindcss/postcss": {} },\n};\n' },
     { path: "app/globals.css", content: CSS_VARS },
     { path: "app/layout.tsx", content: `import type { Metadata } from "next";\nimport "./globals.css";\nexport const metadata: Metadata = { title: "My App" };\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return <html lang="zh"><body style={{ fontFamily: "var(--font-ui)" }}>{children}</body></html>;\n}\n` },
     { path: "app/page.tsx", content: `import { KalosButton } from "@/components/ui/kalos-button";\n\nexport default function Home() {\n  return (\n    <main style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "100vh", gap: "16px" }}>\n      <KalosButton>开始使用</KalosButton>\n      <p style={{ color: "var(--muted-foreground)", fontSize: "13px" }}>Kalos UI 已安装成功</p>\n    </main>\n  );\n}\n` },
@@ -237,8 +238,8 @@ const TEMPLATES = {
   ],
   "react-router": [
     { path: "package.json", content: pkgJson("my-app",
-      { dev: "react-router dev", build: "react-router build", start: "react-router-serve ./build/server/index.js" },
-      { ...SHARED_DEPS, "react-router": "^7.0.0" },
+      { dev: "react-router dev", build: "react-router build", start: "serve -s build/client" },
+      { ...SHARED_DEPS, "@react-router/node": "^7.0.0", "react-router": "^7.0.0", isbot: "^5", serve: "^14" },
       { "@react-router/dev": "^7.0.0", "@types/react": "^19", "@types/react-dom": "^19", "@tailwindcss/vite": "^4", vite: "^6.0.0" },
     )},
     { path: "pnpm-workspace.yaml", content: PNPM_WORKSPACE },

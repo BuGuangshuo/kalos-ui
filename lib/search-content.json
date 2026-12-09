@@ -179,6 +179,15 @@
     ]
   },
   {
+    "title": "更新日志 · v0.3.30 — Next.js 与 React Router 脚手架修复",
+    "href": "/docs/changelog#v0-3-30",
+    "section": "文档",
+    "paragraphs": [
+      "安装器创建 Next.js 项目时会配置 Tailwind CSS v4 的 PostCSS 插件，修复按钮等组件缺少样式的问题。",
+      "React Router 项目补齐默认入口依赖，构建后可用 start 命令启动单页应用。"
+    ]
+  },
+  {
     "title": "更新日志 · v0.3.13 — 文件树",
     "href": "/docs/changelog#v0-3-13",
     "section": "文档",

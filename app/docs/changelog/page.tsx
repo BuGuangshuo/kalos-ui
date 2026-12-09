@@ -42,6 +42,13 @@ export default function ChangelogPage() {
           <p>组件、安装器与文档的更新。</p>
         </header>
 
+        <section id="v0-3-30" className="changelog-entry">
+          <h2>v0.3.30 — Next.js 与 React Router 脚手架修复</h2>
+          <ReleaseMeta version="0.3.30" />
+          <p>安装器创建 Next.js 项目时会配置 Tailwind CSS v4 的 PostCSS 插件，修复按钮等组件缺少样式的问题。</p>
+          <p>React Router 项目补齐默认入口依赖，构建后可用 start 命令启动单页应用。</p>
+        </section>
+
         <section id="v0-3-13" className="changelog-entry">
           <h2>v0.3.13 — 文件树</h2>
           <ReleaseMeta version="0.3.13" />

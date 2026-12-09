@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, mkdir, writeFile, readFile, readdir, rm, access } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { createInstallPlan, detectFramework, install, selectMode } from "../lib/installer.mjs";
 
 // Mock registry items returned by fetchRegistry hook
@@ -230,6 +231,29 @@ test("interactive init collects scaffold, project name and package manager befor
   assert.equal(plan.commands[0].command, "pnpm");
   assert.equal(plan.base, "base");
   assert.deepEqual(await readdir(cwd), ["package.json"]);
+});
+
+test("React Router init supplies the default Node entry and serves the SPA build", async (t) => {
+  const cwd = await project(t);
+  const { projectDir } = await install({ mode: "init", cwd, template: "react-router", name: "my-app" }, {
+    interactive: false, fetchRegistry: mockFetch(), run() {}, log() {},
+  });
+  const pkg = JSON.parse(await readFile(join(projectDir, "package.json"), "utf8"));
+  assert.equal(pkg.dependencies["@react-router/node"], pkg.dependencies["react-router"]);
+  assert.ok(pkg.dependencies.isbot);
+  assert.ok(pkg.dependencies.serve);
+  assert.equal(pkg.scripts.start, "serve -s build/client");
+});
+
+test("Next.js init wires Tailwind v4 into PostCSS", async (t) => {
+  const cwd = await project(t);
+  const { projectDir } = await install({ mode: "init", cwd, template: "next", name: "my-app" }, {
+    interactive: false, fetchRegistry: mockFetch(), run() {}, log() {},
+  });
+  const pkg = JSON.parse(await readFile(join(projectDir, "package.json"), "utf8"));
+  const { default: config } = await import(pathToFileURL(join(projectDir, "postcss.config.mjs")).href);
+  assert.equal(pkg.devDependencies["@tailwindcss/postcss"], pkg.dependencies.tailwindcss);
+  assert.deepEqual(config.plugins["@tailwindcss/postcss"], {});
 });
 
 test("init stages the new scaffold separately and moves it without modifying the parent project", async (t) => {
