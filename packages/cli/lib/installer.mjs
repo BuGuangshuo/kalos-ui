@@ -169,9 +169,14 @@ function pkgJson(name, scripts, deps, devDeps) {
   return JSON.stringify({ name, version: "0.1.0", private: true, scripts, dependencies: deps, devDependencies: devDeps }, null, 2) + "\n";
 }
 
-// pnpm 10+ ignores pnpm.onlyBuiltDependencies in package.json; the allowlist
-// must live in pnpm-workspace.yaml or native build scripts get blocked.
-const PNPM_WORKSPACE = `onlyBuiltDependencies:
+// pnpm 10.16+ and pnpm 11 read build approvals from pnpm-workspace.yaml.
+// Current releases use the `allowBuilds` map; older 10.x only knows the
+// `onlyBuiltDependencies` array, so both are written.
+const PNPM_WORKSPACE = `allowBuilds:
+  esbuild: true
+  "@tailwindcss/oxide": true
+  "@parcel/watcher": true
+onlyBuiltDependencies:
   - esbuild
   - "@tailwindcss/oxide"
   - "@parcel/watcher"
