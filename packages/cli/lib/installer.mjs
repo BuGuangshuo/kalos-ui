@@ -3,6 +3,13 @@ import { resolve, join, dirname } from "node:path";
 import prompts from "prompts";
 import spawn from "cross-spawn";
 
+const { ProxyAgent, fetch: undiciFetch } = await import("undici");
+const _proxyUrl = process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy;
+const _dispatcher = _proxyUrl ? new ProxyAgent(_proxyUrl) : undefined;
+function proxyFetch(url) {
+  return _dispatcher ? undiciFetch(url, { dispatcher: _dispatcher }) : fetch(url);
+}
+
 // ─── Scaffold templates (no shadcn / no GitHub clone) ────────────────────────
 
 const CSS_VARS = `@import "tailwindcss";
@@ -173,7 +180,7 @@ export async function fetchRegistryItems(urls) {
   for (const url of urls) {
     let res;
     try {
-      res = await fetch(url);
+      res = await proxyFetch(url);
     } catch (err) {
       throw new Error(`无法获取注册表条目 ${url}：${err.message}`);
     }
