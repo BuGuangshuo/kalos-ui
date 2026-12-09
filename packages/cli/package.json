@@ -1,6 +1,6 @@
 {
   "name": "kalosui",
-  "version": "0.3.25",
+  "version": "0.3.26",
   "description": "Interactive installer for Kalos UI components",
   "type": "module",
   "bin": {
@@ -18,8 +18,7 @@
   },
   "dependencies": {
     "cross-spawn": "7.0.6",
-    "prompts": "2.4.2",
-    "undici": "^6.29.2"
+    "prompts": "2.4.2"
   },
   "license": "MIT"
 }

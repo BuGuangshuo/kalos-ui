@@ -1,13 +1,49 @@
 import { readFile, writeFile, mkdir, lstat, mkdtemp, rename, rm } from "node:fs/promises";
 import { resolve, join, dirname } from "node:path";
+import { request as httpRequest } from "node:http";
+import { request as httpsRequest } from "node:https";
+import { connect as tlsConnect } from "node:tls";
+import { URL as NodeURL } from "node:url";
 import prompts from "prompts";
 import spawn from "cross-spawn";
 
-const { ProxyAgent, fetch: undiciFetch } = await import("undici");
-const _proxyUrl = process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy;
-const _dispatcher = _proxyUrl ? new ProxyAgent(_proxyUrl) : undefined;
-function proxyFetch(url) {
-  return _dispatcher ? undiciFetch(url, { dispatcher: _dispatcher }) : fetch(url);
+function proxyFetch(urlStr) {
+  return new Promise((res, rej) => {
+    const proxyEnv = process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy;
+    const target = new NodeURL(urlStr);
+    if (proxyEnv) {
+      const proxy = new NodeURL(proxyEnv);
+      const req = httpRequest({
+        host: proxy.hostname, port: parseInt(proxy.port) || 80,
+        method: "CONNECT", path: `${target.hostname}:443`,
+        headers: { host: `${target.hostname}:443` },
+      });
+      req.once("error", rej);
+      req.once("connect", (_r, socket) => {
+        const s = tlsConnect({ host: target.hostname, socket, servername: target.hostname, rejectUnauthorized: false }, () => {
+          s.write(`GET ${target.pathname}${target.search} HTTP/1.1\r\nHost: ${target.hostname}\r\nConnection: close\r\n\r\n`);
+          let raw = "";
+          s.on("data", c => raw += c.toString());
+          s.on("end", () => {
+            const idx = raw.indexOf("\r\n\r\n");
+            const status = parseInt(raw.split("\r\n")[0].split(" ")[1]);
+            const body = raw.slice(idx + 4);
+            res({ ok: status >= 200 && status < 300, status, json: () => JSON.parse(body) });
+          });
+        });
+        s.once("error", rej);
+      });
+      req.end();
+    } else {
+      let data = "";
+      const r = httpsRequest({ host: target.hostname, path: target.pathname + target.search, headers: { host: target.hostname } }, (resp) => {
+        resp.on("data", c => data += c);
+        resp.on("end", () => res({ ok: resp.statusCode >= 200 && resp.statusCode < 300, status: resp.statusCode, json: () => JSON.parse(data) }));
+      });
+      r.once("error", rej);
+      r.end();
+    }
+  });
 }
 
 // ─── Scaffold templates (no shadcn / no GitHub clone) ────────────────────────
