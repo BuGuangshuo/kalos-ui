@@ -4,46 +4,85 @@ import { request as httpRequest } from "node:http";
 import { request as httpsRequest } from "node:https";
 import { connect as tlsConnect } from "node:tls";
 import { URL as NodeURL } from "node:url";
+import { execFileSync } from "node:child_process";
 import prompts from "prompts";
 import spawn from "cross-spawn";
 
-function proxyFetch(urlStr) {
+function detectSystemProxy() {
+  const env = process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy;
+  if (env) return env;
+  if (process.platform === "darwin") {
+    try {
+      const out = execFileSync("scutil", ["--proxy"], { encoding: "utf8", timeout: 2000 });
+      const httpsOn = /HTTPSEnable\s*:\s*1/.test(out);
+      const httpsHost = out.match(/HTTPSProxy\s*:\s*(\S+)/)?.[1];
+      const httpsPort = out.match(/HTTPSPort\s*:\s*(\d+)/)?.[1];
+      if (httpsOn && httpsHost && httpsPort) return `http://${httpsHost}:${httpsPort}`;
+      const httpOn = /HTTPEnable\s*:\s*1/.test(out);
+      const httpHost = out.match(/HTTPProxy\s*:\s*(\S+)/)?.[1];
+      const httpPort = out.match(/HTTPPort\s*:\s*(\d+)/)?.[1];
+      if (httpOn && httpHost && httpPort) return `http://${httpHost}:${httpPort}`;
+    } catch {}
+  }
+  return null;
+}
+
+function fetchViaTunnel(proxyUrl, target) {
   return new Promise((res, rej) => {
-    const proxyEnv = process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy;
-    const target = new NodeURL(urlStr);
-    if (proxyEnv) {
-      const proxy = new NodeURL(proxyEnv);
-      const req = httpRequest({
-        host: proxy.hostname, port: parseInt(proxy.port) || 80,
-        method: "CONNECT", path: `${target.hostname}:443`,
-        headers: { host: `${target.hostname}:443` },
-      });
-      req.once("error", rej);
-      req.once("connect", (_r, socket) => {
-        const s = tlsConnect({ host: target.hostname, socket, servername: target.hostname, rejectUnauthorized: false }, () => {
-          s.write(`GET ${target.pathname}${target.search} HTTP/1.1\r\nHost: ${target.hostname}\r\nConnection: close\r\n\r\n`);
-          let raw = "";
-          s.on("data", c => raw += c.toString());
-          s.on("end", () => {
-            const idx = raw.indexOf("\r\n\r\n");
-            const status = parseInt(raw.split("\r\n")[0].split(" ")[1]);
-            const body = raw.slice(idx + 4);
-            res({ ok: status >= 200 && status < 300, status, json: () => JSON.parse(body) });
-          });
+    const proxy = new NodeURL(proxyUrl);
+    const req = httpRequest({
+      host: proxy.hostname, port: parseInt(proxy.port) || 80,
+      method: "CONNECT", path: `${target.hostname}:443`,
+      headers: { host: `${target.hostname}:443` },
+    });
+    req.once("error", rej);
+    req.once("connect", (_r, socket) => {
+      const s = tlsConnect({ host: target.hostname, socket, servername: target.hostname, rejectUnauthorized: false }, () => {
+        s.write(`GET ${target.pathname}${target.search} HTTP/1.1\r\nHost: ${target.hostname}\r\nConnection: close\r\n\r\n`);
+        let raw = "";
+        s.on("data", c => raw += c.toString());
+        s.on("end", () => {
+          const idx = raw.indexOf("\r\n\r\n");
+          const status = parseInt(raw.split("\r\n")[0].split(" ")[1]);
+          const body = raw.slice(idx + 4);
+          res({ ok: status >= 200 && status < 300, status, json: () => JSON.parse(body) });
         });
-        s.once("error", rej);
       });
-      req.end();
-    } else {
-      let data = "";
-      const r = httpsRequest({ host: target.hostname, path: target.pathname + target.search, headers: { host: target.hostname } }, (resp) => {
-        resp.on("data", c => data += c);
-        resp.on("end", () => res({ ok: resp.statusCode >= 200 && resp.statusCode < 300, status: resp.statusCode, json: () => JSON.parse(data) }));
-      });
-      r.once("error", rej);
-      r.end();
-    }
+      s.once("error", rej);
+    });
+    req.end();
   });
+}
+
+function fetchDirect(target) {
+  return new Promise((res, rej) => {
+    let data = "";
+    const r = httpsRequest({ host: target.hostname, path: target.pathname + target.search, headers: { host: target.hostname } }, (resp) => {
+      resp.on("data", c => data += c);
+      resp.on("end", () => res({ ok: resp.statusCode >= 200 && resp.statusCode < 300, status: resp.statusCode, json: () => JSON.parse(data) }));
+    });
+    r.once("error", rej);
+    r.end();
+  });
+}
+
+async function proxyFetch(urlStr) {
+  const target = new NodeURL(urlStr);
+  const proxyUrl = detectSystemProxy();
+  if (proxyUrl) {
+    return fetchViaTunnel(proxyUrl, target);
+  }
+  // Try direct first; if DNS fails, attempt to re-detect (env may have changed)
+  try {
+    return await fetchDirect(target);
+  } catch (err) {
+    if (err.code === "ENOTFOUND" || err.code === "ECONNREFUSED") {
+      // Re-read env in case proxy was set after process start
+      const retryProxy = process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy;
+      if (retryProxy) return fetchViaTunnel(retryProxy, target);
+    }
+    throw err;
+  }
 }
 
 // ─── Scaffold templates (no shadcn / no GitHub clone) ────────────────────────

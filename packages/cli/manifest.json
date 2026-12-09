@@ -1,5 +1,5 @@
 {
-  "registry": "https://kalosui.vercel.app",
+  "registry": "https://kalos-ui.oss-cn-beijing.aliyuncs.com",
   "components": [
     "kalos-button",
     "kalos-command-menu",
