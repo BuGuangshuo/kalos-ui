@@ -32,7 +32,7 @@ function md5Base64(buf) {
 }
 
 function ossSign(method, md5, contentType, date, resource) {
-  const str = [method, md5, contentType, date, "", resource].join("\n");
+  const str = [method, md5, contentType, date, resource].join("\n");
   return createHmac("sha1", accessKeySecret).update(str).digest("base64");
 }
 
