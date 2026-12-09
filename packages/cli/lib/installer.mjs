@@ -127,8 +127,16 @@ const TSCONFIG_BASE = (extra = {}) => JSON.stringify({
 }, null, 2) + "\n";
 
 function pkgJson(name, scripts, deps, devDeps) {
-  return JSON.stringify({ name, version: "0.1.0", private: true, scripts, dependencies: deps, devDependencies: devDeps, pnpm: { onlyBuiltDependencies: ["esbuild", "@tailwindcss/oxide"] } }, null, 2) + "\n";
+  return JSON.stringify({ name, version: "0.1.0", private: true, scripts, dependencies: deps, devDependencies: devDeps }, null, 2) + "\n";
 }
+
+// pnpm 10+ ignores pnpm.onlyBuiltDependencies in package.json; the allowlist
+// must live in pnpm-workspace.yaml or native build scripts get blocked.
+const PNPM_WORKSPACE = `onlyBuiltDependencies:
+  - esbuild
+  - "@tailwindcss/oxide"
+  - "@parcel/watcher"
+`;
 
 const SHARED_DEPS = {
   "@base-ui/react": "^1.0.0",
@@ -149,6 +157,7 @@ const TEMPLATES = {
       { ...SHARED_DEPS, next: "^15.0.0" },
       { "@types/node": "^20", "@types/react": "^19", "@types/react-dom": "^19" },
     )},
+    { path: "pnpm-workspace.yaml", content: PNPM_WORKSPACE },
     { path: "tsconfig.json", content: JSON.stringify({
       compilerOptions: {
         target: "ES2017", lib: ["dom","dom.iterable","esnext"], allowJs: true, skipLibCheck: true,
@@ -172,6 +181,7 @@ const TEMPLATES = {
       { ...SHARED_DEPS },
       { "@types/react": "^19", "@types/react-dom": "^19", "@vitejs/plugin-react": "^4.0.0", "@tailwindcss/vite": "^4", vite: "^6.0.0" },
     )},
+    { path: "pnpm-workspace.yaml", content: PNPM_WORKSPACE },
     { path: "tsconfig.json", content: TSCONFIG_BASE() },
     { path: "vite.config.ts", content: `import { defineConfig } from "vite";\nimport react from "@vitejs/plugin-react";\nimport tailwindcss from "@tailwindcss/vite";\nimport path from "path";\nexport default defineConfig({\n  plugins: [react(), tailwindcss()],\n  resolve: { alias: { "@": path.resolve(__dirname, ".") } },\n});\n` },
     { path: "index.html", content: `<!DOCTYPE html>\n<html lang="zh">\n  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>My App</title></head>\n  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>\n</html>\n` },
@@ -187,6 +197,7 @@ const TEMPLATES = {
       { ...SHARED_DEPS, "react-router": "^7.0.0" },
       { "@react-router/dev": "^7.0.0", "@types/react": "^19", "@types/react-dom": "^19", "@tailwindcss/vite": "^4", vite: "^6.0.0" },
     )},
+    { path: "pnpm-workspace.yaml", content: PNPM_WORKSPACE },
     { path: "tsconfig.json", content: JSON.stringify({
       ...JSON.parse(TSCONFIG_BASE()),
       include: ["app"],
