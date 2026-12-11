@@ -6,7 +6,7 @@ import { ChatTree, type Chat } from "./chat-tree";
 import { CommandDialog, baseCommands, goCommands } from "./command";
 import { Icon, type IconName } from "./icons";
 import { Flag, ShellMenu, ShellThemeContext, type MenuEntry, type ShellTheme } from "./menu";
-import { GettingStarted, NewsCards, type GuideGroup } from "./side-cards";
+import { GettingStarted, type GuideGroup } from "./side-cards";
 import { DismissWorkSheet, WorkAreaProvider, WorkPanes, WorkTabs, type WorkArea } from "./workspace";
 
 export type NavItem = { label: string; icon: IconName; count?: number };
@@ -660,7 +660,6 @@ export function AppShell({
         )}
       </nav>
       <div className="ac-foot">
-        {sideCards ? <NewsCards workspace={workspaceName} onMore={() => go("更新日志")} /> : null}
         {sideCards ? <GettingStarted groups={setup} /> : null}
         {rail ? null : <span className="ac-user-anchor">{userMenu}</span>}
       </div>

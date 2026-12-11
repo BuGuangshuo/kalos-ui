@@ -278,7 +278,6 @@ export function Dashboard01Shell({ children, preference, theme, inheritTheme, on
   const [searchOpen, setSearchOpen] = React.useState(false);
   const [workspace, setWorkspace] = React.useState("Acme");
   const [language, setLanguage] = React.useState("简体中文");
-  const [news, setNews] = React.useState(2);
   const [toast, setToast] = React.useState<{ message: string } | null>(null);
   const notify = React.useCallback((message: string) => setToast({ message }), []);
   React.useEffect(() => {
@@ -327,10 +326,6 @@ export function Dashboard01Shell({ children, preference, theme, inheritTheme, on
         <div>{renderNavigation(primaryNavigation)}</div><div className="dashboard01-channel-group"><span className="dashboard01-nav-label">渠道</span>{renderNavigation(channelNavigation)}</div>
       </nav>
       <div className="dashboard01-sidebar-footer">
-        {news > 0 && <div className="dashboard01-news" data-count={news}>
-          {news > 1 && <div className="dashboard01-news-back"><span>Acme 动态</span><X size={12} /></div>}
-          <div className="dashboard01-news-card"><div><span>Acme 动态</span><button aria-label="关闭动态" onClick={() => setNews(news - 1)}><X size={12} /></button></div><strong>{news === 2 ? "共享文件夹" : "定时对话"}</strong><button className="dashboard01-news-more" onClick={() => notify("完整更新日志")}>完整更新日志 <ChevronRight size={13} /></button></div>
-        </div>}
         <GettingStarted />
         <ShellMenu side="top" className="dashboard01-user-menu" trigger={<button className="dashboard01-user"><span className="dashboard01-avatar">AM</span><span className="dashboard01-user-name">Alex Morgan</span><ChevronDown size={12} /></button>}>
           <div className="dashboard01-user-profile"><span className="dashboard01-avatar">AM</span><span>Alex Morgan<small>alex@acme.com</small></span></div><Menu.Separator className="dashboard01-menu-separator" />
