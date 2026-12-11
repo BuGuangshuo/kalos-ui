@@ -5205,6 +5205,15 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
 .changelog-entry > p + p {
   margin-top: 16px;
 }
+.changelog-hero {
+  margin: 20px 0 24px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.changelog-hero img {
+  display: block;
+  width: 100%;
+}
 .changelog-block {
   margin-top: 32px;
 }

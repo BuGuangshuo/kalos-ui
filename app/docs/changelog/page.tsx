@@ -45,11 +45,14 @@ export default function ChangelogPage() {
         <section id="v1-0-0" className="changelog-entry">
           <h2>v1.0.0 — 正式发布</h2>
           <ReleaseMeta version="1.0.0" />
+          <div className="changelog-hero">
+            <a href="https://kalosui.com">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/readme/hero.png" alt="面向 AI 智能体的 UI，提供运行、工具调用、审批和对话组件" width="100%" />
+            </a>
+          </div>
           <p>
-            Kalos UI 正式发布 v1.0.0。这是一套基于 Base UI 构建的 React 组件库，提供可直接安装到项目的源码组件，支持 Next.js、Vite 和 React Router。组件覆盖通用交互控件、AI 对话界面、数据展示与智能体场景，所有组件附带完整的键盘操作与无障碍支持，可按需引入，不绑定运行时依赖。
-          </p>
-          <p>
-            通过 <code>npx kalosui init</code> 初始化新项目，或 <code>npx kalosui add &lt;component&gt;</code> 向已有项目添加组件。源码直接落在你的项目中，可自由修改。
+            <strong>面向 AI 智能体的 UI。</strong>Kalos UI 是一套以源码分发为主的 React 组件库，覆盖智能体运行、工具调用、审批和对话，也提供产品界面所需的基础组件与完整页面模版。通过 CLI 或 shadcn 注册表按需安装，随后可直接修改源码。支持 Next.js、Vite 和 React Router，使用 TypeScript、Tailwind CSS v4 与 Base UI。
           </p>
           <div className="changelog-block">
             <h3><Link href="/templates/ai-chat-04">AI-Chat-04 智能体管理</Link></h3>
