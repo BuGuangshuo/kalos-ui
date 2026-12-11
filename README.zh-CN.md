@@ -1,5 +1,3 @@
-<p align="right"><a href="https://github.com/BuGuangshuo/kalos-ui/blob/main/README.md">English</a></p>
-
 <p align="center">
   <a href="https://kalosui.vercel.app"><img src="./public/readme/hero.png" alt="面向 AI 智能体的 UI，提供运行、工具调用、审批和对话组件" width="100%"></a>
 </p>
@@ -22,6 +20,8 @@
   <a href="https://kalosui.vercel.app/docs/getting-started"><b>文档</b></a>
   &nbsp;·&nbsp;
   <a href="#安装"><b>安装</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/BuGuangshuo/kalos-ui/blob/main/README.md"><b>English</b></a>
 </p>
 
 **面向 AI 智能体的 UI。** Kalos UI 是一套以源码分发为主的 React 组件库，覆盖智能体运行、工具调用、审批和对话，也提供产品界面所需的基础组件与完整页面模版。通过 CLI 或 shadcn 注册表按需安装，随后可直接修改源码。支持 Next.js、Vite 和 React Router，使用 TypeScript、Tailwind CSS v4 与 Base UI。

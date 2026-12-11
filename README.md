@@ -1,5 +1,3 @@
-<p align="right"><a href="https://github.com/BuGuangshuo/kalos-ui/blob/main/README.zh-CN.md">简体中文</a></p>
-
 <p align="center">
   <a href="https://kalosui.vercel.app"><img src="./public/readme/hero.png" alt="UI for AI agents. React components for agent runs, tool calls, approvals and chat." width="100%"></a>
 </p>
@@ -22,6 +20,8 @@
   <a href="https://kalosui.vercel.app/docs/getting-started"><b>Docs</b></a>
   &nbsp;·&nbsp;
   <a href="#install"><b>Install</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/BuGuangshuo/kalos-ui/blob/main/README.zh-CN.md"><b>简体中文</b></a>
 </p>
 
 **UI for AI agents.** Kalos UI is a source-first React library for agent runs, tool calls, approvals and chat, alongside the components and full-page templates those products need. Install individual items with the CLI or shadcn registry, then make the source your own. It supports Next.js, Vite and React Router, with TypeScript, Tailwind CSS v4 and Base UI.
@@ -82,6 +82,7 @@ All four templates are shown in light mode. Open a template to switch themes and
 </td>
 </tr>
 </table>
+
 ## Contents
 
 - [Why Kalos UI](#why-kalos-ui)
