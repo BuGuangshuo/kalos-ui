@@ -68,7 +68,7 @@
 .d01-empty button:hover { background: var(--d01-hover); }
 .d01-empty button:active { transform: scale(.98); }
 
-.d01-app:has(.dashboard01-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"])) { background: #111113; }
+.d01-app:has(.dashboard01-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"])) { background: #0c0c0d; }
 .dashboard01-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) .d01-empty { background: rgba(255, 255, 255, .03); }
 
 .d01-app > .dashboard01-shell:not([data-collapsed]) { grid-template-columns: var(--dashboard-sidebar-width) minmax(0, 1fr); }

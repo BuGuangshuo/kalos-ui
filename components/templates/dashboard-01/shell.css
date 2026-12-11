@@ -184,7 +184,7 @@
 
 .dashboard01-shell { --theme-dark: 0; }
 .dashboard01-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) { --theme-dark: 1; }
-.dashboard01-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) .dashboard01-action-primary { background: #ededed; color: #111113; }
+.dashboard01-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) .dashboard01-action-primary { background: #ededed; color: #0c0c0d; }
 .dashboard01-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) .dashboard01-action-primary:hover { background: #fff; }
 .dashboard01-theme-picker .theme-toggle-icon { width: 15px; height: 15px; }
 .dashboard01-menu-item [data-slot="theme-check"] { flex: none; margin-left: auto; }

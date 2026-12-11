@@ -28,9 +28,9 @@
 .dashboard01-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) {
   --d01-metric-bar: rgba(255, 255, 255, .27);
   --d01-chart-grid: rgba(255, 255, 255, .08);
-  --d01-page: #111113;
-  --d01-main: #191919;
-  --d01-surface: #242424;
+  --d01-page: #0c0c0d;
+  --d01-main: #121213;
+  --d01-surface: #19191b;
   --d01-ink: #ededed;
   --d01-text: #aaa;
   --d01-muted: #929292;
