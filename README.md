@@ -1,179 +1,315 @@
-# Kalos UI
+<p align="right"><a href="https://github.com/BuGuangshuo/kalos-ui/blob/main/README.zh-CN.md">简体中文</a></p>
 
-从组件开始，构建你的界面。
+<p align="center">
+  <a href="https://kalosui.vercel.app"><img src="./public/readme/hero.png" alt="UI for AI agents. React components for agent runs, tool calls, approvals and chat." width="100%"></a>
+</p>
 
-[在线网站](https://kalosui.vercel.app) · [组件目录](https://kalosui.vercel.app/components) · [中文文档](https://kalosui.vercel.app/docs/getting-started) · [Skills](https://kalosui.vercel.app/docs/skills)
+<p align="center">
+  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square"></a>
+  <a href="https://kalosui.vercel.app/docs/registry"><img alt="shadcn registry" src="https://img.shields.io/badge/shadcn-registry-111111?style=flat-square"></a>
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-111111?style=flat-square">
+  <img alt="58 free items" src="https://img.shields.io/badge/free%20items-58-2f6bff?style=flat-square">
+  <a href="https://github.com/BuGuangshuo/kalos-ui/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/BuGuangshuo/kalos-ui?style=flat-square&color=111111"></a>
+</p>
 
-一套支持 Next.js、Vite 和 React Router 的 React UI 组件注册表，采用 Next.js App Router、TypeScript、Tailwind CSS v4、shadcn/ui 与 Base UI。
+<p align="center">
+  <a href="https://kalosui.vercel.app"><b>Website</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://kalosui.vercel.app/components"><b>Browse components</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://kalosui.vercel.app/templates"><b>Templates</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://kalosui.vercel.app/docs/getting-started"><b>Docs</b></a>
+  &nbsp;·&nbsp;
+  <a href="#install"><b>Install</b></a>
+</p>
 
-开发与设计规范见 [AGENTS.md](./AGENTS.md)，Claude Code 通过 [CLAUDE.md](./CLAUDE.md) 导入同一份规范。
+**UI for AI agents.** Kalos UI is a source-first React library for agent runs, tool calls, approvals and chat, alongside the components and full-page templates those products need. Install individual items with the CLI or shadcn registry, then make the source your own. It supports Next.js, Vite and React Router, with TypeScript, Tailwind CSS v4 and Base UI.
+## Showcase
 
-- 基础组件及交互预览、源码展示、Props 说明
-- 可搜索、可筛选的组件目录
-- 组件目录的 Block 分组支持独立安装：[定价方案](https://kalosui.vercel.app/components/pricing-plans)、[品牌滚动条](https://kalosui.vercel.app/components/logo-marquee)、[发票与贷项通知单](https://kalosui.vercel.app/components/invoice-credit)、[客户评价墙](https://kalosui.vercel.app/components/testimonial-wall)、[任务看板](https://kalosui.vercel.app/components/task-board)、[智能体概览](https://kalosui.vercel.app/components/agent-overview)
-- 标准尺寸、中文界面、浅色与深色主题、响应式布局、键盘快捷搜索
-- 符合官方 schema 的 shadcn 注册表、整库安装、可选 Kalos 主题
-- Base UI 组件共用设计变量；可安装的 Kalos UI AI Skill
-- 首页动效：Logo 描边入场与归位、文字轮播、滚动环绕卡片、交互演示
-- AnimateIcons Disc3 圆盘标志与 Outfit SemiBold（600）字标；界面与正文采用 Roboto，控件与正文为 13px / 20px、400 字重，标题 500–600
-- GitHub + Vercel 持续部署
+Static previews from the [Kalos UI component catalog](https://kalosui.vercel.app/components). Open an item to explore its interactions, source and API.
 
-## 本地运行
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/components/pricing-plans"><img src="./public/readme/pricing-plans.webp" alt="Pricing Plans block with billing controls, tier cards, limits and included features" width="100%"></a>
+<br><a href="https://kalosui.vercel.app/components/pricing-plans"><b>Pricing Plans</b></a><br>
+<sub>Plans, billing cycles and feature limits</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/components/task-board"><img src="./public/readme/task-board.webp" alt="Task Board block with tasks arranged across four status columns" width="100%"></a>
+<br><a href="https://kalosui.vercel.app/components/task-board"><b>Task Board</b></a><br>
+<sub>Search, filter and move tasks across a board</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/components/kalos-permission-request"><img src="./public/readme/permission-request.webp" alt="Permission Request card with proposed file changes and permission choices" width="100%"></a>
+<br><a href="https://kalosui.vercel.app/components/kalos-permission-request"><b>Permission Request</b></a><br>
+<sub>Review a proposed action before it runs</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/components/agent-overview"><img src="./public/readme/agent-overview.webp" alt="Agent Overview charts for calls, time, tokens, response time, migration and scheduling" width="100%"></a>
+<br><a href="https://kalosui.vercel.app/components/agent-overview"><b>Agent Overview</b></a><br>
+<sub>Monitor an agent run and its usage</sub>
+</td>
+</tr>
+</table>
 
-需要 Node.js 24 LTS 和 pnpm 10。
+### Template previews
+
+All four templates are shown in light mode. Open a template to switch themes and inspect its source.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/templates/dashboard-01"><img src="./public/templates/dashboard-01-light.webp" alt="Dashboard 01 light preview" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/dashboard-01"><b>Dashboard 01</b></a> · Dashboard
+</td>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/templates/ai-chat-01"><img src="./public/templates/ai-chat-01-light.webp" alt="AI Chat 01 light preview" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/ai-chat-01"><b>AI Chat 01</b></a> · Assistant home
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/templates/ai-chat-02"><img src="./public/templates/ai-chat-02-light.webp" alt="AI Chat 02 light preview" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/ai-chat-02"><b>AI Chat 02</b></a> · Two-sidebar chat
+</td>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/templates/ai-chat-03"><img src="./public/templates/ai-chat-03-light.webp" alt="AI Chat 03 light preview" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/ai-chat-03"><b>AI Chat 03</b></a> · Agent conversation
+</td>
+</tr>
+</table>
+## Contents
+
+- [Why Kalos UI](#why-kalos-ui)
+- [Choose the UI for your workflow](#choose-the-ui-for-your-workflow)
+- [Install](#install)
+- [Usage](#usage)
+- [Use it with AI tools](#use-it-with-ai-tools)
+- [Components](#components)
+- [Agent UI](#agent-ui)
+- [Blocks](#blocks)
+- [Templates](#templates)
+- [Motion](#motion)
+- [Contributing](#contributing)
+- [License](#license)
+## Why Kalos UI
+
+- **Built for agent products.** Conversation, thinking, context, decisions and permission requests sit alongside everyday product UI.
+- **Source you can change.** Install the React and CSS source into your project and adapt it to your data and product.
+- **One registry across frameworks.** Use the same Base UI components with Next.js, Vite or React Router.
+- **Real interaction states.** Components include working keyboard behavior, focus handling, validation, loading and disabled states where they apply.
+- **A consistent design system.** Shared semantic tokens support light and dark themes, compact controls and responsive layouts.
+- **From controls to complete screens.** Install a single component, a Block or a full-page template.
+
+## Choose the UI for your workflow
+
+Kalos UI supplies the presentation layer. Your application remains responsible for runtime data, model and tool connections, authorization and persistence.
+
+- **Agent UI** presents streamed responses, thinking steps, context usage, decisions and permission requests. Browse the [Agent UI catalog](https://kalosui.vercel.app/components/type/agent).
+- **AI chat** combines [AI Answer](https://kalosui.vercel.app/components/kalos-ai-answer), [Thinking State](https://kalosui.vercel.app/components/kalos-thinking-state), [Response Stream](https://kalosui.vercel.app/components/kalos-response-stream) and [Context Window](https://kalosui.vercel.app/components/kalos-context-window).
+- **Product UI** combines forms, tables, menus and status feedback from the [component catalog](https://kalosui.vercel.app/components).
+- **Full screens** start from a [dashboard or AI chat template](https://kalosui.vercel.app/templates), then customize its source.
+
+## Install
+
+### Requirements
+
+- **React 19** and TypeScript
+- **Next.js, Vite or React Router**
+- **Tailwind CSS v4** and a configured `@/*` import alias for the shadcn registry
+- **Node.js 20.18.1 or later** to run the CLI
+
+### Create a project
+
+Run the CLI in the directory where you want the project created, then select Next.js, Vite or React Router and a package manager:
+
+```bash
+npx kalosui@latest init
+```
+
+### Add to an existing project
+
+Run from your project root. Add any component, Block or template by its install name:
+
+```bash
+npx kalosui@latest add button card
+npx kalosui@latest add pricing-plans
+npx kalosui@latest add permission-request
+npx kalosui@latest add dashboard-01
+```
+
+The CLI detects your framework and package manager and keeps your current theme, source directory and alias. Installed items use Base UI. See [Quick start](https://kalosui.vercel.app/docs/getting-started) for setup details.
+
+### Use the shadcn registry
+
+Add the Kalos UI namespace to `components.json`:
+
+```json
+{
+  "registries": {
+    "@kalos-ui": "https://kalosui.vercel.app/r/{name}.json"
+  }
+}
+```
+
+Then install an item by name:
+
+```bash
+npx shadcn@latest add @kalos-ui/kalos-button
+npx shadcn@latest add @kalos-ui/kalos-permission-request
+```
+
+You can also use a direct registry URL:
+
+```bash
+npx shadcn@latest add https://kalosui.vercel.app/r/kalos-all.json
+```
+
+## Usage
+
+Install the component, import its source and compose it in your React UI:
+
+```tsx
+"use client";
+
+import { KalosButton } from "@/components/ui/kalos-button";
+
+export function SaveButton() {
+  return <KalosButton onClick={() => console.log("Saved")}>Save changes</KalosButton>;
+}
+```
+
+Every component page includes an interactive preview, install command, source and API reference. In Next.js App Router, put event handlers such as `onClick` inside a Client Component.
+
+## Use it with AI tools
+
+### Agent Skills
+
+Install the [Kalos UI Skill](https://kalosui.vercel.app/docs/skills) so coding assistants can identify the project framework, find the right registry item and follow the component API:
+
+```bash
+npx skills add BuGuangshuo/kalos-ui --skill kalos-ui
+```
+
+### MCP
+
+Kalos UI works with the [shadcn MCP server](https://kalosui.vercel.app/docs/mcp). Configure it in Claude Code, Cursor or Codex to search the registry, read component details and generate installation commands. The MCP connection uses the same Base UI registry as the CLI.
+
+## Components
+
+The component catalog covers forms, navigation, content, actions and feedback. Each row links to its preview, source and API.
+
+| Name | What it is | Install |
+| --- | --- | --- |
+| [Button](https://kalosui.vercel.app/components/kalos-button) | Primary, secondary, outline, danger and loading states. | `npx kalosui@latest add button` |
+| [Command Menu](https://kalosui.vercel.app/components/kalos-command-menu) | Search grouped actions and run them from the keyboard. | `npx kalosui@latest add command-menu` |
+| [Dropdown Menu](https://kalosui.vercel.app/components/kalos-dropdown-menu) | Menus for actions, choices, shortcuts and submenus. | `npx kalosui@latest add dropdown-menu` |
+| [Popover](https://kalosui.vercel.app/components/kalos-popover) | A floating surface for compact content and forms. | `npx kalosui@latest add popover` |
+| [Form](https://kalosui.vercel.app/components/kalos-form) | A validated form with text, selection and toggle fields. | `npx kalosui@latest add form` |
+| [Stepper Form](https://kalosui.vercel.app/components/kalos-stepper-form) | A multi-step form with validation and review. | `npx kalosui@latest add stepper-form` |
+| [Text Input](https://kalosui.vercel.app/components/kalos-input) | A labeled text field with optional hints and validation. | `npx kalosui@latest add input` |
+| [Text Area](https://kalosui.vercel.app/components/kalos-text-area) | An auto-growing text area with an optional character count. | `npx kalosui@latest add text-area` |
+| [Dropzone](https://kalosui.vercel.app/components/kalos-dropzone) | Upload multiple files with progress and retry states. | `npx kalosui@latest add dropzone` |
+| [Number Input](https://kalosui.vercel.app/components/kalos-number-input) | A localized number field with step controls and limits. | `npx kalosui@latest add number-input` |
+| [Color Picker](https://kalosui.vercel.app/components/kalos-color-picker) | Choose colors with a wheel, sliders or color values. | `npx kalosui@latest add color-picker` |
+| [OTP Input](https://kalosui.vercel.app/components/kalos-otp-input) | A segmented verification field with paste and resend support. | `npx kalosui@latest add otp-input` |
+| [Date Picker](https://kalosui.vercel.app/components/kalos-date-picker) | Choose a date with limits and keyboard navigation. | `npx kalosui@latest add date-picker` |
+| [Range Picker](https://kalosui.vercel.app/components/kalos-date-range-picker) | Choose a date range with presets and a calendar. | `npx kalosui@latest add date-range-picker` |
+| [Time Picker](https://kalosui.vercel.app/components/kalos-time-picker) | Type or choose a time with 12 or 24-hour formatting. | `npx kalosui@latest add time-picker` |
+| [Card](https://kalosui.vercel.app/components/kalos-card) | A surface for content, icons and optional actions. | `npx kalosui@latest add card` |
+| [Hover Card](https://kalosui.vercel.app/components/kalos-hover-card) | Preview a person or file on hover or keyboard focus. | `npx kalosui@latest add hover-card` |
+| [Table](https://kalosui.vercel.app/components/kalos-table) | A spreadsheet-style table with editing, sorting and filters. | `npx kalosui@latest add table` |
+| [Badge](https://kalosui.vercel.app/components/kalos-badge) | Lightweight labels for statuses, counts and categories. | `npx kalosui@latest add badge` |
+| [Switch](https://kalosui.vercel.app/components/kalos-switch) | A two-state control for settings that apply immediately. | `npx kalosui@latest add switch` |
+| [Checkbox](https://kalosui.vercel.app/components/kalos-checkbox) | Select one or more options, including an indeterminate state. | `npx kalosui@latest add checkbox` |
+| [Segmented](https://kalosui.vercel.app/components/kalos-segmented-control) | Switch between related options with a sliding indicator. | `npx kalosui@latest add segmented-control` |
+| [Breadcrumb](https://kalosui.vercel.app/components/kalos-breadcrumb) | Show the current page in a navigable hierarchy. | `npx kalosui@latest add breadcrumb` |
+| [Pagination](https://kalosui.vercel.app/components/kalos-pagination) | Navigate a paginated list with page-size controls. | `npx kalosui@latest add pagination` |
+| [Accordion](https://kalosui.vercel.app/components/kalos-accordion) | Expand and collapse content in a compact layout. | `npx kalosui@latest add accordion` |
+| [Dialog](https://kalosui.vercel.app/components/kalos-dialog) | A modal surface with managed focus and close behavior. | `npx kalosui@latest add dialog` |
+| [Drawer](https://kalosui.vercel.app/components/kalos-drawer) | A draggable side panel for forms and focused tasks. | `npx kalosui@latest add drawer` |
+| [Alert Dialog](https://kalosui.vercel.app/components/kalos-alert-dialog) | Ask for confirmation before a consequential action. | `npx kalosui@latest add alert-dialog` |
+| [Select](https://kalosui.vercel.app/components/kalos-select) | Choose one option with keyboard navigation and search by typing. | `npx kalosui@latest add select` |
+| [Combobox](https://kalosui.vercel.app/components/kalos-combobox) | Search grouped options, select multiple values or create one. | `npx kalosui@latest add combobox` |
+| [Empty State](https://kalosui.vercel.app/components/kalos-empty-state) | Show what to do when a list has no matching items. | `npx kalosui@latest add empty-state` |
+| [Tooltip](https://kalosui.vercel.app/components/kalos-tooltip) | Reveal a short label on hover or keyboard focus. | `npx kalosui@latest add tooltip` |
+| [Progress](https://kalosui.vercel.app/components/kalos-progress) | Show task progress with a labeled value. | `npx kalosui@latest add progress` |
+| [Toast](https://kalosui.vercel.app/components/kalos-toast) | Show a brief status with optional actions and async updates. | `npx kalosui@latest add toast` |
+| [Skeleton](https://kalosui.vercel.app/components/kalos-skeleton) | Keep a content layout visible while data loads. | `npx kalosui@latest add skeleton` |
+| [Spinner](https://kalosui.vercel.app/components/kalos-spinner) | Show ongoing work with a lightweight loading indicator. | `npx kalosui@latest add spinner` |
+| [Notification](https://kalosui.vercel.app/components/kalos-notification) | Stack dismissible notices with optional actions. | `npx kalosui@latest add notification` |
+| [Avatar](https://kalosui.vercel.app/components/kalos-avatar-stack) | Show people as photos, initials and grouped avatars. | `npx kalosui@latest add avatar-stack` |
+| [File Tree](https://kalosui.vercel.app/components/kalos-file-tree) | Browse or edit nested folders and files. | `npx kalosui@latest add file-tree` |
+
+## Agent UI
+
+React UI for agent answers, thinking, collaboration, context, decisions and permission boundaries. These components can be combined with your runtime and tool integrations.
+
+| Name | What it is | Install |
+| --- | --- | --- |
+| [AI Answer](https://kalosui.vercel.app/components/kalos-ai-answer) | Stream an AI answer with citations and reply actions. | `npx kalosui@latest add ai-answer` |
+| [Thinking State](https://kalosui.vercel.app/components/kalos-thinking-state) | Show elapsed thinking time, sources and process steps. | `npx kalosui@latest add thinking-state` |
+| [Response Stream](https://kalosui.vercel.app/components/kalos-response-stream) | Stream, stop, resume and retry an agent response. | `npx kalosui@latest add response-stream` |
+| [Collaboration Stream](https://kalosui.vercel.app/components/kalos-collaboration-stream) | Show agent messages, handoffs, attachments and replies. | `npx kalosui@latest add collaboration-stream` |
+| [Context Window](https://kalosui.vercel.app/components/kalos-context-window) | Inspect token usage, attached files and conversation history. | `npx kalosui@latest add context-window` |
+| [Decision Card](https://kalosui.vercel.app/components/kalos-decision-card) | Present choices for approval, deferral or follow-up. | `npx kalosui@latest add decision-card` |
+| [Permission Request](https://kalosui.vercel.app/components/kalos-permission-request) | Review a proposed action and choose its permission scope. | `npx kalosui@latest add permission-request` |
+
+## Blocks
+
+Blocks are larger, composed UI pieces that install with one command. The catalog groups eight items under Blocks. Six are standalone Block bundles, while Breakdown Chart and Usage Meter are catalog components.
+
+| Name | What it is | Install |
+| --- | --- | --- |
+| [Pricing Plans](https://kalosui.vercel.app/components/pricing-plans) | Compare plans, billing cycles, limits and included features. | `npx kalosui@latest add pricing-plans` |
+| [Logo Marquee](https://kalosui.vercel.app/components/logo-marquee) | A pair of logo rows that loop in opposite directions. | `npx kalosui@latest add logo-marquee` |
+| [Invoice & Credit Note](https://kalosui.vercel.app/components/invoice-credit) | Review invoices and credit notes, edit credits and issue them. | `npx kalosui@latest add invoice-credit` |
+| [Testimonial Wall](https://kalosui.vercel.app/components/testimonial-wall) | Browse customer quotes in independently scrolling columns. | `npx kalosui@latest add testimonial-wall` |
+| [Task Board](https://kalosui.vercel.app/components/task-board) | Search, filter, reorder and move tasks across status columns. | `npx kalosui@latest add task-board` |
+| [Agent Overview](https://kalosui.vercel.app/components/agent-overview) | Monitor tool calls, time, token usage, latency and schedules. | `npx kalosui@latest add agent-overview` |
+| [Breakdown Chart](https://kalosui.vercel.app/components/kalos-breakdown-chart) | Compare grouped values in a stacked chart and table. | `npx kalosui@latest add breakdown-chart` |
+| [Usage Meter](https://kalosui.vercel.app/components/kalos-usage-meter) | Track usage, category mix and plan limits over time. | `npx kalosui@latest add usage-meter` |
+
+## Templates
+
+Templates provide full-page React UI. Each installs independently and can be edited after installation.
+
+| Template | Includes | Install |
+| --- | --- | --- |
+| [Dashboard 01](https://kalosui.vercel.app/templates/dashboard-01) | Analytics dashboard with charts, metrics and navigation | `npx kalosui@latest add dashboard-01` |
+| [AI Chat 01](https://kalosui.vercel.app/templates/ai-chat-01) | Assistant home with suggested prompts and chat entry | `npx kalosui@latest add ai-chat-01` |
+| [AI Chat 02](https://kalosui.vercel.app/templates/ai-chat-02) | AI conversation with a two-sidebar workspace | `npx kalosui@latest add ai-chat-02` |
+| [AI Chat 03](https://kalosui.vercel.app/templates/ai-chat-03) | Agent conversation with task progress and decisions | `npx kalosui@latest add ai-chat-03` |
+
+## Motion
+
+Motion is part of the interaction: prices roll when billing changes, logo rows loop continuously, testimonials scroll independently, AI responses stream into the conversation, and selection backgrounds glide between options. Timers and animation loops are cleaned up with their components.
+
+## Contributing
+
+Issues and pull requests are welcome. To run the site locally:
 
 ```bash
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-访问 http://localhost:3000。
-
-## 构建与验证
-
-```bash
-pnpm registry:build
-pnpm typecheck
-pnpm build
-```
-
-Logo 使用 `pnpm dlx shadcn@latest add @animateicons/lu-disc-3` 安装的圆盘图标，支持悬停旋转与减少动态效果偏好。开场时图标和字标同步缓慢描出空心轮廓，再填实笔画，完成后归位到导航栏。`lib/brand-icon.ts` 统一维护动画图标、描边动画与静态导出使用的路径。
-
-构建会从 `lib/brand.ts`、`lib/brand-icon.ts` 同步生成黑白 Logo、独立圆盘标志与自适应深色模式的浏览器图标。也可单独运行 `pnpm brand:build`。
-
-字标路径由 `scripts/generate-wordmark.py` 生成，先合并重叠轮廓，再转成 SVG，保证开场描边只显示字母外缘与字腔。需要重新生成字形时，按脚本开头的命令执行，然后运行 `pnpm brand:build`。
-
-图标的可填充轮廓由 `scripts/generate-icon-outline.py` 将原图标笔画扩展生成，填实后保持 Disc3 的形状。修改原图标路径时，按脚本开头的命令重新生成。
-
-生产构建自动生成注册表并验证每个条目的官方 schema、源码完整性与一致性。
-
-## 安装
-
-### 新建项目
-
-在准备存放项目的目录运行：
-
-```bash
-npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz init
-```
-
-依次选择 Next.js、Vite 或 React Router 脚手架、项目名和包管理器，默认使用 Base UI。安装器自动配置 TypeScript、Tailwind CSS 与路径别名，并安装完整组件库和 Kalos 主题。新项目创建在独立子目录中，已有目录不会被覆盖。
-
-脚本中可直接指定全部选项：
-
-```bash
-npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz init my-app --template vite --package-manager npm --yes
-```
-
-完成后进入项目目录并运行所选包管理器对应的开发命令。
-
-### 已有项目
-
-在项目根目录运行，安装全部组件或按需安装：
-
-```bash
-npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add
-npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add button card
-npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add dashboard-01
-npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add pricing-plans
-```
-
-自动识别 Next.js、React + Vite 和 React Router 以及包管理器，保留主题、目录和别名，统一使用 Base UI。尚无组件配置时先引导配置；项目需已具备 TypeScript、Tailwind CSS 与路径别名。组件以源码形式安装，不会迁移宿主框架或基础库。
-
-```bash
-# 脚本和 CI 默认使用 Base UI
-npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add --yes
-# 只预览，不创建目录或修改项目
-npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add --dry-run
-# 可选 Kalos 主题
-npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add theme
-```
-
-不带子命令时，终端会提供“新建项目”和“安装到已有项目”两种入口。`init` 使用 `--template next|vite|react-router` 指定脚手架；`add` 可使用 `--framework next|vite|react-router` 覆盖自动识别。
-
-安装器随站点构建为可通过 npx 执行的包，无需单独发布 npm。开发预览的命令自动带上当前注册表站点。运行 `pnpm cli:build` 打包、`pnpm cli:test` 验证。发布新的安装器版本时递增 `packages/cli/package.json` 版本号。
-
-## 高级：直接使用注册表
-
-全部组件统一使用 Base UI。直接使用 shadcn 时：
-
-```bash
-npx shadcn@latest init --base base
-npx shadcn@latest add https://kalosui.vercel.app/r/kalos-all.json
-```
-
-注册表包含匹配的基础组件源码和依赖，提供单组件、整库和可选主题入口。`/r/base-ui/` 保留为同一份源码的兼容地址。已有其他基础库的项目需先完成迁移，安装器不会自动改写组件配置。
-
-## 支持的框架
-
-| 项目 | 使用方式 | 配置要求 |
-| --- | --- | --- |
-| Next.js | App Router / Pages Router | 使用状态或回调的 App Router 页面加 `"use client"` |
-| React + Vite | 在 `src/App.tsx` 或其他组件中导入 | TypeScript 与 Vite 同时配置路径别名，入口导入全局 CSS |
-| React Router | 框架模式 / 路由库 | 在路由组件中导入，保留现有 `~/` 或 `@/` 别名 |
-
-这些项目共用 React 组件源码，统一使用 Base UI。`init` 自动配置新项目；已有项目的接入步骤见[安装文档](https://kalosui.vercel.app/docs/getting-started#frameworks)。
-
-需要手动指定项目类型时：
-
-```bash
-npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add --framework vite
-npx https://kalosui.vercel.app/cli/kalos-ui-0.3.30.tgz add --framework react-router
-```
-
-## AI Skill
-
-```bash
-npx skills add BuGuangshuo/kalos-ui --skill kalos-ui
-```
-
-Skill 位于 `skills/kalos-ui/`，帮助支持 Agent Skills 的工具识别 Next.js、Vite 和 React Router 项目、选择注册表、组合组件并调整动效。完整说明见[Skill 文档](https://kalosui.vercel.app/docs/skills)。
-
-## MCP
-
-通过 shadcn MCP 在 Claude Code、Codex 和 Cursor 中检索 Kalos UI、查看组件信息与依赖并生成安装命令。完整步骤见 [MCP 配置](https://kalosui.vercel.app/docs/mcp)。
-
-本仓库提供 `.mcp.json`、`.cursor/mcp.json` 和 `.codex/config.toml` 项目级配置。更新注册表地址与客户端配置：
-
-```bash
-pnpm mcp:config
-```
-
-注册表地址统一读取 `lib/site.ts`；自定义地址使用 `NEXT_PUBLIC_SITE_URL`。配置保留其他 MCP 服务和已有的自定义 shadcn 入口。
-
-## 新增组件
-
-1. 在 `registry/kalos/` 添加组件源码。
-2. 在 `lib/catalog.ts` 中添加描述、shadcn 依赖、Props 与使用示例。
-3. 在 `components/demos.tsx` 添加交互预览。
-4. 执行 `pnpm build` 并整理更新清单；完成必要验证后，按用户要求直接推送或部署。
-
-`registry.json`、`public/registry*.json`、`public/r/**/*.json` 由构建生成，请勿直接修改生成文件。源码只需要维护一份。
-
-## 目录
-
-```
-app/                  网站、组件详情、文档
-components/ui/        shadcn/ui 基础组件
-components/demos.tsx  交互预览
-registry/kalos/       可分发的 Base UI 组件
-skills/kalos-ui/        AI Skill 与参考资料
-lib/catalog.ts        组件目录与安装依赖
-scripts/              注册表生成与验证
-public/r/             CLI 可安装的 JSON
-design/tokens.json    共享语义设计变量
-```
-
-## 部署
-
-Vercel 导入此 GitHub 仓库，框架选择 Next.js，Node.js 选择 24.x；默认构建命令为 `pnpm build`。站点与注册表地址统一读取 `lib/site.ts`，默认使用 `https://kalosui.vercel.app`；自定义域名时设置 `NEXT_PUBLIC_SITE_URL`。
-
-每次部署前，完成本地验证，整理版本更新清单、兼容性影响与验证结果，并将内容列入[更新日志](app/docs/changelog/page.tsx)的“待发布”部分。用户要求提交、推送或部署时直接执行，无需额外人工审核或再次确认；会触发 Vercel 自动部署的推送或合并同样适用。部署成功后再记录实际部署日期；完整规范见 [AGENTS.md](AGENTS.md#更新日志与部署)。
-
-组件使用 Base UI API，包括 render 组合、indeterminate 复选框状态和 NumberField 原生回调。
-
-组件与详情页采用细边框、轻阴影与紧凑圆角。首页开场动画仅用于站点展示。注册表协议遵循 [shadcn 官方文档](https://ui.shadcn.com/docs/registry)。
+Before submitting code changes, run the relevant checks. The project guidance in [AGENTS.md](./AGENTS.md) covers registry generation, design tokens and validation.
 
 ## License
 
-Kalos UI 注册表组件使用 MIT 许可。shadcn/ui 基础组件保留其原有开源授权
+Kalos UI registry components use the [MIT License](./LICENSE). Base UI and other upstream dependencies retain their respective licenses. Preview logos and names belong to their owners and appear as sample content.
+
+---
+
+<div align="center">
+
+If Kalos UI saves you time, a ⭐ helps others find it.
+
+Made by [BuGuangshuo](https://github.com/BuGuangshuo)
+
+</div>
