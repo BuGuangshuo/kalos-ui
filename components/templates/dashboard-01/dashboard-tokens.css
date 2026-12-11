@@ -12,6 +12,7 @@
   --d01-metric-bar: rgba(0, 0, 0, .27);
   --d01-chart-grid: rgba(0, 0, 0, .06);
   --d01-page: #f8f8f8;
+  --d01-main: #fff;
   --d01-surface: #fff;
   --d01-ink: #171717;
   --d01-text: #666;
@@ -27,7 +28,8 @@
 .dashboard01-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) {
   --d01-metric-bar: rgba(255, 255, 255, .27);
   --d01-chart-grid: rgba(255, 255, 255, .08);
-  --d01-page: #191919;
+  --d01-page: #111113;
+  --d01-main: #191919;
   --d01-surface: #242424;
   --d01-ink: #ededed;
   --d01-text: #aaa;
