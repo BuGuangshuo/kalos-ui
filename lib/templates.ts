@@ -91,7 +91,7 @@ export const aiChat04Template: Template = {
   href: "/templates/ai-chat-04",
   previewHref: "/templates/ai-chat-04/preview",
   english: "AI-Chat-04",
-  title: "智能体团队",
+  title: "智能体管理",
   componentName: "KalosAiChat04",
   floatingPreview: true,
   modes: previewModes,
