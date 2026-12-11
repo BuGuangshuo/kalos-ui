@@ -29,3 +29,12 @@
 .block-stage:is([data-block="logo-marquee"], [data-block="testimonial-wall"]) {
   overflow: clip;
 }
+
+.block-stage[data-block="shader-background"] {
+  background: #ffffff;
+}
+
+[data-theme="dark"] .block-stage[data-block="shader-background"],
+.dark .block-stage[data-block="shader-background"] {
+  background: #111111;
+}

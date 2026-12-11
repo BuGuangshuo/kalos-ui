@@ -11,4 +11,6 @@ export const blockPreviews: Record<BlockSlug, ComponentType> = {
   "testimonial-wall": dynamic(() => import("@/registry/kalos/blocks/testimonial-wall").then(m => m.KalosTestimonialWallPreview)),
   "task-board": dynamic(() => import("@/registry/kalos/blocks/task-board").then(m => m.KalosTaskBoardPreview)),
   "agent-overview": dynamic(() => import("@/registry/kalos/blocks/agent-overview").then(m => m.KalosAgentOverviewPreview)),
+  "before-after-slider": dynamic(() => import("@/registry/kalos/blocks/before-after-slider").then(m => m.KalosBeforeAfterSliderPreview)),
+  "shader-background": dynamic(() => import("@/registry/kalos/blocks/shader-background").then(m => m.KalosShaderBackgroundPreview)),
 };

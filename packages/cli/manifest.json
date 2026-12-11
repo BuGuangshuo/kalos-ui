@@ -48,6 +48,7 @@
     "kalos-spinner",
     "kalos-notification",
     "kalos-avatar-stack",
+    "kalos-file-diff",
     "kalos-file-tree",
     "kalos-pricing-plans",
     "kalos-logo-marquee",
@@ -55,9 +56,12 @@
     "kalos-testimonial-wall",
     "kalos-task-board",
     "kalos-agent-overview",
+    "kalos-before-after-slider",
+    "kalos-shader-background",
     "kalos-dashboard-01",
     "kalos-ai-chat-01",
     "kalos-ai-chat-02",
-    "kalos-ai-chat-03"
+    "kalos-ai-chat-03",
+    "kalos-ai-chat-04"
   ]
 }

@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import tokens from "@/design/tokens.json";
 import sitePackage from "@/package.json";
-import { aiChat01Template, aiChat02Template, aiChat03Template, dashboardTemplate } from "@/lib/templates";
+import { aiChat01Template, aiChat02Template, aiChat03Template, aiChat04Template, dashboardTemplate } from "@/lib/templates";
 import { templateSourceFile } from "@/lib/template-source";
 
 export type TemplateFile = { path: string; content: string };
@@ -137,6 +137,7 @@ const aiChatItems = {
   "ai-chat-01": { template: aiChat01Template, load: () => import("@/public/r/base-ui/kalos-ai-chat-01.json") },
   "ai-chat-02": { template: aiChat02Template, load: () => import("@/public/r/base-ui/kalos-ai-chat-02.json") },
   "ai-chat-03": { template: aiChat03Template, load: () => import("@/public/r/base-ui/kalos-ai-chat-03.json") },
+  "ai-chat-04": { template: aiChat04Template, load: () => import("@/public/r/base-ui/kalos-ai-chat-04.json") },
 };
 
 /** The AI Chat templates: their own directory first, the shared chat shell after it. */

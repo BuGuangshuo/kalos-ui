@@ -27,6 +27,7 @@ import { KalosCard } from "@/registry/kalos/kalos-card";
 import { KalosBadge } from "@/registry/kalos/kalos-badge";
 import { KalosSwitch } from "@/registry/kalos/kalos-switch";
 import { KalosCheckbox } from "@/registry/kalos/kalos-checkbox";
+import { KalosFileDiff } from "@/registry/kalos/kalos-file-diff";
 import { KalosSegmentedControl } from "@/registry/kalos/kalos-segmented-control";
 import { KalosAccordion } from "@/registry/kalos/kalos-accordion";
 import { KalosAlertDialog } from "@/registry/kalos/kalos-alert-dialog";
@@ -55,6 +56,7 @@ const components = {
   KalosBadge,
   KalosSwitch,
   KalosCheckbox,
+  KalosFileDiff,
   KalosSegmentedControl,
   KalosAccordion,
   KalosDialog,

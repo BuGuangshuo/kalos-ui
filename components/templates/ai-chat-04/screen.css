@@ -1,0 +1,17 @@
+.ag-screen {
+  --ac-font: Inter, ui-sans-serif, system-ui, Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  container: agents-frame / inline-size;
+  min-height: 0;
+}
+.ag-screen .ac-tab-new { display: none; }
+.ag-screen .ac-main { overflow: hidden; }
+.ag-nav-empty {
+  padding: 24px 16px;
+}
+.ag-screen .ac-app[data-panel="closed"] .agr-toolbar { padding-right: 48px; }
+@container ac-app (max-width: 900px) {
+  .ag-screen .agr-toolbar { padding-left: 48px; }
+}
+@container agents-frame (max-width: 900px) {
+  .ag-screen .ac-app { grid-template-columns: minmax(0, 1fr); }
+}

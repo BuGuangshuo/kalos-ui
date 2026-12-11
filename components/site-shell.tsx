@@ -139,7 +139,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   }, [previewTemplate, pathname]);
   if (previewTemplate) return <PreviewThemeProvider>
     <main id="main-content" ref={focusPreview}>
-      <TemplatePreviewHost key={previewTemplate.slug} modes={previewTemplate.modes}>{children}</TemplatePreviewHost>
+      <TemplatePreviewHost key={previewTemplate.slug} modes={previewTemplate.modes} floatingPreview={previewTemplate.floatingPreview}>{children}</TemplatePreviewHost>
     </main>
   </PreviewThemeProvider>;
 

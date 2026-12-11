@@ -95,9 +95,10 @@ function subscribeSystem(onChange: () => void) {
   return () => media.removeEventListener("change", onChange);
 }
 
-export function ChatFrame({ className, children }: {
+export function ChatFrame({ className, children, lang = "zh-CN" }: {
   className?: string;
   children: ReactNode;
+  lang?: string;
 }) {
   const hostTheme = useSyncExternalStore(subscribeHost, hostPreference, () => null);
   const host = hostTheme ?? "system";
@@ -130,7 +131,7 @@ export function ChatFrame({ className, children }: {
   return (
     <FrameContext.Provider value={frame}>
       <ShellThemeContext.Provider value={theme}>
-        <div className={["ac ac-frame", className].filter(Boolean).join(" ")} data-theme={hostTheme === null ? "inherit" : theme} lang="zh-CN">
+        <div className={["ac ac-frame", className].filter(Boolean).join(" ")} data-theme={hostTheme === null ? "inherit" : theme} lang={lang}>
           <div className="ac-stage">
             {children}
             {toast ? (
@@ -253,6 +254,8 @@ export function AppShell({
   workspaceMeta = "专业版 · 8 位成员",
   user = { name: "Alex Morgan", initials: "AM" },
   nav = [],
+  navGroup,
+  searchLabel = "搜索…",
   projects = [],
   chats,
   chatsLoading,
@@ -273,6 +276,8 @@ export function AppShell({
   workspaceMeta?: string;
   user?: { name: string; initials: string; email?: string };
   nav?: NavItem[];
+  navGroup?: { label: string; items: NavItem[] };
+  searchLabel?: string;
   projects?: string[];
   chats?: Chat[];
   chatsLoading?: boolean;
@@ -630,14 +635,19 @@ export function AppShell({
             onClick={() => setSearch(true)}
           >
             <Icon name="search" size={15} />
-            <span>搜索…</span>
+            <span>{searchLabel}</span>
             <kbd>⌘K</kbd>
           </button>
         </>
       )}
       <nav className="ac-nav" aria-label="主菜单">
         <div className="ac-group">{nav.map(navButton)}</div>
-        {chats && chatsLoading ? (
+        {navGroup ? (
+          <div className="ac-group">
+            <span className="ac-label">{navGroup.label}</span>
+            {navGroup.items.map(navButton)}
+          </div>
+        ) : chats && chatsLoading ? (
           <ChatsSkeleton />
         ) : chats ? (
           <ChatTree
@@ -686,7 +696,7 @@ export function AppShell({
 
   const commands = [
     ...baseCommands(theme === "dark"),
-    goCommands([...nav, ...projects.map((name) => ({ label: name, icon: "folderOpen" as IconName }))]),
+    goCommands([...nav, ...(navGroup?.items ?? []), ...projects.map((name) => ({ label: name, icon: "folderOpen" as IconName }))]),
   ];
 
   return (

@@ -488,6 +488,18 @@ export const catalog = [
       '<KalosAvatarStack people={[{ name: "Alan Bu" }, { name: "陈晓" }]} />',
   },
   {
+    slug: "kalos-file-diff",
+    title: "文件差异",
+    english: "File Diff",
+    category: "内容展示",
+    description: "以折叠面板展示代码变更行，支持流式写入、逐行语法高亮、增删行着色、diffstat 进度条和一键复制。",
+    dependencies: [],
+    props:
+      "file: ReactNode；lines: KalosFileDiffLine[]；status?: \"streaming\" | \"complete\"；open?；defaultOpen?；onOpenChange?；collapseOnComplete?；maxHeight?: number；language?: string；copyText?；onCopy?；labels?: Partial<KalosFileDiffMessages>。",
+    usage:
+      '<KalosFileDiff file="src/runner.ts" lines={[{ id: "1", type: "added", newLine: 1, content: "  const result = await execute(task);" }]} status="complete" copyText="const result = await execute(task);" />',
+  },
+  {
     slug: "kalos-file-tree",
     title: "文件树",
     english: "File Tree",

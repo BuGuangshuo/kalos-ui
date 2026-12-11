@@ -10,7 +10,7 @@ const isStandalone = () => window.parent === window;
 const clientSnapshot = () => true;
 const serverSnapshot = () => false;
 
-export function TemplatePreviewHost({ modes, children }: { modes: readonly TemplatePreviewMode[]; children: ReactNode }) {
+export function TemplatePreviewHost({ modes, floatingPreview, children }: { modes: readonly TemplatePreviewMode[]; floatingPreview?: boolean; children: ReactNode }) {
   const hydrated = useSyncExternalStore(subscribeFrame, clientSnapshot, serverSnapshot);
   const defaultView = { mode: modes[0], replay: 0 };
   const [view, setView] = useState<{ mode: TemplatePreviewMode; replay: number }>(() => {
@@ -36,6 +36,9 @@ export function TemplatePreviewHost({ modes, children }: { modes: readonly Templ
   // Hydrate with the server's default view before applying the fullscreen link's state.
   return <TemplateModeContext.Provider value={hydrated ? view : defaultView}>
     {children}
-    {hydrated && isStandalone() && <TemplateModePicker mode={view.mode} modes={modes} onChange={select} floating />}
+    {hydrated && (floatingPreview || isStandalone()) && <TemplateModePicker mode={view.mode} modes={modes} onChange={mode => {
+      select(mode);
+      if (!isStandalone()) window.parent.postMessage({ type: "kalos-template-mode-changed", mode }, window.location.origin);
+    }} floating />}
   </TemplateModeContext.Provider>;
 }

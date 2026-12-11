@@ -2,23 +2,33 @@
 
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import { cn } from "cn";
-import { CheckIcon } from "lucide-react";
+import * as React from "react";
 
 function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input bg-card shadow-[0_1px_2px_color-mix(in_srgb,var(--foreground)_5%,transparent)] transition-all duration-150 active:scale-90 outline-none group-has-disabled/field:opacity-50 after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground dark:data-checked:bg-primary",
+        "kalos-chk-box peer relative flex size-4 shrink-0 items-center justify-center rounded-[5px] border-0 outline-none group-has-disabled/field:opacity-50 after:absolute after:-inset-3 disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}
     >
-      <CheckboxPrimitive.Indicator
-        data-slot="checkbox-indicator"
-        className="grid place-content-center text-current animate-in fade-in zoom-in-75 duration-150 [&>svg]:size-3.5"
+      <svg
+        className="kalos-chk-mark pointer-events-none absolute inset-0"
+        viewBox="0 0 16 16"
+        width="16"
+        height="16"
+        aria-hidden="true"
       >
-        <CheckIcon />
+        <path
+          className="kalos-chk-tick"
+          d="M4 8.5 6.75 11.25 12 5"
+          pathLength={1}
+        />
+        <path className="kalos-chk-dash" d="M4.5 8h7" pathLength={1} />
+      </svg>
+      <CheckboxPrimitive.Indicator data-slot="checkbox-indicator" className="hidden">
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );

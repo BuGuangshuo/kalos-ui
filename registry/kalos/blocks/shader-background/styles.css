@@ -1,0 +1,184 @@
+/* See the Kalos UI LICENSE. */
+
+/* ── Demo wrapper ───────────────────────────────────────────────────────── */
+.kalos-sb-demo {
+  --ui-sb-ease: var(--aui-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --ui-sb-radius-stage: 16px;
+  --ui-sb-gap: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-sb-gap);
+  width: 100%;
+  max-width: 672px;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+  font-family: var(--aui-font, "Roboto", "Inter", ui-sans-serif, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Stage ──────────────────────────────────────────────────────────────── */
+.kalos-sb-demo__stage {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  border-radius: var(--ui-sb-radius-stage);
+  overflow: hidden;
+  border: 1px solid var(--aui-border, rgba(0, 0, 0, 0.08));
+  isolation: isolate;
+}
+
+.kalos-sb-demo__canvas {
+  position: absolute;
+  inset: 0;
+  animation: kalos-sb-fade-in 350ms var(--ui-sb-ease) both;
+}
+
+@keyframes kalos-sb-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kalos-sb-demo__canvas { animation: none; }
+  .kalos-sb-demo__indicator { transition: none; }
+}
+
+/* ── Strip wrapper (fade edges on overflow scroll) ──────────────────────── */
+.kalos-sb-demo__strip-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ── Tab pill container (card surface with sliding indicator) ───────────── */
+.kalos-sb-demo__strip {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.065);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+}
+
+.kalos-sb-demo__strip::-webkit-scrollbar {
+  display: none;
+}
+
+[data-theme="dark"] .kalos-sb-demo__strip,
+.dark .kalos-sb-demo__strip {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.kalos-sb-demo__strip::-webkit-scrollbar {
+  display: none;
+}
+
+[data-theme="dark"] .kalos-sb-demo__strip,
+.dark .kalos-sb-demo__strip {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ── Sliding active indicator ────────────────────────────────────────────── */
+.kalos-sb-demo__indicator {
+  position: absolute;
+  top: 4px;
+  height: calc(100% - 8px);
+  border-radius: 9999px;
+  background: #0f0f0f;
+  transition:
+    left 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  will-change: left, width, top;
+}
+
+.kalos-sb-demo__indicator--instant {
+  transition: none !important;
+}
+
+/* ── Individual tab pill ─────────────────────────────────────────────────── */
+.kalos-sb-demo__tab {
+  position: relative;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.kalos-sb-demo__tab:hover {
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.kalos-sb-demo__tab:focus-visible {
+  box-shadow: 0 0 0 2px var(--aui-focus, rgba(0, 96, 226, 0.7));
+}
+
+/* Active: white text sits above the dark indicator */
+.kalos-sb-demo__tab--active {
+  color: #ffffff;
+}
+
+.kalos-sb-demo__tab--active:hover {
+  color: #ffffff;
+}
+
+/* ── Dark theme ─────────────────────────────────────────────────────────── */
+[data-theme="dark"] .kalos-sb-demo__indicator,
+.dark .kalos-sb-demo__indicator {
+  background: #ffffff;
+}
+
+[data-theme="dark"] .kalos-sb-demo__tab,
+.dark .kalos-sb-demo__tab {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+[data-theme="dark"] .kalos-sb-demo__tab:hover,
+.dark .kalos-sb-demo__tab:hover {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+[data-theme="dark"] .kalos-sb-demo__tab--active,
+.dark .kalos-sb-demo__tab--active {
+  color: #0f0f0f;
+}
+
+[data-theme="dark"] .kalos-sb-demo__tab--active:hover,
+.dark .kalos-sb-demo__tab--active:hover {
+  color: #0f0f0f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kalos-sb-demo__canvas { animation: none; }
+  .kalos-sb-demo__indicator { transition: none; }
+}

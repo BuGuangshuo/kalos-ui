@@ -3945,6 +3945,27 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
   width: 100%;
   max-width: 440px;
 }
+.detail-preview-surface[data-component="shader-background"] {
+  max-width: 672px;
+}
+#preview .detail-preview:has(.kalos-sb-demo),
+.component-docs-panel .detail-preview:has(.kalos-sb-demo) {
+  background: #ffffff !important;
+  padding: 0;
+}
+[data-theme="dark"] #preview .detail-preview:has(.kalos-sb-demo),
+[data-theme="dark"] .component-docs-panel .detail-preview:has(.kalos-sb-demo),
+.dark #preview .detail-preview:has(.kalos-sb-demo),
+.dark .component-docs-panel .detail-preview:has(.kalos-sb-demo) {
+  background: #111111 !important;
+}
+.detail-preview-surface[data-component="kalos-code-block"] {
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
 .detail-preview-surface[data-component="kalos-command-menu"] {
   max-width: 560px;
   align-items: flex-start;
@@ -4500,6 +4521,74 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
   min-height: 360px;
   align-items: start;
 }
+/* Checkbox — card variant */
+.kalos-chk-card-field {
+  gap: 0;
+}
+.kalos-chk-card-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--border), 0 1px 2px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  transition: box-shadow 200ms ease, background-color 200ms ease;
+}
+.kalos-chk-card-row:hover {
+  box-shadow: 0 0 0 1px var(--border), 0 4px 12px -6px rgba(0, 0, 0, 0.09), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.kalos-chk-card-row:has([data-checked]) {
+  background: color-mix(in srgb, var(--muted) 60%, var(--card));
+  box-shadow: 0 0 0 1px var(--border), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.kalos-chk-card-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+}
+.kalos-chk-card-label .font-medium {
+  font-weight: 500;
+}
+
+/* Checkbox — draw-itself tick/dash animation + focus ring */
+.kalos-chk-mark {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kalos-chk-tick,
+.kalos-chk-dash {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+[data-checked]:not([data-indeterminate]) .kalos-chk-tick {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 260ms 40ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-indeterminate] .kalos-chk-dash {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kalos-chk-box:focus-visible {
+  outline: 2px solid rgba(0, 96, 226, 0.7) !important;
+  outline-offset: 2px !important;
+}
+:is(.dark, [data-theme="dark"]) .kalos-chk-box:focus-visible {
+  outline-color: rgba(77, 141, 255, 0.8) !important;
+}
+
 .table-compact-demo {
   width: 804px;
   max-width: 100%;
@@ -5666,3 +5755,464 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
+
+
+
+/* ─── Be Code Block — syntax token colors ───────────────────────────
+   github-light-high-contrast (light) / github-dark-high-contrast (dark)
+   ------------------------------------------------------------------ */
+
+/* scrollbar — thin, no track */
+.be-code__scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0) transparent;
+}
+.be-code__scroll:hover {
+  scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
+}
+.dark .be-code__scroll:hover {
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+.be-code__scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.be-code__scroll::-webkit-scrollbar-track { background: transparent; }
+.be-code__scroll::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: transparent;
+}
+.be-code__scroll:hover::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+}
+.dark .be-code__scroll:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── syntax tokens: github-light-high-contrast ─────────────────────── */
+.be-t-com { color: #57606a; font-style: italic; }   /* comment */
+.be-t-str { color: #0a3069; }                       /* string */
+.be-t-kw  { color: #cf222e; }                       /* keyword */
+.be-t-num { color: #0550ae; }                       /* number / literal */
+.be-t-fn  { color: #8250df; }                       /* function call */
+.be-t-var { color: #24292f; }                       /* variable */
+.be-t-type { color: #953800; }                      /* type name */
+.be-t-op  { color: #24292f; }                       /* operator */
+
+/* ── syntax tokens: github-dark-high-contrast ──────────────────────── */
+.dark .be-t-com { color: #8b949e; font-style: italic; }
+.dark .be-t-str { color: #a5d6ff; }
+.dark .be-t-kw  { color: #ff7b72; }
+.dark .be-t-num { color: #79c0ff; }
+.dark .be-t-fn  { color: #d2a8ff; }
+.dark .be-t-var { color: #e6edf3; }
+.dark .be-t-type { color: #ffa657; }
+.dark .be-t-op  { color: #e6edf3; }
+
+/* diff special: + lines green, − lines red */
+.be-t-fn  { --diff-add: #1a7f37; }
+pre .be-t-fn  { color: #1a7f37; }
+pre .be-t-str { color: #0a3069; }
+.dark pre .be-t-fn  { color: #56d364; }
+.dark pre .be-t-str { color: #ff7b72; }
+
+/* ─────────────────────────────────────────────────────────────────── */
+
+/* ── file-diff ──────────────────────────────────────────────────────── */
+.file-diff {
+  --fd-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fd-panel-bg: rgba(0, 0, 0, 0.025);
+  --fd-line-color: rgba(0, 0, 0, 0.07);
+  --fd-ink: rgba(0, 0, 0, 0.88);
+  --fd-muted: rgba(0, 0, 0, 0.45);
+  --fd-faint: rgba(0, 0, 0, 0.3);
+  --fd-focus: rgba(0, 96, 226, 0.7);
+  --fd-added-marker: #059669;
+  --fd-removed-marker: #e11d48;
+  --fd-stat-added: rgb(16, 185, 129);
+  --fd-stat-removed: rgb(244, 63, 94);
+  --fd-streaming-color: rgba(0, 0, 0, 0.35);
+  --fd-complete-color: #059669;
+  --fd-com: #9a9a9a;
+  --fd-str: #0b8576;
+  --fd-kw: #8a35d6;
+  --fd-num: #b25e00;
+  --fd-fn: #1f63c9;
+  --fd-var: #1f63c9;
+  --fd-key: rgba(0, 0, 0, 0.88);
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.dark .file-diff {
+  --fd-panel-bg: rgba(255, 255, 255, 0.03);
+  --fd-line-color: rgba(255, 255, 255, 0.09);
+  --fd-ink: rgba(255, 255, 255, 0.9);
+  --fd-muted: rgba(255, 255, 255, 0.46);
+  --fd-faint: rgba(255, 255, 255, 0.28);
+  --fd-focus: rgba(77, 141, 255, 0.75);
+  --fd-added-marker: #34d399;
+  --fd-removed-marker: #fb7185;
+  --fd-streaming-color: rgba(255, 255, 255, 0.4);
+  --fd-complete-color: #34d399;
+  --fd-com: #6e6e75;
+  --fd-str: #4ade80;
+  --fd-kw: #c084fc;
+  --fd-num: #fb923c;
+  --fd-fn: #7cb4ff;
+  --fd-var: #7cb4ff;
+  --fd-key: rgba(255, 255, 255, 0.9);
+}
+
+/* ── header button ─────────────────────────────────────────────────── */
+.file-diff__header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 10px;
+  gap: 8px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fd-ink);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 140ms ease;
+}
+
+.file-diff__header:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+.dark .file-diff__header:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.file-diff__header:focus-visible {
+  outline: 2px solid var(--fd-focus);
+  outline-offset: 2px;
+}
+
+.file-diff__file-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--fd-muted);
+}
+
+.file-diff__filename {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--fd-mono);
+  font-size: 12px;
+  color: var(--fd-ink);
+  opacity: 0.8;
+}
+
+/* ── counts + diffstat grouped ────────────────────────────────────── */
+.file-diff__counts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.file-diff__count {
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--fd-mono);
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+}
+
+.file-diff__count--added   { color: #059669; }
+.file-diff__count--removed { color: #e11d48; }
+.dark .file-diff__count--added   { color: #34d399; }
+.dark .file-diff__count--removed { color: #fb7185; }
+
+/* ── diffstat bar ─────────────────────────────────────────────────── */
+.file-diff__diffstat {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.file-diff__diffstat-block {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  transition: background-color 200ms ease;
+}
+
+.file-diff__diffstat-block--added   { background: var(--fd-stat-added); }
+.file-diff__diffstat-block--removed { background: var(--fd-stat-removed); }
+
+/* ── status icon wrap (grid for icon-swap overlay) ─────────────────── */
+.file-diff__status-icon-wrap {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* ── icon-swap container ──────────────────────────────────────────── */
+.file-diff__icon-swap {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.file-diff__icon-swap-inner {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+}
+
+/* ── status icon ──────────────────────────────────────────────────── */
+.file-diff__status-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.file-diff__status-icon--spinning {
+  color: var(--fd-streaming-color);
+  animation: file-diff-spin 1s linear infinite;
+}
+
+.file-diff__status-icon--complete {
+  color: var(--fd-complete-color);
+}
+
+.file-diff__status-icon--hidden {
+  display: none;
+}
+
+@keyframes file-diff-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .file-diff__status-icon--spinning { animation: none; }
+}
+
+/* ── status label ─────────────────────────────────────────────────── */
+.file-diff__status-label {
+  font-size: 12px;
+  color: var(--fd-muted);
+  white-space: nowrap;
+}
+
+/* ── chevron (spring-animated via motion, wrapper handles hover) ──── */
+.file-diff__chevron-wrap {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--fd-muted);
+  opacity: 0.45;
+  transition: opacity 160ms ease, color 160ms ease;
+}
+
+.file-diff__header:hover .file-diff__chevron-wrap {
+  opacity: 1;
+  color: var(--fd-ink);
+}
+
+.file-diff__chevron {
+  width: 14px;
+  height: 14px;
+}
+
+/* ── diff panel ───────────────────────────────────────────────────── */
+.file-diff__panel {
+  position: relative;
+  padding: 6px 0 0 24px;
+}
+
+.file-diff__surface {
+  border-radius: 12px;
+  background: var(--fd-panel-bg);
+  overflow: hidden;
+  border: 0.5px solid var(--fd-line-color);
+}
+
+/* ── copy button wrapper ──────────────────────────────────────────── */
+.file-diff__copy-wrap {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.group\/diff:hover .file-diff__copy-wrap,
+.group\/diff:focus-within .file-diff__copy-wrap,
+.file-diff__copy-wrap--copied {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .file-diff__copy-wrap { opacity: 1; }
+}
+
+/* ── copy button ──────────────────────────────────────────────────── */
+.file-diff__copy {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0.5px solid var(--fd-line-color);
+  border-radius: 999px;
+  background: var(--background, #fff);
+  color: var(--fd-muted);
+  cursor: pointer;
+  outline: none;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.file-diff__copy:hover {
+  color: var(--fd-ink);
+}
+
+.file-diff__copy:focus-visible {
+  outline: 2px solid var(--fd-focus);
+  outline-offset: 1px;
+}
+
+.file-diff__copy-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.file-diff__copy-icon--copied {
+  color: var(--fd-complete-color);
+}
+
+/* ── scroll viewport ──────────────────────────────────────────────── */
+.file-diff__scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.14) transparent;
+}
+
+.dark .file-diff__scroll {
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+/* ── diff lines container ─────────────────────────────────────────── */
+.file-diff__lines {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fd-mono);
+  font-size: 12px;
+  line-height: 20px;
+  min-width: max-content;
+  width: 100%;
+}
+
+/* ── diff line (animation handled by motion/react AnimatePresence) ── */
+.file-diff__line {
+  display: grid;
+  grid-template-columns: 2.25rem 2.25rem 1rem minmax(0, 1fr);
+  min-width: 0;
+}
+
+.file-diff__line--added {
+  background: rgba(16, 185, 129, 0.08);
+  box-shadow: inset 2px 0 0 rgb(16, 185, 129);
+}
+
+.file-diff__line--removed {
+  background: rgba(244, 63, 94, 0.08);
+  box-shadow: inset 2px 0 0 rgb(244, 63, 94);
+}
+
+/* ── line number cells ────────────────────────────────────────────── */
+.file-diff__ln {
+  display: block;
+  padding: 0 8px 0 0;
+  text-align: right;
+  color: var(--fd-faint);
+  user-select: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── marker cell ──────────────────────────────────────────────────── */
+.file-diff__marker {
+  display: block;
+  padding: 0 2px;
+  text-align: center;
+  user-select: none;
+  white-space: pre;
+}
+
+.file-diff__line--added   .file-diff__marker { color: var(--fd-added-marker); }
+.file-diff__line--removed .file-diff__marker { color: var(--fd-removed-marker); }
+
+/* ── code cell ────────────────────────────────────────────────────── */
+.file-diff__code {
+  display: block;
+  padding: 0 12px 0 6px;
+  white-space: pre;
+  overflow: hidden;
+  color: var(--fd-ink);
+}
+
+/* ── syntax tokens ────────────────────────────────────────────────── */
+.file-diff__t-com { color: var(--fd-com); font-style: italic; }
+.file-diff__t-str { color: var(--fd-str); }
+.file-diff__t-kw  { color: var(--fd-kw); }
+.file-diff__t-num { color: var(--fd-num); }
+.file-diff__t-lit { color: var(--fd-num); }
+.file-diff__t-fn  { color: var(--fd-fn); }
+.file-diff__t-var { color: var(--fd-var); }
+.file-diff__t-key { color: var(--fd-key); font-weight: 500; }
+
+/* ── replay button ────────────────────────────────────────────────── */
+.file-diff-demo__replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  padding: 3px 10px 3px 8px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted-foreground, rgba(0, 0, 0, 0.5));
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.file-diff-demo__replay svg {
+  width: 12px;
+  height: 12px;
+}
+.file-diff-demo__replay:hover {
+  background: var(--muted, rgba(0, 0, 0, 0.04));
+  color: var(--foreground, rgba(0, 0, 0, 0.88));
+}
+.file-diff-demo__replay:focus-visible {
+  outline: 2px solid var(--fd-focus);
+  outline-offset: 2px;
+}
+/* ─────────────────────────────────────────────────────────────────── */

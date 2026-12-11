@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function TemplatePage({ params }: PageProps) {
-  const { slug, href, previewHref, english, title, description, componentName, sources, modes } = getTemplate((await params).slug);
+  const { slug, href, previewHref, english, title, description, componentName, sources, modes, floatingPreview } = getTemplate((await params).slug);
   const registryName = `kalos-${slug}`;
   const registryPath = `/r/${registryName}.json`;
   const usage = `import { ${componentName} } from "@/components/templates/${slug}";\n\nexport default function Page() {\n  return <${componentName} />;\n}`;
@@ -55,7 +55,7 @@ export default async function TemplatePage({ params }: PageProps) {
       {description && <p>{description}</p>}
     </header>
     <section id="preview" aria-label={`${english} 预览和源码`}>
-      <TemplatePreview key={slug} modes={modes} name={english} previewHref={previewHref} sourceHref={`${href}/source`} sources={sources} prompt={prompt} />
+      <TemplatePreview key={slug} modes={modes} floatingPreview={floatingPreview} name={english} previewHref={previewHref} sourceHref={`${href}/source`} sources={sources} prompt={prompt} />
     </section>
     <div className="detail-content">
       <ComponentInstallation slug={registryName} manualContent={<TemplateManualSource href={registryPath} entry={`components/templates/${slug}/index.tsx`} />} />

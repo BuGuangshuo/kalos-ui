@@ -63,6 +63,7 @@ import { NumberInputDemo } from "@/components/number-input-demo";
 import { OtpInputDemo } from "@/components/otp-input-demo";
 import { AIAnswerDemo } from "@/components/ai-answer-demo";
 import { BreakdownChartDemo } from "@/components/breakdown-chart-demo";
+// KalosFileDiff used via FileDiffDemo
 import { CollaborationStreamDemo } from "@/components/collaboration-stream-demo";
 import { ContextWindowDemo } from "@/components/context-window-demo";
 import { DecisionCardDemo } from "@/components/decision-card-demo";
@@ -71,6 +72,7 @@ import { ResponseStreamDemo } from "@/components/response-stream-demo";
 import { ThinkingStateDemo } from "@/components/thinking-state-demo";
 import { UsageMeterDemo } from "@/components/usage-meter-demo";
 import { FileTreeDemo } from "@/components/file-tree-demo";
+import { FileDiffDemo } from "@/components/file-diff-demo";
 import type { KalosNumberInputProps } from "@/components/ui/kalos-number-input-model";
 
 const formFields: KalosFormField[] = [
@@ -116,6 +118,11 @@ export interface DemoComponents {
     label: string;
     description?: string;
     defaultChecked?: boolean;
+    checked?: boolean;
+    indeterminate?: boolean;
+    variant?: "plain" | "card";
+    error?: string;
+    onCheckedChange?: (checked: boolean) => void;
   }>;
   KalosSegmentedControl: ComponentType<KalosSegmentedControlProps>;
   KalosAccordion: ComponentType<{
@@ -148,6 +155,66 @@ export interface DemoComponents {
   }>;
   KalosAvatar: ComponentType<KalosAvatarProps>;
   KalosAvatarStack: ComponentType<KalosAvatarStackProps>;
+}
+function CheckboxDemo({ KalosCheckbox }: Pick<DemoComponents, "KalosCheckbox">) {
+  const [mentions, setMentions] = useState(true);
+  const [approvals, setApprovals] = useState(false);
+  const [weekly, setWeekly] = useState(false);
+  const [agreed, setAgreed] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  const checkedCount = [mentions, approvals, weekly].filter(Boolean).length;
+  const allChecked = checkedCount === 3;
+  const someChecked = checkedCount > 0 && checkedCount < 3;
+
+  function toggleAll() {
+    const next = !allChecked;
+    setMentions(next);
+    setApprovals(next);
+    setWeekly(next);
+  }
+
+  return (
+    <div className="demo-form" style={{ width: 320, maxWidth: "100%" }}>
+      <KalosCheckbox
+        label="所有通知"
+        checked={allChecked}
+        indeterminate={someChecked}
+        onCheckedChange={toggleAll}
+      />
+      <div className="flex flex-col gap-2.5 pl-7">
+        <KalosCheckbox
+          label="提及"
+          description="有人在对话或文件中提及你"
+          checked={mentions}
+          onCheckedChange={setMentions}
+        />
+        <KalosCheckbox
+          label="审批"
+          description="智能体在操作前等待你确认"
+          checked={approvals}
+          onCheckedChange={setApprovals}
+        />
+        <KalosCheckbox
+          label="每周摘要"
+          checked={weekly}
+          onCheckedChange={setWeekly}
+        />
+      </div>
+      <KalosCheckbox
+        label="保留每次运行的副本"
+        description="输入和输出保留 30 天，方便回放记录"
+        variant="card"
+        defaultChecked
+      />
+      <KalosCheckbox
+        label="我已阅读并同意服务条款"
+        checked={agreed}
+        onCheckedChange={setAgreed}
+        error={submitted && !agreed ? "请同意条款后继续" : undefined}
+      />
+    </div>
+  );
 }
 function ButtonDemo({ KalosButton }: Pick<DemoComponents, "KalosButton">) {
   const [loading, setLoading] = useState(false);
@@ -204,6 +271,8 @@ function ButtonDemo({ KalosButton }: Pick<DemoComponents, "KalosButton">) {
     </div>
   );
 }
+
+
 export function DemoContent({
   components,
   slug,
@@ -343,13 +412,9 @@ export function DemoContent({
         </div>
       );
     case "kalos-checkbox":
-      return (
-        <div className="demo-form">
-          <KalosCheckbox label="建立设计规范" defaultChecked />
-          <KalosCheckbox label="添加组件" />
-          <KalosCheckbox label="邀请成员" />
-        </div>
-      );
+      return <CheckboxDemo KalosCheckbox={KalosCheckbox} />;
+    case "kalos-file-diff":
+      return <FileDiffDemo compact={compact} />;
     case "kalos-segmented-control":
       return <SegmentedControlDemo Control={KalosSegmentedControl} variant={segmentedVariant} />;
     case "kalos-accordion":

@@ -42,6 +42,43 @@ export default function ChangelogPage() {
           <p>组件、安装器与文档的更新。</p>
         </header>
 
+        <section id="v0-3-33" className="changelog-entry">
+          <h2>v0.3.33 — 智能体团队模版</h2>
+          <ReleaseMeta version="0.3.33" />
+          <div className="changelog-block">
+            <h3><Link href="/templates/ai-chat-04">AI-Chat-04 智能体团队</Link></h3>
+            <p>模版内置 32 个智能体，可按运行状态筛选，在铺满工作区的卡片和列表视图间切换。打开智能体可查看近期任务、暂停或恢复运行，也可为团队创建新的智能体。</p>
+            <ChangelogPreview slug="ai-chat-04" caption={false} full />
+          </div>
+        </section>
+
+        <section id="v0-3-32" className="changelog-entry">
+          <h2>v0.3.32 — 对比滑块</h2>
+          <ReleaseMeta version="0.3.32" />
+          <div className="changelog-block">
+            <h3>
+              <Link href="/components/before-after-slider">Before After Slider 对比滑块</Link>
+            </h3>
+            <p>
+              拖动分隔线对比两张图片的前后效果。分隔线随拖拽速度弯曲，松手后弹性回直；滚动进入视口时自动播放一次提示动效。支持受控与非受控模式、键盘操作（方向键、Shift、Home/End）、触摸手势与深浅色主题。
+            </p>
+          </div>
+        </section>
+
+        <section id="v0-3-31" className="changelog-entry">
+          <h2>v0.3.31 — 文件差异</h2>
+          <ReleaseMeta version="0.3.31" />
+          <div className="changelog-block">
+            <h3>
+              <Link href="/components/kalos-file-diff">File Diff 文件差异</Link>
+            </h3>
+            <p>
+              以折叠面板展示代码变更行，支持流式写入与逐行语法高亮。增删行以绿色和红色边缘标注，标题栏展示 diffstat 进度条、增删计数和应用状态。流式写入期间自动展开并滚动到底部，完成后折叠。提供一键复制按钮，悬停或触摸时浮出。
+            </p>
+            <ChangelogPreview slug="kalos-file-diff" caption={false} full />
+          </div>
+        </section>
+
         <section id="v0-3-30" className="changelog-entry">
           <h2>v0.3.30 — Next.js 与 React Router 脚手架修复</h2>
           <ReleaseMeta version="0.3.30" />

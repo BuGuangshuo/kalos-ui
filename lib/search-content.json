@@ -179,6 +179,30 @@
     ]
   },
   {
+    "title": "更新日志 · v0.3.33 — 智能体团队模版",
+    "href": "/docs/changelog#v0-3-33",
+    "section": "文档",
+    "paragraphs": [
+      "模版内置 32 个智能体，可按运行状态筛选，在铺满工作区的卡片和列表视图间切换。打开智能体可查看近期任务、暂停或恢复运行，也可为团队创建新的智能体。"
+    ]
+  },
+  {
+    "title": "更新日志 · v0.3.32 — 对比滑块",
+    "href": "/docs/changelog#v0-3-32",
+    "section": "文档",
+    "paragraphs": [
+      "拖动分隔线对比两张图片的前后效果。分隔线随拖拽速度弯曲，松手后弹性回直；滚动进入视口时自动播放一次提示动效。支持受控与非受控模式、键盘操作（方向键、Shift、Home/End）、触摸手势与深浅色主题。"
+    ]
+  },
+  {
+    "title": "更新日志 · v0.3.31 — 文件差异",
+    "href": "/docs/changelog#v0-3-31",
+    "section": "文档",
+    "paragraphs": [
+      "以折叠面板展示代码变更行，支持流式写入与逐行语法高亮。增删行以绿色和红色边缘标注，标题栏展示 diffstat 进度条、增删计数和应用状态。流式写入期间自动展开并滚动到底部，完成后折叠。提供一键复制按钮，悬停或触摸时浮出。"
+    ]
+  },
+  {
     "title": "更新日志 · v0.3.30 — Next.js 与 React Router 脚手架修复",
     "href": "/docs/changelog#v0-3-30",
     "section": "文档",
@@ -545,6 +569,14 @@
     "section": "模版",
     "paragraphs": [
       "智能体会话 · AI Chat · AI-Chat-03 · KalosAiChat03"
+    ]
+  },
+  {
+    "title": "AI-Chat-04 智能体团队",
+    "href": "/templates/ai-chat-04",
+    "section": "模版",
+    "paragraphs": [
+      "智能体团队 · AI Chat · AI-Chat-04 · KalosAiChat04"
     ]
   },
   {
@@ -1779,6 +1811,20 @@
     ]
   },
   {
+    "title": "File Diff 文件差异",
+    "href": "/components/kalos-file-diff",
+    "section": "组件",
+    "paragraphs": [
+      "以折叠面板展示代码变更行，支持流式写入、逐行语法高亮、增删行着色、diffstat 进度条和一键复制。"
+    ]
+  },
+  {
+    "title": "File Diff 文件差异 · API",
+    "href": "/components/kalos-file-diff#api",
+    "section": "组件",
+    "paragraphs": []
+  },
+  {
     "title": "File Tree 文件树",
     "href": "/components/kalos-file-tree",
     "section": "组件",
@@ -2037,6 +2083,76 @@
       "跳到最早或最新的数据点。",
       "运行窗口按 30 分钟移动。",
       "取消当前选中的数据点。"
+    ]
+  },
+  {
+    "title": "Before After Slider 对比滑块",
+    "href": "/components/before-after-slider",
+    "section": "Block",
+    "paragraphs": [
+      "拖动分隔线对比两张图片的前后效果，支持拖拽手势、点击定位、键盘操作、弯曲动效、自动提示和深浅色主题。"
+    ]
+  },
+  {
+    "title": "Before After Slider 对比滑块 · API",
+    "href": "/components/before-after-slider#api",
+    "section": "Block",
+    "paragraphs": [
+      "分隔线左侧（前）的内容，通常为 img 或 video 元素。",
+      "分隔线右侧（后）的内容。",
+      "受控的分隔线位置，取值 0–100。",
+      "非受控初始位置。",
+      "位置变化时的回调。",
+      "是否展示 Before / After 标签胶囊。",
+      "滚动进入视口后自动播放一次提示动效。",
+      "禁用拖拽和键盘交互，同时降低透明度。",
+      "滑块的可访问名称。",
+      "左侧标签文字。",
+      "右侧标签文字。",
+      "滑块当前值的播报文字。",
+      "附加到根元素的类名，可用于控制宽度和宽高比。",
+      "外观风格，影响圆角和阴影。"
+    ]
+  },
+  {
+    "title": "Before After Slider 对比滑块 · 键盘操作",
+    "href": "/components/before-after-slider#keyboard",
+    "section": "Block",
+    "paragraphs": [
+      "向左或向右移动分隔线 1%。",
+      "每次移动 10%。",
+      "向左或向右移动 10%。",
+      "移到最左侧（0%）。",
+      "移到最右侧（100%）。"
+    ]
+  },
+  {
+    "title": "Shader Background 着色器背景",
+    "href": "/components/shader-background",
+    "section": "Block",
+    "paragraphs": [
+      "21 种 WebGL 着色器背景，每种带独立颜色与动画参数，Tab 条切换变体并自动轮播，悬停或聚焦时暂停，系统减少动效时冻结动画。"
+    ]
+  },
+  {
+    "title": "Shader Background 着色器背景 · API",
+    "href": "/components/shader-background#api",
+    "section": "Block",
+    "paragraphs": [
+      "着色器类型，共 21 种：mesh-gradient、grain-gradient、dot-grid、dot-orbit、warp、waves、water、voronoi、swirl、smoke-ring、static-radial-gradient、neuro-noise、metaballs、god-rays、spiral、dithering、pulsing-border、color-panels、static-mesh-gradient、simplex-noise、perlin-noise。",
+      "全局动画速度系数。系统开启减少动效时自动设为 0，对无 speed prop 的静态变体无效。",
+      "附加到根元素的类名，内部已添加 h-full w-full。",
+      "其余 Props 直接透传到底层着色器，如 colors、colorBack、distortion、swirl 等，以各变体实际支持的属性为准。"
+    ]
+  },
+  {
+    "title": "Shader Background 着色器背景 · 键盘操作",
+    "href": "/components/shader-background#keyboard",
+    "section": "Block",
+    "paragraphs": [
+      "在各 Tab 按钮之间移动焦点，当前列自动暂停。",
+      "选中当前聚焦的 Tab 变体。",
+      "恢复自动轮播。"
     ]
   }
 ]

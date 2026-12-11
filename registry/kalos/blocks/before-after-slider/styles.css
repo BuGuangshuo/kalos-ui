@@ -1,0 +1,262 @@
+/* See the Kalos UI LICENSE. */
+
+/* ── clean appearance ─────────────────────────────────────── */
+.kalos-bas--clean {
+  --bas-radius: 12px;
+  --bas-label-bg: rgba(0, 0, 0, 0.45);
+  --bas-label-color: #ffffff;
+  --bas-handle-bg: #ffffff;
+  --bas-handle-color: #171717;
+  --bas-handle-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.14);
+  --bas-handle-shadow-hover: 0 0 0 1px rgba(0, 0, 0, 0.14), 0 4px 16px rgba(0, 0, 0, 0.18);
+  --bas-handle-shadow-drag: 0 0 0 1px rgba(0, 0, 0, 0.16), 0 6px 24px rgba(0, 0, 0, 0.22);
+  --bas-focus-ring: rgba(0, 96, 226, 0.75);
+  --bas-ease: var(--aui-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+/* ── classic appearance ───────────────────────────────────── */
+.kalos-bas--classic {
+  --bas-radius: 16px;
+  --bas-label-bg: rgba(0, 0, 0, 0.45);
+  --bas-label-color: #ffffff;
+  --bas-handle-bg: #ffffff;
+  --bas-handle-color: #0a0a0a;
+  --bas-handle-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.16);
+  --bas-handle-shadow-hover: 0 0 0 1px rgba(0, 0, 0, 0.16), 0 4px 16px rgba(0, 0, 0, 0.2);
+  --bas-handle-shadow-drag: 0 0 0 1px rgba(0, 0, 0, 0.18), 0 8px 28px rgba(0, 0, 0, 0.26);
+  --bas-focus-ring: rgba(0, 96, 226, 0.75);
+  --bas-ease: var(--aui-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+/* ── dark mode ────────────────────────────────────────────── */
+:where(.dark, [data-theme="dark"]) .kalos-bas--clean {
+  --bas-label-bg: rgba(0, 0, 0, 0.55);
+  --bas-label-color: rgba(255, 255, 255, 0.92);
+  --bas-handle-bg: #ffffff;
+  --bas-handle-color: #171717;
+  --bas-handle-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 2px 8px rgba(0, 0, 0, 0.5);
+  --bas-handle-shadow-hover: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 4px 16px rgba(0, 0, 0, 0.6);
+  --bas-handle-shadow-drag: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 6px 24px rgba(0, 0, 0, 0.7);
+  --bas-focus-ring: rgba(77, 141, 255, 0.85);
+}
+
+:where(.dark, [data-theme="dark"]) .kalos-bas--classic {
+  --bas-label-bg: rgba(0, 0, 0, 0.6);
+  --bas-label-color: rgba(255, 255, 255, 0.92);
+  --bas-handle-bg: #ffffff;
+  --bas-handle-color: #0a0a0a;
+  --bas-handle-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 2px 8px rgba(0, 0, 0, 0.55);
+  --bas-handle-shadow-hover: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 4px 16px rgba(0, 0, 0, 0.65);
+  --bas-handle-shadow-drag: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 8px 28px rgba(0, 0, 0, 0.75);
+  --bas-focus-ring: rgba(77, 141, 255, 0.85);
+}
+
+/* ── frame ────────────────────────────────────────────────── */
+:where(.kalos-bas--clean, .kalos-bas--classic) {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--bas-radius);
+  container-type: inline-size;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  isolation: isolate;
+  /* box-shadow for the whole frame */
+  box-shadow: var(--aui-shadow-card, 0 0 0 1px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.06));
+}
+
+.kalos-bas--disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ── hidden clip-path defs ────────────────────────────────── */
+.kalos-bas__clip-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ── layers ───────────────────────────────────────────────── */
+.kalos-bas__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.kalos-bas__layer img,
+.kalos-bas__layer video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-drag: none;
+  draggable: false;
+}
+.kalos-bas__layer--before {
+  z-index: 1;
+}
+.kalos-bas__layer--after {
+  z-index: 0;
+}
+
+/* ── divider line ─────────────────────────────────────────── */
+.kalos-bas__line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+}
+
+/* ── handle track ─────────────────────────────────────────── */
+.kalos-bas__handle-track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* ── handle ───────────────────────────────────────────────── */
+.kalos-bas__handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bas-handle-bg);
+  color: var(--bas-handle-color);
+  box-shadow: var(--bas-handle-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  outline: none;
+  cursor: ew-resize;
+  pointer-events: auto;
+  transition: box-shadow 180ms var(--bas-ease);
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  :where(.kalos-bas--clean, .kalos-bas--classic):not(.kalos-bas--disabled):hover .kalos-bas__handle {
+    box-shadow: var(--bas-handle-shadow-hover);
+  }
+}
+
+:where(.kalos-bas--clean, .kalos-bas--classic):not(.kalos-bas--disabled) .kalos-bas__handle:focus-visible {
+  outline: 2px solid var(--bas-focus-ring);
+  outline-offset: 2px;
+  box-shadow: var(--bas-handle-shadow-hover);
+}
+
+/* dragging cursor */
+:where(.kalos-bas--clean, .kalos-bas--classic):not(.kalos-bas--disabled):active,
+:where(.kalos-bas--clean, .kalos-bas--classic):not(.kalos-bas--disabled):active .kalos-bas__handle {
+  cursor: grabbing;
+}
+
+/* ── chevrons ─────────────────────────────────────────────── */
+.kalos-bas__chevron {
+  display: block;
+  flex: none;
+  transition: transform 160ms var(--bas-ease);
+  will-change: transform;
+}
+
+/* ── label chips ──────────────────────────────────────────── */
+.kalos-bas__labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.kalos-bas__label {
+  position: absolute;
+  top: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bas-label-bg);
+  color: var(--bas-label-color);
+  font-family: var(--aui-font, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity 100ms linear;
+}
+
+.kalos-bas__label--before {
+  left: 12px;
+  opacity: var(--bas-before-label-opacity, 1);
+}
+
+.kalos-bas__label--after {
+  right: 12px;
+  opacity: var(--bas-after-label-opacity, 1);
+}
+
+/* ── preview wrapper ──────────────────────────────────────── */
+.kalos-bas-preview {
+  --bas-stage: #f4f4f5;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 520px;
+  padding: 40px 32px;
+  background: var(--bas-stage);
+  box-sizing: border-box;
+  font-family: var(--aui-font, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.kalos-bas-preview__inner {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.kalos-bas-preview__slider {
+  width: 100%;
+  max-width: 680px;
+}
+
+:where(.dark, [data-theme="dark"]) .kalos-bas-preview {
+  --bas-stage: #18181a;
+}
+
+:where(.kalos-bas--clean, .kalos-bas--classic) * { box-sizing: border-box; }
+
+/* ── reduced motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .kalos-bas__handle,
+  .kalos-bas__chevron { transition: none; }
+}
+
+/* ── narrow ───────────────────────────────────────────────── */
+@container (max-width: 400px) {
+  .kalos-bas__label { font-size: 10.5px; padding: 2px 8px; top: 8px; }
+  .kalos-bas__label--before { left: 8px; }
+  .kalos-bas__label--after  { right: 8px; }
+}
