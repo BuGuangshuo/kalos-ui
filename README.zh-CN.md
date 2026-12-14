@@ -55,7 +55,7 @@
 
 ### 页面模版
 
-以下为四个模版的浅色预览。打开详情页可切换主题并查看源码。
+打开模版详情页可切换主题并查看源码。
 
 <table>
 <tr>
@@ -65,6 +65,10 @@
 <tr>
 <td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/ai-chat-02"><img src="./public/templates/ai-chat-02-light.webp" alt="双侧边栏 AI 对话模版浅色预览" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/ai-chat-02"><b>AI Chat 02 · 双侧边栏 AI 对话</b></a></td>
 <td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/ai-chat-03"><img src="./public/templates/ai-chat-03-light.webp" alt="智能体会话模版浅色预览" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/ai-chat-03"><b>AI Chat 03 · 智能体会话</b></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/ai-chat-04"><img src="./public/templates/ai-chat-04-light.webp" alt="智能体管理模版浅色预览" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/ai-chat-04"><b>AI Chat 04 · 智能体管理</b></a></td>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/ai-chat-05"><img src="./public/templates/ai-chat-05-light.webp" alt="工作流编辑器模版浅色预览" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/ai-chat-05"><b>AI Chat 05 · 工作流编辑器</b></a></td>
 </tr>
 </table>
 
@@ -271,6 +275,8 @@ Block 是组合度更高的界面模块。六个独立 Block 套件可单独安�
 | [AI Chat 01 · 助手首页](https://kalosui.vercel.app/templates/ai-chat-01) | 展示建议提示并进入对话的助手首页 | `npx kalosui@latest add ai-chat-01` |
 | [AI Chat 02 · 双侧边栏对话](https://kalosui.vercel.app/templates/ai-chat-02) | 带双侧边栏工作区的 AI 对话 | `npx kalosui@latest add ai-chat-02` |
 | [AI Chat 03 · 智能体会话](https://kalosui.vercel.app/templates/ai-chat-03) | 带任务进度和决策操作的智能体会话 | `npx kalosui@latest add ai-chat-03` |
+| [AI Chat 04 · 智能体管理](https://kalosui.vercel.app/templates/ai-chat-04) | 筛选智能体、查看近期任务并控制运行状态 | `npx kalosui@latest add ai-chat-04` |
+| [AI Chat 05 · 工作流编辑器](https://kalosui.vercel.app/templates/ai-chat-05) | 在画布上连接节点、配置分支并试运行工作流 | `npx kalosui@latest add ai-chat-05` |
 
 ## 动效
 

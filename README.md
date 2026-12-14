@@ -58,7 +58,7 @@ Static previews from the [Kalos UI component catalog](https://kalosui.vercel.app
 
 ### Template previews
 
-All four templates are shown in light mode. Open a template to switch themes and inspect its source.
+Open a template to switch themes and inspect its source.
 
 <table>
 <tr>
@@ -79,6 +79,16 @@ All four templates are shown in light mode. Open a template to switch themes and
 <td width="50%" valign="top">
 <a href="https://kalosui.vercel.app/templates/ai-chat-03"><img src="./public/templates/ai-chat-03-light.webp" alt="AI Chat 03 light preview" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/ai-chat-03"><b>AI Chat 03</b></a> · Agent conversation
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/templates/ai-chat-04"><img src="./public/templates/ai-chat-04-light.webp" alt="AI Chat 04 light preview" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/ai-chat-04"><b>AI Chat 04</b></a> · Agent management
+</td>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/templates/ai-chat-05"><img src="./public/templates/ai-chat-05-light.webp" alt="AI Chat 05 light preview" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/ai-chat-05"><b>AI Chat 05</b></a> · Workflow builder
 </td>
 </tr>
 </table>
@@ -285,6 +295,8 @@ Templates provide full-page React UI. Each installs independently and can be edi
 | [AI Chat 01](https://kalosui.vercel.app/templates/ai-chat-01) | Assistant home with suggested prompts and chat entry | `npx kalosui@latest add ai-chat-01` |
 | [AI Chat 02](https://kalosui.vercel.app/templates/ai-chat-02) | AI conversation with a two-sidebar workspace | `npx kalosui@latest add ai-chat-02` |
 | [AI Chat 03](https://kalosui.vercel.app/templates/ai-chat-03) | Agent conversation with task progress and decisions | `npx kalosui@latest add ai-chat-03` |
+| [AI Chat 04](https://kalosui.vercel.app/templates/ai-chat-04) | Agent roster, recent tasks and run controls | `npx kalosui@latest add ai-chat-04` |
+| [AI Chat 05](https://kalosui.vercel.app/templates/ai-chat-05) | Workflow canvas with editable nodes, branches and test runs | `npx kalosui@latest add ai-chat-05` |
 
 ## Motion
 

@@ -102,12 +102,30 @@ export const aiChat04Template: Template = {
   },
 };
 
+export const aiChat05Template: Template = {
+  slug: "ai-chat-05",
+  category: "AI Chat",
+  href: "/templates/ai-chat-05",
+  previewHref: "/templates/ai-chat-05/preview",
+  english: "AI-Chat-05",
+  title: "工作流编辑器",
+  componentName: "KalosAiChat05",
+  floatingPreview: true,
+  modes: previewModes,
+  sources: {
+    defaultPage: "overview",
+    pages: { overview: { scope: "overview", file: "components/templates/ai-chat-05/index.tsx" } },
+    fallback: { scope: "overview", file: "components/templates/ai-chat-05/index.tsx" },
+  },
+};
+
 export const templates = [
   dashboardTemplate,
   aiChat01Template,
   aiChat02Template,
   aiChat03Template,
   aiChat04Template,
+  aiChat05Template,
 ] as const;
 
 // 模版首页每个类型只展示一个代表模版

@@ -2,7 +2,7 @@ export const blockDoc = {
   slug: "before-after-slider",
   english: "Before After Slider",
   title: "对比滑块",
-  description: "拖动分隔线对比两张图片的前后效果，支持拖拽手势、点击定位、键盘操作、弯曲动效、自动提示和深浅色主题。",
+  description: "拖动分隔线对比两张图片的前后效果，也可以点击图片或使用键盘调整位置。",
   usage: `import { KalosBeforeAfterSlider } from "@/components/blocks/before-after-slider";
 
 export function PhotoComparison() {
@@ -21,7 +21,7 @@ export function PhotoComparison() {
     ["defaultValue", "number", "50", "非受控初始位置。"],
     ["onValueChange", "(value: number) => void", "—", "位置变化时的回调。"],
     ["showLabels", "boolean", "true", "是否展示 Before / After 标签胶囊。"],
-    ["hint", "boolean", "true", "滚动进入视口后自动播放一次提示动效。"],
+    ["hint", "boolean", "false", "开启后，首次进入视口时播放一次滑动提示。"],
     ["disabled", "boolean", "false", "禁用拖拽和键盘交互，同时降低透明度。"],
     ["labels.label", "string", '"Before and after comparison"', "滑块的可访问名称。"],
     ["labels.before", "string", '"Before"', "左侧标签文字。"],

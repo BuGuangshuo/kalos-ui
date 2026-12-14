@@ -42,6 +42,16 @@ export default function ChangelogPage() {
           <p>组件、安装器与文档的更新。</p>
         </header>
 
+        <section id="v1-0-1" className="changelog-entry">
+          <h2>v1.0.1 — 工作流编辑器模版</h2>
+          <ReleaseMeta version="1.0.1" />
+          <div className="changelog-block">
+            <h3><Link href="/templates/ai-chat-05">AI-Chat-05 工作流编辑器</Link></h3>
+            <p>将触发器、智能体和条件分支拖到画布上，连接节点并配置每一步。试运行时，画布会依次高亮执行中的节点，运行面板显示各步耗时和结果。</p>
+            <ChangelogPreview slug="ai-chat-05" caption={false} full />
+          </div>
+        </section>
+
         <section id="v1-0-0" className="changelog-entry">
           <h2>v1.0.0 — 正式发布</h2>
           <ReleaseMeta version="1.0.0" />
@@ -64,8 +74,9 @@ export default function ChangelogPage() {
               <Link href="/components/before-after-slider">Before After Slider 对比滑块</Link>
             </h3>
             <p>
-              拖动分隔线对比两张图片的前后效果。分隔线随拖拽速度弯曲，松手后弹性回直；滚动进入视口时自动播放一次提示动效。支持受控与非受控模式、键盘操作（方向键、Shift、Home/End）、触摸手势与深浅色主题。
+              拖动分隔线对比两张图片的前后效果。分隔线随拖拽速度弯曲，松手后弹性回直。支持触摸和键盘操作。
             </p>
+            <ChangelogPreview slug="before-after-slider" caption={false} full />
           </div>
           <div className="changelog-block">
             <h3>

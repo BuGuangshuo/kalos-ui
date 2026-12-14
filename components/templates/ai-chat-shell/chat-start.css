@@ -12,6 +12,7 @@
 }
 .ac-start-title {
   margin: 0;
+  min-height: 1lh;
   font-size: 28px;
   line-height: 34px;
   font-weight: 500;

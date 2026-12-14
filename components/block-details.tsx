@@ -12,7 +12,6 @@ import { site } from "@/lib/site";
 import { ComponentInstallation } from "@/components/component-installation";
 import { ReferenceTable } from "@/components/reference-table";
 import { CodeBlock } from "@/components/code-block";
-import { InstallCommand } from "@/components/site-shell";
 import "./block-details.css";
 
 export async function BlockDetails({ item, pagination }: { item: BlockDoc; pagination: ReactNode }) {
@@ -40,7 +39,6 @@ export async function BlockDetails({ item, pagination }: { item: BlockDoc; pagin
       <header className="detail-title">
         <h1 className="component-title">{english}<span>{title}</span></h1>
         <p>{description}</p>
-        <InstallCommand slug={registryName} />
       </header>
     </div>
     <section id="preview" aria-label={`${english} 预览和源码`}>

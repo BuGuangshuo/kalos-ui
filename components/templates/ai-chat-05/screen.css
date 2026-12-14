@@ -1,0 +1,63 @@
+.wf-frame {
+  --ac-font: Inter, Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  min-height: 0;
+  container: wf-frame / inline-size;
+}
+.wf-frame .ac-main { overflow: hidden; }
+.wf-frame .ac-toast { bottom: 72px; pointer-events: none; }
+@container wf-frame (max-width: 900px) {
+  .wf-frame .ac-app { grid-template-columns: minmax(0, 1fr); }
+}
+.wf {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container: wf / inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.wf :is(input, textarea, pre) { user-select: text; -webkit-user-select: text; }
+.wf-viewport {
+  position: absolute;
+  inset: 0 0 var(--wf-run-height);
+  background-color: var(--ac-panel);
+  background-image: radial-gradient(circle at 1px 1px, var(--ac-wf-dots) .7px, transparent 1.05px);
+  touch-action: none;
+  overflow: hidden;
+  outline: 0;
+  transition: bottom 340ms var(--ac-ease);
+}
+.wf[data-resizing] :is(.wf-viewport, .wf-settings, .wf-toolbar, .wf-palette) { transition: none; }
+.wf-viewport[data-tool="comment"] { cursor: crosshair; }
+.wf-viewport[data-tool="pan"] { cursor: grab; }
+.wf-viewport[data-tool="pan"] .wf-world * { pointer-events: none; }
+.wf-viewport[data-moving] { cursor: grabbing; }
+.wf-viewport[data-animate] { transition: bottom 340ms var(--ac-ease), background-position 340ms var(--ac-ease), background-size 340ms var(--ac-ease); }
+.wf-viewport[data-animate] .wf-world { transition: transform 340ms var(--ac-ease); }
+.wf-welcome, .wf-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+.wf-welcome > span, .wf-placeholder > span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: var(--ac-muted);
+  background: var(--ac-chip);
+  margin-bottom: 16px;
+}
+.wf-welcome b, .wf-placeholder b { font-weight: 500; color: var(--ac-strong); }
+.wf-welcome p { max-width: min(270px, 76%); color: var(--ac-muted); margin-top: 4px; }
+.wf-welcome button, .wf-placeholder button { pointer-events: auto; margin-top: 18px; }
+.wf-placeholder { background: var(--ac-panel); pointer-events: auto; z-index: 15; }
+@container wf (min-width: 640px) and (max-width: 820px) {
+  .wf:has(.wf-palette) .wf-welcome { left: 224px; }
+}

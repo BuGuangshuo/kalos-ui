@@ -78,7 +78,7 @@ export function KalosBeforeAfterSlider({
   defaultValue = 50,
   onValueChange,
   showLabels = true,
-  hint = true,
+  hint = false,
   disabled = false,
   labels = {},
   className = "",
@@ -109,6 +109,7 @@ export function KalosBeforeAfterSlider({
 
   // Drag state
   const dragging    = useRef(false);
+  const moved = useRef(false);
   const dragStartX  = useRef(0);
   const dragStartPos = useRef(0);
   const pointerId   = useRef<number | null>(null);
@@ -117,7 +118,7 @@ export function KalosBeforeAfterSlider({
   const posVelocity = useRef(0); // px/s in percentage units
 
   // Hover/reduced-motion
-  const [hovered, setHovered] = useState(false);
+  const hovered = useRef(false);
   const prefersReduced = useRef(false);
   useEffect(() => {
     prefersReduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -180,7 +181,7 @@ export function KalosBeforeAfterSlider({
       }
 
       // Chevron spread
-      const spread = isDragging ? 3 : (hovered ? 1.5 : 0);
+      const spread = isDragging ? 3 : (hovered.current ? 1.5 : 0);
       const finalSpread = prefersReduced.current ? 0 : spread;
       if (leftChevRef.current)  (leftChevRef.current as SVGSVGElement).style.transform = `translateX(${-finalSpread}px)`;
       if (rightChevRef.current) (rightChevRef.current as SVGSVGElement).style.transform = `translateX(${finalSpread}px)`;
@@ -201,7 +202,7 @@ export function KalosBeforeAfterSlider({
       }
     }
     rafRef.current = requestAnimationFrame(tick);
-  }, [hovered]);
+  }, []);
 
   /* sync springs when position changes (controlled) */
   useLayoutEffect(() => {
@@ -241,7 +242,10 @@ export function KalosBeforeAfterSlider({
     return () => { observer.disconnect(); cancelAnimationFrame(hintRafRef.current); };
   }, [hint, disabled, startLoop]);
 
-  useEffect(() => () => { cancelAnimationFrame(rafRef.current); cancelAnimationFrame(hintRafRef.current); }, []);
+  useEffect(() => () => {
+    cancelAnimationFrame(rafRef.current);
+    rafRef.current = 0;
+  }, []);
 
   /* pointer down */
   const onPointerDown = useCallback((e: PointerEvent<HTMLDivElement>) => {
@@ -249,6 +253,7 @@ export function KalosBeforeAfterSlider({
     e.currentTarget.setPointerCapture(e.pointerId);
     pointerId.current = e.pointerId;
     dragging.current = true;
+    moved.current = false;
     dragStartX.current = e.clientX;
     dragStartPos.current = posSpring.current.value;
     lastPos.current = posSpring.current.value;
@@ -265,6 +270,7 @@ export function KalosBeforeAfterSlider({
     const { width } = frame.getBoundingClientRect();
     if (!width) return;
     const dx = e.clientX - dragStartX.current;
+    if (Math.abs(dx) > 2) moved.current = true;
     const dPct = (dx / width) * 100;
     const next = setPosition(dragStartPos.current + dPct);
 
@@ -293,9 +299,9 @@ export function KalosBeforeAfterSlider({
     dragging.current = false;
     pointerId.current = null;
     bendSpring.current.target = 0;
-    scaleSpring.current.target = hovered ? 1.04 : 1;
+    scaleSpring.current.target = hovered.current ? 1.04 : 1;
     startLoop();
-  }, [hovered, startLoop]);
+  }, [startLoop]);
 
   const onPointerUp = useCallback((e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerId !== pointerId.current && pointerId.current !== null) return;
@@ -304,7 +310,8 @@ export function KalosBeforeAfterSlider({
 
   /* click to glide */
   const onPointerClick = useCallback((e: PointerEvent<HTMLDivElement>) => {
-    if (disabled) return;
+    // Browsers also fire click on release after dragging from off the divider.
+    if (disabled || moved.current) return;
     const frame = frameRef.current;
     if (!frame) return;
     const { left, width } = frame.getBoundingClientRect();
@@ -334,12 +341,12 @@ export function KalosBeforeAfterSlider({
   /* hover */
   const onMouseEnter = useCallback(() => {
     if (disabled) return;
-    setHovered(true);
+    hovered.current = true;
     if (!dragging.current) scaleSpring.current.target = 1.04;
     startLoop();
   }, [disabled, startLoop]);
   const onMouseLeave = useCallback(() => {
-    setHovered(false);
+    hovered.current = false;
     if (!dragging.current) scaleSpring.current.target = 1;
     startLoop();
   }, [startLoop]);

@@ -5347,6 +5347,18 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
 .changelog-preview[data-component="task-board"] .component-preview {
   --changelog-preview-content-height: 688px;
 }
+.changelog-preview[data-component="before-after-slider"] .component-preview {
+  height: auto;
+}
+.changelog-preview[data-component="before-after-slider"] .catalog-preview-content {
+  max-width: 680px;
+  aspect-ratio: 3 / 2;
+}
+.changelog-preview[data-component="before-after-slider"] .kalos-bas-preview {
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+}
 .changelog-preview[data-component="agent-overview"] .component-preview {
   --catalog-preview-width: 896px;
   height: auto;

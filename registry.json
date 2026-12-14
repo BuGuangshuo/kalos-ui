@@ -2826,7 +2826,7 @@
       "name": "kalos-before-after-slider",
       "type": "registry:block",
       "title": "Before After Slider",
-      "description": "拖动分隔线对比两张图片的前后效果，支持拖拽手势、点击定位、键盘操作、弯曲动效、自动提示和深浅色主题。",
+      "description": "拖动分隔线对比两张图片的前后效果，也可以点击图片或使用键盘调整位置。",
       "files": [
         {
           "path": "registry/kalos/blocks/before-after-slider/index.tsx",
@@ -4218,6 +4218,222 @@
           "path": "components/templates/ai-chat-shell/chat-tokens.css",
           "target": "@components/templates/ai-chat-shell/chat-tokens.css",
           "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/toolbar.tsx",
+          "target": "@components/templates/ai-chat-shell/toolbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/formula.ts",
+          "target": "@components/templates/ai-chat-shell/formula.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kalos-ai-chat-05",
+      "type": "registry:block",
+      "title": "AI-Chat-05",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "devDependencies": [],
+      "files": [
+        {
+          "path": "components/templates/ai-chat-05/comments.css",
+          "target": "@components/templates/ai-chat-05/comments.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-05/comments.tsx",
+          "target": "@components/templates/ai-chat-05/comments.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-05/controls.css",
+          "target": "@components/templates/ai-chat-05/controls.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-05/controls.tsx",
+          "target": "@components/templates/ai-chat-05/controls.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-05/data.ts",
+          "target": "@components/templates/ai-chat-05/data.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-05/geometry.ts",
+          "target": "@components/templates/ai-chat-05/geometry.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-05/gestures.ts",
+          "target": "@components/templates/ai-chat-05/gestures.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-05/icons.tsx",
+          "target": "@components/templates/ai-chat-05/icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-05/index.tsx",
+          "target": "@components/templates/ai-chat-05/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-05/nodes.css",
+          "target": "@components/templates/ai-chat-05/nodes.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-05/nodes.tsx",
+          "target": "@components/templates/ai-chat-05/nodes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-05/palette.tsx",
+          "target": "@components/templates/ai-chat-05/palette.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-05/run-panel.css",
+          "target": "@components/templates/ai-chat-05/run-panel.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-05/run-panel.tsx",
+          "target": "@components/templates/ai-chat-05/run-panel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-05/screen.css",
+          "target": "@components/templates/ai-chat-05/screen.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-05/settings.css",
+          "target": "@components/templates/ai-chat-05/settings.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-05/settings.tsx",
+          "target": "@components/templates/ai-chat-05/settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-05/workflow.tsx",
+          "target": "@components/templates/ai-chat-05/workflow.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "LICENSE",
+          "target": "@components/kalos-ui/LICENSE",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/app-shell.tsx",
+          "target": "@components/templates/ai-chat-shell/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/icons.tsx",
+          "target": "@components/templates/ai-chat-shell/icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.tsx",
+          "target": "@components/templates/ai-chat-shell/menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/template-mode-context.ts",
+          "target": "@components/templates/template-mode-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/tokens.css",
+          "target": "@components/templates/ai-chat-shell/tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/shell.css",
+          "target": "@components/templates/ai-chat-shell/shell.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.css",
+          "target": "@components/templates/ai-chat-shell/menu.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.css",
+          "target": "@components/templates/ai-chat-shell/command.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/ui/kalos-highlight.ts",
+          "target": "@ui/kalos-highlight.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-select-focus.ts",
+          "target": "@ui/kalos-select-focus.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/use-theme-reveal.ts",
+          "target": "@components/use-theme-reveal.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tree.tsx",
+          "target": "@components/templates/ai-chat-shell/chat-tree.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.tsx",
+          "target": "@components/templates/ai-chat-shell/command.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.tsx",
+          "target": "@components/templates/ai-chat-shell/side-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.tsx",
+          "target": "@components/templates/ai-chat-shell/workspace.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/template-preview-modes.ts",
+          "target": "@lib/template-preview-modes.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tokens.css",
+          "target": "@components/templates/ai-chat-shell/chat-tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/brand.tsx",
+          "target": "@components/templates/ai-chat-shell/brand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/doc-editor.tsx",
+          "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/sheet.tsx",
+          "target": "@components/templates/ai-chat-shell/sheet.tsx",
+          "type": "registry:component"
         },
         {
           "path": "components/templates/ai-chat-shell/toolbar.tsx",

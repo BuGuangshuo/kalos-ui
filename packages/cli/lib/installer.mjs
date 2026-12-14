@@ -292,10 +292,10 @@ export function planRegistryWrites(items, projectDir, existingConfig) {
     for (const f of item.files || []) {
       if (seen.has(f.path)) continue;
       seen.add(f.path);
-      // Map registry paths: registry/kalos/X.tsx → components/ui/X.tsx; others keep path
-      const targetPath = f.path.startsWith("registry/kalos/")
-        ? f.path.replace("registry/kalos/", "components/ui/")
-        : f.path;
+      // Template licenses belong alongside the library, never at the host's root.
+      const targetPath = f.path === "LICENSE"
+        ? "components/kalos-ui/LICENSE"
+        : f.path.replace(/^registry\/kalos\//, "components/ui/");
       files.push({ path: join(projectDir, targetPath), content: f.content });
     }
   }
@@ -323,12 +323,19 @@ export async function mergeDependencies(pkgPath, deps) {
   try {
     const pkg = JSON.parse(await readFile(pkgPath, "utf8"));
     const existing = { ...pkg.dependencies, ...pkg.devDependencies };
-    const added = deps.filter(d => !existing[d]);
-    if (!added.length) return [];
-    pkg.dependencies = { ...pkg.dependencies };
-    for (const d of added) pkg.dependencies[d] = "latest";
+    const added = new Map();
+    for (const spec of deps) {
+      // The first @ in a scoped package belongs to its name.
+      const separator = spec.indexOf("@", 1);
+      const name = separator === -1 ? spec : spec.slice(0, separator);
+      if (Object.hasOwn(existing, name)) continue;
+      if (separator !== -1) added.set(name, spec.slice(separator + 1));
+      else if (!added.has(name)) added.set(name, "latest");
+    }
+    if (!added.size) return [];
+    pkg.dependencies = { ...pkg.dependencies, ...Object.fromEntries(added) };
     await writeFile(pkgPath, JSON.stringify(pkg, null, 2) + "\n", "utf8");
-    return added;
+    return [...added.keys()];
   } catch { return []; }
 }
 

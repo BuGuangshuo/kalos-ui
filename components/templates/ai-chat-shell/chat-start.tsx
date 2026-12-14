@@ -95,7 +95,7 @@ export function ChatStart({ loading = false, onSend }: { loading?: boolean; onSe
   const chooser = useRef<HTMLInputElement>(null);
   const composer = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
-  const hello = useSyncExternalStore(noSubscribe, greeting, () => "你好！");
+  const hello = useSyncExternalStore(noSubscribe, greeting, () => null);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   function send(text: string) {
@@ -108,7 +108,7 @@ export function ChatStart({ loading = false, onSend }: { loading?: boolean; onSe
   let index = 0;
   return (
     <section className="ac-start" data-phase={leaving ? "leaving" : "start"}>
-      <h1 className="ac-start-title">{hello}接下来要做什么？</h1>
+      <h1 className="ac-start-title">{hello && `${hello}接下来要做什么？`}</h1>
       <div className="ac-start-composer">
         {files.length > 0 && (
           <ul className="ac-start-files" aria-label="附件">

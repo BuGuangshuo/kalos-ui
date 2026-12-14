@@ -52,6 +52,29 @@ test("configured Base UI projects preserve theme and aliases and only add reques
   assert.equal(await readFile(join(cwd, "components.json"), "utf8"), before);
 });
 
+test("workflow template keeps the host license and resolves versioned registry dependencies", async t => {
+  const cwd = await project(t, { dependencies: { next: "latest", react: "19.0.0", cn: "^0.2.4" } });
+  await writeFile(join(cwd, "LICENSE"), "host");
+  await install({ cwd, components: ["ai-chat-05"] }, {
+    log() {},
+    fetchRegistry: async urls => {
+      assert.equal(urls.length, 1);
+      assert.ok(urls[0].endsWith("/r/kalos-ai-chat-05.json"));
+      return [{
+        files: [{ path: "LICENSE", target: "@components/kalos-ui/LICENSE", content: "template" }],
+        dependencies: ["@base-ui/react", "@base-ui/react@^1.9.0", "cn@^0.2.5", "d3-scale@4.0.3"],
+      }];
+    },
+    run: async () => {},
+  });
+  const { dependencies } = JSON.parse(await readFile(join(cwd, "package.json"), "utf8"));
+  assert.deepEqual(dependencies, {
+    next: "latest", react: "19.0.0", cn: "^0.2.4", "@base-ui/react": "^1.9.0", "d3-scale": "4.0.3",
+  });
+  assert.equal(await readFile(join(cwd, "LICENSE"), "utf8"), "host");
+  assert.equal(await readFile(join(cwd, "components/kalos-ui/LICENSE"), "utf8"), "template");
+});
+
 test("Next.js, Vite and React Router install the same numbered template alongside components", async t => {
   for (const [framework, dependencies] of integrations) {
     const cwd = await project(t, { style: "base-nova", dependencies });
