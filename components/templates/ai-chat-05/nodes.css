@@ -1,7 +1,6 @@
 .wf-edges, .wf-world { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; transform-origin: 0 0; }
 .wf-edges { stroke-linecap: round; }
-.wf-hit { pointer-events: stroke; stroke: transparent; stroke-width: 12; cursor: pointer; }
-.ac .wf-hit:focus-visible { outline: none; }
+.wf-hit { pointer-events: stroke; stroke: transparent; stroke-width: 12; cursor: pointer; outline: none; }
 .wf-edge { stroke: var(--ac-wf-edge); stroke-width: 1.25; transition: stroke 140ms; }
 :where(.wf-hit:hover) + .wf-edge { stroke: var(--ac-muted); }
 .wf-hit:focus-visible + .wf-edge, [data-selected="true"] > .wf-edge,
