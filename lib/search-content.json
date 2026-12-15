@@ -179,6 +179,21 @@
     ]
   },
   {
+    "title": "更新日志 · v1.0.2 — 工作流、智能体协作与混合仪表盘模版",
+    "href": "/docs/changelog#v1-0-2",
+    "section": "文档",
+    "paragraphs": [
+      "在对话中描述任务，跟随画布查看工作流的生成、试跑和修正过程。选中节点可核对输入与输出，确认后可查看模拟写入的内容日历。",
+      "在点阵画布上跟踪四个智能体如何分工完成董事会报告。可在对话、智能体卡片或步骤详情中处理连接请求、重试导出，并选择模拟发送或保留草稿。",
+      "按时间段对比模型的运行次数、Token 用量、费用和成功率。点击图例可组合查看趋势，点击表格行可聚焦单个模型。",
+      "对比各版本的通过率，逐条更正或忽略提示词改动。测试用例支持按评分筛选和分页，运行模拟评测时会自动翻到当前用例所在页。",
+      "模版改用“分类/名称”命名，如 Dashboard/Analytics、Agent/WorkflowBuilder；模版分类改为 Dashboard 与 Agent。路由、安装名、源码目录和组件名同步更改，旧页面与注册表地址自动跳转，已安装的源码不受影响，安装器需使用新名称。",
+      "→ ，",
+      "、 → ，",
+      "dashboard-01 更名为“分析概览”；原 AI-Chat-04 智能体管理移入 Dashboard 分类，改为 Dashboard/Card 卡片列表。"
+    ]
+  },
+  {
     "title": "更新日志 · v1.0.1 — 工作流编辑器模版",
     "href": "/docs/changelog#v1-0-1",
     "section": "文档",
@@ -535,51 +550,93 @@
     ]
   },
   {
-    "title": "dashboard-01 仪表盘",
-    "href": "/templates/dashboard-01",
+    "title": "Dashboard/Analytics 分析概览",
+    "href": "/templates/dashboard-analytics",
     "section": "模版",
     "paragraphs": [
-      "仪表盘 · 仪表盘 · dashboard-01 · KalosDashboard01"
+      "侧栏可收起，命令面板支持键盘检索；指标卡、趋势图与排行列表自上而下排布，浅色与深色主题即时切换。",
+      "分析概览 · Dashboard · Dashboard/Analytics · KalosDashboardAnalytics"
     ]
   },
   {
-    "title": "AI-Chat-01 助手首页",
-    "href": "/templates/ai-chat-01",
+    "title": "Dashboard/Mix-A 混合仪表盘-A",
+    "href": "/templates/dashboard-mix-a",
     "section": "模版",
     "paragraphs": [
-      "助手首页 · AI Chat · AI-Chat-01 · KalosAiChat01"
+      "时间段切换后图表与明细同步刷新；图例可点选组合趋势，点击表格行聚焦单个系列，加载时保留占位。",
+      "混合仪表盘-A · Dashboard · Dashboard/Mix-A · KalosDashboardMixA"
     ]
   },
   {
-    "title": "AI-Chat-02 双侧边栏AI对话",
-    "href": "/templates/ai-chat-02",
+    "title": "Dashboard/Mix-B 混合仪表盘-B",
+    "href": "/templates/dashboard-mix-b",
     "section": "模版",
     "paragraphs": [
-      "双侧边栏AI对话 · AI Chat · AI-Chat-02 · KalosAiChat02"
+      "对比各版本的通过率，逐条审阅提示词改动。重新运行评测时可跟踪每条测试用例的输出、评分与耗时。",
+      "混合仪表盘-B · Dashboard · Dashboard/Mix-B · KalosDashboardMixB"
     ]
   },
   {
-    "title": "AI-Chat-03 智能体会话",
-    "href": "/templates/ai-chat-03",
+    "title": "Dashboard/Card 卡片列表",
+    "href": "/templates/dashboard-card",
     "section": "模版",
     "paragraphs": [
-      "智能体会话 · AI Chat · AI-Chat-03 · KalosAiChat03"
+      "状态筛选与卡片、列表视图即时切换，列表支持分页；点开条目在右侧详情中查看，新建表单以对话框打开。",
+      "卡片列表 · Dashboard · Dashboard/Card · KalosDashboardCard"
     ]
   },
   {
-    "title": "AI-Chat-04 智能体管理",
-    "href": "/templates/ai-chat-04",
+    "title": "AIChat/Start 助手首页",
+    "href": "/templates/aichat-start",
     "section": "模版",
     "paragraphs": [
-      "智能体管理 · AI Chat · AI-Chat-04 · KalosAiChat04"
+      "输入框配合快捷操作发起对话，生成内容在右侧工作区并排展开，输入区支持附件。",
+      "助手首页 · Agent · AIChat/Start · KalosAiChatStart"
     ]
   },
   {
-    "title": "AI-Chat-05 工作流编辑器",
-    "href": "/templates/ai-chat-05",
+    "title": "AIChat/DoubleSidebar 双侧边栏AI对话",
+    "href": "/templates/aichat-double-sidebar",
     "section": "模版",
     "paragraphs": [
-      "工作流编辑器 · AI Chat · AI-Chat-05 · KalosAiChat05"
+      "左侧会话列表切换对话，回复内联展示工具调用，右侧编辑器同时打开生成的文件，两侧可独立滚动。",
+      "双侧边栏AI对话 · Agent · AIChat/DoubleSidebar · KalosAiChatDoubleSidebar"
+    ]
+  },
+  {
+    "title": "Agent/Thread 智能体会话",
+    "href": "/templates/agent-thread",
+    "section": "模版",
+    "paragraphs": [
+      "回复内展示工具调用与任务进度，任务抽屉收拢待决定的步骤，可前后翻阅后作答；输入区支持附件与语音听写。",
+      "智能体会话 · Agent · Agent/Thread · KalosAgentThread"
+    ]
+  },
+  {
+    "title": "Agent/WorkflowBuilder 工作流编辑器",
+    "href": "/templates/agent-workflow-builder",
+    "section": "模版",
+    "paragraphs": [
+      "节点列表拖入画布并连线，设置与运行面板可调整高度；试运行按顺序高亮节点，画布支持缩放、搜索和评论。",
+      "工作流编辑器 · Agent · Agent/WorkflowBuilder · KalosAgentWorkflowBuilder"
+    ]
+  },
+  {
+    "title": "Agent/AI-WorkflowBuilder 对话式工作流",
+    "href": "/templates/agent-ai-workflow-builder",
+    "section": "模版",
+    "paragraphs": [
+      "对话逐步驱动画布生成，选中节点可核对输入与输出；确认后在结果视图中查看，对话与画布保持同步。",
+      "对话式工作流 · Agent · Agent/AI-WorkflowBuilder · KalosAgentAiWorkflowBuilder"
+    ]
+  },
+  {
+    "title": "Agent/Agent-Run 智能体协作",
+    "href": "/templates/agent-agent-run",
+    "section": "模版",
+    "paragraphs": [
+      "多个智能体在画布上分工协作，连线标出任务流转；连接申请和失败重试可在智能体卡片或步骤详情中直接处理，完成前可选择发送或保留草稿。",
+      "智能体协作 · Agent · Agent/Agent-Run · KalosAgentAgentRun"
     ]
   },
   {
@@ -1825,7 +1882,21 @@
     "title": "File Diff 文件差异 · API",
     "href": "/components/kalos-file-diff#api",
     "section": "组件",
-    "paragraphs": []
+    "paragraphs": [
+      "标题栏中的文件名或路径",
+      "变更行；每行包含 id、content，可选 type（added / removed / context）、oldLine、newLine。增删行数自动汇总为 diffstat",
+      "写入中显示旋转状态图标；变为 complete 后显示完成图标",
+      "受控的展开状态",
+      "非受控时的初始展开状态",
+      "点击标题栏或状态自动切换展开时调用",
+      "status 从 streaming 变为 complete 时自动收起；重新进入 streaming 时再次展开",
+      "变更行区域的最大高度，超出后滚动",
+      "逐行语法高亮使用的语言",
+      "点击复制时写入剪贴板的内容；与 onCopy 均未传入时不显示复制按钮",
+      "复制时调用，可替代或补充 copyText；完成后按钮短暂显示已复制",
+      "覆盖 applying、applied、changes、copy、copied 文案",
+      "追加到根元素"
+    ]
   },
   {
     "title": "File Tree 文件树",

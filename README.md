@@ -63,33 +63,49 @@ Open a template to switch themes and inspect its source.
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/dashboard-01"><img src="./public/templates/dashboard-01-light.webp" alt="Dashboard 01 light preview" width="100%"></a><br>
-<a href="https://kalosui.vercel.app/templates/dashboard-01"><b>Dashboard 01</b></a> · Dashboard
+<a href="https://kalosui.vercel.app/templates/dashboard-analytics"><img src="./public/templates/dashboard-analytics-light.webp" alt="Dashboard/Analytics light preview" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/dashboard-analytics"><b>Dashboard/Analytics</b></a> · Analytics overview
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/ai-chat-01"><img src="./public/templates/ai-chat-01-light.webp" alt="AI Chat 01 light preview" width="100%"></a><br>
-<a href="https://kalosui.vercel.app/templates/ai-chat-01"><b>AI Chat 01</b></a> · Assistant home
+<a href="https://kalosui.vercel.app/templates/aichat-start"><img src="./public/templates/aichat-start-light.webp" alt="AIChat/Start light preview" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/aichat-start"><b>AIChat/Start</b></a> · Assistant home
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/ai-chat-02"><img src="./public/templates/ai-chat-02-light.webp" alt="AI Chat 02 light preview" width="100%"></a><br>
-<a href="https://kalosui.vercel.app/templates/ai-chat-02"><b>AI Chat 02</b></a> · Two-sidebar chat
+<a href="https://kalosui.vercel.app/templates/aichat-double-sidebar"><img src="./public/templates/aichat-double-sidebar-light.webp" alt="AIChat/DoubleSidebar light preview" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/aichat-double-sidebar"><b>AIChat/DoubleSidebar</b></a> · Two-sidebar chat
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/ai-chat-03"><img src="./public/templates/ai-chat-03-light.webp" alt="AI Chat 03 light preview" width="100%"></a><br>
-<a href="https://kalosui.vercel.app/templates/ai-chat-03"><b>AI Chat 03</b></a> · Agent conversation
+<a href="https://kalosui.vercel.app/templates/agent-thread"><img src="./public/templates/agent-thread-light.webp" alt="Agent/Thread light preview" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/agent-thread"><b>Agent/Thread</b></a> · Agent conversation
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/ai-chat-04"><img src="./public/templates/ai-chat-04-light.webp" alt="AI Chat 04 light preview" width="100%"></a><br>
-<a href="https://kalosui.vercel.app/templates/ai-chat-04"><b>AI Chat 04</b></a> · Agent management
+<a href="https://kalosui.vercel.app/templates/dashboard-card"><img src="./public/templates/dashboard-card-light.webp" alt="Dashboard/Card light preview" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/dashboard-card"><b>Dashboard/Card</b></a> · Card list
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/ai-chat-05"><img src="./public/templates/ai-chat-05-light.webp" alt="AI Chat 05 light preview" width="100%"></a><br>
-<a href="https://kalosui.vercel.app/templates/ai-chat-05"><b>AI Chat 05</b></a> · Workflow builder
+<a href="https://kalosui.vercel.app/templates/agent-workflow-builder"><img src="./public/templates/agent-workflow-builder-light.webp" alt="Agent/WorkflowBuilder light preview" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/agent-workflow-builder"><b>Agent/WorkflowBuilder</b></a> · Workflow builder
 </td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/agent-ai-workflow-builder"><img src="./public/templates/agent-ai-workflow-builder-light.webp" alt="Conversational workflow builder · Light" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/agent-ai-workflow-builder"><b>Agent/AI-WorkflowBuilder · Conversational workflow builder</b></a> · Light</td>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/agent-ai-workflow-builder"><img src="./public/templates/agent-ai-workflow-builder-dark.webp" alt="Conversational workflow builder · Dark" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/agent-ai-workflow-builder"><b>Agent/AI-WorkflowBuilder · Conversational workflow builder</b></a> · Dark</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/agent-agent-run"><img src="./public/templates/agent-agent-run-light.webp" alt="Agent collaboration · Light" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/agent-agent-run"><b>Agent/Agent-Run · Agent collaboration</b></a> · Light</td>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/agent-agent-run"><img src="./public/templates/agent-agent-run-dark.webp" alt="Agent collaboration · Dark" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/agent-agent-run"><b>Agent/Agent-Run · Agent collaboration</b></a> · Dark</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-mix-a"><img src="./public/templates/dashboard-mix-a-light.webp" alt="Mixed dashboard A · Light" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-mix-a"><b>Dashboard/Mix-A · Mixed dashboard A</b></a> · Light</td>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-mix-a"><img src="./public/templates/dashboard-mix-a-dark.webp" alt="Mixed dashboard A · Dark" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-mix-a"><b>Dashboard/Mix-A · Mixed dashboard A</b></a> · Dark</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><img src="./public/templates/dashboard-mix-b-light.webp" alt="Mixed dashboard B · Light" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><b>Dashboard/Mix-B · Mixed dashboard B</b></a> · Light</td>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><img src="./public/templates/dashboard-mix-b-dark.webp" alt="Mixed dashboard B · Dark" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><b>Dashboard/Mix-B · Mixed dashboard B</b></a> · Dark</td>
 </tr>
 </table>
 
@@ -150,7 +166,7 @@ Run from your project root. Add any component, Block or template by its install 
 npx kalosui@latest add button card
 npx kalosui@latest add pricing-plans
 npx kalosui@latest add permission-request
-npx kalosui@latest add dashboard-01
+npx kalosui@latest add dashboard-analytics
 ```
 
 The CLI detects your framework and package manager and keeps your current theme, source directory and alias. Installed items use Base UI. See [Quick start](https://kalosui.vercel.app/docs/getting-started) for setup details.
@@ -291,12 +307,16 @@ Templates provide full-page React UI. Each installs independently and can be edi
 
 | Template | Includes | Install |
 | --- | --- | --- |
-| [Dashboard 01](https://kalosui.vercel.app/templates/dashboard-01) | Analytics dashboard with charts, metrics and navigation | `npx kalosui@latest add dashboard-01` |
-| [AI Chat 01](https://kalosui.vercel.app/templates/ai-chat-01) | Assistant home with suggested prompts and chat entry | `npx kalosui@latest add ai-chat-01` |
-| [AI Chat 02](https://kalosui.vercel.app/templates/ai-chat-02) | AI conversation with a two-sidebar workspace | `npx kalosui@latest add ai-chat-02` |
-| [AI Chat 03](https://kalosui.vercel.app/templates/ai-chat-03) | Agent conversation with task progress and decisions | `npx kalosui@latest add ai-chat-03` |
-| [AI Chat 04](https://kalosui.vercel.app/templates/ai-chat-04) | Agent roster, recent tasks and run controls | `npx kalosui@latest add ai-chat-04` |
-| [AI Chat 05](https://kalosui.vercel.app/templates/ai-chat-05) | Workflow canvas with editable nodes, branches and test runs | `npx kalosui@latest add ai-chat-05` |
+| [Dashboard/Analytics](https://kalosui.vercel.app/templates/dashboard-analytics) | Analytics dashboard with charts, metrics and navigation | `npx kalosui@latest add dashboard-analytics` |
+| [Dashboard/Mix-A](https://kalosui.vercel.app/templates/dashboard-mix-a) | Compare model runs, tokens, cost and success rates with linked charts and table rows | `npx kalosui@latest add dashboard-mix-a` |
+| [Dashboard/Mix-B](https://kalosui.vercel.app/templates/dashboard-mix-b) | Compare prompt versions, review changes and replay a test suite | `npx kalosui@latest add dashboard-mix-b` |
+| [AIChat/Start](https://kalosui.vercel.app/templates/aichat-start) | Assistant home with suggested prompts and chat entry | `npx kalosui@latest add aichat-start` |
+| [AIChat/DoubleSidebar](https://kalosui.vercel.app/templates/aichat-double-sidebar) | AI conversation with a two-sidebar workspace | `npx kalosui@latest add aichat-double-sidebar` |
+| [Agent/Thread](https://kalosui.vercel.app/templates/agent-thread) | Agent conversation with task progress and decisions | `npx kalosui@latest add agent-thread` |
+| [Dashboard/Card](https://kalosui.vercel.app/templates/dashboard-card) | Agent roster, recent tasks and run controls | `npx kalosui@latest add dashboard-card` |
+| [Agent/WorkflowBuilder](https://kalosui.vercel.app/templates/agent-workflow-builder) | Workflow canvas with editable nodes, branches and test runs | `npx kalosui@latest add agent-workflow-builder` |
+| [Agent/AI-WorkflowBuilder](https://kalosui.vercel.app/templates/agent-ai-workflow-builder) | Build and test a workflow in chat, inspect step data and approve a simulated write | `npx kalosui@latest add agent-ai-workflow-builder` |
+| [Agent/Agent-Run](https://kalosui.vercel.app/templates/agent-agent-run) | Track a team of agents and resolve retries and approvals in chat or on the canvas | `npx kalosui@latest add agent-agent-run` |
 
 ## Motion
 

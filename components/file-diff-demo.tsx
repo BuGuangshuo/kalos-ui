@@ -71,7 +71,7 @@ function FileDiffRun({ onDone }: { onDone?: () => void }) {
   );
 }
 
-export function FileDiffDemo({ compact: _compact = false }: { compact?: boolean }) {
+export function FileDiffDemo() {
   const [key, setKey] = useState(0);
 
   const replay = useCallback(() => setKey(k => k + 1), []);

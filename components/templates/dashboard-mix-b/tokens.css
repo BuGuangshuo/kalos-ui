@@ -1,0 +1,42 @@
+/* Generated from design/component-tokens.json */
+.mixb {
+  --mixb-review-width: 400px;
+  --mixb-plot-height: 140px;
+  --mixb-line: #4fb0fe;
+  --mixb-gap: 12px;
+  --mixb-radius: 12px;
+  --mixb-review-motion: 460ms;
+  --mixb-plot-motion: 1100ms;
+  --mixb-chart: #ffffff;
+  --mixb-tooltip: #ffffff;
+  --mixb-tooltip-shadow: 0 0 0 .5px rgba(0,0,0,.08), 0 12px 28px -10px rgba(0,0,0,.16), 0 1px 2px rgba(0,0,0,.05);
+  --mixb-primary-text: #fcfcfc;
+  --mixb-positive: #1e8a4f;
+  --mixb-partial: #b25e00;
+  --mixb-pass-bg: color-mix(in srgb, var(--ac-c-green) 10%, transparent);
+  --mixb-fail-bg: color-mix(in srgb, var(--ac-red) 9%, transparent);
+  --mixb-gain-bg: color-mix(in srgb, var(--ac-c-green) 8%, transparent);
+  --mixb-loss-bg: color-mix(in srgb, var(--ac-red) 8%, transparent);
+  --mixb-insert: color-mix(in srgb, var(--ac-c-green) 10%, transparent);
+  --mixb-insert-active: color-mix(in srgb, var(--ac-c-green) 16%, transparent);
+  --mixb-delete-active: color-mix(in srgb, var(--ac-red) 14%, transparent);
+  --mixb-run-bg: color-mix(in srgb, var(--ac-c-blue) 10%, transparent);
+  --mixb-spark: rgba(0,96,226,.765);
+}
+.mixb:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) {
+  --mixb-chart: #1c1c1e;
+  --mixb-tooltip: #252527;
+  --mixb-tooltip-shadow: 0 0 0 .5px rgba(255,255,255,.12), 0 12px 28px -10px rgba(0,0,0,.6);
+  --mixb-primary-text: #161618;
+  --mixb-positive: #5fc88a;
+  --mixb-partial: #e6c24d;
+  --mixb-pass-bg: color-mix(in srgb, var(--ac-c-green) 12%, transparent);
+  --mixb-fail-bg: color-mix(in srgb, var(--ac-red) 13%, transparent);
+  --mixb-gain-bg: color-mix(in srgb, var(--ac-c-green) 14%, transparent);
+  --mixb-loss-bg: color-mix(in srgb, var(--ac-red) 14%, transparent);
+  --mixb-insert: color-mix(in srgb, var(--ac-c-green) 14%, transparent);
+  --mixb-insert-active: color-mix(in srgb, var(--ac-c-green) 22%, transparent);
+  --mixb-delete-active: color-mix(in srgb, var(--ac-red) 22%, transparent);
+  --mixb-run-bg: color-mix(in srgb, var(--ac-c-blue) 16%, transparent);
+  --mixb-spark: var(--ac-accent);
+}

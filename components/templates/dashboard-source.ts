@@ -2,13 +2,13 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import tokens from "@/design/tokens.json";
 import sitePackage from "@/package.json";
-import { aiChat01Template, aiChat02Template, aiChat03Template, aiChat04Template, aiChat05Template, dashboardTemplate } from "@/lib/templates";
+import { aiChatStartTemplate, aiChatDoubleSidebarTemplate, agentThreadTemplate, dashboardCardTemplate, agentWorkflowBuilderTemplate, agentAiWorkflowBuilderTemplate, agentAgentRunTemplate, dashboardMixATemplate, dashboardMixBTemplate, dashboardAnalyticsTemplate } from "@/lib/templates";
 import { templateSourceFile } from "@/lib/template-source";
 
 export type TemplateFile = { path: string; content: string };
 
 const projectRoot = process.cwd();
-function standalonePackage(files: TemplateFile[], slug = dashboardTemplate.slug) {
+function standalonePackage(files: TemplateFile[], slug = dashboardAnalyticsTemplate.slug) {
   const packages = new Set(["react", "react-dom", "next"]);
   // Read bare module specifiers from the same source the user will copy. CSS font
   // imports and scoped-package subpaths resolve to their own npm package.
@@ -90,7 +90,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 }
 `;
 
-const homePage = (template: typeof dashboardTemplate) => `import { ${template.componentName} } from "@/components/templates/${template.slug}";
+const homePage = (template: typeof dashboardAnalyticsTemplate) => `import { ${template.componentName} } from "@/components/templates/${template.slug}";
 
 export default function Home() {
   return <${template.componentName} />;
@@ -110,7 +110,7 @@ const nextConfig: NextConfig = {
 export default nextConfig;
 `;
 
-async function standaloneFiles(files: TemplateFile[], template: typeof dashboardTemplate) {
+async function standaloneFiles(files: TemplateFile[], template: typeof dashboardAnalyticsTemplate) {
   const standalone = await Promise.all([
     readFile(path.join(projectRoot, "lib/utils.ts"), "utf8").then(content => ({ path: "lib/utils.ts", content })),
     readFile(path.join(projectRoot, "public/icon.svg"), "utf8").then(content => ({ path: "app/icon.svg", content })),
@@ -125,27 +125,33 @@ async function standaloneFiles(files: TemplateFile[], template: typeof dashboard
   return [...files, { path: "package.json", content: standalonePackage(files, template.slug) }];
 }
 
-export async function getDashboard01SourceFiles(complete = false): Promise<TemplateFile[]> {
-  const { default: item } = await import("@/public/r/base-ui/kalos-dashboard-01.json");
+export async function getDashboardAnalyticsSourceFiles(complete = false): Promise<TemplateFile[]> {
+  const { default: item } = await import("@/public/r/base-ui/kalos-dashboard-analytics.json");
   // Show the same files as shadcn add, using the default standalone project's aliases.
   const files = item.files.map(templateSourceFile);
-  if (complete) return standaloneFiles(files, dashboardTemplate);
-  return files.filter(file => file.path.startsWith(`components/templates/${dashboardTemplate.slug}/`) && !file.path.includes("/licenses/"));
+  if (complete) return standaloneFiles(files, dashboardAnalyticsTemplate);
+  return files.filter(file => file.path.startsWith(`components/templates/${dashboardAnalyticsTemplate.slug}/`) && !file.path.includes("/licenses/"));
 }
 
-const aiChatItems = {
-  "ai-chat-01": { template: aiChat01Template, load: () => import("@/public/r/base-ui/kalos-ai-chat-01.json") },
-  "ai-chat-02": { template: aiChat02Template, load: () => import("@/public/r/base-ui/kalos-ai-chat-02.json") },
-  "ai-chat-03": { template: aiChat03Template, load: () => import("@/public/r/base-ui/kalos-ai-chat-03.json") },
-  "ai-chat-04": { template: aiChat04Template, load: () => import("@/public/r/base-ui/kalos-ai-chat-04.json") },
-  "ai-chat-05": { template: aiChat05Template, load: () => import("@/public/r/base-ui/kalos-ai-chat-05.json") },
+const sharedShellItems = {
+  "dashboard-mix-a": { template: dashboardMixATemplate, load: () => import("@/public/r/base-ui/kalos-dashboard-mix-a.json") },
+  "dashboard-mix-b": { template: dashboardMixBTemplate, load: () => import("@/public/r/base-ui/kalos-dashboard-mix-b.json") },
+  "aichat-start": { template: aiChatStartTemplate, load: () => import("@/public/r/base-ui/kalos-aichat-start.json") },
+  "aichat-double-sidebar": { template: aiChatDoubleSidebarTemplate, load: () => import("@/public/r/base-ui/kalos-aichat-double-sidebar.json") },
+  "agent-thread": { template: agentThreadTemplate, load: () => import("@/public/r/base-ui/kalos-agent-thread.json") },
+  "dashboard-card": { template: dashboardCardTemplate, load: () => import("@/public/r/base-ui/kalos-dashboard-card.json") },
+  "agent-workflow-builder": { template: agentWorkflowBuilderTemplate, load: () => import("@/public/r/base-ui/kalos-agent-workflow-builder.json") },
+  "agent-ai-workflow-builder": { template: agentAiWorkflowBuilderTemplate, load: () => import("@/public/r/base-ui/kalos-agent-ai-workflow-builder.json") },
+  "agent-agent-run": { template: agentAgentRunTemplate, load: () => import("@/public/r/base-ui/kalos-agent-agent-run.json") },
 };
 
-/** The AI Chat templates: their own directory first, the shared chat shell after it. */
-export async function getAiChatSourceFiles(slug: keyof typeof aiChatItems, complete = false): Promise<TemplateFile[]> {
-  const { template, load } = aiChatItems[slug];
+/** Include the shared shell after the template's own files. */
+export async function getShellSourceFiles(slug: keyof typeof sharedShellItems, complete = false): Promise<TemplateFile[]> {
+  const { template, load } = sharedShellItems[slug];
   const { default: item } = await load();
   const files = item.files.map(templateSourceFile);
   if (complete) return standaloneFiles(files, template);
   return files.filter(file => file.path.startsWith("components/templates/") && !file.path.includes("/licenses/"));
 }
+
+export const getAiChatSourceFiles = getShellSourceFiles;

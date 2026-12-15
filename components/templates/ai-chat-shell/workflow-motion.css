@@ -1,0 +1,51 @@
+.wf-edge {
+  fill: none; stroke: var(--ac-wf-edge); stroke-width: 1.25; stroke-linecap: round;
+  transition: stroke 140ms;
+}
+.wf-port {
+  position: absolute; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ac-card); box-shadow: 0 0 0 1px var(--ac-wf-port);
+}
+.wf-port[data-pulse] { animation: wf-port-glow 700ms var(--ac-out) both; }
+@keyframes wf-port-glow {
+  0%, 28% {
+    scale: 1.4;
+    background-color: var(--wf-color);
+    box-shadow: 0 0 0 1.5px var(--wf-color), 0 0 8px var(--wf-color);
+  }
+  100% {
+    scale: 1;
+    background-color: var(--ac-card);
+    box-shadow: 0 0 0 1px var(--ac-wf-port), 0 0 0 transparent;
+  }
+}
+.wf-trace {
+  stroke: var(--ac-accent); stroke-width: 1.6; stroke-linecap: round; fill: none;
+  stroke-dasharray: 1; animation: wf-trace 500ms var(--ac-ease) both;
+}
+@keyframes wf-trace { from { stroke-dashoffset: 1; } }
+@keyframes wf-swap { from { opacity: 0; transform: translateY(3px) scale(.9); filter: blur(2px); } }
+.wf-running {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--wf-color);
+  stroke-width: var(--ac-wf-orbit-width);
+  stroke-linecap: round;
+}
+.wf-glow {
+  stroke-width: var(--ac-wf-glow-width);
+  stroke-opacity: var(--ac-wf-glow-opacity);
+  filter: blur(var(--ac-wf-glow-blur));
+}
+.wf-running > path:nth-of-type(1) { stroke-opacity: .18; }
+.wf-running > path:nth-of-type(2) { stroke-opacity: .24; }
+.wf-running > path:nth-of-type(3) { stroke-opacity: .32; }
+.wf-running path { animation: wf-orbit 1500ms linear both; }
+@keyframes wf-orbit {
+  0% { stroke-dashoffset: var(--wf-half); opacity: 0; }
+  18%, 80% { opacity: 1; }
+  100% { stroke-dashoffset: calc((var(--wf-half) - 1) * 1px); opacity: 0; }
+}

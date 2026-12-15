@@ -161,7 +161,6 @@ function CheckboxDemo({ KalosCheckbox }: Pick<DemoComponents, "KalosCheckbox">) 
   const [approvals, setApprovals] = useState(false);
   const [weekly, setWeekly] = useState(false);
   const [agreed, setAgreed] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
 
   const checkedCount = [mentions, approvals, weekly].filter(Boolean).length;
   const allChecked = checkedCount === 3;
@@ -211,7 +210,6 @@ function CheckboxDemo({ KalosCheckbox }: Pick<DemoComponents, "KalosCheckbox">) 
         label="我已阅读并同意服务条款"
         checked={agreed}
         onCheckedChange={setAgreed}
-        error={submitted && !agreed ? "请同意条款后继续" : undefined}
       />
     </div>
   );
@@ -414,7 +412,7 @@ export function DemoContent({
     case "kalos-checkbox":
       return <CheckboxDemo KalosCheckbox={KalosCheckbox} />;
     case "kalos-file-diff":
-      return <FileDiffDemo compact={compact} />;
+      return <FileDiffDemo />;
     case "kalos-segmented-control":
       return <SegmentedControlDemo Control={KalosSegmentedControl} variant={segmentedVariant} />;
     case "kalos-accordion":

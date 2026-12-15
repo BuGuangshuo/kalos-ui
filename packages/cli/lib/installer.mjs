@@ -282,7 +282,7 @@ export async function fetchRegistryItems(urls) {
   return items;
 }
 
-export function planRegistryWrites(items, projectDir, existingConfig) {
+export function planRegistryWrites(items, projectDir) {
   const files = [];
   const deps = new Set();
   const seen = new Set();
@@ -540,7 +540,8 @@ export async function createInstallPlan(options = {}, hooks = {}) {
 
 export function runCommand({ command, args, manager }, cwd) {
   return new Promise((done, reject) => {
-    const { npm_config_allow_scripts: _, ...baseEnv } = process.env;
+    const baseEnv = { ...process.env };
+    delete baseEnv.npm_config_allow_scripts;
     const child = spawn(command, args, {
       cwd, stdio: "inherit",
       env: { ...baseEnv, SHADCN_GITHUB_URL: "https://gitee.com/shadcn-ui/ui.git", ...(manager ? { npm_config_user_agent: `${manager}/kalos-ui` } : {}) },
@@ -572,7 +573,7 @@ export async function install(options = {}, hooks = {}) {
         target = plan.cwd;
       }
       const items = await (hooks.fetchRegistry || fetchRegistryItems)(plan.urls);
-      const { files, dependencies } = planRegistryWrites(items, target, plan.config);
+      const { files, dependencies } = planRegistryWrites(items, target);
       for (const file of files) {
         await mkdir(dirname(file.path), { recursive: true });
         await writeFile(file.path, file.content, "utf8");

@@ -4,6 +4,10 @@
   padding-inline: clamp(20px, 10% - 48px, 120px);
 }
 
+.component-docs-panel.template-detail-page .detail-title > p {
+  max-width: none;
+}
+
 .template-detail-page > #preview {
   margin-top: 28px;
 }

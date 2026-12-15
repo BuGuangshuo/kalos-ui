@@ -18,16 +18,20 @@ Without a subcommand, the terminal offers both modes. `--dry-run` previews witho
 
 Direct registry URLs below remain supported for explicit installs and advanced configuration.
 
-Templates use the same `add` command as components and Blocks. For example, run `npx kalosui@latest add ai-chat-05` and import `KalosAiChat05` from `@/components/templates/ai-chat-05` using the host project's components alias.
+Templates use the same `add` command as components and Blocks. For example, run `npx kalosui@latest add agent-workflow-builder` and import `KalosAgentWorkflowBuilder` from `@/components/templates/agent-workflow-builder` using the host project's components alias.
 
 | Template | Install name | React export |
 | --- | --- | --- |
-| Dashboard | `dashboard-01` | `KalosDashboard01` |
-| Assistant home | `ai-chat-01` | `KalosAiChat01` |
-| Two-sidebar chat | `ai-chat-02` | `KalosAiChat02` |
-| Agent conversation with task and decision cards | `ai-chat-03` | `KalosAiChat03` |
-| Agent management | `ai-chat-04` | `KalosAiChat04` |
-| Workflow builder | `ai-chat-05` | `KalosAiChat05` |
+| Dashboard/Analytics | `dashboard-analytics` | `KalosDashboardAnalytics` |
+| Dashboard/Mix-A | `dashboard-mix-a` | `KalosDashboardMixA` |
+| Dashboard/Mix-B | `dashboard-mix-b` | `KalosDashboardMixB` |
+| AIChat/Start | `aichat-start` | `KalosAiChatStart` |
+| AIChat/DoubleSidebar | `aichat-double-sidebar` | `KalosAiChatDoubleSidebar` |
+| Agent/Thread | `agent-thread` | `KalosAgentThread` |
+| Dashboard/Card | `dashboard-card` | `KalosDashboardCard` |
+| Agent/WorkflowBuilder | `agent-workflow-builder` | `KalosAgentWorkflowBuilder` |
+| Agent/AI-WorkflowBuilder | `agent-ai-workflow-builder` | `KalosAgentAiWorkflowBuilder` |
+| Agent/Agent-Run | `agent-agent-run` | `KalosAgentAgentRun` |
 
 ## Detect the project, then choose its registry
 

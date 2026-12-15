@@ -264,6 +264,7 @@ export function AppShell({
   workArea,
   panelTitle = "工作区",
   defaultPanelOpen = true,
+  defaultCollapsed = false,
   sidebarWidth,
   panelWidth,
   sideCards = true,
@@ -286,6 +287,7 @@ export function AppShell({
   workArea?: WorkArea;
   panelTitle?: string;
   defaultPanelOpen?: boolean;
+  defaultCollapsed?: boolean;
   sidebarWidth?: Partial<Size>;
   panelWidth?: Partial<Size>;
   sideCards?: boolean;
@@ -298,7 +300,7 @@ export function AppShell({
   const searchButton = useRef<HTMLButtonElement>(null);
   const side: Size = { default: 272, min: 220, max: 380, ...sidebarWidth };
   const panel: Size = { default: 360, min: 280, max: 560, ...panelWidth };
-  const [collapsedPref, setCollapsed] = useState(false);
+  const [collapsedPref, setCollapsed] = useState(defaultCollapsed);
   const [sideWidth, setSideWidth] = useState(side.default);
   const [appWidth, setAppWidth] = useState(0);
   const scale = Math.max(1, appWidth / WIDE);
@@ -661,13 +663,12 @@ export function AppShell({
             onOpenProject={go}
             notify={notify}
           />
-        ) : (
+        ) : projects.length ? (
           <div className="ac-group">
             <span className="ac-label">项目</span>
-            {projects.length === 0 ? <span className="ac-empty">暂无项目</span> : null}
             {projects.map((name, index) => navButton({ label: name, icon: "folderOpen" }, index))}
           </div>
-        )}
+        ) : null}
       </nav>
       <div className="ac-foot">
         {sideCards ? <GettingStarted groups={setup} /> : null}

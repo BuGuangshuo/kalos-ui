@@ -55,11 +55,11 @@ test("configured Base UI projects preserve theme and aliases and only add reques
 test("workflow template keeps the host license and resolves versioned registry dependencies", async t => {
   const cwd = await project(t, { dependencies: { next: "latest", react: "19.0.0", cn: "^0.2.4" } });
   await writeFile(join(cwd, "LICENSE"), "host");
-  await install({ cwd, components: ["ai-chat-05"] }, {
+  await install({ cwd, components: ["agent-workflow-builder"] }, {
     log() {},
     fetchRegistry: async urls => {
       assert.equal(urls.length, 1);
-      assert.ok(urls[0].endsWith("/r/kalos-ai-chat-05.json"));
+      assert.ok(urls[0].endsWith("/r/kalos-agent-workflow-builder.json"));
       return [{
         files: [{ path: "LICENSE", target: "@components/kalos-ui/LICENSE", content: "template" }],
         dependencies: ["@base-ui/react", "@base-ui/react@^1.9.0", "cn@^0.2.5", "d3-scale@4.0.3"],
@@ -79,12 +79,12 @@ test("Next.js, Vite and React Router install the same numbered template alongsid
   for (const [framework, dependencies] of integrations) {
     const cwd = await project(t, { style: "base-nova", dependencies });
     const registry = "http://localhost:3000";
-    const plan = await createInstallPlan({ cwd, registry, components: ["button", "dashboard-01", "kalos-dashboard-01"] });
+    const plan = await createInstallPlan({ cwd, registry, components: ["button", "dashboard-analytics", "kalos-dashboard-analytics"] });
     assert.equal(plan.framework, framework);
-    assert.deepEqual(plan.components, ["kalos-button", "kalos-dashboard-01"]);
+    assert.deepEqual(plan.components, ["kalos-button", "kalos-dashboard-analytics"]);
     assert.equal(plan.commands.length, 1);
     assert.ok(plan.urls.some(u => u.endsWith(`/r/kalos-button.json`)));
-    assert.ok(plan.urls.some(u => u.endsWith(`/r/kalos-dashboard-01.json`)));
+    assert.ok(plan.urls.some(u => u.endsWith(`/r/kalos-dashboard-analytics.json`)));
     assert.deepEqual((await createInstallPlan({ cwd })).components, ["kalos-all"]);
   }
 });

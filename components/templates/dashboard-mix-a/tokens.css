@@ -1,0 +1,23 @@
+/* Generated from design/component-tokens.json */
+.d02 {
+  --d02-chart-height: 280px;
+  --d02-radius: 10px;
+  --d02-sonnet: #0190fe;
+  --d02-opus: #d97757;
+  --d02-gpt: #13b3a0;
+  --d02-gemini: #a651f0;
+  --d02-haiku: #e8458b;
+  --d02-deepseek: #4d6bfe;
+  --d02-gain: #12a150;
+  --d02-loss: #e5484d;
+  --d02-tooltip: #ffffff;
+  --d02-marker: #ffffff;
+  --d02-tooltip-shadow: 0 0 0 .5px rgba(0,0,0,.08), 0 12px 28px -10px rgba(0,0,0,.16), 0 1px 2px rgba(0,0,0,.05);
+}
+.d02:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) {
+  --d02-gain: #3dd68c;
+  --d02-loss: #ff6369;
+  --d02-tooltip: #252527;
+  --d02-marker: #1c1c1e;
+  --d02-tooltip-shadow: 0 0 0 .5px rgba(255,255,255,.12), 0 12px 28px -10px rgba(0,0,0,.6);
+}

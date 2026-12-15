@@ -5,7 +5,6 @@ import { tmpdir } from "node:os";
 import { resolve, join } from "node:path";
 import { blocks } from "../lib/blocks.ts";
 import { catalog } from "../lib/catalog.ts";
-import { site } from "../lib/site.ts";
 import { templates } from "../lib/templates.ts";
 
 const directory = resolve("packages/cli");

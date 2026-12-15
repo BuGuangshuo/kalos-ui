@@ -506,7 +506,6 @@ export function KalosBeforeAfterSliderPreview({ appearance = "clean" }: Pick<Bef
         <div className="kalos-bas-preview__slider">
           <KalosBeforeAfterSlider
             appearance={appearance}
-            defaultValue={45}
             labels={{ before: "原图", after: "修图后", label: "修图前后对比" }}
             before={
               // eslint-disable-next-line @next/next/no-img-element

@@ -1043,6 +1043,9 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
   transform: scale(var(--catalog-preview-scale, 1));
   transform-origin: center;
 }
+.component-preview[data-component="kalos-ai-answer"] {
+  --catalog-preview-width: 640px;
+}
 .component-preview[data-component="kalos-form"] {
   --catalog-preview-width: 400px;
 }

@@ -53,9 +53,23 @@
     padding-bottom: max(56px, calc(40px + env(safe-area-inset-bottom)));
   }
 }
+:global(.cw-frame):has(~ .orb) :global(.cw-logs[data-folded]) {
+  padding-right: 52px;
+}
+:global(.ar-frame):has(~ .orb) :global(.ar[data-phone] .ar-compose),
+:global(.cw-frame):has(~ .orb) :global(.cw[data-phone] .cw-compose) {
+  padding-bottom: max(56px, calc(40px + env(safe-area-inset-bottom)));
+}
 :global(.wf-frame):has(~ .orb) :global(.wf-palette[role="dialog"] .wf-list),
 :global(.wf-frame):has(~ .orb) :global(.wf-settings[role="dialog"] .wf-set-body) {
   padding-bottom: max(48px, calc(36px + env(safe-area-inset-bottom)));
+}
+/* Keep the page size selector clear of the floating preview control. */
+:global(.ag-screen):has(:global(.ac-app[data-panel="closed"])) ~ .orb,
+:global(.mixb) ~ .orb {
+  --size: 32px;
+  --inset-y: max(84px, env(safe-area-inset-bottom));
+  --inset-x: max(8px, env(safe-area-inset-right));
 }
 .orb:focus-visible, .picker:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 .menu { width: 160px; max-height: var(--available-height); overflow-y: auto; }

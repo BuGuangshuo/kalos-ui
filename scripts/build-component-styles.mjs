@@ -602,9 +602,9 @@ await writeFile("components/templates/sidebar-resizer-colors.css", [
   "",
 ].join("\n"));
 
-const dashboard01 = inventory.components["dashboard-01"];
+const dashboard01 = inventory.components["dashboard-analytics"];
 const dashboardVariables = (values) => Object.entries(values).map(([name, value]) => `  --d01-${name}: ${value};`).join("\n");
-await writeFile("components/templates/dashboard-01/dashboard-tokens.css", `.dashboard01-shell {\n${dashboardVariables({ ...dashboard01.layout, ...dashboard01.light })}\n}\n.dashboard01-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) {\n${dashboardVariables(dashboard01.dark)}\n}\n`);
+await writeFile("components/templates/dashboard-analytics/dashboard-tokens.css", `.dashboard01-shell {\n${dashboardVariables({ ...dashboard01.layout, ...dashboard01.light })}\n}\n.dashboard01-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) {\n${dashboardVariables(dashboard01.dark)}\n}\n`);
 
 const aiChat = inventory.components["ai-chat"];
 const aiChatVariables = (values) => Object.entries(values).map(([name, value]) => `  --ac-${name}: ${value};`).join("\n");
@@ -620,3 +620,14 @@ await writeFile("components/templates/dashboard-chart-colors.css", [
   chartColorRule(':root.dark:has(.dashboard-overview),\n.dashboard01-shell:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"])', dashboardCharts.dark),
   "",
 ].join("\n"));
+
+for (const [slug, prefix] of [["dashboard-mix-a", "d02"], ["dashboard-mix-b", "mixb"]]) {
+  const tokens = inventory.components[slug];
+  const variables = values => Object.fromEntries(Object.entries(values).map(([name, value]) => [`${prefix}-${name}`, value]));
+  await writeFile(`components/templates/${slug}/tokens.css`, [
+    "/* Generated from design/component-tokens.json */",
+    chartColorRule(`.${prefix}`, variables({ ...tokens.layout, ...tokens.light })),
+    chartColorRule(`.${prefix}:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"])`, variables(tokens.dark)),
+    "",
+  ].join("\n"));
+}

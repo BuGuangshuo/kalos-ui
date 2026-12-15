@@ -42,13 +42,54 @@ export default function ChangelogPage() {
           <p>组件、安装器与文档的更新。</p>
         </header>
 
+        <section id="v1-0-2" className="changelog-entry">
+          <h2>v1.0.2 — 工作流、智能体协作与混合仪表盘模版</h2>
+          <ReleaseMeta version="1.0.2" />
+          <div className="changelog-block">
+            <h3><Link href="/templates/agent-ai-workflow-builder">Agent/AI-WorkflowBuilder 对话式工作流</Link></h3>
+            <p>在对话中描述任务，跟随画布查看工作流的生成、试跑和修正过程。选中节点可核对输入与输出，确认后可查看模拟写入的内容日历。</p>
+            <ChangelogPreview slug="agent-ai-workflow-builder" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/templates/agent-agent-run">Agent/Agent-Run 智能体协作</Link></h3>
+            <p>在点阵画布上跟踪四个智能体如何分工完成董事会报告。可在对话、智能体卡片或步骤详情中处理连接请求、重试导出，并选择模拟发送或保留草稿。</p>
+            <ChangelogPreview slug="agent-agent-run" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/templates/dashboard-mix-a">Dashboard/Mix-A 混合仪表盘-A</Link></h3>
+            <p>按时间段对比模型的运行次数、Token 用量、费用和成功率。点击图例可组合查看趋势，点击表格行可聚焦单个模型。</p>
+            <ChangelogPreview slug="dashboard-mix-a" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/templates/dashboard-mix-b">Dashboard/Mix-B 混合仪表盘-B</Link></h3>
+            <p>对比各版本的通过率，逐条更正或忽略提示词改动。测试用例支持按评分筛选和分页，运行模拟评测时会自动翻到当前用例所在页。</p>
+            <ChangelogPreview slug="dashboard-mix-b" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3>模版调整</h3>
+            <p>模版改用“分类/名称”命名，如 Dashboard/Analytics、Agent/WorkflowBuilder；模版分类改为 Dashboard 与 Agent。路由、安装名、源码目录和组件名同步更改，旧页面与注册表地址自动跳转，已安装的源码不受影响，安装器需使用新名称。</p>
+            <ul className="changelog-list">
+              <li><code>dashboard-01</code> → <code>dashboard-analytics</code>，<code>KalosDashboardAnalytics</code></li>
+              <li><code>dashboard-02</code> → <code>dashboard-mix-a</code>，<code>KalosDashboardMixA</code></li>
+              <li><code>ai-chat-04</code>、<code>dashboard-03</code> → <code>dashboard-card</code>，<code>KalosDashboardCard</code></li>
+              <li><code>ai-chat-01</code> → <code>aichat-start</code>，<code>KalosAiChatStart</code></li>
+              <li><code>ai-chat-02</code> → <code>aichat-double-sidebar</code>，<code>KalosAiChatDoubleSidebar</code></li>
+              <li><code>ai-chat-03</code> → <code>agent-thread</code>，<code>KalosAgentThread</code></li>
+              <li><code>ai-chat-05</code> → <code>agent-workflow-builder</code>，<code>KalosAgentWorkflowBuilder</code></li>
+              <li><code>ai-chat-06</code> → <code>agent-ai-workflow-builder</code>，<code>KalosAgentAiWorkflowBuilder</code></li>
+              <li><code>ai-chat-07</code> → <code>agent-agent-run</code>，<code>KalosAgentAgentRun</code></li>
+            </ul>
+            <p>dashboard-01 更名为“分析概览”；原 AI-Chat-04 智能体管理移入 Dashboard 分类，改为 Dashboard/Card 卡片列表。</p>
+          </div>
+        </section>
+
         <section id="v1-0-1" className="changelog-entry">
           <h2>v1.0.1 — 工作流编辑器模版</h2>
           <ReleaseMeta version="1.0.1" />
           <div className="changelog-block">
-            <h3><Link href="/templates/ai-chat-05">AI-Chat-05 工作流编辑器</Link></h3>
+            <h3><Link href="/templates/agent-workflow-builder">AI-Chat-05 工作流编辑器</Link></h3>
             <p>将触发器、智能体和条件分支拖到画布上，连接节点并配置每一步。试运行时，画布会依次高亮执行中的节点，运行面板显示各步耗时和结果。</p>
-            <ChangelogPreview slug="ai-chat-05" caption={false} full />
+            <ChangelogPreview slug="agent-workflow-builder" caption={false} full />
           </div>
         </section>
 
@@ -65,9 +106,9 @@ export default function ChangelogPage() {
             <strong>面向 AI 智能体的 UI。</strong>Kalos UI 是一套以源码分发为主的 React 组件库，覆盖智能体运行、工具调用、审批和对话，也提供产品界面所需的基础组件与完整页面模版。通过 CLI 或 shadcn 注册表按需安装，随后可直接修改源码。支持 Next.js、Vite 和 React Router，使用 TypeScript、Tailwind CSS v4 与 Base UI。
           </p>
           <div className="changelog-block">
-            <h3><Link href="/templates/ai-chat-04">AI-Chat-04 智能体管理</Link></h3>
+            <h3><Link href="/templates/dashboard-card">dashboard-03 卡片列表</Link></h3>
             <p>按运行状态筛选智能体，在卡片和列表视图间切换。打开智能体可查看近期任务、暂停或恢复运行，也可为团队创建新的智能体。</p>
-            <ChangelogPreview slug="ai-chat-04" caption={false} full />
+            <ChangelogPreview slug="dashboard-card" caption={false} full />
           </div>
           <div className="changelog-block">
             <h3>
@@ -115,12 +156,12 @@ export default function ChangelogPage() {
           <ReleaseMeta version="0.3.12" />
           <div className="changelog-block">
             <h3>
-              <Link href="/templates/ai-chat-03">AI-Chat-03 智能体会话</Link>
+              <Link href="/templates/agent-thread">AI-Chat-03 智能体会话</Link>
             </h3>
             <p>
               在会话中查看工具调用和任务进度，并为智能体选择下一步操作。任务抽屉显示等待决定的步骤，作答后同步更新进度和决策记录。
             </p>
-            <ChangelogPreview slug="ai-chat-03" caption={false} full />
+            <ChangelogPreview slug="agent-thread" caption={false} full />
           </div>
         </section>
 
@@ -130,24 +171,24 @@ export default function ChangelogPage() {
           <p>模版详情可在主题按钮左侧选择预览状态。全屏预览沿用当前选择，点击右下角可拖动的显示器按钮即可切换。</p>
           <div className="changelog-block">
             <h3>
-              <Link href="/templates/dashboard-01">dashboard-01 仪表盘</Link>
+              <Link href="/templates/dashboard-analytics">dashboard-01 分析概览</Link>
             </h3>
             <p>比较新老客户的收入贡献，查看商品排行和订单转化。</p>
-            <ChangelogPreview slug="dashboard-01" caption={false} full />
+            <ChangelogPreview slug="dashboard-analytics" caption={false} full />
           </div>
           <div className="changelog-block">
             <h3>
-              <Link href="/templates/ai-chat-01">AI-Chat-01 助手首页</Link>
+              <Link href="/templates/aichat-start">AI-Chat-01 助手首页</Link>
             </h3>
             <p>从输入框或快捷操作发起对话，在右侧工作区查看生成的文档和表格。</p>
-            <ChangelogPreview slug="ai-chat-01" caption={false} full />
+            <ChangelogPreview slug="aichat-start" caption={false} full />
           </div>
           <div className="changelog-block">
             <h3>
-              <Link href="/templates/ai-chat-02">AI-Chat-02 双侧边栏AI对话</Link>
+              <Link href="/templates/aichat-double-sidebar">AI-Chat-02 双侧边栏AI对话</Link>
             </h3>
             <p>在侧栏切换对话，查看工具调用记录并编辑生成的文件。</p>
-            <ChangelogPreview slug="ai-chat-02" caption={false} full />
+            <ChangelogPreview slug="aichat-double-sidebar" caption={false} full />
           </div>
           <div className="changelog-block">
             <h3>

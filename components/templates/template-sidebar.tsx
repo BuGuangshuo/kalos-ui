@@ -16,7 +16,7 @@ export function TemplateSidebar({ active }: { active: string }) {
               <span>{category}</span>
               {templates.filter((template) => template.category === category).map((template) => (
                 <Link key={template.slug} href={template.href} aria-current={active === template.slug ? "page" : undefined}>
-                  <span>{template.english}</span>
+                  <span>{template.english.split("/").pop()}</span>
                   <small title={template.title}>{template.title}</small>
                 </Link>
               ))}

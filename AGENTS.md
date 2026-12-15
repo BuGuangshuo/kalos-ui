@@ -41,7 +41,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Dialog 桌面最大宽度 480px、窄屏两侧至少留白 16px；外边缘与外阴影复用 Popover 的浅深主题弹层变量，不再叠加实体外边框；动画固定缩放合成层，避免细阴影在缩放与结束时重绘跳变。打开和关闭以 450ms 在 95% 缩放与完整尺寸之间淡入淡出；弹层缓动为 `cubic-bezier(0.22, 1, 0.36, 1)`。Footer 不设分隔线，内边距为上 0、左右和底部 16px，桌面按钮组右对齐、间距 8px，窄屏纵向反排；不叠加灰色背景。标题栏内边距为上 16px、右 12px、下 0、左 20px，标题为 15px / 22px、字重 500，与可选描述间距 4px，为右上关闭按钮预留 40px；内容区内边距为上 12px、左右和底部 20px，表单项间距 14px；输入框、按钮及弹窗圆角沿用本组件库规范。标准演示包含两个输入项和带取消、确认按钮的底部操作区。
 - 组件及右侧详情内容的样式迭代不得改变站点整体框架。保持现有导航、侧栏宽度及页面背景结构，不擅自增加外层灰色画布、圆角页面壳或重排全站布局。
 - 顶部主导航只展示“首页 / 文档 / 组件 / 模版”；模版目录位于 `/templates`，详情路径为 `/templates/<slug>`，预览工具栏的全屏按钮紧随主题按钮。Block 位于组件目录的 Block 分组，详情路径为 `/components/<slug>`。组件概览及详情不展示基础库切换栏，不提供框架切换。
-- 模版在 `lib/templates.ts` 登记独立的安装名，和组件、Block 共用安装面板与 CLI。详情页 `/templates/dashboard-01` 对应 `add dashboard-01`。同系列新模版使用新的编号。模版分发 React 源码，站点预览所需的框架路由留在网站内。
+- 模版在 `lib/templates.ts` 登记独立的安装名，和组件、Block 共用安装面板与 CLI。模版展示名称采用“分类/英文名”格式（如 `Dashboard/Analytics`、`AIChat/Start`、`Agent/WorkflowBuilder`），英文名用 PascalCase，必要时以连字符区分变体（如 `Dashboard/Mix-A`、`Agent/AI-WorkflowBuilder`），配中文标题；左侧模版菜单只显示斜杠后的英文名与中文标题。路由、安装名和源码目录由展示名转为小写连字符（`Dashboard/Mix-A` → `/templates/dashboard-mix-a`、`add dashboard-mix-a`），组件名为 `Kalos` 加 PascalCase（`KalosDashboardMixA`）。模版目录分为“Dashboard”与“Agent”两类。模版分发 React 源码，站点预览所需的框架路由留在网站内。
 - 组件详情提供可复制的 CLI / 手动安装方式、包管理器切换、带语法高亮与行号的使用示例、API 表格和必要的键盘说明。不添加“使用场景”“可访问性”独立介绍区块；组件本身仍保留完整的可访问语义。内容反映实际支持的功能，不照搬不存在的属性或行为。
 - 所有组件详情的英文名称作为前方主标题，中文名称作为后方小标题；左侧组件导航切换页面时保留滚动位置。
 - 保持中性黑白风格、浅色与深色主题。不要用硬编码颜色覆盖语义状态；布局使用 flex/grid 与 gap。

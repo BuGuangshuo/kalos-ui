@@ -9,7 +9,7 @@ const help = `Kalos UI — 安装组件、Block 和模版源码
   kalos-ui add [名称...] [选项]    安装到已有项目
   kalos-ui                        交互选择安装方式
 
-不指定名称时安装全部组件。使用 add dashboard-01 安装仪表盘模版。
+不指定名称时安装全部组件。使用 add dashboard-analytics 安装仪表盘模版。
 
 选项：
   --base <base>            可选；默认使用 Base UI

@@ -7,6 +7,7 @@ import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { controlStyles } from "@/components/ui/kalos-styles";
 
 const Select = SelectPrimitive.Root;
+export const SelectPortalContainer = React.createContext<SelectPrimitive.Portal.Props["container"]>(undefined);
 
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return (
@@ -73,8 +74,9 @@ function SelectContent({
     SelectPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
   >) {
+  const container = React.useContext(SelectPortalContainer);
   return (
-    <SelectPrimitive.Portal>
+    <SelectPrimitive.Portal container={container}>
       <SelectPrimitive.Positioner
         side={side}
         sideOffset={sideOffset}

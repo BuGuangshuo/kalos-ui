@@ -58,11 +58,15 @@
     "kalos-agent-overview",
     "kalos-before-after-slider",
     "kalos-shader-background",
-    "kalos-dashboard-01",
-    "kalos-ai-chat-01",
-    "kalos-ai-chat-02",
-    "kalos-ai-chat-03",
-    "kalos-ai-chat-04",
-    "kalos-ai-chat-05"
+    "kalos-dashboard-analytics",
+    "kalos-dashboard-mix-a",
+    "kalos-dashboard-mix-b",
+    "kalos-dashboard-card",
+    "kalos-aichat-start",
+    "kalos-aichat-double-sidebar",
+    "kalos-agent-thread",
+    "kalos-agent-workflow-builder",
+    "kalos-agent-ai-workflow-builder",
+    "kalos-agent-agent-run"
   ]
 }

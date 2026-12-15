@@ -6,15 +6,15 @@ import { featuredTemplates } from "@/lib/templates";
 import styles from "./template-gallery.module.css";
 
 const categoryCards: Record<string, { name: string; label: string; icon: typeof Bot; description: string }> = {
-  仪表盘: {
+  Dashboard: {
     name: "Dashboard",
     label: "仪表盘",
     icon: LayoutDashboard,
     description: "侧边导航、指标卡片、趋势图表与排行榜，围绕数据分析与后台管理场景组织。加载和空数据状态齐全，浅色与深色主题随时切换。",
   },
-  "AI Chat": {
-    name: "AI Chat",
-    label: "AI 对话",
+  Agent: {
+    name: "Agent",
+    label: "智能体",
     icon: Bot,
     description: "从输入框或快捷操作开口，对话在左侧会话列表里延续，生成的文档与表格则在右侧工作区展开。适合搭建智能助手、问答和内容生成类产品。",
   },

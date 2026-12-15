@@ -1,0 +1,111 @@
+.mb-review {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.mb-review h2 { display: flex; align-items: center; gap: 6px; margin: 0 16px 4px; }
+.mb-review h2 span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mb-review h2 svg { color: var(--mixb-spark); }
+.mb-review p { flex: 1; padding: 0 16px 20px; line-height: 1.6; overflow-wrap: anywhere; }
+.mb-change { border-radius: 4px; }
+.mb-change:not([data-decision]) { cursor: pointer; }
+.mb-change del, .mb-change ins {
+  padding: 1px 2px;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 360ms, color 360ms, text-decoration-color 300ms, opacity 300ms,
+    font-size var(--mixb-review-motion) var(--ac-ease), padding var(--mixb-review-motion) var(--ac-ease),
+    margin var(--mixb-review-motion) var(--ac-ease);
+}
+.mb-change del {
+  color: var(--ac-muted);
+  background: var(--mixb-loss-bg);
+  text-decoration: line-through color-mix(in srgb, var(--ac-red) 55%, transparent);
+}
+.mb-change ins { background: var(--mixb-insert); margin-left: 3px; text-decoration: none; }
+.mb-change[data-active] del { background: var(--mixb-delete-active); }
+.mb-change[data-active] ins { background: var(--mixb-insert-active); }
+.mb-change[data-decision="accept"] del, .mb-change[data-decision="reject"] ins {
+  font-size: 0;
+  opacity: 0;
+  padding: 0;
+  margin: 0;
+}
+.mb-change[data-decision="accept"] ins, .mb-change[data-decision="reject"] del {
+  background: transparent;
+  color: inherit;
+  text-decoration-color: transparent;
+  padding: 0;
+  margin: 0;
+}
+.mb-review footer { display: grid; min-height: 44px; padding: 8px 8px 8px 16px; }
+.mb-review footer > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  grid-area: 1/1;
+  font-weight: 500;
+  transition: opacity 320ms 80ms, transform var(--mixb-review-motion) var(--ac-ease) 80ms, filter 320ms 80ms, visibility;
+}
+.mb-review footer > div[inert] {
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(5px);
+  filter: blur(3px);
+  transition-delay: 0s, 0s, 0s, 460ms;
+}
+.mb-review footer > div:first-child { justify-content: flex-end; }
+.mb-review footer > div > svg { color: var(--mixb-positive); }
+.mb-review footer > div:last-child button { margin-left: auto; }
+.mb-review footer button[aria-label] {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--ac-muted);
+  transition: background-color 160ms, color 160ms, transform 160ms var(--ac-ease);
+}
+.mb-review footer button[aria-label]:hover { background: var(--ac-hover); color: var(--ac-ink); }
+.mb-review footer button:first-of-type[aria-label] { margin-right: -6px; }
+.mb-review footer button:first-of-type[aria-label] svg { rotate: 180deg; }
+.mb-pop {
+  display: flex;
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  padding: 4px;
+  gap: 4px;
+  background: var(--mixb-tooltip);
+  box-shadow: var(--mixb-tooltip-shadow);
+  border-radius: 10px;
+  transition: opacity 160ms, transform 240ms var(--ac-ease), left 90ms ease-out, top 90ms ease-out, visibility;
+}
+.mb-pop[inert] { opacity: 0; visibility: hidden; transform: translateY(4px) scale(.96); transition-delay: 0s, 0s, 0s, 0s, 240ms; }
+.mb-pop button { padding: 0 6px 0 8px; }
+.mb-pop kbd {
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+  min-width: 16px;
+  background: var(--ac-line);
+  border-radius: 4px;
+  color: var(--ac-muted);
+  font-size: 10px;
+  line-height: 16px;
+}
+.mb-pop .mb-primary kbd { background: color-mix(in srgb, currentColor 16%, transparent); color: color-mix(in srgb, var(--mixb-primary-text) 66%, transparent); }
+.mb-review-loading { padding: 18px 16px 0; gap: 11px; min-height: 200px; }
+.mb-review-loading > span:first-child { margin-bottom: 9px; }
+.mb-review-loading footer { margin: auto -16px 0; display: flex; gap: 8px; align-items: center; justify-content: flex-end; border-top: 1px solid var(--ac-line); }
+@container ac-main (max-width: 350px) {
+  .mb-review footer { padding-left: 8px; }
+  .mb-review footer > div { gap: 6px; }
+  .mb-review footer button { padding: 0 6px; }
+}

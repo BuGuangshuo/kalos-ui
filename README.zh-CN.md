@@ -59,16 +59,32 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-01"><img src="./public/templates/dashboard-01-light.webp" alt="仪表盘模版浅色预览" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-01"><b>Dashboard 01 · 仪表盘</b></a></td>
-<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/ai-chat-01"><img src="./public/templates/ai-chat-01-light.webp" alt="助手首页模版浅色预览" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/ai-chat-01"><b>AI Chat 01 · 助手首页</b></a></td>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-analytics"><img src="./public/templates/dashboard-analytics-light.webp" alt="分析概览模版浅色预览" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-analytics"><b>Dashboard/Analytics · 分析概览</b></a></td>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/aichat-start"><img src="./public/templates/aichat-start-light.webp" alt="助手首页模版浅色预览" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/aichat-start"><b>AIChat/Start · 助手首页</b></a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/ai-chat-02"><img src="./public/templates/ai-chat-02-light.webp" alt="双侧边栏 AI 对话模版浅色预览" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/ai-chat-02"><b>AI Chat 02 · 双侧边栏 AI 对话</b></a></td>
-<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/ai-chat-03"><img src="./public/templates/ai-chat-03-light.webp" alt="智能体会话模版浅色预览" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/ai-chat-03"><b>AI Chat 03 · 智能体会话</b></a></td>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/aichat-double-sidebar"><img src="./public/templates/aichat-double-sidebar-light.webp" alt="双侧边栏 AI 对话模版浅色预览" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/aichat-double-sidebar"><b>AIChat/DoubleSidebar · 双侧边栏AI对话</b></a></td>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/agent-thread"><img src="./public/templates/agent-thread-light.webp" alt="智能体会话模版浅色预览" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/agent-thread"><b>Agent/Thread · 智能体会话</b></a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/ai-chat-04"><img src="./public/templates/ai-chat-04-light.webp" alt="智能体管理模版浅色预览" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/ai-chat-04"><b>AI Chat 04 · 智能体管理</b></a></td>
-<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/ai-chat-05"><img src="./public/templates/ai-chat-05-light.webp" alt="工作流编辑器模版浅色预览" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/ai-chat-05"><b>AI Chat 05 · 工作流编辑器</b></a></td>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-card"><img src="./public/templates/dashboard-card-light.webp" alt="卡片列表模版浅色预览" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-card"><b>Dashboard/Card · 卡片列表</b></a></td>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/agent-workflow-builder"><img src="./public/templates/agent-workflow-builder-light.webp" alt="工作流编辑器模版浅色预览" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/agent-workflow-builder"><b>Agent/WorkflowBuilder · 工作流编辑器</b></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/agent-ai-workflow-builder"><img src="./public/templates/agent-ai-workflow-builder-light.webp" alt="对话式工作流 · 浅色" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/agent-ai-workflow-builder"><b>Agent/AI-WorkflowBuilder · 对话式工作流</b></a> · 浅色</td>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/agent-ai-workflow-builder"><img src="./public/templates/agent-ai-workflow-builder-dark.webp" alt="对话式工作流 · 深色" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/agent-ai-workflow-builder"><b>Agent/AI-WorkflowBuilder · 对话式工作流</b></a> · 深色</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/agent-agent-run"><img src="./public/templates/agent-agent-run-light.webp" alt="智能体协作 · 浅色" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/agent-agent-run"><b>Agent/Agent-Run · 智能体协作</b></a> · 浅色</td>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/agent-agent-run"><img src="./public/templates/agent-agent-run-dark.webp" alt="智能体协作 · 深色" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/agent-agent-run"><b>Agent/Agent-Run · 智能体协作</b></a> · 深色</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-mix-a"><img src="./public/templates/dashboard-mix-a-light.webp" alt="混合仪表盘-A · 浅色" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-mix-a"><b>Dashboard/Mix-A · 混合仪表盘-A</b></a> · 浅色</td>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-mix-a"><img src="./public/templates/dashboard-mix-a-dark.webp" alt="混合仪表盘-A · 深色" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-mix-a"><b>Dashboard/Mix-A · 混合仪表盘-A</b></a> · 深色</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><img src="./public/templates/dashboard-mix-b-light.webp" alt="混合仪表盘-B · 浅色" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><b>Dashboard/Mix-B · 混合仪表盘-B</b></a> · 浅色</td>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><img src="./public/templates/dashboard-mix-b-dark.webp" alt="混合仪表盘-B · 深色" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><b>Dashboard/Mix-B · 混合仪表盘-B</b></a> · 深色</td>
 </tr>
 </table>
 
@@ -130,7 +146,7 @@ npx kalosui@latest init
 npx kalosui@latest add button card
 npx kalosui@latest add pricing-plans
 npx kalosui@latest add permission-request
-npx kalosui@latest add dashboard-01
+npx kalosui@latest add dashboard-analytics
 ```
 
 CLI 会识别框架与包管理器，并保留现有主题、源码目录和别名。安装的条目统一使用 Base UI。接入步骤见[快速开始](https://kalosui.vercel.app/docs/getting-started)。
@@ -271,12 +287,16 @@ Block 是组合度更高的界面模块。六个独立 Block 套件可单独安�
 
 | 模版 | 内容 | 安装 |
 | --- | --- | --- |
-| [Dashboard 01 · 仪表盘](https://kalosui.vercel.app/templates/dashboard-01) | 包含图表、指标卡和导航的数据分析仪表盘 | `npx kalosui@latest add dashboard-01` |
-| [AI Chat 01 · 助手首页](https://kalosui.vercel.app/templates/ai-chat-01) | 展示建议提示并进入对话的助手首页 | `npx kalosui@latest add ai-chat-01` |
-| [AI Chat 02 · 双侧边栏对话](https://kalosui.vercel.app/templates/ai-chat-02) | 带双侧边栏工作区的 AI 对话 | `npx kalosui@latest add ai-chat-02` |
-| [AI Chat 03 · 智能体会话](https://kalosui.vercel.app/templates/ai-chat-03) | 带任务进度和决策操作的智能体会话 | `npx kalosui@latest add ai-chat-03` |
-| [AI Chat 04 · 智能体管理](https://kalosui.vercel.app/templates/ai-chat-04) | 筛选智能体、查看近期任务并控制运行状态 | `npx kalosui@latest add ai-chat-04` |
-| [AI Chat 05 · 工作流编辑器](https://kalosui.vercel.app/templates/ai-chat-05) | 在画布上连接节点、配置分支并试运行工作流 | `npx kalosui@latest add ai-chat-05` |
+| [Dashboard/Analytics · 分析概览](https://kalosui.vercel.app/templates/dashboard-analytics) | 包含图表、指标卡和导航的数据分析仪表盘 | `npx kalosui@latest add dashboard-analytics` |
+| [Dashboard/Mix-A · 混合仪表盘-A](https://kalosui.vercel.app/templates/dashboard-mix-a) | 按时间段对比模型的运行次数、Token 用量、费用和成功率，支持图表与表格联动 | `npx kalosui@latest add dashboard-mix-a` |
+| [Dashboard/Mix-B · 混合仪表盘-B](https://kalosui.vercel.app/templates/dashboard-mix-b) | 对比提示词版本、审阅改动并逐条查看模拟评测结果 | `npx kalosui@latest add dashboard-mix-b` |
+| [AIChat/Start · 助手首页](https://kalosui.vercel.app/templates/aichat-start) | 展示建议提示并进入对话的助手首页 | `npx kalosui@latest add aichat-start` |
+| [AIChat/DoubleSidebar · 双侧边栏AI对话](https://kalosui.vercel.app/templates/aichat-double-sidebar) | 带双侧边栏工作区的 AI 对话 | `npx kalosui@latest add aichat-double-sidebar` |
+| [Agent/Thread · 智能体会话](https://kalosui.vercel.app/templates/agent-thread) | 带任务进度和决策操作的智能体会话 | `npx kalosui@latest add agent-thread` |
+| [Dashboard/Card · 卡片列表](https://kalosui.vercel.app/templates/dashboard-card) | 筛选智能体、查看近期任务并控制运行状态 | `npx kalosui@latest add dashboard-card` |
+| [Agent/WorkflowBuilder · 工作流编辑器](https://kalosui.vercel.app/templates/agent-workflow-builder) | 在画布上连接节点、配置分支并试运行工作流 | `npx kalosui@latest add agent-workflow-builder` |
+| [Agent/AI-WorkflowBuilder · 对话式工作流](https://kalosui.vercel.app/templates/agent-ai-workflow-builder) | 在对话中生成并测试工作流，查看节点数据并确认模拟写入 | `npx kalosui@latest add agent-ai-workflow-builder` |
+| [Agent/Agent-Run · 智能体协作](https://kalosui.vercel.app/templates/agent-agent-run) | 在画布上跟踪智能体分工，在对话或卡片中处理重试与审批 | `npx kalosui@latest add agent-agent-run` |
 
 ## 动效
 

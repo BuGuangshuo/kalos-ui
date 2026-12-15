@@ -161,12 +161,12 @@ export const SHADER_VARIANTS_FILTERED = SHADER_PRESETS.filter(
 
 // ── Sliding indicator hook ─────────────────────────────────────────────────
 
-type IndicatorStyle = { left: number; top: number; width: number; height: number };
+// `instant` marks the first measurement so the indicator appears without a transition
+type IndicatorStyle = { left: number; top: number; width: number; height: number; instant: boolean };
 
 function useIndicator(
   listRef: React.RefObject<HTMLDivElement | null>,
   active: number,
-  instant: boolean,
 ): IndicatorStyle | null {
   const [style, setStyle] = useState<IndicatorStyle | null>(null);
 
@@ -176,12 +176,13 @@ function useIndicator(
     const btn = list.querySelector<HTMLElement>(`[data-index="${active}"]`);
     if (!btn) return;
     // Use offsetLeft/offsetTop so position is correct regardless of scroll offset
-    setStyle({
+    setStyle(prev => ({
       left: btn.offsetLeft,
       top: btn.offsetTop,
       width: btn.offsetWidth,
       height: btn.offsetHeight,
-    });
+      instant: prev === null,
+    }));
   }, [listRef, active]);
 
   // Fire synchronously on paint to avoid flicker on first render
@@ -216,13 +217,9 @@ export function KalosShaderBackgroundGallery({
 
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  // Suppress transition on initial mount so indicator appears without animation
-  const [mounted, setMounted] = useState(false);
   const reducedMotion = useShaderReducedMotion();
   const timer = useRef<number>(0);
   const listRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
     if (reducedMotion || paused || entries.length < 2) return;
@@ -233,14 +230,18 @@ export function KalosShaderBackgroundGallery({
     return () => window.clearInterval(timer.current);
   }, [reducedMotion, paused, autoplayMs, entries.length]);
 
-  const indicatorStyle = useIndicator(listRef, active, !mounted);
+  const indicatorStyle = useIndicator(listRef, active);
 
-  // Scroll active tab into view
+  // Scroll the active tab into view within the tab list only, never the page
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
     const btn = list.querySelector<HTMLElement>(`[data-index="${active}"]`);
-    btn?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    if (!btn || list.scrollWidth <= list.clientWidth) return;
+    const listRect = list.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+    const offset = btnRect.left - listRect.left - (list.clientWidth - btnRect.width) / 2;
+    list.scrollTo({ left: list.scrollLeft + offset, behavior: "smooth" });
   }, [active]);
 
   const pause = useCallback(() => setPaused(true), []);
@@ -280,7 +281,7 @@ export function KalosShaderBackgroundGallery({
             <span
               className={cn(
                 "kalos-sb-demo__indicator",
-                !mounted && "kalos-sb-demo__indicator--instant",
+                indicatorStyle.instant && "kalos-sb-demo__indicator--instant",
               )}
               style={{
                 left: indicatorStyle.left,
