@@ -28,6 +28,9 @@ import { createElement } from "react";
 type Shape = readonly [string, Readonly<Record<string, string | number>>];
 
 const glyphs = {
+  "building": [["path", { d: "M2 21h20M3.5 21V4a1.5 1.5 0 0 1 2-1.42L14 5.4V21M14 10l5.3 1.8a1.6 1.6 0 0 1 1.2 1.55V21M7 7l3 .95M7 10.5l3 .95M7.5 21v-5.5h3V21M17.5 14.5v.25m0 2.25v.25", strokeLinecap: "round", strokeLinejoin: "round" }]],
+  "target": [["path", { d: "M20 10a9 9 0 1 1-6-6m2 8a5 5 0 1 1-4-4m0 4 5-5V4l3-3v3h3l-3 3h-3", strokeLinecap: "round", strokeLinejoin: "round" }]],
+  "renew": [["path", { d: "M21.5 12A9.5 9.5 0 1 1 19 5.6M19 2v4h-4", strokeLinecap: "round", strokeLinejoin: "round" }]],
   "sparkles": [["path", { d: "m10 4 1.8 5.2L17 11l-5.2 1.8L10 18l-1.8-5.2L3 11l5.2-1.8L10 4Zm9-2 .9 2.6 2.6.9-2.6.9L19 9l-.9-2.6-2.6-.9 2.6-.9L19 2Z", strokeLinejoin: "round" }]],
   "shield": [["path", { d: "M12 2.5c2.2 1.5 4.9 2.4 8.4 3.1v5.6c0 4.7-3.6 8.3-8.4 10.3-4.8-2-8.4-5.6-8.4-10.3V5.6c3.5-.7 6.2-1.6 8.4-3.1Z", strokeLinejoin: "round" }]],
   "activity":[["path",{"d":"M4.31802 19.682C3 18.364 3 16.2426 3 12C3 7.75736 3 5.63604 4.31802 4.31802C5.63604 3 7.75736 3 12 3C16.2426 3 18.364 3 19.682 4.31802C21 5.63604 21 7.75736 21 12C21 16.2426 21 18.364 19.682 19.682C18.364 21 16.2426 21 12 21C7.75736 21 5.63604 21 4.31802 19.682Z","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":"1.5"}],["path",{"d":"M7 14L9.79289 11.2071C10.1834 10.8166 10.8166 10.8166 11.2071 11.2071L12.7929 12.7929C13.1834 13.1834 13.8166 13.1834 14.2071 12.7929L17 10","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":"1.5"}]],

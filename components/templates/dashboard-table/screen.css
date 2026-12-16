@@ -1,0 +1,109 @@
+.ac.crm-screen { --ac-font:Inter,Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; }
+.crm-screen .ac-main {display:flex;flex-direction:column;overflow:hidden;padding:0 12px 12px}
+.crm-head { flex:none;padding-bottom:12px;white-space:nowrap;color:var(--ac-muted);overflow-x:auto;scrollbar-width:none}
+.crm-head :is(.crm-crumb,.crm-views,button),.crm-foot,.crm-foot button,.crm-card th[aria-sort] button,.crm-content {display:flex;align-items:center}
+.crm-crumb {height:48px;gap:8px;padding-left:8px}
+.crm-crumb>span:first-of-type {color:var(--ac-faint)}
+.crm-head :where(.crm-crumb,.crm-views) button,.crm-foot button,.crm-card th[aria-sort] button {gap:6px;transition:background-color 140ms,color 140ms,transform 180ms var(--ac-ease);border-radius:6px;height:28px;padding:0 6px}
+.crm-head :where(.crm-crumb,.crm-views) button:hover,.crm-head :where(.crm-crumb,.crm-views) button[data-popup-open],.crm-foot button:hover,.crm-card th[aria-sort] button:enabled:hover {background:var(--ac-hover);color:var(--ac-ink)}
+.crm-head :where(.crm-crumb,.crm-views) button:active,.crm-foot button:active {transform:scale(.96)}
+.crm-crumb button {margin-left:-6px;color:var(--ac-ink);font-weight:500;gap:4px;height:26px}
+.crm-card svg {stroke-width:1.55}
+@keyframes crm-pop {from {transform:scale(.55) rotate(-24deg)} 50% {transform:scale(1.2)}}
+.crm-toolbar {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.crm-views {gap:4px;overflow-x:auto;scrollbar-width:none}
+.crm-create {flex:none}
+.crm-create button {background:var(--k-solid);color:var(--k-on-solid);height:32px;border-radius:6px;padding:0 12px 0 9px;gap:6px;transition:background-color 140ms}
+.crm-create button:enabled:hover {background:var(--k-solid-hover)}
+.crm-create button:disabled {cursor:default;opacity:.5}
+.crm-views [role=tab] {height:32px;border-radius:8px;gap:8px;padding:0 12px 0 10px}
+.crm-views [aria-selected=true] {font-weight:500;color:var(--ac-ink);background:var(--ac-chip)}
+.crm-views [aria-selected=true]:hover {background:var(--ac-chip-hover)}
+.crm-screen .ac-item svg {stroke-width:1.7}
+.crm-brand,.crm-avatar {display:grid;place-items:center;flex:none;width:16px;height:16px;border-radius:5px;background:#fff;color:#191919;font-size:10px;box-shadow:0 0 0 .5px var(--ac-line)}
+.crm-brand svg {width:100%;height:100%;stroke-width:initial}
+.crm-brand[data-tab] {width:18px;height:18px;box-shadow:none;background:#191919;color:white}
+.crm-brand[data-tab] svg {width:12px;height:12px}
+.crm-brand[data-tab] path {fill:white}
+.crm-brand[data-tab][data-name=Stripe] {background:#635bff}
+.crm-brand[data-tab][data-name=Airtable] {background:#18bfff}
+.crm-brand[data-tab][data-name=HubSpot] {background:#ff7a59}
+.crm-brand[data-name=ClickUp] path {fill:#a651f0}
+.crm-brand[data-name=Linear],.crm-avatar {border-radius:50%}
+.crm-avatar {width:20px;height:20px;background-size:cover;background-position:center;font-size:9px;background-color:var(--ac-chip);color:var(--ac-text)}
+.crm-card {min-height:0;flex:1;border-radius:12px;background:var(--ac-card);box-shadow:var(--ac-card-shadow);overflow:hidden;animation:crm-appear 220ms var(--ac-ease)}
+@keyframes crm-appear {from{opacity:0;translate:0 3px}}
+.crm-body {display:flex;flex-direction:column;height:100%}
+.crm-scroll {outline:none;flex:1;min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.crm-card table {width:100%;min-width:960px;table-layout:fixed;border-collapse:separate;border-spacing:0;font:inherit;text-align:left;user-select:none;outline:none}
+.crm-card thead {position:sticky;top:0;background:var(--ac-card);z-index:2}
+.crm-card :is(th,td) {padding:0;position:relative;border-bottom:1px solid var(--ac-line);vertical-align:middle}
+.crm-card th {font-size:12px;line-height:16px;font-weight:500;height:37px;transition:color 140ms}
+.crm-card th[aria-sort] button {width:calc(100% - 12px);margin:auto;white-space:nowrap}
+.crm-card th[aria-sort] svg {color:var(--ac-muted)}
+.crm-card th[aria-sort] svg:nth-of-type(2){margin-left:auto;color:var(--ac-crm-focus)}
+.crm-card th[data-active=true],.crm-card th[aria-sort]:not([aria-sort=none]) {color:var(--ac-ink)}
+.crm-card tbody tr {transition:background-color 120ms}
+.crm-card tbody tr:hover,.crm-card tbody tr:has([data-current=true]) {background:var(--ac-frame)}
+.crm-card tbody tr[data-selected=true],.crm-card td[data-range=true]{background:var(--ac-crm-selection)}
+.crm-card td {height:40px;outline:none;cursor:default;scroll-margin-top:38px}
+.crm-content {padding:0 12px;gap:8px}
+.crm-content>span:last-child {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.crm-card td:nth-child(2){font-weight:500;color:var(--ac-ink)}
+.crm-link{text-decoration:underline;text-decoration-color:var(--ac-edge-active);text-underline-offset:3px}
+.crm-card td[data-current=true]::after {content:"";position:absolute;inset:1.5px;border-radius:4px;pointer-events:none;box-shadow:inset 0 0 0 1.5px var(--ac-crm-focus);opacity:.4}
+.crm-card td[data-current=true]:focus-within::after {opacity:1}
+.crm-card .crm-tick {display:grid;place-items:center;width:14px;height:14px;border-radius:3px;margin:auto;color:var(--ac-on-ink);box-shadow:inset 0 0 0 1px var(--ac-edge-active),0 1px 1px -1px var(--ac-line-strong);transition:background 140ms,box-shadow 140ms}
+.crm-card .crm-tick::before {content:"";position:absolute;inset:5px}
+.crm-card .crm-tick:hover {box-shadow:inset 0 0 0 1px var(--ac-muted)}
+.crm-card .crm-tick:not([aria-checked=false]) {background:var(--ac-ink)}
+.crm-tick svg {width:10px;height:10px;stroke-width:3;animation:crm-pop 180ms var(--ac-out)}
+.crm-editor {position:absolute;inset:2px;background:var(--ac-card);border-radius:4px}
+.crm-editor input {font:inherit;width:100%;height:100%;padding:0 10px;outline:none;user-select:text}
+.crm-foot {height:44px;gap:10px;padding:0 16px}
+.crm-foot .crm-delete {color:var(--ac-red)}
+.crm-foot b,.crm-empty strong {font-weight:500;color:var(--ac-ink)}
+.crm-foot span {margin-left:auto;font-size:12px;color:var(--ac-muted)}
+.crm-empty {height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.crm-empty>span {display:grid;place-items:center;border-radius:10px;background:var(--ac-chip);width:42px;height:42px;color:var(--ac-muted)}
+@container ac-app (max-width:900px){.crm-crumb{padding-left:36px}}
+
+
+.crm-card td[data-tag] [data-slot="select-trigger"] {height:39px!important;cursor:pointer}
+.crm-card td[data-tag] [data-slot="select-icon"] {color:var(--ac-muted)}
+.crm-card td[data-tag]:has([aria-expanded=true])::after {opacity:1}
+
+.crm-pager {flex:none;padding:10px 16px;border-top:1px solid var(--ac-line)}
+.crm-pager .kalos-pagination-summary {flex:none;margin-inline-start:auto}
+.crm-pager .kalos-pagination-pages {margin-inline-start:0}
+.crm-pager .kalos-pagination {
+  --pg-ink:var(--ac-ink);
+  --pg-muted:var(--ac-text);
+  --pg-selected:var(--ac-select);
+  --pg-hover:var(--ac-hover);
+  --pg-focus:var(--ac-focus);
+}
+.crm-pager [data-slot="select-control"] {
+  --k-ink:var(--ac-ink);
+  --k-surface:var(--ac-card);
+  --k-shadow:var(--ac-wf-field-shadow);
+  --k-shadow-hover:var(--ac-wf-field-hover);
+  --k-shadow-focus:var(--ac-wf-field-focus);
+}
+.crm-pager [data-slot="select-trigger"] {padding-inline:10px 8px}
+.crm-pager [data-slot="select-icon"] {color:var(--ac-muted)}
+.crm-brand[data-name="Meta"] svg {stroke-width:2.7}
+.crm-card th.crm-options {padding-left:14px}
+.crm-card {--k-table-muted:var(--ac-text);--k-table-ink:var(--ac-ink)}
+
+.crm-card .crm-owners {display:flex;align-items:center;width:100%;height:39px;gap:6px;padding:0 8px 0 12px;position:relative;overflow:hidden;white-space:nowrap;cursor:pointer}
+.crm-owners svg,.crm-owner-count {flex:none;color:var(--ac-muted)}
+.crm-person {display:flex;align-items:center;gap:4px;flex:none;width:max-content}
+.crm-person:first-child {max-width:calc(100% - 18px)}
+.crm-person:first-child:has(~.crm-owner-count[aria-hidden=false]) {max-width:calc(100% - 42px)}
+.crm-person>span:last-child {overflow:hidden;text-overflow:ellipsis}
+.crm-owner-count {font-size:12px}
+.crm-owners>:is(.crm-person,.crm-owner-count)[aria-hidden=true] {position:absolute;left:0;visibility:hidden;pointer-events:none}
+.crm-owner-editor {position:absolute;z-index:1;top:4px;left:2px;width:max(100% - 4px,266px);border-radius:7px;background:var(--ac-card);user-select:text}
+td:nth-last-child(2) .crm-owner-editor {left:auto;right:2px}
+.crm-card td:has(.crm-owner-editor)::after {display:none}

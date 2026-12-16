@@ -1,0 +1,447 @@
+.kalos-context-compaction {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, calc(var(--kcc-width) * 1px));
+  margin-inline: auto;
+  padding: 14px 16px 10px;
+  border-radius: 10px;
+  background: var(--kcc-card);
+  box-shadow: var(--kcc-shadow);
+  color: var(--kcc-text);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+}
+.kalos-context-compaction,
+.kalos-context-compaction * {
+  box-sizing: border-box;
+}
+.kcc-heading,
+.kcc-state,
+.kcc-meta,
+.kcc-line,
+.kcc-apps,
+.kcc-grid > div,
+.kcc-footer,
+.kcc-keys,
+.kcc-keys > span,
+.kcc-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.kcc-heading {
+  height: 20px;
+  color: var(--kcc-strong);
+}
+.kcc-heading strong,
+.kcc-model,
+.kcc-label,
+.kcc-grid > div > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kcc-heading strong,
+.kcc-state b,
+.kcc-meta b {
+  font-weight: 500;
+}
+.kcc-model,
+.kcc-status {
+  padding-inline: 6px;
+  background: var(--kcc-track);
+  border-radius: 6px;
+  color: var(--kcc-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+.kcc-state {
+  margin-left: auto;
+  gap: 14px;
+  color: var(--kcc-ink);
+  font-size: 12px;
+}
+.kcc-state b {
+  transition: color 0.2s;
+}
+.kcc-state[data-near="true"] b,
+.kcc-status {
+  color: var(--kcc-amber);
+}
+.kcc-status {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-weight: 400;
+  gap: 6px;
+}
+.kcc-status:has(.kcc-dots) {
+  color: var(--kcc-blue);
+}
+.kcc-meter {
+  position: relative;
+  margin: 12px 0 4px;
+  padding-block: 4px;
+}
+.kcc-track {
+  display: flex;
+  height: 8px;
+  background: var(--kcc-track);
+  overflow: hidden;
+  border-radius: 3px;
+}
+.kcc-slice {
+  flex: none;
+  position: relative;
+  overflow: hidden;
+  transition:
+    opacity 0.2s,
+    filter 0.2s,
+    background-color 0.25s;
+  animation: kcc-grow 0.7s var(--kcc-ease);
+}
+.kcc-slice:not(:last-child) {
+  box-shadow: inset -1px 0 var(--kcc-card);
+}
+.kcc-slice[data-active="false"] {
+  opacity: 0.35;
+}
+.kcc-slice[data-active="true"] {
+  filter: saturate(1.15) brightness(0.95);
+}
+.kcc-meter > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--kcc-amber);
+}
+.kcc-meta,
+.kcc-before,
+.kcc-number,
+.kcc-apps,
+.kcc-keys,
+.kcc-heading > span:not(.kcc-model),
+.kcc-more {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--kcc-muted);
+}
+.kcc-meta,
+.kcc-footer {
+  justify-content: space-between;
+}
+.kcc-meta b,
+.kcc-line:not([data-kind="system"], [data-kind="tools"]) .kcc-label,
+.kcc-details strong {
+  color: var(--kcc-ink);
+}
+.kcc-body {
+  position: relative;
+  margin: 10px -8px 0;
+  z-index: 1;
+}
+.kcc-list {
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+}
+.kcc-row,
+.kcc-line {
+  height: calc(var(--kcc-row) * 1px);
+}
+.kcc-row {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  transition: background-color 0.16s;
+  outline: none;
+  animation: kcc-in 0.32s var(--kcc-ease);
+}
+.kcc-row[data-summary="true"],
+.kcc-slice[data-summary="true"] {
+  animation: none;
+}
+.kcc-meter > i {
+  pointer-events: none;
+}
+.kcc-row[role="button"] {
+  cursor: pointer;
+}
+.kcc-row[data-active="true"] {
+  background: var(--kcc-hover);
+}
+.kcc-row:focus-visible,
+.kcc-footer button:focus-visible {
+  outline: 2px solid var(--kcc-focus);
+  outline-offset: -2px;
+}
+.kcc-line {
+  padding: 0 8px;
+}
+.kcc-label {
+  transition: color 0.2s;
+}
+.kcc-line[data-kind="summary"] .kcc-label {
+  font-weight: 400;
+}
+.kcc-number {
+  margin-left: auto;
+  min-width: 40px;
+  text-align: right;
+}
+.kcc-before {
+  margin-left: auto;
+}
+.kcc-before + .kcc-number {
+  margin-left: 0;
+}
+.kcc-apps {
+  margin-left: 12px;
+  gap: 0;
+  font-weight: 500;
+}
+.kcc-apps > span:last-child:not(.kcc-tile) {
+  margin-left: 4px;
+}
+.kcc-tile,
+.kcc-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.kcc-tile {
+  height: 18px;
+  width: 18px;
+  border-radius: 5px;
+  background: var(--kcc-card);
+  color: var(--kcc-ink);
+  box-shadow:
+    0 0 0 1.5px var(--kcc-card),
+    inset 0 0 0 0.5px var(--kcc-edge);
+}
+.kcc-tile svg[stroke="currentColor"] {
+  stroke-width: 1.4;
+}
+.kcc-tile svg {
+  width: 12px;
+  height: 12px;
+}
+.kcc-tile + .kcc-tile {
+  margin-left: -4px;
+}
+.kcc-icon {
+  width: 16px;
+  height: 20px;
+}
+.kcc-dots {
+  display: grid;
+  grid-template-columns: repeat(3, 3px);
+  gap: 1.5px;
+  place-content: center;
+  width: 16px;
+  height: 16px;
+}
+.kcc-dots i {
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 0.5px;
+}
+[data-kind="user"] .kcc-dots {
+  color: var(--kcc-ink);
+}
+.kcc-dots i:is(:first-child, :nth-child(3), :nth-child(5), :nth-child(8)) {
+  visibility: hidden;
+}
+[data-kind="user"] .kcc-dots i {
+  visibility: visible;
+}
+.kcc-status i {
+  animation: kcc-blink 1.2s ease-in-out infinite;
+}
+.kcc-status i:nth-child(even) {
+  animation-delay: -0.5s;
+}
+.kcc-doc {
+  position: relative;
+  width: 13px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--kcc-outline);
+  clip-path: polygon(0 0, 65% 0, 100% 25%, 100% 100%, 0 100%);
+}
+.kcc-doc:before,
+.kcc-doc:after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--kcc-page);
+  border-radius: 1px;
+}
+.kcc-doc:after {
+  inset: 0 0 auto auto;
+  width: 5px;
+  height: 5px;
+  background: var(--kcc-fold);
+}
+.kcc-doc span {
+  position: absolute;
+  inset: auto 0 2px;
+  text-align: center;
+  font-size: 4.4px;
+  line-height: 5px;
+  font-weight: 700;
+}
+.kcc-row[data-busy="true"] .kcc-line {
+  opacity: 0.55;
+}
+.kcc-row[data-busy="true"]:after,
+.kcc-slice[data-busy="true"]:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, var(--kcc-sheen), transparent 80%);
+  animation: kcc-shine 1.3s ease-in-out infinite;
+  pointer-events: none;
+}
+.kcc-row[data-busy="true"]:after {
+  background: linear-gradient(
+    100deg,
+    transparent 25%,
+    color-mix(in srgb, var(--kcc-blue) 9%, transparent),
+    transparent 75%
+  );
+}
+.kcc-status {
+  animation: kcc-fade 0.24s ease;
+}
+@keyframes kcc-fade {
+  from {
+    opacity: 0;
+  }
+}
+.kcc-fold {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.kcc-details {
+  position: absolute;
+  left: 0;
+  width: min(300px, 100%);
+  padding: 10px 12px 11px;
+  background: var(--kcc-card);
+  border-radius: 10px;
+  box-shadow: var(--kcc-popup);
+  animation: kcc-popup 0.16s var(--kcc-ease);
+  transform-origin: left top;
+}
+.kcc-details:before {
+  content: "";
+  position: absolute;
+  height: 3px;
+  bottom: 100%;
+  inset-inline: 0;
+}
+.kcc-details .kcc-heading {
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.kcc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+.kcc-grid > div {
+  gap: 7px;
+  height: 22px;
+  font-size: 12px;
+  min-width: 0;
+}
+.kcc-details .kcc-line {
+  padding: 0;
+  height: 24px;
+  font-size: 12px;
+  gap: 7px;
+}
+.kcc-details .kcc-line .kcc-label {
+  color: var(--kcc-text);
+}
+.kcc-details .kcc-number {
+  min-width: auto;
+}
+.kcc-more {
+  margin-top: 4px;
+}
+.kcc-footer {
+  margin-top: 6px;
+  border-top: 1px solid var(--kcc-line);
+  padding-top: 8px;
+}
+.kcc-keys {
+  gap: 10px;
+}
+.kcc-keys > span {
+  gap: 5px;
+  padding-inline: 3px;
+}
+.kcc-keys i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.kcc-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@container (max-width:355px) {
+  .kcc-keys,
+  .kcc-before,
+  .kcc-limit,
+  .kcc-heading:has(.kcc-status) .kcc-model {
+    display: none;
+  }
+  .kcc-footer {
+    justify-content: end;
+  }
+  .kcc-before + .kcc-number {
+    margin-left: auto;
+  }
+}
+@keyframes kcc-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes kcc-grow {
+  from {
+    width: 0;
+  }
+}
+@keyframes kcc-popup {
+  from {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.98);
+  }
+}
+@keyframes kcc-shine {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes kcc-blink {
+  50% {
+    opacity: 0.2;
+  }
+}

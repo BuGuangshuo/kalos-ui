@@ -1,4 +1,5 @@
 "use client";
+import { usePortalClass } from "@/components/ui/kalos-portal-class";
 import { useRef, useState, type Ref } from "react";
 import { CalendarDays, ChevronDown } from "lucide-react";
 import { Popover } from "@base-ui/react/popover";
@@ -47,7 +48,7 @@ export function KalosDatePicker({ value, defaultValue = null, onChange, min, max
           <ChevronDown strokeWidth={1.5} aria-hidden="true" className="kalos-picker-chevron" />
         </Popover.Trigger>
       </div>
-      <Popover.Portal><Popover.Positioner sideOffset={6} align="start" collisionPadding={8} className="kalos-picker-positioner">
+      <Popover.Portal className={usePortalClass()}><Popover.Positioner sideOffset={6} align="start" collisionPadding={8} className="kalos-picker-positioner">
         <Popover.Popup ref={node => { popupRef.current = node; }} className="kalos-picker-popup kalos-date-popup" aria-label="选择日期" initialFocus={() => { const target = keyboard.current ? popupRef.current?.querySelector<HTMLElement>('[data-date][tabindex="0"]') : false; keyboard.current = false; return target || (!defaultOpen ? popupRef.current : false); }} finalFocus={finalFocus}>
           <KalosCalendar month={month} onMonthChange={setMonth} value={current} today={today} min={minimum} max={maximum} isDateDisabled={isDateDisabled} locale={locale} weekStartsOn={weekStartsOn} onSelect={date => { if (value === undefined) setOwn(date); onChange?.(date); changeOpen(false); }} />
         </Popover.Popup>

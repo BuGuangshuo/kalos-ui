@@ -12,9 +12,10 @@ import { site } from "@/lib/site";
 import { ComponentInstallation } from "@/components/component-installation";
 import { ReferenceTable } from "@/components/reference-table";
 import { CodeBlock } from "@/components/code-block";
+import { typeHref, typeLabel, type LibraryType } from "@/components/library-items";
 import "./block-details.css";
 
-export async function BlockDetails({ item, pagination }: { item: BlockDoc; pagination: ReactNode }) {
+export async function BlockDetails({ item, pagination, type = "Blocks" }: { item: BlockDoc; pagination: ReactNode; type?: LibraryType }) {
   const { slug, english, title, description, usage, props, keyboard } = item;
   const registryName = `kalos-${slug}`;
   const registryPath = `/r/${registryName}.json`;
@@ -32,7 +33,7 @@ export async function BlockDetails({ item, pagination }: { item: BlockDoc; pagin
       <nav className="breadcrumbs" aria-label="面包屑导航">
         <Link href="/components">组件</Link>
         <ChevronRight aria-hidden="true" />
-        <Link href="/components/type/blocks">Blocks</Link>
+        <Link href={typeHref(type)}>{typeLabel(type)}</Link>
         <ChevronRight aria-hidden="true" />
         <span>{title}</span>
       </nav>

@@ -21,6 +21,7 @@ import {
 export interface KalosSelectOption {
   value: string;
   label: string;
+  displayLabel?: ReactNode;
   description?: string;
   icon?: ReactNode;
   disabled?: boolean;
@@ -177,7 +178,7 @@ export function KalosSelect({
             <SelectValue className="gap-2">
               {selected?.icon && <span aria-hidden="true" className={controlStyles.selectOptionIcon}>{selected.icon}</span>}
               <span className={cn("min-w-0 truncate", !selected && controlStyles.selectPlaceholder)} title={selected?.label}>
-                {selected?.label ?? placeholder}
+                {selected?.displayLabel ?? selected?.label ?? placeholder}
               </span>
             </SelectValue>
           </SelectTrigger>
@@ -214,7 +215,7 @@ export function KalosSelect({
               <SelectItem key={option.value} value={option.value} label={option.label} disabled={option.disabled}>
                 {option.icon && <span aria-hidden="true" className={controlStyles.selectOptionIcon}>{option.icon}</span>}
                 <span className="grid min-w-0 flex-1">
-                  <span className={controlStyles.selectOptionLabel}>{option.label}</span>
+                  <span className={controlStyles.selectOptionLabel}>{option.displayLabel ?? option.label}</span>
                   {option.description && <span className={controlStyles.selectOptionDescription}>{option.description}</span>}
                 </span>
               </SelectItem>

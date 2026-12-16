@@ -1,0 +1,169 @@
+.kalos-agent-plan {
+  container-type: inline-size;
+  width: 100%;
+  max-width: var(--kap-width);
+  background: var(--kap-card);
+  color: var(--kap-ink);
+  border-radius: var(--kap-radius);
+  box-shadow: var(--kap-shadow);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: left;
+  font-weight: 400;
+  --glide: var(--kap-slide) var(--kap-ease);
+  --pad: 16px;
+}
+.kalos-agent-plan * { box-sizing: border-box; }
+.kalos-agent-plan :is(button,input) {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  outline: none;
+}
+.kalos-agent-plan button { cursor: pointer; }
+.kalos-agent-plan svg { flex: none; }
+.kalos-agent-plan :is(button,li):focus-visible { outline: 2px solid var(--kap-focus); outline-offset: 1px; }
+.kap-sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.kap-head { display: grid; gap: 4px; padding: 16px var(--pad) 10px; }
+.kap-meta,.kap-foot,.kap-sub { display: flex; align-items: center; gap: 10px; font-size: 12px; line-height: 16px; color: var(--kap-muted); }
+.kap-meta,.kap-foot { justify-content: space-between; }
+.kap-meta > span,.kap-actions,.kap-progress,.kap-btn { display: inline-flex; gap: 6px; align-items: center; }
+.kap-title { font-size: 15px; font-weight: 500; line-height: 24px; color: var(--kap-strong); overflow-wrap: anywhere; }
+.kalos-agent-plan .kap-list { list-style: none; margin: 0; padding: 0 calc(var(--pad) - 10px) 6px; }
+.kap-row,.kap-add {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-radius: 6px;
+  padding: 8px 10px;
+  transition: padding-left var(--glide), background-color var(--kap-hover-time), box-shadow .2s;
+}
+[data-draft=true] .kap-row { padding-left: 30px; }
+[data-draft=true] .kap-row:hover,.kap-add:is(:hover,:focus-within) { background: var(--kap-hover); }
+.kap-grip,.kalos-agent-plan .kap-remove {
+  opacity: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  transition: opacity var(--kap-hover-time), color var(--kap-hover-time), background-color var(--kap-hover-time);
+}
+[data-draft=true] .kap-row[data-dragging] { box-shadow: var(--kap-lift); background: var(--kap-card); }
+.kap-grip { position: absolute; left: 6px; width: 18px; height: 20px; cursor: grab; touch-action: none; color: var(--kap-faint); }
+.kap-grip:active { cursor: grabbing; }
+.kalos-agent-plan .kap-remove { flex: none; width: 28px; height: 28px; margin: -4px -6px -4px 0; color: var(--kap-muted); }
+.kap-row:is(:hover,:focus-visible,:has(:focus-visible)) :is(.kap-grip,.kap-remove) { opacity: 1; }
+.kalos-agent-plan :is(.kap-grip,.kap-remove):hover { color: var(--kap-ink); background: var(--kap-hover); }
+.kap-marker,.kap-marker > span,.kap-progress > :first-child { display: grid; place-items: center; border-radius: 50%; }
+.kap-marker {
+  flex: 0 0 20px;
+  height: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 11px;
+  color: var(--kap-muted);
+  background: var(--kap-card);
+  box-shadow: var(--kap-ring);
+  transition: background-color .32s,color .32s,box-shadow .32s;
+}
+.kap-row:not(:last-child)::before,.kap-row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 31px;
+  bottom: -5px;
+  left: 19.5px;
+  width: 1px;
+  background: var(--kap-rail);
+  transition: opacity .3s .24s,transform var(--glide);
+  transform-origin: top;
+}
+.kap-row:not(:last-child)::after { background: var(--kap-accent); transform: scaleY(0); }
+.kap-row[data-state=done]::after { transform: scaleY(1); }
+[data-draft=true] .kap-row::before,[data-draft=true] .kap-row::after { opacity: 0; transition-delay: 0s; }
+.kap-row:not([data-state=pending]) .kap-marker { box-shadow: none; color: var(--kap-accent); }
+.kap-row:not([data-state=pending]) .kap-marker > span { animation: kap-pop .36s var(--kap-ease) both; }
+.kap-row[data-state=done] .kap-marker,.kap-progress[data-phase=done] > :first-child { background: var(--kap-accent); color: white; }
+.kap-row[data-state=failed] .kap-marker,.kap-progress[data-phase=failed] > :first-child {
+  color: var(--kap-error);
+  background: var(--kap-error-bg);
+}
+.kap-body { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 2px; overflow-wrap: anywhere; }
+.kap-name,.kalos-agent-plan .kap-edit { font-weight: 500; transition: color .3s; }
+[data-draft=false] [data-state=pending] .kap-name { color: var(--kap-text); }
+.kalos-agent-plan .kap-edit {
+  position: relative;
+  margin: -4px -7px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: var(--kap-card);
+  box-shadow: 0 0 0 .5px var(--kap-faint),var(--kap-shadow);
+}
+.kap-sub { flex-wrap: wrap; gap: 4px 8px; }
+.kap-tool {
+  font: 11px/16px ui-monospace,SFMono-Regular,Menlo,monospace;
+  background: var(--kap-chip);
+  color: var(--kap-text);
+  padding: 0 5px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.kap-time,.kap-total { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--kap-muted); animation: kap-rise .3s var(--kap-ease); }
+[data-state=active] .kap-time { color: var(--kap-ink); }
+.kap-fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--glide),opacity .26s; }
+[data-draft=false] .kap-fold { grid-template-rows: 0fr; opacity: 0; }
+.kap-fold > div { overflow: hidden; }
+.kap-add { margin: -4px calc(var(--pad) - 10px) 8px; padding: 6px 10px 6px 30px; align-items: center; cursor: text; }
+.kap-add svg { margin-inline: 3px; color: var(--kap-muted); }
+.kalos-agent-plan .kap-new { flex: 1; min-width: 0; height: 20px; }
+.kap-new::placeholder { color: var(--kap-faint); }
+.kap-foot { min-height: 48px; padding: 0 10px 0 var(--pad); gap: 12px; border-top: 1px solid var(--kap-line); }
+.kap-hint { white-space: nowrap; }
+.kap-actions,.kap-progress { gap: 8px; animation: kap-rise .32s var(--kap-ease); }
+.kap-actions { margin-left: auto; }
+.kalos-agent-plan .kap-btn {
+  padding: 0 10px;
+  height: 28px;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  border-radius: 6px;
+  background: var(--kap-card);
+  box-shadow: var(--kap-shadow);
+  color: var(--kap-strong);
+  transition: background-color var(--kap-hover-time),opacity var(--kap-hover-time),transform .16s var(--kap-ease);
+}
+.kalos-agent-plan .kap-btn:hover { background: var(--kap-secondary); }
+.kalos-agent-plan .kap-btn:active { transform: scale(.97); }
+.kalos-agent-plan .kap-run { padding-right: 8px; color: var(--kap-inverse); background: var(--kap-ink); box-shadow: none; }
+.kalos-agent-plan .kap-run:hover { background: var(--kap-primary); }
+.kalos-agent-plan .kap-run:disabled { opacity: .4; cursor: default; transform: none; }
+.kap-btn:not(.kap-run) svg { color: var(--kap-muted); }
+.kap-failure { display: grid; justify-items: start; gap: 8px; margin-top: 4px; color: var(--kap-error); font: 12px/16px var(--kap-family); animation: kap-rise .36s var(--kap-ease); }
+.kap-progress { font-size: 13px; line-height: 20px; color: var(--kap-ink); font-weight: 500; }
+.kap-progress > :first-child { width: 14px; height: 14px; margin: 1px; color: var(--kap-accent); }
+.kap-progress svg { width: 14px; height: 14px; }
+.kap-progress[data-phase=failed] { color: var(--kap-error); }
+.kap-progress[data-phase=active] > :last-child {
+  background: linear-gradient(110deg,var(--kap-muted) 36%,var(--kap-strong) 50%,var(--kap-muted) 64%) 100% 0/300% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: kap-sweep var(--kap-sweep) linear infinite;
+}
+.kap-total { color: var(--kap-faint); margin-right: 6px; }
+.kap-ray { animation: kap-ray var(--kap-spin) linear infinite; }
+.kap-check { stroke-dasharray: 1; animation: kap-draw var(--kap-slide) var(--kap-ease) both; }
+@keyframes kap-ray { from { opacity: 1; } to { opacity: .12; } }
+@keyframes kap-sweep { to { background-position: 0 0; } }
+@keyframes kap-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes kap-rise { from { opacity: 0; transform: translateY(4px); } }
+@keyframes kap-pop { from { opacity: 0; transform: scale(.55); } }
+@container (width < 400px) { .kap-hint { display: none; } }
+@container (width < 340px) { .kap-head,.kap-list,.kap-fold,.kap-foot { --pad: 12px; } }
+@media (hover:none) { .kalos-agent-plan :is(.kap-grip,.kap-remove) { opacity: 1; } }

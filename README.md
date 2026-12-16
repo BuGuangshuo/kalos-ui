@@ -107,6 +107,10 @@ Open a template to switch themes and inspect its source.
 <td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><img src="./public/templates/dashboard-mix-b-light.webp" alt="Mixed dashboard B · Light" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><b>Dashboard/Mix-B · Mixed dashboard B</b></a> · Light</td>
 <td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><img src="./public/templates/dashboard-mix-b-dark.webp" alt="Mixed dashboard B · Dark" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><b>Dashboard/Mix-B · Mixed dashboard B</b></a> · Dark</td>
 </tr>
+<tr>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-table"><img src="./public/templates/dashboard-table-light.webp" alt="Customer table · Light" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-table"><b>Dashboard/Table · Customer table</b></a> · Light</td>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-table"><img src="./public/templates/dashboard-table-dark.webp" alt="Customer table · Dark" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-table"><b>Dashboard/Table · Customer table</b></a> · Dark</td>
+</tr>
 </table>
 
 ## Contents
@@ -281,7 +285,13 @@ React UI for agent answers, thinking, collaboration, context, decisions and perm
 | [AI Answer](https://kalosui.vercel.app/components/kalos-ai-answer) | Stream an AI answer with citations and reply actions. | `npx kalosui@latest add ai-answer` |
 | [Thinking State](https://kalosui.vercel.app/components/kalos-thinking-state) | Show elapsed thinking time, sources and process steps. | `npx kalosui@latest add thinking-state` |
 | [Response Stream](https://kalosui.vercel.app/components/kalos-response-stream) | Stream, stop, resume and retry an agent response. | `npx kalosui@latest add response-stream` |
+| [Agent Cursor](https://kalosui.vercel.app/components/kalos-agent-cursor) | Follow agents editing documents and tables, review suggestions and reply to comments. |
+| [Agent Steering](https://kalosui.vercel.app/components/kalos-agent-steering) | Queue instructions for the next step or interrupt a running agent immediately. |
+| [Agent Crew](https://kalosui.vercel.app/components/kalos-agent-crew) | Track handoffs across an agent tree, inspect usage and steer individual agents. |
+| [Agent Board](https://kalosui.vercel.app/components/kalos-agent-board) | Trace agent activity across tasks and outputs and review pending requests. |
+| [Agent Plan](https://kalosui.vercel.app/components/kalos-agent-plan) | Edit and reorder steps, track execution and retry from a failed step. |
 | [Collaboration Stream](https://kalosui.vercel.app/components/kalos-collaboration-stream) | Show agent messages, handoffs, attachments and replies. | `npx kalosui@latest add collaboration-stream` |
+| [Context Compaction](https://kalosui.vercel.app/components/kalos-context-compaction) | Track token usage and inspect entries folded into a summary. |
 | [Context Window](https://kalosui.vercel.app/components/kalos-context-window) | Inspect token usage, attached files and conversation history. | `npx kalosui@latest add context-window` |
 | [Decision Card](https://kalosui.vercel.app/components/kalos-decision-card) | Present choices for approval, deferral or follow-up. | `npx kalosui@latest add decision-card` |
 | [Permission Request](https://kalosui.vercel.app/components/kalos-permission-request) | Review a proposed action and choose its permission scope. | `npx kalosui@latest add permission-request` |
@@ -314,6 +324,7 @@ Templates provide full-page React UI. Each installs independently and can be edi
 | [AIChat/DoubleSidebar](https://kalosui.vercel.app/templates/aichat-double-sidebar) | AI conversation with a two-sidebar workspace | `npx kalosui@latest add aichat-double-sidebar` |
 | [Agent/Thread](https://kalosui.vercel.app/templates/agent-thread) | Agent conversation with task progress and decisions | `npx kalosui@latest add agent-thread` |
 | [Dashboard/Card](https://kalosui.vercel.app/templates/dashboard-card) | Agent roster, recent tasks and run controls | `npx kalosui@latest add dashboard-card` |
+| [Dashboard/Table](https://kalosui.vercel.app/templates/dashboard-table) | Editable CRM tables, multi-cell selection and undo | `npx kalosui@latest add dashboard-table` |
 | [Agent/WorkflowBuilder](https://kalosui.vercel.app/templates/agent-workflow-builder) | Workflow canvas with editable nodes, branches and test runs | `npx kalosui@latest add agent-workflow-builder` |
 | [Agent/AI-WorkflowBuilder](https://kalosui.vercel.app/templates/agent-ai-workflow-builder) | Build and test a workflow in chat, inspect step data and approve a simulated write | `npx kalosui@latest add agent-ai-workflow-builder` |
 | [Agent/Agent-Run](https://kalosui.vercel.app/templates/agent-agent-run) | Track a team of agents and resolve retries and approvals in chat or on the canvas | `npx kalosui@latest add agent-agent-run` |

@@ -77,6 +77,10 @@
           "type": "registry:ui"
         },
         {
+          "path": "components/ui/kalos-portal-class.ts",
+          "type": "registry:ui"
+        },
+        {
           "path": "components/ui/kalos-styles.ts",
           "type": "registry:ui"
         },
@@ -208,6 +212,10 @@
         },
         {
           "path": "components/ui/select.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
           "type": "registry:ui"
         },
         {
@@ -550,6 +558,10 @@
           "type": "registry:ui"
         },
         {
+          "path": "components/ui/kalos-portal-class.ts",
+          "type": "registry:ui"
+        },
+        {
           "path": "components/ui/kalos-calendar.tsx",
           "type": "registry:ui"
         },
@@ -878,6 +890,28 @@
       ]
     },
     {
+      "name": "kalos-agent-cursor",
+      "type": "registry:ui",
+      "title": "Kalos 智能体光标",
+      "description": "在文档和表格中跟随智能体的光标，查看选区、输入进度和费用，接受或拒绝修改建议，回复并解决批注。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-agent-cursor.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-agent-cursor-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "kalos-collaboration-stream",
       "type": "registry:ui",
       "title": "Kalos 协作消息流",
@@ -997,6 +1031,131 @@
         },
         {
           "path": "components/ui/kalos-usage-meter-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-agent-crew",
+      "type": "registry:ui",
+      "title": "Kalos 智能体团队",
+      "description": "以树形卡片查看智能体分工、上下文用量与任务交接，向成员发送指令或审批请求。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-agent-crew.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-agent-crew-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-agent-board",
+      "type": "registry:ui",
+      "title": "Kalos 智能体看板",
+      "description": "沿连线追踪多个智能体的工作与产出，查看最新进展并处理待确认事项。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-agent-board.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-agent-board-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-agent-plan",
+      "type": "registry:ui",
+      "title": "Kalos 执行计划",
+      "description": "在智能体执行前编辑步骤、拖动排序，运行时跟踪每一步的进度和用时，遇到错误可从失败步骤重试。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-agent-plan.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-agent-plan-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-agent-steering",
+      "type": "registry:ui",
+      "title": "Kalos 运行干预",
+      "description": "智能体运行时，将指令排入下一步或立即中断当前步骤，在计划中查看每条指令的采纳位置。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-agent-steering.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-agent-steering-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-context-compaction",
+      "type": "registry:ui",
+      "title": "Kalos 上下文压缩",
+      "description": "按 token 用量查看对话、工具和文件占比，跟踪多条记录合并为摘要的过程，对比压缩前后的用量。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-context-compaction.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-context-compaction-styles.ts",
           "type": "registry:ui"
         }
       ]
@@ -1147,11 +1306,31 @@
           "type": "registry:ui"
         },
         {
-          "path": "components/ui/checkbox.tsx",
+          "path": "components/ui/kalos-table-tag-select.tsx",
           "type": "registry:ui"
         },
         {
           "path": "components/ui/kalos-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/select.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-highlight.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-table-model.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/checkbox.tsx",
           "type": "registry:ui"
         },
         {
@@ -1164,18 +1343,6 @@
         },
         {
           "path": "components/ui/kalos-tooltip-shared.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "components/ui/kalos-table-model.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "components/ui/select.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "components/ui/kalos-highlight.ts",
           "type": "registry:ui"
         }
       ]
@@ -1405,6 +1572,10 @@
           "type": "registry:ui"
         },
         {
+          "path": "components/ui/kalos-portal-class.ts",
+          "type": "registry:ui"
+        },
+        {
           "path": "components/ui/kalos-pagination-styles.ts",
           "type": "registry:ui"
         },
@@ -1605,6 +1776,10 @@
         {
           "path": "components/ui/select.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1624,6 +1799,10 @@
       "files": [
         {
           "path": "registry/kalos/kalos-combobox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
           "type": "registry:ui"
         },
         {
@@ -2019,7 +2198,7 @@
       "name": "kalos-all",
       "type": "registry:block",
       "title": "Kalos UI 完整组件库",
-      "description": "一次安装全部 49 个 Base UI 组件。",
+      "description": "一次安装全部 55 个 Base UI 组件。",
       "dependencies": [
         "@base-ui/react",
         "@fontsource/inter",
@@ -2055,6 +2234,10 @@
         },
         {
           "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
           "type": "registry:ui"
         },
         {
@@ -2282,6 +2465,14 @@
           "type": "registry:ui"
         },
         {
+          "path": "registry/kalos/kalos-agent-cursor.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-agent-cursor-styles.ts",
+          "type": "registry:ui"
+        },
+        {
           "path": "registry/kalos/kalos-collaboration-stream.tsx",
           "type": "registry:ui"
         },
@@ -2334,6 +2525,46 @@
           "type": "registry:ui"
         },
         {
+          "path": "registry/kalos/kalos-agent-crew.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-agent-crew-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-agent-board.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-agent-board-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-agent-plan.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-agent-plan-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-agent-steering.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-agent-steering-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-context-compaction.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-context-compaction-styles.ts",
+          "type": "registry:ui"
+        },
+        {
           "path": "registry/kalos/kalos-context-window.tsx",
           "type": "registry:ui"
         },
@@ -2362,15 +2593,19 @@
           "type": "registry:ui"
         },
         {
+          "path": "components/ui/kalos-table-tag-select.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-table-model.ts",
+          "type": "registry:ui"
+        },
+        {
           "path": "components/ui/kalos-table-view.tsx",
           "type": "registry:ui"
         },
         {
           "path": "components/ui/kalos-table-cell.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "components/ui/kalos-table-model.ts",
           "type": "registry:ui"
         },
         {
@@ -3775,6 +4010,11 @@
           "type": "registry:file"
         },
         {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "components/ui/kalos-styles.ts",
           "target": "@ui/kalos-styles.ts",
           "type": "registry:component"
@@ -4133,6 +4373,378 @@
         {
           "path": "components/ui/separator.tsx",
           "target": "@ui/separator.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kalos-dashboard-table",
+      "type": "registry:block",
+      "title": "Dashboard/Table",
+      "description": "在公司、交易、联系人和续约视图间切换，按页浏览和排序，双击编辑单元格，拖选区域批量复制或粘贴。",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "@fontsource/inter@^5.3.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.2.5",
+        "lucide-react@^1.70.0",
+        "motion@^14.10.1"
+      ],
+      "devDependencies": [],
+      "files": [
+        {
+          "path": "components/templates/dashboard-table/actions.tsx",
+          "target": "@components/templates/dashboard-table/actions.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/brand.tsx",
+          "target": "@components/templates/dashboard-table/brand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/colors.css",
+          "target": "@components/templates/dashboard-table/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-table/create.tsx",
+          "target": "@components/templates/dashboard-table/create.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/data.ts",
+          "target": "@components/templates/dashboard-table/data.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/index.tsx",
+          "target": "@components/templates/dashboard-table/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/owners.tsx",
+          "target": "@components/templates/dashboard-table/owners.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/screen.css",
+          "target": "@components/templates/dashboard-table/screen.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-table/table.tsx",
+          "target": "@components/templates/dashboard-table/table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "LICENSE",
+          "target": "@components/kalos-ui/LICENSE",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-table-model.ts",
+          "target": "@ui/kalos-table-model.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "target": "@ui/kalos-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/app-shell.tsx",
+          "target": "@components/templates/ai-chat-shell/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/stack-brand-icons.tsx",
+          "target": "@components/stack-brand-icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/brand.tsx",
+          "target": "@components/templates/ai-chat-shell/brand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/dialog.tsx",
+          "target": "@ui/dialog.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-button.tsx",
+          "target": "@components/kalos-button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-input.tsx",
+          "target": "@components/kalos-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-select.tsx",
+          "target": "@components/kalos-select.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-number-input.tsx",
+          "target": "@components/kalos-number-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-date-picker.tsx",
+          "target": "@components/kalos-date-picker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-table-tag-select.tsx",
+          "target": "@ui/kalos-table-tag-select.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.tsx",
+          "target": "@components/templates/ai-chat-shell/menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/icons.tsx",
+          "target": "@components/templates/ai-chat-shell/icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/template-mode-context.ts",
+          "target": "@components/templates/template-mode-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/tokens.css",
+          "target": "@components/templates/ai-chat-shell/tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/shell.css",
+          "target": "@components/templates/ai-chat-shell/shell.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.css",
+          "target": "@components/templates/ai-chat-shell/menu.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.css",
+          "target": "@components/templates/ai-chat-shell/command.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.css",
+          "target": "@components/templates/ai-chat-shell/side-cards.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.css",
+          "target": "@components/templates/ai-chat-shell/workspace.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/kalos-combobox.tsx",
+          "target": "@components/kalos-combobox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-pagination.tsx",
+          "target": "@components/kalos-pagination.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/use-theme-reveal.ts",
+          "target": "@components/use-theme-reveal.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tree.tsx",
+          "target": "@components/templates/ai-chat-shell/chat-tree.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.tsx",
+          "target": "@components/templates/ai-chat-shell/command.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.tsx",
+          "target": "@components/templates/ai-chat-shell/side-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.tsx",
+          "target": "@components/templates/ai-chat-shell/workspace.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "target": "@ui/button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-field-message.tsx",
+          "target": "@ui/kalos-field-message.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/input-group.tsx",
+          "target": "@ui/input-group.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/field.tsx",
+          "target": "@ui/field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-select-focus.ts",
+          "target": "@ui/kalos-select-focus.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-highlight.ts",
+          "target": "@ui/kalos-highlight.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/select.tsx",
+          "target": "@ui/select.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-number-input-parts.tsx",
+          "target": "@ui/kalos-number-input-parts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-number-input-model.ts",
+          "target": "@ui/kalos-number-input-model.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-calendar.tsx",
+          "target": "@ui/kalos-calendar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-date-model.ts",
+          "target": "@ui/kalos-date-model.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-picker-field.tsx",
+          "target": "@ui/kalos-picker-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-picker-styles.ts",
+          "target": "@ui/kalos-picker-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/template-preview-modes.ts",
+          "target": "@lib/template-preview-modes.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tokens.css",
+          "target": "@components/templates/ai-chat-shell/chat-tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/kalos-avatar-stack.tsx",
+          "target": "@components/kalos-avatar-stack.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-combobox-styles.ts",
+          "target": "@ui/kalos-combobox-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-pagination-styles.ts",
+          "target": "@ui/kalos-pagination-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-pagination-model.ts",
+          "target": "@ui/kalos-pagination-model.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/doc-editor.tsx",
+          "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/sheet.tsx",
+          "target": "@components/templates/ai-chat-shell/sheet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/input.tsx",
+          "target": "@ui/input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/label.tsx",
+          "target": "@ui/label.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/separator.tsx",
+          "target": "@ui/separator.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/avatar.tsx",
+          "target": "@ui/avatar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-avatar-shared.tsx",
+          "target": "@ui/kalos-avatar-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/toolbar.tsx",
+          "target": "@components/templates/ai-chat-shell/toolbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/formula.ts",
+          "target": "@components/templates/ai-chat-shell/formula.ts",
           "type": "registry:component"
         }
       ]

@@ -5,11 +5,11 @@ import { Reorder, useDragControls } from "motion/react";
 import { ArrowUp, GripVertical, Plus, Redo2, Trash2, Undo2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { controlStyles as styles } from "@/components/ui/kalos-styles";
+import { TableTag, type TableTagSelectProps } from "@/components/ui/kalos-table-tag-select";
 import { TableCellContent } from "@/components/ui/kalos-table-cell";
-import { cellText, filterTableRows, inTableRange, parseTableValue, pasteTableCells, reorderTableRows, sortTableRows, tableCellSpans, tableColumnName, tableLink, type KalosTableProps, type KalosTableRow, type KalosTableTone, type TablePosition, type TableRange } from "@/components/ui/kalos-table-model";
+import { cellText, filterTableRows, inTableRange, parseTableValue, pasteTableCells, reorderTableRows, sortTableRows, tableCellSpans, tableColumnName, tableLink, type KalosTableProps, type KalosTableRow, type TablePosition, type TableRange } from "@/components/ui/kalos-table-model";
 
 export type TableCheckProps = { label: string; checked: boolean; indeterminate?: boolean; onChange: (checked: boolean) => void };
-export type TableTagSelectProps = { ownerId: string; label: string; value: string; options: string[]; tagTones: NonNullable<KalosTableProps["tagTones"]>; open: boolean; onOpenChange: (open: boolean) => void; onChange: (value: string) => void; kind?: "cell" | "filter"; optionLabels?: Record<string, string> };
 export type TableGridModel = {
   label: string;
   descriptionId?: string;
@@ -122,15 +122,6 @@ function NativeDraggableRow({ row, headers, interactive, instructionsId, keyboar
   return <Reorder.Item as="tr" role="row" value={row.id} dragListener={false} dragControls={controls} layout="position" transition={{ layout: { duration: .2, ease: [.25, .1, .25, 1] } }} onDragStart={() => { setDragging(true); onDragStart(); }} onDragEnd={() => { setDragging(false); onDragEnd(); }} data-table-row={row.id} data-dragging={dragging || keyboardDrag?.id === row.id || undefined} data-drop-position={keyboardDrag?.targetId === row.id ? keyboardDrag.position : undefined} data-selected={row.selected || undefined} aria-selected={interactive ? row.selected : undefined} className={styles.tableRow}>
     {row.cells.map((cell, index) => cell.colSpan === 0 ? null : <td key={headers[index].key} colSpan={cell.colSpan} role={interactive ? "gridcell" : "cell"} aria-colspan={cell.colSpan} aria-selected={interactive ? cell.selected : undefined} data-range={cell.selected || undefined} className={cn(styles.tableCell, cell.className)}>{headers[index].key === "__drag" ? <button type="button" className={styles.tableDragHandle} aria-label={`拖动 ${cell.text} 排序`} aria-describedby={instructionsId} aria-pressed={dragging || keyboardDrag?.id === row.id} onPointerDown={event => { if (event.button === 0) controls.start(event); }} onKeyDown={onKeyDown}><GripVertical aria-hidden /></button> : cell.content}</td>)}
   </Reorder.Item>;
-}
-
-const tones: Record<KalosTableTone, string> = {
-  gray: styles.tableTagGray, violet: styles.tableTagViolet, pink: styles.tableTagPink,
-  blue: styles.tableTagBlue, green: styles.tableTagGreen, amber: styles.tableTagAmber,
-};
-
-export function TableTag({ value, tagTones }: Pick<TableTagSelectProps, "value" | "tagTones">) {
-  return value ? <span className={cn(styles.tableTag, tones[tagTones[value] ?? "gray"])}><span data-table-text className={styles.tableText}>{value}</span></span> : null;
 }
 
 export function KalosTableView({ Grid = NativeTableGrid, Check, TagSelect, ...props }: KalosTableProps & {

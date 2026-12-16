@@ -42,6 +42,46 @@ export default function ChangelogPage() {
           <p>组件、安装器与文档的更新。</p>
         </header>
 
+        <section id="v1-1-0" className="changelog-entry">
+          <h2>v1.1.0 — 新增 Agent Crew、Agent Board 等多个 Agent 组件与后台表格模版</h2>
+          <ReleaseMeta version="1.1.0" />
+          <div className="changelog-block">
+            <h3>Agent Crew 智能体团队</h3>
+            <p>沿树形连线查看任务交接，打开成员卡片查看用量、发送指令或处理审批。</p>
+            <ChangelogPreview slug="kalos-agent-crew" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3>Agent Board 智能体看板</h3>
+            <p>查看多个智能体的最新进展，沿连线追踪产出，处理待确认事项。</p>
+            <ChangelogPreview slug="kalos-agent-board" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3>Agent Cursor 智能体光标</h3>
+            <p>在文档或表格中跟随智能体的光标，逐条处理修改建议，回复或解决批注。</p>
+            <ChangelogPreview slug="kalos-agent-cursor" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3>Agent Plan 执行计划</h3>
+            <p>运行前增删、改名或拖动步骤，执行时查看进度和用时，失败后可从当前步骤重试。</p>
+            <ChangelogPreview slug="kalos-agent-plan" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3>Agent Steering 运行干预</h3>
+            <p>在运行途中补充指令，选择下一步采纳或立即中断，查看每条指令影响的步骤。</p>
+            <ChangelogPreview slug="kalos-agent-steering" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3>Context Compaction 上下文压缩</h3>
+            <p>查看每条消息、工具调用和文件占用的 token，手动压缩或等待达到阈值，展开摘要对比压缩前后的用量。</p>
+            <ChangelogPreview slug="kalos-context-compaction" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/templates/dashboard-table">Dashboard/Table 表格管理</Link></h3>
+            <p>标准后台系统表格页，支持分页与列排序；支持双击单元格内联编辑，拖选区域批量复制粘贴；新建与编辑可呼出表单 Dialog 完成操作。</p>
+            <ChangelogPreview slug="dashboard-table" caption={false} full />
+          </div>
+        </section>
+
         <section id="v1-0-2" className="changelog-entry">
           <h2>v1.0.2 — 工作流、智能体协作与混合仪表盘模版</h2>
           <ReleaseMeta version="1.0.2" />

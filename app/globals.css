@@ -1016,7 +1016,7 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
   min-width: 0;
 }
 .component-preview {
-  height: 236px;
+  height: 264px;
   background: var(--preview-background);
   border-radius: var(--radius-container);
   padding: 26px;
@@ -1049,6 +1049,41 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
 .component-preview[data-component="kalos-form"] {
   --catalog-preview-width: 400px;
 }
+.component-preview[data-component="agent-overview"] { height: 264px; }
+.catalog-block-preview .component-preview { height: 264px !important; aspect-ratio: auto !important; }
+.catalog-block-preview .component-preview[data-component="agent-overview"] { height: 264px !important; aspect-ratio: auto !important; }
+.changelog-preview[data-component="kalos-agent-steering"] .component-preview { --changelog-preview-content-height: 490px; }
+.detail-preview-surface[data-component="kalos-agent-steering"] { max-width: 460px; }
+.component-docs-panel .detail-preview:has([data-component="kalos-agent-steering"]) {
+  align-items: flex-start;
+  min-height: 600px;
+  padding-block: 108px 48px;
+}
+.kas-demo { width: 100%; max-width: 460px; }
+.kas-demo .kalos-agent-steering { zoom: 1.1; }
+.component-preview[data-component="kalos-agent-crew"] { --catalog-preview-width: 760px; }
+.component-docs-panel .detail-preview-surface[data-component="kalos-agent-crew"] { max-width: 760px; min-width: 0; }
+.component-docs-panel .detail-preview:has([data-component="kalos-agent-crew"]) { padding: 96px clamp(16px, 3vw, 64px); }
+.changelog-preview[data-full-preview][data-component="kalos-agent-crew"] .component-preview { height: auto; }
+.changelog-preview[data-full-preview][data-component="kalos-agent-crew"] .catalog-preview-content { width: max(100%, var(--catalog-preview-width)); }
+.kcr-demo { width: 100%; min-width: 0; }
+.component-preview[data-component="kalos-agent-board"] { --catalog-preview-width: 772px; }
+.component-docs-panel .detail-preview-surface[data-component="kalos-agent-board"] { max-width: 772px; min-width: 0; }
+.component-docs-panel .detail-preview:has([data-component="kalos-agent-board"]) { padding-block: 55px; }
+.changelog-preview[data-full-preview][data-component="kalos-agent-board"] .component-preview { height: auto; }
+.kab-demo { width: 100%; min-width: 0; }
+.component-preview[data-component="kalos-agent-plan"] { --catalog-preview-width: 440px; }
+.changelog-preview[data-component="kalos-agent-plan"] .component-preview { --changelog-preview-content-height: 480px; }
+.changelog-preview[data-component="kalos-agent-plan"] .kalos-agent-plan { margin: 0 auto; }
+.component-docs-panel .detail-preview:has([data-component="kalos-agent-plan"]) {
+  align-items: flex-start;
+  min-height: 630px;
+  padding-block: 100px 64px;
+}
+.component-preview[data-component="kalos-context-compaction"] { --catalog-preview-width: 460px; }
+.changelog-preview[data-component="kalos-context-compaction"] .component-preview { --changelog-preview-content-height: 480px; }
+.component-docs-panel .detail-preview:has([data-component="kalos-context-compaction"]) { padding-block: 96px; }
+.detail-preview-surface[data-component="kalos-context-compaction"] { max-width: 460px; }
 .component-preview[data-component="kalos-context-window"] {
   --catalog-preview-width: 360px;
 }
@@ -1064,14 +1099,21 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
 .component-preview[data-component="kalos-thinking-state"] {
   --catalog-preview-width: 380px;
 }
+.component-preview[data-component="kalos-agent-cursor"] { --catalog-preview-width: 700px; }
+.component-docs-panel .detail-preview-surface[data-component="kalos-agent-cursor"] { max-width: 700px; min-width: 0; }
+.component-docs-panel .detail-preview:has([data-component="kalos-agent-cursor"]) {
+  padding-block: 64px;
+}
 .component-preview[data-component="kalos-collaboration-stream"] {
   --catalog-preview-width: 760px;
 }
 .component-card .component-preview[data-component="kalos-usage-meter"] {
   --catalog-preview-width: 460px;
+  height: 264px;
 }
 .component-card .component-preview[data-component="kalos-breakdown-chart"] {
   --catalog-preview-width: 560px;
+  height: 264px;
 }
 .component-preview[data-component="kalos-table"] {
   --catalog-preview-width: 804px;
@@ -1360,6 +1402,9 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
 .component-preview .demo-card {
   max-width: 300px;
 }
+.component-preview[data-component="kalos-card"] { --catalog-preview-width: 800px; }
+.component-preview[data-component="kalos-card"] .catalog-preview-content > div { display: flex; justify-content: center; }
+.component-preview[data-component="kalos-command-menu"] { --catalog-preview-width: 800px; }
 .avatar-demo {
   display: flex;
   flex-direction: column;
@@ -1614,7 +1659,7 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
 }
 .workbench {
   display: grid;
-  grid-template-columns: 236px minmax(0, 1fr);
+  grid-template-columns: 264px minmax(0, 1fr);
   align-items: start;
   min-height: calc(100vh - 64px);
 }
@@ -4753,7 +4798,7 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
   padding-left: 0;
 }
 .site-header .brand {
-  flex: 0 0 236px;
+  flex: 0 0 264px;
   justify-content: flex-start;
   padding-left: 28px;
   height: 64px;
@@ -5283,7 +5328,7 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
 .changelog-preview[data-full-preview] .catalog-preview-content {
   width: 100%;
 }
-.changelog-preview[data-full-preview]:is([data-component="kalos-permission-request"], [data-component="kalos-collaboration-stream"], [data-component="kalos-command-menu"]) .catalog-preview-content {
+.changelog-preview[data-full-preview]:is([data-component="kalos-agent-board"], [data-component="kalos-agent-cursor"], [data-component="kalos-permission-request"], [data-component="kalos-collaboration-stream"], [data-component="kalos-command-menu"]) .catalog-preview-content {
   width: min(100%, var(--catalog-preview-width));
 }
 .changelog-preview[data-full-preview]:is(
@@ -5304,6 +5349,7 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
 .changelog-preview[data-component="kalos-response-stream"] .component-preview {
   --changelog-preview-content-height: 440px;
 }
+.changelog-preview[data-component="kalos-agent-cursor"] .component-preview { --changelog-preview-content-height: 654px; }
 .changelog-preview[data-component="kalos-collaboration-stream"] .component-preview {
   --changelog-preview-content-height: 636px;
 }

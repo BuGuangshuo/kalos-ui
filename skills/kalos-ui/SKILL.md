@@ -29,6 +29,7 @@ Templates use the same `add` command as components and Blocks. For example, run 
 | AIChat/DoubleSidebar | `aichat-double-sidebar` | `KalosAiChatDoubleSidebar` |
 | Agent/Thread | `agent-thread` | `KalosAgentThread` |
 | Dashboard/Card | `dashboard-card` | `KalosDashboardCard` |
+| Dashboard/Table | `dashboard-table` | `KalosDashboardTable` |
 | Agent/WorkflowBuilder | `agent-workflow-builder` | `KalosAgentWorkflowBuilder` |
 | Agent/AI-WorkflowBuilder | `agent-ai-workflow-builder` | `KalosAgentAiWorkflowBuilder` |
 | Agent/Agent-Run | `agent-agent-run` | `KalosAgentAgentRun` |

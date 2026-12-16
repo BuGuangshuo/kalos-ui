@@ -86,6 +86,10 @@
 <td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><img src="./public/templates/dashboard-mix-b-light.webp" alt="混合仪表盘-B · 浅色" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><b>Dashboard/Mix-B · 混合仪表盘-B</b></a> · 浅色</td>
 <td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><img src="./public/templates/dashboard-mix-b-dark.webp" alt="混合仪表盘-B · 深色" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><b>Dashboard/Mix-B · 混合仪表盘-B</b></a> · 深色</td>
 </tr>
+<tr>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-table"><img src="./public/templates/dashboard-table-light.webp" alt="表格管理 · 浅色" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-table"><b>Dashboard/Table · 表格管理</b></a> · 浅色</td>
+<td width="50%" valign="top"><a href="https://kalosui.vercel.app/templates/dashboard-table"><img src="./public/templates/dashboard-table-dark.webp" alt="表格管理 · 深色" width="100%"></a><br><a href="https://kalosui.vercel.app/templates/dashboard-table"><b>Dashboard/Table · 表格管理</b></a> · 深色</td>
+</tr>
 </table>
 
 ## 目录
@@ -261,7 +265,13 @@ Kalos UI 可配合 [shadcn MCP 服务](https://kalosui.vercel.app/docs/mcp)使�
 | [AI Answer / AI 回答](https://kalosui.vercel.app/components/kalos-ai-answer) | 逐步呈现 AI 回答，支持来源卡片、行内引用预览、停止与重新生成、复制、反馈和追问。 | `npx kalosui@latest add ai-answer` |
 | [Thinking State / 思考状态](https://kalosui.vercel.app/components/kalos-thinking-state) | 显示 AI 的实时思考用时，在可折叠时间轴中依次呈现搜索来源和处理步骤。 | `npx kalosui@latest add thinking-state` |
 | [Response Stream / 流式回复](https://kalosui.vercel.app/components/kalos-response-stream) | 逐步显示智能体回复，支持停止后续写、失败后重试、引导与排队消息，以及完成后的复制和生成统计。 | `npx kalosui@latest add response-stream` |
+| [Agent Cursor / 智能体光标](https://kalosui.vercel.app/components/kalos-agent-cursor) | 在文档和表格中跟随智能体，审阅修改建议并回复批注。 |
+| [Agent Steering / 运行干预](https://kalosui.vercel.app/components/kalos-agent-steering) | 在下一步采纳指令或立即中断当前步骤。 |
+| [Agent Crew / 智能体团队](https://kalosui.vercel.app/components/kalos-agent-crew) | 查看团队分工和任务交接，向成员发送指令与处理审批。 |
+| [Agent Board / 智能体看板](https://kalosui.vercel.app/components/kalos-agent-board) | 追踪智能体的工作与产出，处理待确认事项。 |
+| [Agent Plan / 执行计划](https://kalosui.vercel.app/components/kalos-agent-plan) | 编辑步骤、拖动排序，跟踪执行进度并从失败步骤重试。 |
 | [Collaboration Stream / 协作消息流](https://kalosui.vercel.app/components/kalos-collaboration-stream) | 呈现智能体之间的消息、交接和待答问题，支持聚焦参与者的消息、预览附件与明细，以及引用回复和 @ 点名。 | `npx kalosui@latest add collaboration-stream` |
+| [Context Compaction / 上下文压缩](https://kalosui.vercel.app/components/kalos-context-compaction) | 跟踪 token 用量，查看压缩摘要和原始记录。 |
 | [Context Window / 上下文窗口](https://kalosui.vercel.app/components/kalos-context-window) | 用方格展示模型的 token 占用与剩余容量，支持高亮分组、移除附加文件和压缩会话历史。 | `npx kalosui@latest add context-window` |
 | [Decision Card / 决策卡片](https://kalosui.vercel.app/components/kalos-decision-card) | 在会话中呈现待确认的决策，支持编号选项、缩略图、审批、分页和稍后处理。 | `npx kalosui@latest add decision-card` |
 | [Permission Request / 权限请求](https://kalosui.vercel.app/components/kalos-permission-request) | 让智能体在执行具体操作前说明原因和影响，由用户决定仅允许一次、限时允许、始终允许或拒绝。限时授权显示剩余时间，并可撤销。 | `npx kalosui@latest add permission-request` |
@@ -294,6 +304,7 @@ Block 是组合度更高的界面模块。六个独立 Block 套件可单独安�
 | [AIChat/DoubleSidebar · 双侧边栏AI对话](https://kalosui.vercel.app/templates/aichat-double-sidebar) | 带双侧边栏工作区的 AI 对话 | `npx kalosui@latest add aichat-double-sidebar` |
 | [Agent/Thread · 智能体会话](https://kalosui.vercel.app/templates/agent-thread) | 带任务进度和决策操作的智能体会话 | `npx kalosui@latest add agent-thread` |
 | [Dashboard/Card · 卡片列表](https://kalosui.vercel.app/templates/dashboard-card) | 筛选智能体、查看近期任务并控制运行状态 | `npx kalosui@latest add dashboard-card` |
+| [Dashboard/Table · 表格管理](https://kalosui.vercel.app/templates/dashboard-table) | 分页排序、单元格编辑与批量复制粘贴 | `npx kalosui@latest add dashboard-table` |
 | [Agent/WorkflowBuilder · 工作流编辑器](https://kalosui.vercel.app/templates/agent-workflow-builder) | 在画布上连接节点、配置分支并试运行工作流 | `npx kalosui@latest add agent-workflow-builder` |
 | [Agent/AI-WorkflowBuilder · 对话式工作流](https://kalosui.vercel.app/templates/agent-ai-workflow-builder) | 在对话中生成并测试工作流，查看节点数据并确认模拟写入 | `npx kalosui@latest add agent-ai-workflow-builder` |
 | [Agent/Agent-Run · 智能体协作](https://kalosui.vercel.app/templates/agent-agent-run) | 在画布上跟踪智能体分工，在对话或卡片中处理重试与审批 | `npx kalosui@latest add agent-agent-run` |

@@ -33,7 +33,7 @@ export function KalosNumberInput({ label, value, defaultValue = null, onValueCha
     <NumberField.Root key={restoreRevision} id={fieldId} value={current} min={min} max={max} step={step} largeStep={largeStep} smallStep={step} snapOnStep locale={locale} format={{ maximumFractionDigits: 20, ...formatOptions }} name={name} form={form} disabled={disabled} readOnly={readOnly} required={required}
       onValueChange={(next, details) => { onValueChange?.(next, details); if (!details.isCanceled && value === undefined) setInternal(next); }}
       onValueCommitted={(next, details) => { committed.current = next; onValueCommitted?.(next, details); }}>
-      <NumberField.Group data-invalid={!!error} data-disabled={disabled || undefined} className={cn(controlStyles.inputGroup, "items-center")}>
+      <NumberField.Group data-slot="input-group" data-invalid={!!error} data-disabled={disabled || undefined} className={cn(controlStyles.inputGroup, "items-center")}>
         <KalosNumberInputValue prefix={prefix} unit={unit}>
           <NumberField.Input {...props} role="spinbutton" aria-valuenow={current ?? undefined} aria-valuemin={min} aria-valuemax={max} ref={element => { inputRef.current = element; if (typeof ref === "function") ref(element); else if (ref) ref.current = element; }} className={cn(controlStyles.numberInput, inputClassName)}
             aria-invalid={!!error || props["aria-invalid"]} aria-describedby={[props["aria-describedby"], error || hint ? messageId : undefined].filter(Boolean).join(" ") || undefined}
@@ -56,8 +56,8 @@ export function KalosNumberInput({ label, value, defaultValue = null, onValueCha
             }} />
         </KalosNumberInputValue>
         <div className={controlStyles.numberActions}>
-          <NumberField.Decrement tabIndex={-1} aria-label={`减少${label}`} aria-controls={fieldId} className={controlStyles.numberAction}><Minus aria-hidden="true" /></NumberField.Decrement>
-          <NumberField.Increment tabIndex={-1} aria-label={`增加${label}`} aria-controls={fieldId} className={controlStyles.numberAction}><Plus aria-hidden="true" /></NumberField.Increment>
+          <NumberField.Decrement data-slot="number-action" tabIndex={-1} aria-label={`减少${label}`} aria-controls={fieldId} className={controlStyles.numberAction}><Minus aria-hidden="true" /></NumberField.Decrement>
+          <NumberField.Increment data-slot="number-action" tabIndex={-1} aria-label={`增加${label}`} aria-controls={fieldId} className={controlStyles.numberAction}><Plus aria-hidden="true" /></NumberField.Increment>
         </div>
       </NumberField.Group>
     </NumberField.Root>

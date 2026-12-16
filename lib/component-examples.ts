@@ -224,6 +224,179 @@ export default function UsageExample({ openTopUp }: {
   />;
 }`;
 
+  if (item.slug === "kalos-agent-steering") return `"use client";
+
+import { useState } from "react";
+import { KalosAgentSteering, type SteerNote } from "@/components/ui/kalos-agent-steering";
+
+export function MigrationRun() {
+  const [queue, setQueue] = useState<SteerNote[]>([]);
+  const [notes, setNotes] = useState<SteerNote[]>([]);
+  const remove = (id: string) => setQueue(items => items.filter(item => item.id !== id));
+
+  return (
+    <KalosAgentSteering
+      title="迁移用户表"
+      agent="Opus 5.5"
+      steps={[
+        { id: "read", title: "读取表结构", status: "done", duration: 1.4 },
+        { id: "write", title: "编写迁移脚本", status: "active", notes },
+        { id: "test", title: "在预发布环境试运行" },
+      ]}
+      queue={queue}
+      onQueue={text => {
+        const note = { id: crypto.randomUUID(), text };
+        setQueue(items => [...items, note]);
+      }}
+      onRemove={remove}
+      onInterrupt={(text, id = crypto.randomUUID()) => {
+        remove(id);
+        setNotes(items => [...items, { id, text, picked: "now" }]);
+      }}
+    />
+  );
+}`;
+
+  if (item.slug === "kalos-agent-crew") return `"use client";
+
+import { useState } from "react";
+import { KalosAgentCrew, type CrewAgent, type CrewHandoff } from "@/components/ui/kalos-agent-crew";
+
+export function CrewExample() {
+  const [handoffs, setHandoffs] = useState<CrewHandoff[]>([]);
+  const lead: CrewAgent = {
+    id: "lead", name: "负责人", model: "Claude Opus", status: "active",
+    activity: "跟进修复进度", context: 0.29, contextLimit: 200000,
+    children: [{
+      id: "coder", name: "开发者", model: "Claude Sonnet",
+      status: "active", activity: "编辑 cart.ts", context: 0.38,
+      last: handoffs.length ? { from: "负责人", text: "补充空购物车测试" } : undefined,
+    }],
+  };
+  return (
+    <>
+      <KalosAgentCrew title="修复结账崩溃" root={lead} handoffs={handoffs} />
+      <button onClick={() => setHandoffs(items => [
+        ...items, { id: String(items.length), from: "lead", to: "coder", label: "补充空购物车测试" }
+      ])}>分派测试</button>
+    </>
+  );
+}`;
+
+  if (item.slug === "kalos-agent-board") return `"use client";
+
+import { useState } from "react";
+import { KalosAgentBoard } from "@/components/ui/kalos-agent-board";
+
+export function Board() {
+  const [highlight, setHighlight] = useState<string | null>(null);
+  const [confirmed, setConfirmed] = useState(false);
+  return (
+    <KalosAgentBoard
+      agents={[{ id: "writer", name: "编辑", status: "working" }, { id: "qa", name: "校对", tone: "#a651f0" }]}
+      projects={[{ id: "guide", name: "使用指南", source: "GitHub",
+        needs: confirmed ? undefined : { agent: "qa", text: "确认新版安装说明" } }]}
+      outputs={[{ id: "docs", name: "文档" }]}
+      updates={[
+        { id: "1", agent: "writer", project: "guide", text: "更新安装说明" },
+        { id: "2", agent: "qa", project: "guide", text: "校对完成", output: "docs", ref: "v2" },
+      ]}
+      highlight={highlight}
+      onHighlight={setHighlight}
+      onReview={() => setConfirmed(true)}
+    />
+  );
+}`;
+  if (item.slug === "kalos-agent-plan") return `"use client";
+
+import { useState } from "react";
+import { KalosAgentPlan, type PlanStep } from "@/components/ui/kalos-agent-plan";
+
+export default function PlanExample() {
+  const [steps, setSteps] = useState<PlanStep[]>([
+    { id: "read", title: "汇总本周数据", tool: "stripe.query" },
+    { id: "write", title: "起草周报", tool: "docs.write" },
+  ]);
+  const [status, setStatus] = useState<"draft" | "running" | "done">("draft");
+
+  async function run(order: PlanStep[]) {
+    setStatus("running");
+    const next: PlanStep[] = order.map(step => ({ ...step, status: "pending" }));
+    for (const [index, step] of next.entries()) {
+      next[index] = { ...step, status: "active" };
+      setSteps([...next]);
+      await new Promise(resolve => setTimeout(resolve, 1200));
+      next[index] = { ...step, status: "done" };
+    }
+    setSteps(next);
+    setStatus("done");
+  }
+
+  return (
+    <KalosAgentPlan title="准备周报" estimate="约 1 分钟"
+      steps={steps} status={status} onChange={setSteps} onRun={run}
+    />
+  );
+}`;
+  if (item.slug === "kalos-context-compaction") return `"use client";
+
+import { useEffect, useState } from "react";
+import { KalosContextCompaction, type ContextEntry } from "@/components/ui/kalos-context-compaction";
+
+const initial: ContextEntry[] = [
+  { id: "system", kind: "system", label: "系统提示词", tokens: 3200 },
+  { id: "file", kind: "file", label: "src/cache/session-store.ts", tokens: 18400 },
+  { id: "tests", kind: "tool", label: "run_tests · 16 项回归测试通过", tokens: 27400 },
+];
+const replaces = ["file", "tests"];
+
+export function ContextDemo() {
+  const [entries, setEntries] = useState(initial);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (!busy) return;
+    const timer = setTimeout(() => {
+      setEntries([initial[0], {
+        id: "result", kind: "summary", label: "已修复会话续期后提前失效的问题",
+        tokens: 1200, replaces,
+      }]);
+      setBusy(false);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [busy]);
+
+  return (
+    <KalosContextCompaction
+      entries={entries}
+      limit={60000}
+      compacting={busy ? replaces : []}
+      onCompact={entries === initial ? () => setBusy(true) : undefined}
+    />
+  );
+}`;
+  if (item.slug === "kalos-agent-cursor") return `"use client";
+
+import { useState } from "react";
+import { KalosAgentCursor, acceptSuggestion, type DocBlock, type DocSuggestion } from "@/components/ui/kalos-agent-cursor";
+
+export function Example() {
+  const [doc, setDoc] = useState<{ blocks: DocBlock[]; suggestions: DocSuggestion[] }>({
+    blocks: [{ id: "intro", text: "每周一发送简报。" }],
+    suggestions: [{ id: "time", agent: "writer", block: "intro", at: 3, insert: "上午九点", note: "补充发送时间" }],
+  });
+  return (
+    <KalosAgentCursor
+      {...doc}
+      title="简报设置"
+      agents={[{ id: "writer", name: "编辑", cost: 0.12 }]}
+      cursors={{ writer: { block: "intro", at: 3, doing: "核对时间" } }}
+      height={320}
+      onAccept={(s) => setDoc((d) => acceptSuggestion(d.blocks, d.suggestions, s.id))}
+      onReject={(s) => setDoc((d) => ({ ...d, suggestions: d.suggestions.filter((item) => item.id !== s.id) }))}
+    />
+  );
+}`;
   if (item.slug === "kalos-collaboration-stream") return `"use client";
 
 import { useState } from "react";

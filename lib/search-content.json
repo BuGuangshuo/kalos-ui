@@ -179,6 +179,20 @@
     ]
   },
   {
+    "title": "更新日志 · v1.1.0 — 新增 Agent Crew、Agent Board 等多个 Agent 组件与后台表格模版",
+    "href": "/docs/changelog#v1-1-0",
+    "section": "文档",
+    "paragraphs": [
+      "沿树形连线查看任务交接，打开成员卡片查看用量、发送指令或处理审批。",
+      "查看多个智能体的最新进展，沿连线追踪产出，处理待确认事项。",
+      "在文档或表格中跟随智能体的光标，逐条处理修改建议，回复或解决批注。",
+      "运行前增删、改名或拖动步骤，执行时查看进度和用时，失败后可从当前步骤重试。",
+      "在运行途中补充指令，选择下一步采纳或立即中断，查看每条指令影响的步骤。",
+      "查看每条消息、工具调用和文件占用的 token，手动压缩或等待达到阈值，展开摘要对比压缩前后的用量。",
+      "标准后台系统表格页，支持分页与列排序；支持双击单元格内联编辑，拖选区域批量复制粘贴；新建与编辑可呼出表单 Dialog 完成操作。"
+    ]
+  },
+  {
     "title": "更新日志 · v1.0.2 — 工作流、智能体协作与混合仪表盘模版",
     "href": "/docs/changelog#v1-0-2",
     "section": "文档",
@@ -583,6 +597,15 @@
     "paragraphs": [
       "状态筛选与卡片、列表视图即时切换，列表支持分页；点开条目在右侧详情中查看，新建表单以对话框打开。",
       "卡片列表 · Dashboard · Dashboard/Card · KalosDashboardCard"
+    ]
+  },
+  {
+    "title": "Dashboard/Table 表格管理",
+    "href": "/templates/dashboard-table",
+    "section": "模版",
+    "paragraphs": [
+      "标准后台系统表格页，支持分页与列排序；支持双击单元格内联编辑，拖选区域批量复制粘贴；新建与编辑可呼出表单 Dialog 完成操作。",
+      "表格管理 · Dashboard · Dashboard/Table · KalosDashboardTable"
     ]
   },
   {
@@ -1182,6 +1205,34 @@
     ]
   },
   {
+    "title": "Agent Cursor 智能体光标",
+    "href": "/components/kalos-agent-cursor",
+    "section": "组件",
+    "paragraphs": [
+      "在文档和表格中跟随智能体的光标，查看选区、输入进度和费用，接受或拒绝修改建议，回复并解决批注。"
+    ]
+  },
+  {
+    "title": "Agent Cursor 智能体光标 · API",
+    "href": "/components/kalos-agent-cursor#api",
+    "section": "组件",
+    "paragraphs": [
+      "每项含 id、name，可传 avatar 品牌图标、color 光标色、tint 跟随底色和 cost 费用",
+      "按 id 区分区块。kind 支持 title、heading、paragraph、item、code、image、table。连续的 item 合并为列表。表格 rows 为二维单元格数组，首行为表头，每格有唯一 id、text 和可选 tone",
+      "图片地址、替代文字和加载状态。width 为宽度占比，ratio 为宽高比，float 可选 left 或 right，text 为图注",
+      "按智能体 id 指定 block 和字符偏移 at。select 为起止偏移对或 true（选中图片），point 指定图片中的相对坐标。in 为 comment 时 block 指向批注。doing 显示当前动作，typing 控制插入光标。null 表示离开",
+      "提供 id、agent、block、at 以及待删除的 remove 和新增的 insert 文本，可传 note 说明原因。偏移按原文计算，同一区块的修改范围应互不重叠",
+      "处理单条建议。acceptSuggestion(blocks, suggestions, id) 返回更新后的 blocks 和 suggestions，并移动同一段后续建议的偏移",
+      "提供后显示批量接受按钮",
+      "每项含 id、agent、block、text。用 at 定位字符，或用 x 指定页面宽度比例、y 指定垂直偏移。open 保持展开",
+      "解决批注或提交回复",
+      "跟随指定智能体并淡化其余光标与选区，再次点击取消跟随",
+      "切换文档时由调用方更新区块、智能体和光标",
+      "文档名称、固定高度（像素）与根节点样式类。固定高度下底部渐隐",
+      "统一格式化单个智能体与总费用"
+    ]
+  },
+  {
     "title": "Collaboration Stream 协作消息流",
     "href": "/components/kalos-collaboration-stream",
     "section": "组件",
@@ -1260,6 +1311,138 @@
       "topUpLabel 自定义购买按钮文案，upgradeLabel 可覆盖额度充足时的文案。中文默认显示「购买额度」",
       "组件内置文字、数值与重置日期格式",
       "根容器样式类"
+    ]
+  },
+  {
+    "title": "Agent Crew 智能体团队",
+    "href": "/components/kalos-agent-crew",
+    "section": "组件",
+    "paragraphs": [
+      "以树形卡片查看智能体分工、上下文用量与任务交接，向成员发送指令或审批请求。"
+    ]
+  },
+  {
+    "title": "Agent Crew 智能体团队 · API",
+    "href": "/components/kalos-agent-crew#api",
+    "section": "组件",
+    "paragraphs": [
+      "根节点及其 children。每个成员提供唯一 id、名称 name、状态 status 和当前活动 activity",
+      "运行、空闲、暂停、待确认、完成或失败。运行时像素标记闪动，活动文字显示流光",
+      "上下文占比限制在 0 到 1，达到 80% 和 95% 时分别显示橙色和红色。提供容量后展示 token 数",
+      "模型名称、智能体自定义图标和详情中的模型品牌图标",
+      "工具列表与最近交接。超过四个工具时折叠为前三个和剩余数量",
+      "详情中的任务、起止时间戳（毫秒）和费用。运行时每秒更新用时",
+      "追加含唯一 id、from、to 和可选 label 的交接记录。初始记录不播放，新增记录沿树路径点亮接收方",
+      "团队标题和容器样式类",
+      "用任务列表替代标题。每项含 id、name，可附 working、needsYou 数量。切换时同步更新所选 ID、树和交接记录",
+      "提供后显示操作按钮。由调用方根据 message、pause、stop、resume、approve、decline 或 retry 更新成员数据",
+      "打开成员详情时回传成员",
+      "自定义费用格式"
+    ]
+  },
+  {
+    "title": "Agent Board 智能体看板",
+    "href": "/components/kalos-agent-board",
+    "section": "组件",
+    "paragraphs": [
+      "沿连线追踪多个智能体的工作与产出，查看最新进展并处理待确认事项。"
+    ]
+  },
+  {
+    "title": "Agent Board 智能体看板 · API",
+    "href": "/components/kalos-agent-board#api",
+    "section": "组件",
+    "paragraphs": [
+      "智能体包含 id、name，可传 logo、颜色 tone 和状态 status（working 或 idle）。各行卡片使用全局唯一的 id",
+      "工作项包含 id、name，可传 source、logo。设置 needs（agent、text）标记待确认事项",
+      "按时间从早到晚传入唯一 id、agent、project 和 text，可附 output 和 ref。追加更新时沿线播放动画，活动条保留最近 14 次更新",
+      "产出包含 id、name 和可选 icon，汇总传入的当日更新及最新编号",
+      "顶部负责人用 agents 指向智能体 ID 列表，底部目的地用 from 指向产出 ID 列表",
+      "传入卡片 ID 高亮相关路径。悬停和聚焦时回传 ID，离开时回传 null",
+      "锁定指定卡片和关联路径，优先于悬停高亮。传 null 解除锁定",
+      "启用卡片按钮，返回类型和 ID。预览中点击锁定路径，再次点击或按 Esc 解除",
+      "在待确认卡片上显示查看按钮。处理后由调用方清除 needs",
+      "看板的可访问名称和容器样式类"
+    ]
+  },
+  {
+    "title": "Agent Plan 执行计划",
+    "href": "/components/kalos-agent-plan",
+    "section": "组件",
+    "paragraphs": [
+      "在智能体执行前编辑步骤、拖动排序，运行时跟踪每一步的进度和用时，遇到错误可从失败步骤重试。"
+    ]
+  },
+  {
+    "title": "Agent Plan 执行计划 · API",
+    "href": "/components/kalos-agent-plan#api",
+    "section": "组件",
+    "paragraphs": [
+      "受控步骤配合 onChange 使用，非受控模式用 defaultSteps 设置初始值。每一步必须提供唯一且稳定的 id 和标题 title",
+      "步骤说明和工具调用名",
+      "等待、执行中、完成或失败。重试时保留已完成的步骤，重新激活失败项，后续步骤恢复等待",
+      "用时以秒为单位，省略时从激活开始计时。失败时显示 error",
+      "仅草稿可编辑。执行和失败暂停时传 running，全部完成后传 done",
+      "计划标题和草稿阶段的预计用时",
+      "改名、排序、添加或删除后返回完整步骤",
+      "显示运行和再次运行按钮，按当前顺序返回步骤。由调用方更新计划和步骤状态",
+      "显示取消按钮并处理取消操作",
+      "在失败项下显示重试按钮，点击后返回该步骤的 id",
+      "容器样式类"
+    ]
+  },
+  {
+    "title": "Agent Steering 运行干预",
+    "href": "/components/kalos-agent-steering",
+    "section": "组件",
+    "paragraphs": [
+      "智能体运行时，将指令排入下一步或立即中断当前步骤，在计划中查看每条指令的采纳位置。"
+    ]
+  },
+  {
+    "title": "Agent Steering 运行干预 · API",
+    "href": "/components/kalos-agent-steering#api",
+    "section": "组件",
+    "paragraphs": [
+      "任务标题和智能体或模型名称",
+      "有序步骤，每项包含唯一 id、title 和可选的 status（pending、active、done）",
+      "已完成步骤的用时（秒）和当前步骤的开始时间（毫秒时间戳或 Date）",
+      "指令包含唯一 id 和 text。采纳时在同一次更新中移出队列并写入对应步骤的 notes，保留 id 触发滑动动画，picked 设为 next 或 now",
+      "暂停时停止计时，完成时禁用输入。调用方负责推进步骤和恢复时校正开始时间",
+      "任务开始时间，使用毫秒时间戳或 Date",
+      "提交去除首尾空白的指令，由调用方加入队列",
+      "立即处理输入或队列中的指令。仅从队列触发时返回已有 id，省略回调时隐藏立即操作",
+      "显示移除按钮，返回待移除的指令 id",
+      "分别显示暂停和继续按钮，由调用方更新运行状态",
+      "受控草稿和文本变更回调，提交或清空后返回空字符串",
+      "输入框占位文字",
+      "容器样式类"
+    ]
+  },
+  {
+    "title": "Context Compaction 上下文压缩",
+    "href": "/components/kalos-context-compaction",
+    "section": "组件",
+    "paragraphs": [
+      "按 token 用量查看对话、工具和文件占比，跟踪多条记录合并为摘要的过程，对比压缩前后的用量。"
+    ]
+  },
+  {
+    "title": "Context Compaction 上下文压缩 · API",
+    "href": "/components/kalos-context-compaction#api",
+    "section": "组件",
+    "paragraphs": [
+      "按顺序传入稳定且唯一的 id、kind、label 和 tokens。kind 支持 system、tools、user、assistant、tool、file 和 summary",
+      "应用名称 name，可选 icon 节点或 24 × 24 的 SVG 路径 path，color 和 tile 指定图标与底色。行内显示前三个，其余按总数折叠",
+      "将摘要放在被替换记录的起始位置，传入原记录 id。组件从上一帧保留明细并执行折叠动画",
+      "已压缩的历史摘要可直接提供原 token 用量和条数",
+      "上下文容量，单位为 token",
+      "压缩阈值占容量的比例。达到后显示预警，实际压缩由调用方触发",
+      "正在压缩的记录 id。高亮对应条目和用量条，并禁用压缩按钮",
+      "提供后显示图例和立即压缩按钮。完成后更新 entries 并清空 compacting",
+      "任务标题与模型名称",
+      "列表可见行数，超出后滚动",
+      "根元素样式类"
     ]
   },
   {

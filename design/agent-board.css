@@ -1,0 +1,349 @@
+.kalos-agent-board {
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  color: var(--kab-text);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: left;
+}
+.kalos-agent-board * {
+  box-sizing: border-box;
+}
+.kalos-agent-board ul {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--kab-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.kab-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  height: var(--kab-height);
+  padding: 0 10px 0 12px;
+  border-radius: var(--kab-radius);
+  background: var(--kab-card);
+  box-shadow: var(--kab-shadow);
+  transition:
+    opacity 0.2s,
+    transform 0.2s var(--kab-ease),
+    box-shadow 0.2s;
+}
+.kab-card[data-dim="true"] {
+  opacity: 0.32;
+}
+.kab-card[data-active="true"] {
+  box-shadow:
+    var(--kab-shadow),
+    0 0 0 1px var(--kab-edge);
+}
+.kab-card:has(button.kab-hit:active) {
+  transform: scale(0.975);
+}
+.kab-card .kab-hit {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+.kab-card button {
+  cursor: pointer;
+}
+.kab-card :is(.kab-hit, .kab-review):focus-visible {
+  outline: 2px solid var(--kab-blue);
+  outline-offset: 2px;
+}
+.kab-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--kab-strong);
+}
+.kab-icon svg,
+.kab-crew svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.kab-name {
+  flex: 1;
+  min-width: 0;
+  line-height: 16px;
+}
+.kab-name > *,
+.kab-by,
+.kab-swap > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kab-name b {
+  color: var(--kab-strong);
+  font-weight: 500;
+}
+.kab-name > span,
+.kab-foot {
+  font-size: 12px;
+  color: var(--kab-muted);
+}
+.kab-ref {
+  color: var(--kab-text);
+}
+.kab-swap {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.kab-swap > span {
+  grid-area: 1/1;
+  pointer-events: none;
+}
+.kab-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--kab-neutral);
+  opacity: 0.6;
+  transition:
+    background-color 0.24s,
+    box-shadow 0.24s,
+    opacity 0.24s;
+}
+.kab-dot[data-status="working"],
+.kab-dot[data-status="needs"] {
+  --dot: var(--kab-running);
+  opacity: 1;
+  background: var(--dot);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot) 22%, transparent);
+}
+.kab-dot[data-status="needs"] {
+  --dot: var(--kab-danger);
+  align-self: flex-start;
+  margin-top: 4px;
+}
+.kab-project {
+  display: grid;
+  grid-template-rows: 38px 74px 16px 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--kab-gap);
+  height: auto;
+  padding: 6px;
+}
+.kab-head,
+.kab-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.kab-head {
+  padding: 6px 6px 0;
+}
+.kab-last {
+  height: 100%;
+  padding: 9px 10px 0;
+  border-radius: 8px;
+  background: var(--kab-fill);
+  box-shadow: inset 0 0 0 0.5px var(--kab-edge);
+  color: var(--kab-ink);
+  transition:
+    background-color 0.24s,
+    box-shadow 0.24s;
+}
+.kab-last[data-needs="true"] {
+  color: var(--kab-danger);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  box-shadow: inset 0 0 0 0.5px
+    color-mix(in srgb, currentColor 28%, transparent);
+}
+.kab-by {
+  font-size: 11px;
+  line-height: 16px;
+  min-height: 16px;
+  margin-bottom: 2px;
+}
+.kab-last[data-needs="false"] .kab-by {
+  -webkit-text-fill-color: color-mix(in srgb, currentColor 80%, var(--kab-mix));
+}
+.kab-note {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.kab-bars {
+  height: 16px;
+  display: flex;
+  gap: 3px;
+  padding: 0 6px;
+}
+.kab-bars i {
+  flex: 1;
+  border-radius: 2px;
+  background: var(--kab-bar);
+}
+.kab-bars i[style] {
+  opacity: 0.7;
+  transform-origin: bottom;
+  animation: kab-grow 0.42s var(--kab-ease);
+}
+.kab-foot {
+  justify-content: space-between;
+  height: 24px;
+  padding: 0 2px 2px 6px;
+}
+.kab-foot b {
+  color: var(--kab-danger);
+  font-weight: 500;
+  animation: kab-enter 0.46s var(--kab-ease);
+}
+.kab-crew {
+  display: flex;
+  min-width: 0;
+  color: var(--kab-strong);
+}
+.kab-crew > span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 4px;
+  background: var(--kab-card);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 0.5px color-mix(in srgb, var(--kab-strong) 14%, transparent),
+    0 0 0 1.5px var(--kab-card),
+    0 1.5px 2px -0.5px #0002;
+  animation: kab-fade 0.3s;
+}
+.kab-crew > span + span {
+  margin-left: -5px;
+}
+.kab-card .kab-review {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  padding: 0 10px;
+  height: 24px;
+  border: 0;
+  background: var(--kab-strong);
+  color: var(--kab-card);
+  border-radius: 7px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  transition: opacity 0.14s;
+  animation: kab-enter 0.46s var(--kab-ease);
+}
+.kab-review:hover {
+  opacity: 0.8;
+}
+.kab-review:active {
+  opacity: 0.65;
+}
+.kab-wires {
+  display: block;
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  height: var(--kab-lane);
+  width: 100%;
+}
+.kab-wires :is(g, circle, path) {
+  transition:
+    stroke 0.2s,
+    color 0.2s,
+    opacity 0.2s,
+    stroke-width 0.2s;
+}
+.kab-wires [data-dim="true"] {
+  opacity: 0.14;
+}
+.kab-line {
+  stroke-dasharray: 1;
+  stroke-opacity: 0.42;
+  animation: kab-draw 0.7s var(--kab-ease);
+}
+.kab-spark {
+  filter: drop-shadow(0 0 3px currentColor);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.kab-spark path {
+  animation: kab-travel 0.92s linear both;
+}
+.kab-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@keyframes kab-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes kab-travel {
+  from {
+    stroke-dashoffset: 0.05;
+    opacity: 0;
+  }
+  8%,
+  90% {
+    opacity: var(--tail);
+  }
+  to {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+@keyframes kab-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes kab-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes kab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(6px);
+  }
+}
+@container (width < 640px) {
+  .kab-wires {
+    display: none;
+  }
+  .kalos-agent-board ul {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kalos-agent-board ul + svg + ul {
+    margin-top: 16px;
+  }
+  .kalos-agent-board .kab-projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

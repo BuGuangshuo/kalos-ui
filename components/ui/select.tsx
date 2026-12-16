@@ -1,4 +1,5 @@
 "use client";
+import { usePortalClass } from "@/components/ui/kalos-portal-class";
 
 import * as React from "react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
@@ -76,7 +77,7 @@ function SelectContent({
   >) {
   const container = React.useContext(SelectPortalContainer);
   return (
-    <SelectPrimitive.Portal container={container}>
+    <SelectPrimitive.Portal className={usePortalClass()} container={container}>
       <SelectPrimitive.Positioner
         side={side}
         sideOffset={sideOffset}

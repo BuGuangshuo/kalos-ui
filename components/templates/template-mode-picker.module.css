@@ -66,6 +66,7 @@
 }
 /* Keep the page size selector clear of the floating preview control. */
 :global(.ag-screen):has(:global(.ac-app[data-panel="closed"])) ~ .orb,
+:global(.crm-screen) ~ .orb,
 :global(.mixb) ~ .orb {
   --size: 32px;
   --inset-y: max(84px, env(safe-area-inset-bottom));

@@ -92,6 +92,24 @@ export const dashboardCardTemplate: Template = {
   },
 };
 
+export const dashboardTableTemplate: Template = {
+  slug: "dashboard-table",
+  category: "Dashboard",
+  href: "/templates/dashboard-table",
+  previewHref: "/templates/dashboard-table/preview",
+  english: "Dashboard/Table",
+  title: "表格管理",
+  description: "标准后台系统表格页，支持分页与列排序；支持双击单元格内联编辑，拖选区域批量复制粘贴；新建与编辑可呼出表单 Dialog 完成操作。",
+  componentName: "KalosDashboardTable",
+  floatingPreview: true,
+  modes: previewModes,
+  sources: {
+    defaultPage: "overview",
+    pages: { overview: { scope: "overview", file: "components/templates/dashboard-table/index.tsx" } },
+    fallback: { scope: "overview", file: "components/templates/dashboard-table/index.tsx" },
+  },
+};
+
 export const aiChatStartTemplate: Template = {
   slug: "aichat-start",
   category: "Agent",
@@ -202,6 +220,7 @@ export const templates = [
   dashboardMixATemplate,
   dashboardMixBTemplate,
   dashboardCardTemplate,
+  dashboardTableTemplate,
   aiChatStartTemplate,
   aiChatDoubleSidebarTemplate,
   agentThreadTemplate,

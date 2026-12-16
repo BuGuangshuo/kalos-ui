@@ -1,4 +1,5 @@
 "use client";
+import { usePortalClass } from "@/components/ui/kalos-portal-class";
 
 import { useId, useImperativeHandle, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { Combobox } from "@base-ui/react/combobox";
@@ -353,7 +354,7 @@ export function KalosCombobox({
           <ChevronDown className={comboboxStyles.chevron} strokeWidth={1.75} aria-hidden="true" />
         </Combobox.Trigger>
       </Combobox.InputGroup>
-      <Combobox.Portal>
+      <Combobox.Portal className={usePortalClass()}>
         <Combobox.Positioner align="start" sideOffset={comboboxDefaults.popupOffset} className="z-50">
           <Combobox.Popup data-slot="combobox-popup" className={cn(controlStyles.selectMenu, comboboxStyles.popup)}>
             <ComboboxList>

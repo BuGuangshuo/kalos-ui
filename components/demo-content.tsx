@@ -64,7 +64,13 @@ import { OtpInputDemo } from "@/components/otp-input-demo";
 import { AIAnswerDemo } from "@/components/ai-answer-demo";
 import { BreakdownChartDemo } from "@/components/breakdown-chart-demo";
 // KalosFileDiff used via FileDiffDemo
+import { AgentSteeringDemo } from "@/components/agent-steering-demo";
+import { AgentCrewDemo } from "@/components/agent-crew-demo";
+import { AgentBoardDemo } from "@/components/agent-board-demo";
+import { AgentPlanDemo } from "@/components/agent-plan-demo";
+import { AgentCursorDemo } from "@/components/agent-cursor-demo";
 import { CollaborationStreamDemo } from "@/components/collaboration-stream-demo";
+import { ContextCompactionDemo } from "@/components/context-compaction-demo";
 import { ContextWindowDemo } from "@/components/context-window-demo";
 import { DecisionCardDemo } from "@/components/decision-card-demo";
 import { PermissionRequestDemo } from "@/components/permission-request-demo";
@@ -364,12 +370,24 @@ export function DemoContent({
       return <ResponseStreamDemo compact={compact} />;
     case "kalos-thinking-state":
       return <ThinkingStateDemo compact={compact} />;
+    case "kalos-agent-steering":
+      return <AgentSteeringDemo />;
+    case "kalos-agent-crew":
+      return <AgentCrewDemo />;
+    case "kalos-agent-board":
+      return <AgentBoardDemo />;
+    case "kalos-agent-plan":
+      return <AgentPlanDemo />;
+    case "kalos-agent-cursor":
+      return <AgentCursorDemo compact={compact} />;
     case "kalos-collaboration-stream":
       return <CollaborationStreamDemo compact={compact} />;
     case "kalos-breakdown-chart":
       return <BreakdownChartDemo />;
     case "kalos-usage-meter":
       return <UsageMeterDemo />;
+    case "kalos-context-compaction":
+      return <ContextCompactionDemo />;
     case "kalos-context-window":
       return <ContextWindowDemo />;
     case "kalos-decision-card":

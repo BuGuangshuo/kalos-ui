@@ -296,7 +296,11 @@ export function planRegistryWrites(items, projectDir) {
       const targetPath = f.path === "LICENSE"
         ? "components/kalos-ui/LICENSE"
         : f.path.replace(/^registry\/kalos\//, "components/ui/");
-      files.push({ path: join(projectDir, targetPath), content: f.content });
+      // Template imports must follow registry components into the host UI directory.
+      const content = f.path.startsWith("components/templates/") && /\.tsx?$/.test(f.path)
+        ? f.content.replace(/(from\s+["'])@\/registry\/kalos\//g, "$1@/components/ui/")
+        : f.content;
+      files.push({ path: join(projectDir, targetPath), content });
     }
   }
   return { files, dependencies: [...deps] };

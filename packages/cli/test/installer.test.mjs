@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, readFile, readdir, rm, access } from "node:f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { createInstallPlan, detectFramework, install, selectMode } from "../lib/installer.mjs";
+import { planRegistryWrites, createInstallPlan, detectFramework, install, selectMode } from "../lib/installer.mjs";
 
 // Mock registry items returned by fetchRegistry hook
 const mockItems = (extra = []) => [
@@ -373,4 +373,13 @@ test("init refuses unsupported scaffold flags without creating a project", async
   for (const template of ["angular", "svelte", "solid"]) {
     await assert.rejects(createInstallPlan({ mode: "init", cwd, template, name: "app", base: "base" }, { interactive: false }), /--template/);
   }
+});
+
+test("template imports resolve to the installed pagination component", () => {
+  const { files } = planRegistryWrites([{ files: [
+    { path: "components/templates/dashboard-table/table.tsx", content: 'import { KalosPagination } from "@/registry/kalos/kalos-pagination";' },
+    { path: "registry/kalos/kalos-pagination.tsx", content: "export function KalosPagination() {}" },
+  ] }], "/demo");
+  assert.equal(files[0].content, 'import { KalosPagination } from "@/components/ui/kalos-pagination";');
+  assert.equal(files[1].path, join("/demo", "components/ui/kalos-pagination.tsx"));
 });

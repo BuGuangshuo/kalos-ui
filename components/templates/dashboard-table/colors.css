@@ -1,0 +1,110 @@
+/* Generated from design/component-tokens.json */
+.crm-screen {
+  --ac-crm-selection: rgba(0,96,226,.05);
+  --ac-crm-focus: #4285ff;
+  --k-table-violet-ink: #8b2cff;
+  --k-table-violet-wash: #f6f0ff;
+  --k-table-pink-ink: #d6006e;
+  --k-table-pink-wash: #fff0f7;
+  --k-table-blue-ink: #2384ff;
+  --k-table-blue-wash: #edf4ff;
+  --k-table-green-ink: #008a46;
+  --k-table-green-wash: #eef9f2;
+  --k-table-amber-ink: #9c5d15;
+  --k-table-amber-wash: #fef2e3;
+  --k-table-gray-ink: #666666;
+  --k-table-gray-wash: #f3f3f3;
+}
+.crm-screen:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) {
+  --ac-crm-selection: rgba(77,141,255,.12);
+  --ac-crm-focus: #60baff;
+  --k-table-violet-ink: #c398ff;
+  --k-table-violet-wash: #30223e;
+  --k-table-pink-ink: #ff8dc4;
+  --k-table-pink-wash: #3b2330;
+  --k-table-blue-ink: #8cbbff;
+  --k-table-blue-wash: #202e43;
+  --k-table-green-ink: #82d7a6;
+  --k-table-green-wash: #20382c;
+  --k-table-amber-ink: #f4a64d;
+  --k-table-amber-wash: #3e2d19;
+  --k-table-gray-ink: #b5b5bb;
+  --k-table-gray-wash: #303034;
+}
+.crm-controls.light {
+  color-scheme: light;
+  --popover: #ffffff;
+  --popover-foreground: rgba(0, 0, 0, 0.88);
+  --foreground: var(--popover-foreground);
+  --background: var(--popover);
+  --accent: rgba(0, 0, 0, 0.045);
+}
+.crm-controls.light [role="dialog"] {
+  --k-dialog-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 8px 24px -6px rgba(0, 0, 0, 0.14), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+}
+.crm-controls.light :is([data-slot="button"],[data-slot="number-action"]) {
+  --k-ink: rgba(0, 0, 0, 0.88);
+  --k-solid: rgba(0, 0, 0, 0.88);
+  --k-solid-hover: color-mix(in srgb, rgba(0, 0, 0, 0.88) 91%, transparent);
+  --k-on-solid: #fcfcfc;
+  --k-surface: #ffffff;
+  --k-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --k-shadow-hover: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 1px 3px 0 rgba(0, 0, 0, 0.07);
+  --k-wash: rgba(0, 0, 0, 0.03);
+  --k-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --k-danger: #c4320a;
+  --k-danger-hover: color-mix(in srgb, #c4320a 90%, #000000);
+  --k-on-danger: #fcfcfc;
+}
+.crm-controls.light :is([data-slot="input-group"],[data-slot="select-control"],[data-slot="combobox-control"],.kalos-picker-control) {
+  --k-ink: rgba(0, 0, 0, 0.88);
+  --k-surface: #ffffff;
+  --k-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --k-shadow-hover: 0 0 0 0.5px rgba(0, 0, 0, 0.13), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --k-shadow-focus: 0 0 0 1px rgba(0, 0, 0, 0.28), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --k-shadow-invalid: 0 0 0 1px rgba(240, 68, 56, 0.55), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --k-shadow-invalid-focus: 0 0 0 1px rgba(229, 72, 77, 0.8), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --k-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --k-danger-edge: rgba(240, 68, 56, 0.55);
+  --k-danger-edge-focus: rgba(229, 72, 77, 0.8);
+  --k-danger-surface: rgba(240, 68, 56, 0.035);
+  --k-subtle: rgba(0, 0, 0, 0.45);
+}
+.crm-controls.light :is([data-slot="select-content"],[data-slot="combobox-popup"],[role="menu"]) {
+  --k-ink: rgba(0, 0, 0, 0.88);
+  --k-menu: #ffffff;
+  --k-glow: rgba(0, 0, 0, 0.045);
+  --k-shadow-menu: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 8px 24px -6px rgba(0, 0, 0, 0.14), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+  --k-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.crm-controls.light [role="menu"] {
+  --k-dropdown-danger: #c4320a;
+  --k-dropdown-danger-highlight: rgba(240, 68, 56, 0.08);
+  --k-dropdown-muted: rgba(0, 0, 0, 0.45);
+  --k-dropdown-focus: rgba(0, 96, 226, 0.7);
+}
+.crm-controls.light :is([data-slot="field"],[data-slot="combobox-popup"]) {
+  --k-combobox-muted: rgba(0,0,0,0.52);
+  --k-combobox-chip: rgba(0,0,0,0.065);
+  --k-combobox-highlight: rgba(0,0,0,0.06);
+  --k-combobox-removing: rgba(0,0,0,0.12);
+  --k-combobox-icon-edge: rgba(0,0,0,0.07);
+  --k-combobox-selected: #2563eb;
+}
+.crm-controls.light :is(.kalos-picker,.kalos-picker-popup) {
+  --picker-surface: #ffffff;
+  --picker-ink: rgba(0, 0, 0, 0.88);
+  --picker-muted: rgba(0, 0, 0, 0.45);
+  --picker-faint: rgba(0, 0, 0, 0.27);
+  --picker-edge: rgba(0, 0, 0, 0.06);
+  --picker-wash: rgba(0, 0, 0, 0.045);
+  --picker-chip: rgba(0, 0, 0, 0.88);
+  --picker-on-chip: #fcfcfc;
+  --picker-range: rgba(0, 0, 0, 0.06);
+  --picker-preview: rgba(0, 0, 0, 0.035);
+  --picker-accent: rgba(0, 96, 226, 0.765);
+  --picker-today-selected: #4fb0fe;
+  --picker-focus: rgba(0, 96, 226, 0.7);
+  --picker-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 8px 24px -6px rgba(0, 0, 0, 0.14), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+  --picker-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

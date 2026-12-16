@@ -11,7 +11,8 @@ const avatarVars = vars("avatar", Object.fromEntries(Object.keys(inventory.compo
 const avatarCss = await readFile("design/avatar.css", "utf8");
 const focus = "outline-none focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0";
 const state = "[&:is([data-checked],[data-selected],[data-state=checked],[data-state=indeterminate],[data-indeterminate])]";
-const fieldVars = vars("text-field", Object.fromEntries(["ink", "surface", "shadow", "shadow-hover", "shadow-focus", "shadow-invalid", "shadow-invalid-focus", "ease", "danger-edge", "danger-edge-focus", "danger-surface", "subtle"].map(k => [k, `--ui-tfc-${k}`])));
+const fieldMapping = Object.fromEntries(["ink", "surface", "shadow", "shadow-hover", "shadow-focus", "shadow-invalid", "shadow-invalid-focus", "ease", "danger-edge", "danger-edge-focus", "danger-surface", "subtle"].map(k => [k, `--ui-tfc-${k}`]));
+const fieldVars = vars("text-field", fieldMapping);
 const fieldFocusDuration = `var(--duration-focus,${inventory.defaults["text-field"].focusDuration}ms)`;
 const fieldActive = "[&:is(:focus-within:not([data-focus-managed]),:has([aria-expanded=true]),[data-focused])]";
 const fieldHover = "[&:hover:not(:focus-within:not([data-focus-managed])):not(:has([aria-expanded=true])):not([data-focused]):not([data-invalid=true]):not([data-disabled=true])]";
@@ -22,12 +23,15 @@ const fieldInvalid = "data-[invalid=true]:bg-[var(--k-danger-surface)]! data-[in
 const fieldDisabled = "data-[disabled=true]:opacity-40 has-disabled:opacity-40";
 const field = `${fieldSurface} transition-[box-shadow,background-color] duration-[140ms] ease-[var(--k-ease)] ${fieldHover}:[--k-control-shadow:var(--k-shadow-hover)] ${fieldFocused}:[--k-control-shadow:var(--k-shadow-focus)] ${fieldActive}:duration-[${fieldFocusDuration}] ${fieldInvalid} ${fieldInvalidFocused}:[--k-control-shadow:var(--k-shadow-invalid-focus)] ${fieldDisabled}`;
 
-const buttonVars = vars("button", Object.fromEntries(["ink", "solid", "solid-hover", "on-solid", "surface", "shadow", "shadow-hover", "wash", "ease", "danger", "danger-hover", "on-danger"].map(k => [k, `--ui-btnc-${k}`])));
-const menuVars = vars("select", Object.fromEntries(["ink", "menu", "glow", "shadow-menu", "ease"].map(k => [k, `--ui-selc-${k}`])));
+const buttonMapping = Object.fromEntries(["ink", "solid", "solid-hover", "on-solid", "surface", "shadow", "shadow-hover", "wash", "ease", "danger", "danger-hover", "on-danger"].map(k => [k, `--ui-btnc-${k}`]));
+const buttonVars = vars("button", buttonMapping);
+const menuMapping = Object.fromEntries(["ink", "menu", "glow", "shadow-menu", "ease"].map(k => [k, `--ui-selc-${k}`]));
+const menuVars = vars("select", menuMapping);
 const selectTextVars = vars("select", { "select-description": "--ui-selc-subtle", "select-disabled": "--ui-selc-faint" });
 const select = inventory.defaults.select;
 const dropdown = inventory.defaults["dropdown-menu"];
-const dropdownVars = vars("dropdown-menu", { "dropdown-danger": "danger", "dropdown-danger-highlight": "danger-highlight", "dropdown-muted": "muted", "dropdown-focus": "focus" });
+const dropdownMapping = { "dropdown-danger": "danger", "dropdown-danger-highlight": "danger-highlight", "dropdown-muted": "muted", "dropdown-focus": "focus" };
+const dropdownVars = vars("dropdown-menu", dropdownMapping);
 const switchVars = vars("switch", Object.fromEntries(["off", "off-hover", "on", "on-hover", "thumb", "thumb-shadow", "ease"].map(k => [k, `--ui-swc-${k}`])));
 const checkVars = vars("checkbox", Object.fromEntries(["surface", "edge", "edge-hover", "fill", "on-fill", "ease"].map(k => [k, `--ui-chkc-${k}`])));
 const tabVars = vars("segmented-control", Object.fromEntries(["ink", "text", "track", "card", "card-shadow", "ease"].map(k => [k, `--ui-segc-${k}`])));
@@ -480,6 +484,66 @@ const streamCss = [
 const streamStyleHref = `kalos-response-stream-${createHash("sha256").update(streamCss).digest("hex").slice(0, 12)}`;
 await writeFile("components/ui/kalos-response-stream-styles.ts", `// Generated from design tokens and design/response-stream.css.\nexport const responseStreamDefaults = ${JSON.stringify(stream)} as const;\nexport const responseStreamStyleHref = ${JSON.stringify(streamStyleHref)};\nexport const responseStreamCss = ${JSON.stringify(streamCss)};\n`);
 
+const steeringColors = inventory.components["agent-steering"];
+const steeringVars = (values) => Object.entries(values).map(([key, value]) => `--kas-${key}:${value}`).join(";");
+const steeringCss = [
+  `.kalos-agent-steering{--kas-family:Roboto,${typography.family};font-family:var(--kas-family);${steeringVars(inventory.defaults["agent-steering"])};${steeringVars(steeringColors.light)}}`,
+  `:where(.dark,[data-theme=dark]) .kalos-agent-steering{${steeringVars(steeringColors.dark)}}`,
+  await readFile("design/agent-steering.css", "utf8"),
+].join("\n");
+const steeringStyleHref = `kalos-agent-steering-${createHash("sha256").update(steeringCss).digest("hex").slice(0, 12)}`;
+await writeFile("components/ui/kalos-agent-steering-styles.ts", `// Generated from design tokens and design/agent-steering.css.\nexport const steeringDefaults = ${JSON.stringify(inventory.defaults["agent-steering"])} as const;\nexport const steeringStyleHref = ${JSON.stringify(steeringStyleHref)};\nexport const steeringCss = ${JSON.stringify(steeringCss)};\n`);
+
+const crewColors = inventory.components["agent-crew"];
+const crewVars = (values) => Object.entries(values).map(([key, value]) => `--kcr-${key}:${value}`).join(";");
+const crewCss = [
+  `.kalos-agent-crew{--kcr-family:Roboto,${typography.family};font-family:var(--kcr-family);${crewVars(inventory.defaults["agent-crew"])};${crewVars(crewColors.light)}}`,
+  `:where(.dark,[data-theme=dark]) .kalos-agent-crew{${crewVars(crewColors.dark)}}`,
+  await readFile("design/agent-crew.css", "utf8"),
+].join("\n");
+const crewStyleHref = `kalos-agent-crew-${createHash("sha256").update(crewCss).digest("hex").slice(0, 12)}`;
+await writeFile("components/ui/kalos-agent-crew-styles.ts", `// Generated from design tokens and design/agent-crew.css.\nexport const crewDefaults = ${JSON.stringify(inventory.defaults["agent-crew"])} as const;\nexport const crewStyleHref = ${JSON.stringify(crewStyleHref)};\nexport const crewCss = ${JSON.stringify(crewCss)};\n`);
+
+const boardColors = inventory.components["agent-board"];
+const boardVars = (values) => Object.entries(values).map(([key, value]) => `--kab-${key}:${value}`).join(";");
+const boardCss = [
+  `.kalos-agent-board{--kab-family:Roboto,${typography.family};font-family:var(--kab-family);${boardVars(inventory.defaults["agent-board"])};${boardVars(boardColors.light)}}`,
+  `:where(.dark,[data-theme=dark]) .kalos-agent-board{${boardVars(boardColors.dark)}}`,
+  await readFile("design/agent-board.css", "utf8"),
+].join("\n");
+const boardStyleHref = `kalos-agent-board-${createHash("sha256").update(boardCss).digest("hex").slice(0, 12)}`;
+await writeFile("components/ui/kalos-agent-board-styles.ts", `// Generated from design tokens and design/agent-board.css.\nexport const boardDefaults = ${JSON.stringify(inventory.defaults["agent-board"])} as const;\nexport const boardStyleHref = ${JSON.stringify(boardStyleHref)};\nexport const boardCss = ${JSON.stringify(boardCss)};\n`);
+
+const planColors = inventory.components["agent-plan"];
+const planVars = (values) => Object.entries(values).map(([key, value]) => `--kap-${key}:${value}`).join(";");
+const planCss = [
+  `.kalos-agent-plan{--kap-family:Roboto,${typography.family};font-family:var(--kap-family);${planVars(inventory.defaults["agent-plan"])};${planVars(planColors.light)}}`,
+  `:where(.dark,[data-theme=dark]) .kalos-agent-plan{${planVars(planColors.dark)}}`,
+  await readFile("design/agent-plan.css", "utf8"),
+].join("\n");
+const planStyleHref = `kalos-agent-plan-${createHash("sha256").update(planCss).digest("hex").slice(0, 12)}`;
+await writeFile("components/ui/kalos-agent-plan-styles.ts", `// Generated from design tokens and design/agent-plan.css.\nexport const planDefaults = ${JSON.stringify(inventory.defaults["agent-plan"])} as const;\nexport const planStyleHref = ${JSON.stringify(planStyleHref)};\nexport const planCss = ${JSON.stringify(planCss)};\n`);
+
+const compactionColors = inventory.components["context-compaction"];
+const compactionVars = (values) => Object.entries(values).map(([key, value]) => `--kcc-${key}:${value}`).join(";");
+const compactionCss = [
+  `.kalos-context-compaction{--kcc-family:Roboto,system-ui,${typography.family};font-family:var(--kcc-family);${compactionVars(inventory.defaults["context-compaction"])};${compactionVars(compactionColors.light)}}`,
+  `:where(.dark,[data-theme=dark]) .kalos-context-compaction{${compactionVars(compactionColors.dark)}}`,
+  await readFile("design/context-compaction.css", "utf8"),
+].join("\n");
+const compactionStyleHref = `kalos-context-compaction-${createHash("sha256").update(compactionCss).digest("hex").slice(0, 12)}`;
+await writeFile("components/ui/kalos-context-compaction-styles.ts", `// Generated from design tokens and design/context-compaction.css.\nexport const compactionDefaults = ${JSON.stringify(inventory.defaults["context-compaction"])} as const;\nexport const compactionStyleHref = ${JSON.stringify(compactionStyleHref)};\nexport const compactionCss = ${JSON.stringify(compactionCss)};\n`);
+
+const cursorColors = inventory.components["agent-cursor"];
+const cursorVars = (values) => Object.entries(values).map(([key, value]) => `--kac-${key}:${value}`).join(";");
+const cursorCss = [
+  `.kalos-agent-cursor{--kac-family:Roboto,system-ui,${typography.family};font-family:var(--kac-family);${cursorVars(inventory.defaults["agent-cursor"])};${cursorVars(cursorColors.light)}}`,
+  `:where(.dark,[data-theme=dark]) .kalos-agent-cursor{${cursorVars(cursorColors.dark)}}`,
+  await readFile("design/agent-cursor.css", "utf8"),
+].join("\n");
+const cursorStyleHref = `kalos-agent-cursor-${createHash("sha256").update(cursorCss).digest("hex").slice(0, 12)}`;
+await writeFile("components/ui/kalos-agent-cursor-styles.ts", `// Generated from design tokens and design/agent-cursor.css.\nexport const cursorStyleHref = ${JSON.stringify(cursorStyleHref)};\nexport const cursorCss = ${JSON.stringify(cursorCss)};\n`);
+
 const collaboration = inventory.defaults["collaboration-stream"];
 const collaborationColors = inventory.components["collaboration-stream"];
 const collaborationVars = (mode) => [
@@ -631,3 +695,63 @@ for (const [slug, prefix] of [["dashboard-mix-a", "d02"], ["dashboard-mix-b", "m
     "",
   ].join("\n"));
 }
+
+const crm = inventory.components["dashboard-table"];
+const crmVariables = mode => {
+  const tones = Object.entries(inventory.components.table[mode])
+    .filter(([name]) => /^(violet|gray|blue|green|pink|amber)-(ink|wash)$/.test(name))
+    .map(([name, value]) => `  --k-table-${name}: ${value};`);
+  return [aiChatVariables(crm[mode]), ...tones].join("\n");
+};
+// A dark host still matches Tailwind's ancestor selector inside a light template.
+const lightVars = (component, mapping) => Object.entries(mapping)
+  .map(([name, token]) => `  --k-${name}: ${inventory.components[component].light[token]};`).join("\n");
+const lightGroup = (component, prefix) => Object.entries(inventory.components[component].light)
+  .map(([name, value]) => `  --${prefix}-${name}: ${value};`).join("\n");
+await writeFile("components/templates/dashboard-table/colors.css", `/* Generated from design/component-tokens.json */
+.crm-screen {
+${crmVariables("light")}
+}
+.crm-screen:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) {
+${crmVariables("dark")}
+}
+.crm-controls.light {
+  color-scheme: light;
+  --popover: ${inventory.components.select.light["--ui-selc-menu"]};
+  --popover-foreground: ${inventory.components.select.light["--ui-selc-ink"]};
+  --foreground: var(--popover-foreground);
+  --background: var(--popover);
+  --accent: ${inventory.components.select.light["--ui-selc-glow"]};
+}
+.crm-controls.light [role="dialog"] {
+  --k-dialog-shadow: ${inventory.components.select.light["--ui-selc-shadow-menu"]};
+}
+.crm-controls.light :is([data-slot="button"],[data-slot="number-action"]) {
+${lightVars("button", buttonMapping)}
+}
+.crm-controls.light :is([data-slot="input-group"],[data-slot="select-control"],[data-slot="combobox-control"],.kalos-picker-control) {
+${lightVars("text-field", fieldMapping)}
+}
+.crm-controls.light :is([data-slot="select-content"],[data-slot="combobox-popup"],[role="menu"]) {
+${lightVars("select", menuMapping)}
+}
+.crm-controls.light [role="menu"] {
+${lightVars("dropdown-menu", dropdownMapping)}
+}
+.crm-controls.light :is([data-slot="field"],[data-slot="combobox-popup"]) {
+${lightGroup("combobox", "k-combobox")}
+  --k-combobox-selected: ${inventory.components.table.light.brand};
+}
+.crm-controls.light :is(.kalos-picker,.kalos-picker-popup) {
+${lightGroup("picker", "picker")}
+}
+`);
+
+// Keep the installed React template independent of the documentation site's public directory.
+const { reviewers } = await import("../lib/combobox-examples.ts");
+const portraits = await Promise.all(reviewers.map(async ({ avatar }) =>
+  "data:image/webp;base64," + (await readFile("public" + avatar)).toString("base64")
+));
+await writeFile("components/templates/dashboard-table/avatars.ts", `// Generated from the Combobox reviewer portraits.
+export const portraits: readonly string[] = ${JSON.stringify(portraits, null, 2)};
+`);

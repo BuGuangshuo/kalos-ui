@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import tokens from "@/design/tokens.json";
 import sitePackage from "@/package.json";
-import { aiChatStartTemplate, aiChatDoubleSidebarTemplate, agentThreadTemplate, dashboardCardTemplate, agentWorkflowBuilderTemplate, agentAiWorkflowBuilderTemplate, agentAgentRunTemplate, dashboardMixATemplate, dashboardMixBTemplate, dashboardAnalyticsTemplate } from "@/lib/templates";
+import { aiChatStartTemplate, aiChatDoubleSidebarTemplate, agentThreadTemplate, dashboardCardTemplate, dashboardTableTemplate, agentWorkflowBuilderTemplate, agentAiWorkflowBuilderTemplate, agentAgentRunTemplate, dashboardMixATemplate, dashboardMixBTemplate, dashboardAnalyticsTemplate } from "@/lib/templates";
 import { templateSourceFile } from "@/lib/template-source";
 
 export type TemplateFile = { path: string; content: string };
@@ -140,6 +140,7 @@ const sharedShellItems = {
   "aichat-double-sidebar": { template: aiChatDoubleSidebarTemplate, load: () => import("@/public/r/base-ui/kalos-aichat-double-sidebar.json") },
   "agent-thread": { template: agentThreadTemplate, load: () => import("@/public/r/base-ui/kalos-agent-thread.json") },
   "dashboard-card": { template: dashboardCardTemplate, load: () => import("@/public/r/base-ui/kalos-dashboard-card.json") },
+  "dashboard-table": { template: dashboardTableTemplate, load: () => import("@/public/r/base-ui/kalos-dashboard-table.json") },
   "agent-workflow-builder": { template: agentWorkflowBuilderTemplate, load: () => import("@/public/r/base-ui/kalos-agent-workflow-builder.json") },
   "agent-ai-workflow-builder": { template: agentAiWorkflowBuilderTemplate, load: () => import("@/public/r/base-ui/kalos-agent-ai-workflow-builder.json") },
   "agent-agent-run": { template: agentAgentRunTemplate, load: () => import("@/public/r/base-ui/kalos-agent-agent-run.json") },

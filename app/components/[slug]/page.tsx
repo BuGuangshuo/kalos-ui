@@ -60,7 +60,7 @@ export default async function DetailPage({ params }: PageProps<"/components/[slu
   />;
   const item = componentPages[index];
   const type = libraryItems.find((entry) => entry.slug === slug)?.type ?? "Components";
-  if (!("category" in item)) return <BlockDetails item={item} pagination={pagination} />;
+  if (!("category" in item)) return <BlockDetails item={item} pagination={pagination} type={type} />;
   const [source, hoverCardDemoSource, tableDemoSource, tableOptionsSource, tablePaginationSource, tableIconsSource, designStackSource, stepperDemoSource, contextWindowDemoSource] = await Promise.all([
     slug === "kalos-command-menu"
       ? readFile(path.join(process.cwd(), "components/ui/kalos-command-menu-panel.tsx"), "utf8")
