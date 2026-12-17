@@ -1036,6 +1036,28 @@
       ]
     },
     {
+      "name": "kalos-model-picker-crew",
+      "type": "registry:ui",
+      "title": "Kalos 模型选择器",
+      "description": "对比模型的速度、质量、成本和首个 token 的等待时间，按需调整思考强度与联网搜索。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-model-picker-crew.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-model-picker-crew-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "kalos-agent-crew",
       "type": "registry:ui",
       "title": "Kalos 智能体团队",
@@ -1098,6 +1120,159 @@
         },
         {
           "path": "components/ui/kalos-agent-plan-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-context-map",
+      "type": "registry:ui",
+      "title": "Kalos 上下文矩阵",
+      "description": "用矩形面积表示上下文窗口中各项的 Token 用量。悬停查看详情，点击固定卡片，切换压缩前后对比保留、归入摘要和移除的内容。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-context-map.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-context-map-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-memory-graph",
+      "type": "registry:ui",
+      "title": "Kalos 记忆图谱",
+      "description": "围绕智能体展示记忆来源与工具权限，追踪正在回忆的内容、调用的工具和新学到的记忆。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-memory-graph.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-memory-graph-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-workflow-run-timeline",
+      "type": "registry:ui",
+      "title": "Kalos 工作流运行时间线",
+      "description": "在同一时间轴上追踪多次工作流运行，查看各阶段的耗时、待审批事项、失败重试和后续计划。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-workflow-run-timeline.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-workflow-run-timeline-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-inline-diff",
+      "type": "registry:ui",
+      "title": "Kalos 行内差异",
+      "description": "在原文中审阅智能体的改写建议，逐项或批量更正、忽略，支持撤销。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-inline-diff.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-inline-diff-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-reasoning-summary",
+      "type": "registry:ui",
+      "title": "Kalos 推理摘要",
+      "description": "按步骤展示智能体的推理耗时，联动高亮分类与模型，展开查看 token 用量、费用和检索来源。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-reasoning-summary.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-reasoning-summary-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-cost-waterfall",
+      "type": "registry:ui",
+      "title": "Kalos 费用瀑布图",
+      "description": "按运行顺序累计模型、工具和子智能体的费用与 Token 用量，定位费用最高的步骤并查看输入、输出或错误。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-cost-waterfall.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-cost-waterfall-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-rate-limit-planner",
+      "type": "registry:ui",
+      "title": "Kalos 限流规划器",
+      "description": "在 24 小时时间轴上拖动智能体任务，对照每分钟 token 限额查看叠加峰值、超限区间和错峰建议。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-rate-limit-planner.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-rate-limit-planner-styles.ts",
           "type": "registry:ui"
         }
       ]
@@ -2198,7 +2373,7 @@
       "name": "kalos-all",
       "type": "registry:block",
       "title": "Kalos UI 完整组件库",
-      "description": "一次安装全部 55 个 Base UI 组件。",
+      "description": "一次安装全部 63 个 Base UI 组件。",
       "dependencies": [
         "@base-ui/react",
         "@fontsource/inter",
@@ -2525,6 +2700,14 @@
           "type": "registry:ui"
         },
         {
+          "path": "registry/kalos/kalos-model-picker-crew.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-model-picker-crew-styles.ts",
+          "type": "registry:ui"
+        },
+        {
           "path": "registry/kalos/kalos-agent-crew.tsx",
           "type": "registry:ui"
         },
@@ -2546,6 +2729,62 @@
         },
         {
           "path": "components/ui/kalos-agent-plan-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-context-map.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-context-map-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-memory-graph.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-memory-graph-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-workflow-run-timeline.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-workflow-run-timeline-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-inline-diff.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-inline-diff-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-reasoning-summary.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-reasoning-summary-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-cost-waterfall.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-cost-waterfall-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-rate-limit-planner.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-rate-limit-planner-styles.ts",
           "type": "registry:ui"
         },
         {

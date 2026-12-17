@@ -494,15 +494,28 @@ const steeringCss = [
 const steeringStyleHref = `kalos-agent-steering-${createHash("sha256").update(steeringCss).digest("hex").slice(0, 12)}`;
 await writeFile("components/ui/kalos-agent-steering-styles.ts", `// Generated from design tokens and design/agent-steering.css.\nexport const steeringDefaults = ${JSON.stringify(inventory.defaults["agent-steering"])} as const;\nexport const steeringStyleHref = ${JSON.stringify(steeringStyleHref)};\nexport const steeringCss = ${JSON.stringify(steeringCss)};\n`);
 
+const pickerColors = inventory.components["model-picker-crew"];
+const pickerVars = (values) => Object.entries(values).map(([key, value]) => `--kmp-${key}:${value}`).join(";");
+const modelPickerCss = [
+  `:is(.kalos-model-picker-crew,.kmp-demo){--kmp-family:Roboto,${typography.family};font-family:var(--kmp-family);${pickerVars(inventory.defaults["model-picker-crew"])};${pickerVars(pickerColors.light)}}`,
+  `:where(.dark,[data-theme=dark]) :is(.kalos-model-picker-crew,.kmp-demo){${pickerVars(pickerColors.dark)}}`,
+  await readFile("design/model-picker-crew.css", "utf8"),
+].join("\n");
+const pickerStyleHref = `kalos-model-picker-crew-${createHash("sha256").update(modelPickerCss).digest("hex").slice(0, 12)}`;
+await writeFile("components/ui/kalos-model-picker-crew-styles.ts", `// Generated from design tokens and design/model-picker-crew.css.\nexport const pickerDefaults = ${JSON.stringify(inventory.defaults["model-picker-crew"])} as const;\nexport const pickerStyleHref = ${JSON.stringify(pickerStyleHref)};\nexport const modelPickerCss = ${JSON.stringify(modelPickerCss)};\n`);
+
 const crewColors = inventory.components["agent-crew"];
 const crewVars = (values) => Object.entries(values).map(([key, value]) => `--kcr-${key}:${value}`).join(";");
+// Bundle the same wave in each standalone component, scoped to its own root.
+const cardWaveCss = await readFile("design/agent-card-wave.css", "utf8");
 const crewCss = [
   `.kalos-agent-crew{--kcr-family:Roboto,${typography.family};font-family:var(--kcr-family);${crewVars(inventory.defaults["agent-crew"])};${crewVars(crewColors.light)}}`,
   `:where(.dark,[data-theme=dark]) .kalos-agent-crew{${crewVars(crewColors.dark)}}`,
   await readFile("design/agent-crew.css", "utf8"),
+  cardWaveCss,
 ].join("\n");
 const crewStyleHref = `kalos-agent-crew-${createHash("sha256").update(crewCss).digest("hex").slice(0, 12)}`;
-await writeFile("components/ui/kalos-agent-crew-styles.ts", `// Generated from design tokens and design/agent-crew.css.\nexport const crewDefaults = ${JSON.stringify(inventory.defaults["agent-crew"])} as const;\nexport const crewStyleHref = ${JSON.stringify(crewStyleHref)};\nexport const crewCss = ${JSON.stringify(crewCss)};\n`);
+await writeFile("components/ui/kalos-agent-crew-styles.ts", `// Generated from design tokens, design/agent-crew.css and design/agent-card-wave.css.\nexport const crewDefaults = ${JSON.stringify(inventory.defaults["agent-crew"])} as const;\nexport const crewStyleHref = ${JSON.stringify(crewStyleHref)};\nexport const crewCss = ${JSON.stringify(crewCss)};\n`);
 
 const boardColors = inventory.components["agent-board"];
 const boardVars = (values) => Object.entries(values).map(([key, value]) => `--kab-${key}:${value}`).join(";");
@@ -754,4 +767,100 @@ const portraits = await Promise.all(reviewers.map(async ({ avatar }) =>
 ));
 await writeFile("components/templates/dashboard-table/avatars.ts", `// Generated from the Combobox reviewer portraits.
 export const portraits: readonly string[] = ${JSON.stringify(portraits, null, 2)};
+`);
+
+const waterfall = inventory.components["cost-waterfall"];
+const waterfallVars = values => Object.entries(values).map(([key, value]) => `--kcw-${key}:${value}`).join(";");
+const waterfallCss = [
+  `.kalos-cost-waterfall{font-family:Roboto,${typography.family};${waterfallVars(inventory.defaults["cost-waterfall"])};${waterfallVars(waterfall.light)}}`,
+  `:where(.dark,[data-theme=dark]) .kalos-cost-waterfall{${waterfallVars(waterfall.dark)};color-scheme:dark}`,
+  await readFile("design/cost-waterfall.css", "utf8"),
+].join("\n");
+const waterfallHref = `kalos-cost-waterfall-${createHash("sha256").update(waterfallCss).digest("hex").slice(0, 12)}`;
+await writeFile("components/ui/kalos-cost-waterfall-styles.ts", `// Generated from design tokens and design/cost-waterfall.css.
+export const waterfallHref = ${JSON.stringify(waterfallHref)};
+export const waterfallCss = ${JSON.stringify(waterfallCss)};
+`);
+
+const planner = inventory.components["rate-limit-planner"];
+const plannerVars = values => Object.entries(values).map(([key, value]) => `--krp-${key}:${value}`).join(";");
+const plannerCss = [
+  `.kalos-rate-limit-planner{font-family:Roboto,${typography.family};${plannerVars(inventory.defaults["rate-limit-planner"])};${plannerVars(planner.light)}}`,
+  `:where(.dark,[data-theme=dark]) .kalos-rate-limit-planner{${plannerVars(planner.dark)};color-scheme:dark}`,
+  await readFile("design/rate-limit-planner.css", "utf8"),
+].join("\n");
+const plannerHref = `kalos-rate-limit-planner-${createHash("sha256").update(plannerCss).digest("hex").slice(0, 12)}`;
+await writeFile("components/ui/kalos-rate-limit-planner-styles.ts", `// Generated from design tokens and design/rate-limit-planner.css.
+export const plannerHref = ${JSON.stringify(plannerHref)};
+export const plannerCss = ${JSON.stringify(plannerCss)};
+`);
+
+const inlineDiff = inventory.components["inline-diff"];
+const inlineDiffVars = values => Object.entries(values).map(([key, value]) => `--kid-${key}:${value}`).join(";");
+const inlineDiffCss = [
+  `.kalos-inline-diff{font-family:Roboto,${typography.family};${inlineDiffVars(inventory.defaults["inline-diff"])};${inlineDiffVars(inlineDiff.light)}}`,
+  `:where(.dark,[data-theme=dark]) .kalos-inline-diff{${inlineDiffVars(inlineDiff.dark)};color-scheme:dark}`,
+  await readFile("design/inline-diff.css", "utf8"),
+].join("\n");
+const inlineDiffHref = `kalos-inline-diff-${createHash("sha256").update(inlineDiffCss).digest("hex").slice(0, 12)}`;
+await writeFile("components/ui/kalos-inline-diff-styles.ts", `// Generated from design tokens and design/inline-diff.css.
+export const inlineDiffHref = ${JSON.stringify(inlineDiffHref)};
+export const inlineDiffCss = ${JSON.stringify(inlineDiffCss)};
+`);
+
+const summary = inventory.components["reasoning-summary"];
+const summaryVars = values => Object.entries(values).map(([key, value]) => `--krs-${key}:${value}`).join(";");
+const summaryCss = [
+  `.kalos-reasoning-summary{font-family:Roboto,${typography.family};${summaryVars(inventory.defaults["reasoning-summary"])};${summaryVars(summary.light)}}`,
+  `:where(.dark,[data-theme=dark]) .kalos-reasoning-summary{${summaryVars(summary.dark)};color-scheme:dark}`,
+  await readFile("design/reasoning-summary.css", "utf8"),
+].join("\n");
+const summaryHref = `kalos-reasoning-summary-${createHash("sha256").update(summaryCss).digest("hex").slice(0, 12)}`;
+await writeFile("components/ui/kalos-reasoning-summary-styles.ts", `// Generated from design tokens and design/reasoning-summary.css.
+export const summaryHref = ${JSON.stringify(summaryHref)};
+export const summaryCss = ${JSON.stringify(summaryCss)};
+`);
+
+const runTimeline = inventory.components["workflow-run-timeline"];
+const runTimelineVars = values => Object.entries(values).map(([key, value]) => `--kwrt-${key}:${value}`).join(";");
+const runTimelineCss = [
+  `.kalos-workflow-run-timeline{font-family:Roboto,${typography.family};${runTimelineVars(inventory.defaults["workflow-run-timeline"])};${runTimelineVars(runTimeline.light)}}`,
+  `:where(.dark,[data-theme=dark]) .kalos-workflow-run-timeline{${runTimelineVars(runTimeline.dark)};color-scheme:dark}`,
+  await readFile("design/workflow-run-timeline.css", "utf8"),
+].join("\n");
+const runTimelineHref = `kalos-workflow-run-timeline-${createHash("sha256").update(runTimelineCss).digest("hex").slice(0, 12)}`;
+await writeFile("components/ui/kalos-workflow-run-timeline-styles.ts", `// Generated from design tokens and design/workflow-run-timeline.css.
+export const runTimelineHref = ${JSON.stringify(runTimelineHref)};
+export const runTimelineCss = ${JSON.stringify(runTimelineCss)};
+`);
+
+const memoryGraph = inventory.components["memory-graph"];
+const memoryGraphVars = values => Object.entries(values).map(([key, value]) => `--kmg-${key}:${value}`).join(";");
+const waveTokens = ({ blue, veil, highlight }) => memoryGraphVars({ "wave-color": blue, veil, highlight });
+const memoryGraphCss = [
+  `.kalos-memory-graph{font-family:Roboto,${typography.family};${memoryGraphVars(inventory.defaults["memory-graph"])};${memoryGraphVars(memoryGraph.light)};${waveTokens(crewColors.light)};--kmg-wave-time:${inventory.defaults["agent-crew"]["wave-time"]}}`,
+  `:where(.dark,[data-theme=dark]) .kalos-memory-graph{${memoryGraphVars(memoryGraph.dark)};${waveTokens(crewColors.dark)};color-scheme:dark}`,
+  await readFile("design/memory-graph.css", "utf8"),
+  cardWaveCss.replaceAll(".kalos-agent-crew", ".kalos-memory-graph").replaceAll("kcr-", "kmg-"),
+].join("\n");
+const memoryGraphHref = `kalos-memory-graph-${createHash("sha256").update(memoryGraphCss).digest("hex").slice(0, 12)}`;
+await writeFile("components/ui/kalos-memory-graph-styles.ts", `// Generated from design tokens, design/memory-graph.css and design/agent-card-wave.css.
+export const memoryGraphHref = ${JSON.stringify(memoryGraphHref)};
+export const memoryGraphCss = ${JSON.stringify(memoryGraphCss)};
+`);
+
+const mapColors = inventory.components["context-map"];
+const mapVars = values => Object.entries(values).map(([key,value]) => `--kcm-${key}:${value}`).join(";");
+const mapKinds = Object.keys(mapColors.light).filter(key => key.endsWith("-ink")).map(key => key.slice(0,-4));
+const contextMapCss = [
+  `.kalos-context-map{font-family:Roboto,${typography.family};${mapVars(inventory.defaults["context-map"])};${mapVars(mapColors.light)}}`,
+  `:where(.dark,[data-theme=dark]) .kalos-context-map{${mapVars(mapColors.dark)};color-scheme:dark}`,
+  ...mapKinds.map(kind => `.kalos-context-map [data-kind="${kind}"]{${["ink","edge","bg"].map(prop => `--kcm-tile-${prop}:var(--kcm-${kind}-${prop})`).join(";")}}`),
+  await readFile("design/context-map.css", "utf8"),
+].join("\n");
+const contextMapHref = `kalos-context-map-${createHash("sha256").update(contextMapCss).digest("hex").slice(0,12)}`;
+await writeFile("components/ui/kalos-context-map-styles.ts", `// Generated from design tokens and design/context-map.css.
+export const contextMapHref = ${JSON.stringify(contextMapHref)};
+export const contextMapCss = ${JSON.stringify(contextMapCss)};
+export const contextMapGap = ${parseFloat(inventory.defaults["context-map"].gap)};
 `);

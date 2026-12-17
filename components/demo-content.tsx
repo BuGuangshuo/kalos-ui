@@ -64,7 +64,15 @@ import { OtpInputDemo } from "@/components/otp-input-demo";
 import { AIAnswerDemo } from "@/components/ai-answer-demo";
 import { BreakdownChartDemo } from "@/components/breakdown-chart-demo";
 // KalosFileDiff used via FileDiffDemo
+import { WorkflowRunTimelineDemo } from "@/components/workflow-run-timeline-demo";
+import { ContextMapDemo } from "@/components/context-map-demo";
+import { MemoryGraphDemo } from "@/components/memory-graph-demo";
+import { InlineDiffDemo } from "@/components/inline-diff-demo";
+import { ReasoningSummaryDemo } from "@/components/reasoning-summary-demo";
+import { CostWaterfallDemo } from "@/components/cost-waterfall-demo";
+import { RateLimitPlannerDemo } from "@/components/rate-limit-planner-demo";
 import { AgentSteeringDemo } from "@/components/agent-steering-demo";
+import { ModelPickerCrewDemo } from "@/components/model-picker-crew-demo";
 import { AgentCrewDemo } from "@/components/agent-crew-demo";
 import { AgentBoardDemo } from "@/components/agent-board-demo";
 import { AgentPlanDemo } from "@/components/agent-plan-demo";
@@ -370,8 +378,24 @@ export function DemoContent({
       return <ResponseStreamDemo compact={compact} />;
     case "kalos-thinking-state":
       return <ThinkingStateDemo compact={compact} />;
+    case "kalos-workflow-run-timeline":
+      return <WorkflowRunTimelineDemo />;
+    case "kalos-context-map":
+      return <ContextMapDemo />;
+    case "kalos-memory-graph":
+      return <MemoryGraphDemo />;
+    case "kalos-inline-diff":
+      return <InlineDiffDemo />;
+    case "kalos-reasoning-summary":
+      return <ReasoningSummaryDemo />;
+    case "kalos-cost-waterfall":
+      return <CostWaterfallDemo />;
+    case "kalos-rate-limit-planner":
+      return <RateLimitPlannerDemo />;
     case "kalos-agent-steering":
       return <AgentSteeringDemo />;
+    case "kalos-model-picker-crew":
+      return <ModelPickerCrewDemo />;
     case "kalos-agent-crew":
       return <AgentCrewDemo />;
     case "kalos-agent-board":

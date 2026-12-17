@@ -224,6 +224,153 @@ export default function UsageExample({ openTopUp }: {
   />;
 }`;
 
+  if (item.slug === "kalos-workflow-run-timeline") return `import {
+  KalosWorkflowRunTimeline,
+  type WorkflowRun,
+} from "@/components/ui/kalos-workflow-run-timeline";
+
+const from = new Date(2026, 11, 14).getTime();
+const hour = 3_600_000;
+const runs: WorkflowRun[] = [
+  {
+    id: "run-1283",
+    label: "#1283",
+    subject: "Vela Freight",
+    until: from + 36 * hour,
+    phases: [
+      { id: "draft", kind: "agent", title: "起草邮件", start: from + 2 * hour, end: from + 3 * hour },
+      { id: "review", kind: "approval", title: "等待审批", start: from + 3 * hour, status: "needs-you" },
+    ],
+  },
+];
+
+export function RunHistory() {
+  return (
+    <KalosWorkflowRunTimeline
+      runs={runs}
+      from={from}
+      to={from + 48 * hour}
+      now={from + 15 * hour}
+      labels={{ agent: "智能体", approval: "审批" }}
+    />
+  );
+}`;
+
+  if (item.slug === "kalos-context-map") return `import { KalosContextMap, type ContextBlock } from "@/components/ui/kalos-context-map"
+
+const before: ContextBlock[] = [
+  { id: "rules", label: "系统提示词", kind: "system", tokens: 6200 },
+  { id: "file", label: "payment.ts", kind: "file", tokens: 17600 },
+  { id: "chat", label: "对话", kind: "chat", tokens: 42900 },
+  { id: "search", label: "搜索结果", kind: "result", tokens: 15600 },
+]
+
+export default function Example() {
+  return (
+    <KalosContextMap
+      limit={100000}
+      blocks={[
+        before[0], before[1],
+        { id: "brief", label: "摘要", kind: "summary", tokens: 8600 },
+      ]}
+      compaction={{ before, summarized: ["chat"], dropped: ["search"], summary: "brief" }}
+    />
+  )
+}`;
+  if (item.slug === "kalos-memory-graph") return `"use client"
+
+import { useState } from "react"
+import { KalosMemoryGraph, type Memory } from "@/components/ui/kalos-memory-graph"
+
+export function Example() {
+  const [memories, setMemories] = useState<Memory[]>([
+    { id: "style", text: "偏好简短回答", source: "来自对话反馈", artifact: { name: "对话记录", kind: "chat" } },
+    { id: "date", text: "12 月 11 日上线", via: "notion", artifact: { name: "standup.md" } },
+  ])
+
+  return (
+    <KalosMemoryGraph
+      agent={{ id: "assistant", name: "Agent智能体", subtitle: "个人助理" }}
+      memories={memories}
+      tools={[{ id: "notion", name: "Notion", access: "读取", scope: "设计知识库" }]}
+      using={["notion"]}
+      recalling={["style"]}
+      onForget={item => setMemories(list => list.filter(m => m.id !== item.id))}
+    />
+  )
+}`;
+  if (item.slug === "kalos-inline-diff") return `import { KalosInlineDiff } from "@/components/ui/kalos-inline-diff";
+
+export default function Example() {
+  return (
+    <KalosInlineDiff
+      label="AI 建议 · 精简表述"
+      original="现在，你可以通过点击按钮将所有联系人导出为 CSV 文件。"
+      suggested="你可以一键将所有联系人导出为 CSV。"
+    />
+  );
+}`;
+  if (item.slug === "kalos-reasoning-summary") return `import { KalosReasoningSummary } from "@/components/ui/kalos-reasoning-summary";
+
+export function AnswerSummary() {
+  return (
+    <KalosReasoningSummary
+      steps={[
+        { id: "docs", kind: "search", label: "查阅接口文档", model: "opus", ms: 1800 },
+        { id: "retry", kind: "code", label: "添加重试逻辑", model: "gpt", ms: 1600 },
+        { id: "check", kind: "test", label: "运行限流测试", model: "gpt", ms: 2600 },
+      ]}
+      models={[
+        { id: "opus", name: "Claude Opus 5.5", role: "Researching", effort: "medium" },
+        { id: "gpt", name: "GPT-5.5", role: "Solving", effort: "max",
+          provider: "OpenAI", tokens: { input: 24000, output: 4000 }, cost: 0.09 },
+      ]}
+      sources={[{ name: "GitHub", detail: "REST API 限额", href: "https://docs.github.com/rest" }]}
+    />
+  );
+}`;
+
+  if (item.slug === "kalos-cost-waterfall") return `import { KalosCostWaterfall, type CostStep } from "@/components/ui/kalos-cost-waterfall";
+
+const steps: CostStep[] = [
+  { id: "search", name: "研究员", kind: "agent", status: "done", duration: 1800,
+    children: [
+      { id: "web", name: "web_search", kind: "tool", status: "done",
+        input: "API 价格", output: "找到 9 个页面", cost: 0.01, duration: 1300 },
+    ] },
+  { id: "write", name: "撰写报告", kind: "llm", model: "Opus 5.5",
+    status: "done", tokensIn: 4120, tokensOut: 960, cost: 0.044,
+    input: "按供应商对比价格", output: "已生成价格表", duration: 3000 },
+];
+
+export function ReportCost() {
+  return <KalosCostWaterfall steps={steps} task="生成价格报告" />;
+}`;
+  if (item.slug === "kalos-rate-limit-planner") return `"use client";
+
+import { useState } from "react";
+import { KalosRateLimitPlanner, type PlannedRun } from "@/components/ui/kalos-rate-limit-planner";
+
+const initial: PlannedRun[] = [
+  { id: "inbox", name: "收件箱分类", at: 480, peak: 46000, rise: 45, halfLife: 70 },
+  { id: "leads", name: "客户调研", at: 890, peak: 82000, rise: 60, halfLife: 90 },
+  { id: "report", name: "撰写报告", at: 930, peak: 74000, rise: 55, halfLife: 100 },
+  { id: "review", name: "代码审查", at: 1110, peak: 36000, rise: 30, halfLife: 60 },
+];
+
+export function Schedule() {
+  const [runs, setRuns] = useState(initial);
+  return (
+    <KalosRateLimitPlanner
+      runs={runs}
+      onRunsChange={setRuns}
+      limit={120000}
+      now={630}
+      checkpoint={{ at: 1380, label: "夜间批处理" }}
+    />
+  );
+}`;
+
   if (item.slug === "kalos-agent-steering") return `"use client";
 
 import { useState } from "react";
@@ -257,6 +404,31 @@ export function MigrationRun() {
   );
 }`;
 
+  if (item.slug === "kalos-model-picker-crew") return `"use client";
+
+import { KalosModelPickerCrew } from "@/components/ui/kalos-model-picker-crew";
+
+const AnthropicIcon = () => (
+  <span style={{ display: "block", width: "14px", height: "14px", background: "#CF7152", mask: "url(/decision-card/claude.svg) center / contain no-repeat" }} />
+);
+const OpenAIIcon = () => (
+  <span style={{ display: "block", width: "14px", height: "14px", background: "currentColor", mask: "url(/decision-card/openai.svg) center / contain no-repeat" }} />
+);
+const GeminiIcon = () => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src="/decision-card/gemini.svg" alt="" style={{ width: "14px", height: "14px", objectFit: "contain" }} />
+);
+
+const models = [
+  { id: "claude", name: "Claude Opus 5.5", description: "复杂推理", speed: 2, quality: 5, cost: 5, latencyMs: 2100, pricePerM: 25, icon: <AnthropicIcon /> },
+  { id: "gpt63", name: "GPT-6.3 Astra", description: "通用能力", speed: 4, quality: 4, cost: 3, latencyMs: 700, pricePerM: 10, icon: <OpenAIIcon /> },
+  { id: "gemini", name: "Gemini 4 Neon", description: "多模态", speed: 3, quality: 4, cost: 4, latencyMs: 1100, pricePerM: 14, icon: <GeminiIcon /> },
+  { id: "auto", name: "Auto", description: "按消息选择" },
+];
+
+export function ComposerToolbar() {
+  return <KalosModelPickerCrew models={models} defaultValue="gpt63" />;
+}`;
   if (item.slug === "kalos-agent-crew") return `"use client";
 
 import { useState } from "react";

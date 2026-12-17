@@ -179,6 +179,21 @@
     ]
   },
   {
+    "title": "更新日志 · v1.2.0 — 新增 8 个 Agent 组件",
+    "href": "/docs/changelog#v1-2-0",
+    "section": "文档",
+    "paragraphs": [
+      "在原文中标出增删，支持逐项审阅、批量更正或忽略，以及撤销。",
+      "支持在费用与 Token 用量之间切换，可定位花费最高的步骤，展开查看调用详情。",
+      "在对话工具栏中比较模型速度、质量与费用，调整思考强度时可预览首个 token 的预计等待时间。",
+      "可拖动任务调整开始时间，标出每分钟 token 用量超限的时段，并支持自动错峰。",
+      "按步骤展示推理耗时，可查看各模型的用量、费用和检索来源。",
+      "可对照多次运行的进度，悬停或聚焦轨道查看审批、重试和等待耗时。",
+      "按 Token 用量展示文件、工具和对话占比，可切换智能体，查看压缩前后保留、归入摘要和移除的内容。",
+      "展示智能体记住了什么、信息来自哪里，以及正在使用哪些工具。点击卡片可管理记忆与访问权限。"
+    ]
+  },
+  {
     "title": "更新日志 · v1.1.0 — 新增 Agent Crew、Agent Board 等多个 Agent 组件与后台表格模版",
     "href": "/docs/changelog#v1-1-0",
     "section": "文档",
@@ -1314,6 +1329,32 @@
     ]
   },
   {
+    "title": "Model Picker Crew 模型选择器",
+    "href": "/components/kalos-model-picker-crew",
+    "section": "组件",
+    "paragraphs": [
+      "对比模型的速度、质量、成本和首个 token 的等待时间，按需调整思考强度与联网搜索。"
+    ]
+  },
+  {
+    "title": "Model Picker Crew 模型选择器 · API",
+    "href": "/components/kalos-model-picker-crew#api",
+    "section": "组件",
+    "paragraphs": [
+      "每项包含唯一 id 和 name，可传 description 与 icon（ReactNode）。未传图标时显示首字母",
+      "模型的速度、质量与成本，取值 1 到 5。成本越高费用越高，全部省略时显示动态分配",
+      "首个 token 的基准延迟（毫秒）与每百万 token 的美元价格。开启思考后按低、中、高分别估算为基准的 1.6、2.5、4 倍延迟",
+      "受控、初始模型 ID 和确认选择回调",
+      "控制深度思考与强度选项的显示",
+      "受控强度、初始强度与变更回调。关闭思考保留强度",
+      "联网搜索状态、初始值与变更回调",
+      "菜单展开状态、初始值与变更回调",
+      "无指针或键盘操作时预览指定模型，适用于自动演示",
+      "相对触发器的展开方向和对齐边。菜单绝对定位，父容器需允许溢出",
+      "根节点样式类"
+    ]
+  },
+  {
     "title": "Agent Crew 智能体团队",
     "href": "/components/kalos-agent-crew",
     "section": "组件",
@@ -1389,6 +1430,192 @@
       "显示取消按钮并处理取消操作",
       "在失败项下显示重试按钮，点击后返回该步骤的 id",
       "容器样式类"
+    ]
+  },
+  {
+    "title": "Context Map 上下文矩阵",
+    "href": "/components/kalos-context-map",
+    "section": "组件",
+    "paragraphs": [
+      "用矩形面积表示上下文窗口中各项的 Token 用量。悬停查看详情，点击固定卡片，切换压缩前后对比保留、归入摘要和移除的内容。"
+    ]
+  },
+  {
+    "title": "Context Map 上下文矩阵 · API",
+    "href": "/components/kalos-context-map#api",
+    "section": "组件",
+    "paragraphs": [
+      "按展示顺序传入完整列表，每项包含稳定且唯一的 id、label、kind 和 tokens。用量变化时沿用原 id",
+      "系统提示词、工具、记忆、文件、对话、工具结果或摘要，决定色块样式",
+      "详情文字、图标和悬停时展示的明细列表",
+      "上下文窗口的 Token 上限，剩余部分显示斜线纹理",
+      "单模型名称和品牌图标",
+      "每项提供 id、name、limit，可加 model 和 icon。选中项的上限优先，切换时由调用方更新 blocks 和压缩记录",
+      "before 为压缩前的完整列表，summarized 和 dropped 为归入摘要和移除的 ID 数组，summary 指向当前摘要 ID。传 null 预留对比栏",
+      "控制当前压缩视图，省略 view 时由组件管理",
+      "展示运行中的状态和旋转图标",
+      "点击图块时返回对应数据，点击可用空间时返回 null",
+      "矩阵标题和根节点样式类"
+    ]
+  },
+  {
+    "title": "Memory Graph 记忆图谱",
+    "href": "/components/kalos-memory-graph",
+    "section": "组件",
+    "paragraphs": [
+      "围绕智能体展示记忆来源与工具权限，追踪正在回忆的内容、调用的工具和新学到的记忆。"
+    ]
+  },
+  {
+    "title": "Memory Graph 记忆图谱 · API",
+    "href": "/components/kalos-memory-graph#api",
+    "section": "组件",
+    "paragraphs": [
+      "中央智能体，运行状态会临时替换副标题",
+      "每条记忆提供唯一 id 和 text，可补充 source、tag、learned（毫秒时间戳）、uses 和 disabled。每侧超过六项时从第六项开始折叠",
+      "来源文件、对话或链接。via 指向工具 ID，新增记忆时从该工具传入光点",
+      "关联记忆 ID 列表、被替代的记忆 ID 和过期状态。过期记忆保留在图中，不计入总数",
+      "已连接和可添加的工具。提供 id、name，可传 logo、access、scope、note、used（毫秒时间戳）、calls 和 disabled",
+      "正在调用的工具和回忆的记忆 ID。停用的条目不参与高亮",
+      "显示详情开关，调用方将 disabled 更新为 !enabled",
+      "打开记忆时通知选中项，关闭时传 null。提供 onForget 后可从详情请求移除记忆",
+      "点击助手后可连接候选工具或选择、拖入文件。由调用方处理并更新数据",
+      "标题与根节点样式类。提供标题时显示记忆和工具数量",
+      "计算工具使用时间的基准毫秒时间戳和记忆学习日期格式"
+    ]
+  },
+  {
+    "title": "Workflow Run Timeline 工作流运行时间线",
+    "href": "/components/kalos-workflow-run-timeline",
+    "section": "组件",
+    "paragraphs": [
+      "在同一时间轴上追踪多次工作流运行，查看各阶段的耗时、待审批事项、失败重试和后续计划。"
+    ]
+  },
+  {
+    "title": "Workflow Run Timeline 工作流运行时间线 · API",
+    "href": "/components/kalos-workflow-run-timeline#api",
+    "section": "组件",
+    "paragraphs": [
+      "每次运行包含唯一 id、标签 label 和阶段列表 phases，可用 subject 标记关联对象",
+      "计划任务以虚线表示。until 让轨道延伸到预计结束时间",
+      "每个阶段提供 id、kind、标题 title 和开始时间 start，可传结束时间 end、状态 status 及备注 note",
+      "智能体图标的 3 × 3 点阵，按从左到右、从上到下的顺序用 1 表示亮点、0 表示空位",
+      "当前阶段决定运行状态，已重试的失败阶段保留在轨道和详情中",
+      "可见区间的开始和结束。时间数字均为毫秒时间戳，短于一天时显示分秒刻度",
+      "指定当前时间戳，可用于回放或同步服务端时钟",
+      "传入后在顶部显示标题和运行统计",
+      "自定义 trigger、lookup、agent、approval、action、wait 和 record 的图例名称",
+      "传入后显示时间段切换按钮，父组件通过 from 和 to 更新区间",
+      "点击或通过键盘激活轨道时返回运行 ID",
+      "附加样式类，可设置 --kwrt-max-height 调整默认 560px 的滚动区域"
+    ]
+  },
+  {
+    "title": "Inline Diff 行内差异",
+    "href": "/components/kalos-inline-diff",
+    "section": "组件",
+    "paragraphs": [
+      "在原文中审阅智能体的改写建议，逐项或批量更正、忽略，支持撤销。"
+    ]
+  },
+  {
+    "title": "Inline Diff 行内差异 · API",
+    "href": "/components/kalos-inline-diff#api",
+    "section": "组件",
+    "paragraphs": [
+      "原文和建议稿。diffWords 按词比较并合并相邻的删改",
+      "优先使用预先计算的片段。相同部分传 { type: 'equal', text }，改动传 { type: 'change', remove, insert }",
+      "卡片顶部的改写要求",
+      "每次处理、撤销或重置后返回当前文本，待处理部分保留原文",
+      "处理最后一项后返回完整结果",
+      "highlight(index | null)、accept(index)、reject(index) 的索引从 0 开始，只计算改动。另支持 acceptAll()、rejectAll()、undo()、reset()",
+      "根元素样式类"
+    ]
+  },
+  {
+    "title": "Reasoning Summary 推理摘要",
+    "href": "/components/kalos-reasoning-summary",
+    "section": "组件",
+    "paragraphs": [
+      "按步骤展示智能体的推理耗时，联动高亮分类与模型，展开查看 token 用量、费用和检索来源。"
+    ]
+  },
+  {
+    "title": "Reasoning Summary 推理摘要 · API",
+    "href": "/components/kalos-reasoning-summary#api",
+    "section": "组件",
+    "paragraphs": [
+      "按执行顺序传入，每项包含唯一 id、分类 kind、可选说明 label 和模型 ID model",
+      "耗时以毫秒计。当前运行步骤省略 ms 时自动计时，完成时传入最终耗时",
+      "模型 id、名称 name、图标 logo、角色 role 与推理强度 effort（low、medium、high 或 max）",
+      "展开后显示提供商、输入输出 token 总量、美元费用及说明",
+      "每项包含 name 和可选的 logo、detail、href。只展示部分来源时可指定总数",
+      "运行时点阵闪烁，按预计总耗时（毫秒）在时间条末尾保留剩余轨道",
+      "通过 label、color 和可选 icon 自定义分类或覆盖 search、analyze、code、test",
+      "根据智能体 ID 生成点阵，可指定颜色",
+      "初始展开步骤列表",
+      "卡片附加样式类"
+    ]
+  },
+  {
+    "title": "Cost Waterfall 费用瀑布图",
+    "href": "/components/kalos-cost-waterfall",
+    "section": "组件",
+    "paragraphs": [
+      "按运行顺序累计模型、工具和子智能体的费用与 Token 用量，定位费用最高的步骤并查看输入、输出或错误。"
+    ]
+  },
+  {
+    "title": "Cost Waterfall 费用瀑布图 · API",
+    "href": "/components/kalos-cost-waterfall#api",
+    "section": "组件",
+    "paragraphs": [
+      "按运行顺序传入步骤，每项包含全树唯一 id、名称 name、类型 kind 和状态 status。用 children 嵌套子步骤",
+      "类型决定条形颜色和详情标签，状态控制运行高光与错误标记",
+      "只传当前步骤的费用和输入、输出 Token 数，子步骤自动汇总。负费用表示抵扣",
+      "名称旁优先显示模型名，其次显示补充信息，可传入品牌图标",
+      "已用毫秒数，运行时随步骤数据更新",
+      "展开步骤查看输入和输出，发生错误时优先显示错误",
+      "任务名称和卡片标题",
+      "覆盖整体运行状态",
+      "受控或初始统计方式",
+      "请求切换统计方式",
+      "受控或初始折叠的步骤 ID",
+      "返回折叠后的 ID 列表",
+      "受控或初始展开详情的步骤 ID",
+      "打开时返回步骤和 ID，关闭时 ID 为 null",
+      "行区最大高度（px），超出后滚动",
+      "统一格式化费用与刻度",
+      "根元素附加样式类"
+    ]
+  },
+  {
+    "title": "Rate Limit Planner 限流规划器",
+    "href": "/components/kalos-rate-limit-planner",
+    "section": "组件",
+    "paragraphs": [
+      "在 24 小时时间轴上拖动智能体任务，对照每分钟 token 限额查看叠加峰值、超限区间和错峰建议。"
+    ]
+  },
+  {
+    "title": "Rate Limit Planner 限流规划器 · API",
+    "href": "/components/kalos-rate-limit-planner#api",
+    "section": "组件",
+    "paragraphs": [
+      "受控任务或初始任务。每项包含唯一 id、名称 name、开始时间 at（从午夜起的分钟数）和峰值 peak（tokens / 分钟）",
+      "达到峰值所需的分钟数和衰减半衰期（分钟）",
+      "任务执行日期类型与自定义 CSS 颜色",
+      "拖动、错峰、编辑、添加或删除时返回完整任务列表",
+      "每分钟允许使用的 token 数量",
+      "触发接近限额提示的比例",
+      "24 小时窗口的起始小时",
+      "从午夜起的分钟数，已开始的任务固定在原位",
+      "从窗口起点到 now 均匀采样的每分钟用量，用于绘制实线和估算峰值",
+      "仅显示当日适用的任务",
+      "标记固定检查时间和名称，at 为从午夜起的分钟数",
+      "受控选中项及选中回调，图表高亮对应任务",
+      "卡片标题和附加样式类"
     ]
   },
   {

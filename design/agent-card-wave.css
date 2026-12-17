@@ -1,0 +1,122 @@
+.kalos-agent-crew {
+  .kcr-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    container-type: size;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+  .kcr-wave {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+    opacity: 0;
+    animation: kcr-fade var(--kcr-wave-time) cubic-bezier(0.22, 1, 0.36, 1)
+      var(--arrival) forwards;
+  }
+  .kcr-wave[data-edge="top"] {
+    transform: rotate(180deg);
+  }
+  .kcr-wave[data-edge="left"],
+  .kcr-wave[data-edge="right"] {
+    width: 100cqh;
+    height: 100cqw;
+    transform-origin: 0 0;
+    transform: translateX(100cqw) rotate(90deg);
+  }
+  .kcr-wave[data-edge="right"] {
+    transform: translateY(100cqh) rotate(-90deg);
+  }
+  /* A broken ridge of pigment and a narrower highlight travel independently. */
+  .kcr-wave i {
+    position: absolute;
+    left: 50%;
+    width: 271px;
+    height: 96px;
+    bottom: -46px;
+    margin-left: -131.5px;
+    transform-origin: 50% calc(100% - 15.5px);
+    filter: blur(13.8px);
+    animation: kcr-rise var(--kcr-wave-time) ease-in-out var(--arrival) both;
+  }
+  .kcr-wave i::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(
+      0 0,
+      22% 42%,
+      33% 42%,
+      43% 25%,
+      56% 25%,
+      66% 27%,
+      77% 27%,
+      100% 17%,
+      100% 100%,
+      0 100%
+    );
+    background: linear-gradient(
+      color-mix(
+          in srgb,
+          color-mix(in srgb, var(--tone) 55%, white) 55%,
+          transparent
+        )
+        21%,
+      color-mix(in srgb, var(--tone) 50%, transparent) 35%,
+      color-mix(
+          in srgb,
+          color-mix(in srgb, var(--tone) 85%, black) 45%,
+          transparent
+        )
+        52%
+    );
+  }
+  .kcr-wave i + i {
+    width: 228px;
+    height: 81px;
+    margin-left: -110px;
+    bottom: -48px;
+    transform-origin: 50% calc(100% - 13px);
+    filter: blur(11.6px);
+    mix-blend-mode: plus-lighter;
+    opacity: var(--kcr-highlight);
+    animation-name: kcr-highlight;
+  }
+  .kcr-wave i + i::before {
+    background: white;
+  }
+  .kcr-wave::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--kcr-veil);
+  }
+}
+
+@keyframes kcr-fade {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kcr-rise {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-11px, -81px) scale(1.08, 2);
+  }
+}
+@keyframes kcr-highlight {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-9px, -72px) scale(1.04, 1.8);
+  }
+}

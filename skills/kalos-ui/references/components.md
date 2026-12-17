@@ -34,6 +34,14 @@ Use the slug with the Base UI registry URL in SKILL.md. React named exports use 
 | kalos-context-compaction | Pass entries and limit to `KalosContextCompaction`. Set compacting to pending IDs, then replace those entries with a summary containing their IDs in replaces. |
 | kalos-agent-cursor | `KalosAgentCursor` positions `cursors` by agent ID and block offsets. Pass `agents`, `blocks`, optional `comments` and `suggestions`. Apply edits with `acceptSuggestion(blocks, suggestions, id)`. |
 | kalos-agent-steering | Use `KalosAgentSteering` with controlled steps and queue. Move a note with the same ID into step notes with `picked` set to `next` or `now` in one update. |
+| kalos-context-map | Pass ordered blocks with stable IDs and a token limit. Use compaction.before and summarized / dropped ID lists for comparison. |
+| kalos-memory-graph | Pass agent, memories and tools with stable IDs. Set using and recalling for live activity and update data in toggle, forget and add callbacks. |
+| kalos-workflow-run-timeline | Pass runs with timed phases and a from/to range. Use now for playback, until for planned completion and onOpen to handle activation. |
+| kalos-inline-diff | Pass original and suggested strings or precomputed changes. Use onDone for the reviewed text. |
+| kalos-reasoning-summary | Pass ordered steps with durations in ms. Match step.model to a model id. Omit ms for the running step to start its timer. |
+| kalos-cost-waterfall | Supply ordered steps with unique ids and own costs only. Children roll up automatically. Update running steps in place by id. |
+| kalos-rate-limit-planner | Set limit in tokens per minute and at in minutes after midnight. Pair runs with onRunsChange or pass defaultRuns. |
+| kalos-model-picker-crew | Pass models with unique IDs and optional 1–5 ratings. Use side="top" above a composer and keep overflow visible. |
 | kalos-agent-crew | Pass a nested CrewAgent root and append handoffs with unique IDs. Update the tree in onSteer and switch root and handoffs together on project change. |
 | kalos-agent-board | Pass chronological updates with unique IDs to `KalosAgentBoard`. Pair `highlight` with `onHighlight` to trace connections. Clear the project’s `needs` after review. |
 | kalos-agent-plan | Use `KalosAgentPlan` with stable step IDs. Run the edited order from `onRun`, update `steps` and `status`, and resume at the failed ID from `onRetry`. |

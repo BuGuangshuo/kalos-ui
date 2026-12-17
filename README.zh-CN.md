@@ -267,6 +267,14 @@ Kalos UI 可配合 [shadcn MCP 服务](https://kalosui.vercel.app/docs/mcp)使�
 | [Response Stream / 流式回复](https://kalosui.vercel.app/components/kalos-response-stream) | 逐步显示智能体回复，支持停止后续写、失败后重试、引导与排队消息，以及完成后的复制和生成统计。 | `npx kalosui@latest add response-stream` |
 | [Agent Cursor / 智能体光标](https://kalosui.vercel.app/components/kalos-agent-cursor) | 在文档和表格中跟随智能体，审阅修改建议并回复批注。 |
 | [Agent Steering / 运行干预](https://kalosui.vercel.app/components/kalos-agent-steering) | 在下一步采纳指令或立即中断当前步骤。 |
+| [Context Map / 上下文矩阵](https://kalosui.vercel.app/components/kalos-context-map) | 查看各项 Token 占比，对比上下文压缩前后的变化。 |
+| [Memory Graph / 记忆图谱](https://kalosui.vercel.app/components/kalos-memory-graph) | 追踪记忆来源与工具调用，管理记忆和访问权限。 |
+| [Workflow Run Timeline / 工作流运行时间线](https://kalosui.vercel.app/components/kalos-workflow-run-timeline) | 在同一时间轴上查看运行阶段、待审批事项、失败重试与计划任务。 |
+| [Inline Diff / 行内差异](https://kalosui.vercel.app/components/kalos-inline-diff) | 逐项或批量审阅文本改写建议，支持撤销。 |
+| [Reasoning Summary / 推理摘要](https://kalosui.vercel.app/components/kalos-reasoning-summary) | 查看推理步骤耗时、模型用量、费用和检索来源。 |
+| [Cost Waterfall / 费用瀑布图](https://kalosui.vercel.app/components/kalos-cost-waterfall) | 查看模型、工具和子智能体的累计费用与 Token 用量。 |
+| [Rate Limit Planner / 限流规划器](https://kalosui.vercel.app/components/kalos-rate-limit-planner) | 拖动任务查看每分钟 token 用量，标记超限时段并自动错峰。 |
+| [Model Picker Crew / 模型选择器](https://kalosui.vercel.app/components/kalos-model-picker-crew) | 比较模型的速度、质量、成本和延迟，设置思考强度与联网搜索。 |
 | [Agent Crew / 智能体团队](https://kalosui.vercel.app/components/kalos-agent-crew) | 查看团队分工和任务交接，向成员发送指令与处理审批。 |
 | [Agent Board / 智能体看板](https://kalosui.vercel.app/components/kalos-agent-board) | 追踪智能体的工作与产出，处理待确认事项。 |
 | [Agent Plan / 执行计划](https://kalosui.vercel.app/components/kalos-agent-plan) | 编辑步骤、拖动排序，跟踪执行进度并从失败步骤重试。 |

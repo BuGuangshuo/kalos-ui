@@ -42,6 +42,51 @@ export default function ChangelogPage() {
           <p>组件、安装器与文档的更新。</p>
         </header>
 
+        <section id="v1-2-0" className="changelog-entry">
+          <h2>v1.2.0 — 新增 8 个 Agent 组件</h2>
+          <ReleaseMeta version="1.2.0" />
+          <div className="changelog-block">
+            <h3>Inline Diff 行内差异</h3>
+            <p>在原文中标出增删，支持逐项审阅、批量更正或忽略，以及撤销。</p>
+            <ChangelogPreview slug="kalos-inline-diff" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3>Cost Waterfall 费用瀑布图</h3>
+            <p>支持在费用与 Token 用量之间切换，可定位花费最高的步骤，展开查看调用详情。</p>
+            <ChangelogPreview slug="kalos-cost-waterfall" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3>Model Picker Crew 模型选择器</h3>
+            <p>在对话工具栏中比较模型速度、质量与费用，调整思考强度时可预览首个 token 的预计等待时间。</p>
+            <ChangelogPreview slug="kalos-model-picker-crew" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3>Rate Limit Planner 限流规划器</h3>
+            <p>可拖动任务调整开始时间，标出每分钟 token 用量超限的时段，并支持自动错峰。</p>
+            <ChangelogPreview slug="kalos-rate-limit-planner" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3>Reasoning Summary 推理摘要</h3>
+            <p>按步骤展示推理耗时，可查看各模型的用量、费用和检索来源。</p>
+            <ChangelogPreview slug="kalos-reasoning-summary" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3>Workflow Run Timeline 工作流运行时间线</h3>
+            <p>可对照多次运行的进度，悬停或聚焦轨道查看审批、重试和等待耗时。</p>
+            <ChangelogPreview slug="kalos-workflow-run-timeline" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3>Context Map 上下文矩阵</h3>
+            <p>按 Token 用量展示文件、工具和对话占比，可切换智能体，查看压缩前后保留、归入摘要和移除的内容。</p>
+            <ChangelogPreview slug="kalos-context-map" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3>Memory Graph 记忆图谱</h3>
+            <p>展示智能体记住了什么、信息来自哪里，以及正在使用哪些工具。点击卡片可管理记忆与访问权限。</p>
+            <ChangelogPreview slug="kalos-memory-graph" caption={false} full />
+          </div>
+        </section>
+
         <section id="v1-1-0" className="changelog-entry">
           <h2>v1.1.0 — 新增 Agent Crew、Agent Board 等多个 Agent 组件与后台表格模版</h2>
           <ReleaseMeta version="1.1.0" />

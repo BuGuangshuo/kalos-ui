@@ -1,0 +1,87 @@
+.kalos-reasoning-summary {
+  container-type:inline-size; width:100%; min-width:0; text-align:left;
+  background:var(--krs-card); box-shadow:var(--krs-shadow); border-radius:var(--krs-radius);
+  color:var(--krs-secondary); font-size:13px; line-height:20px; font-weight:400; font-variant-numeric:tabular-nums;
+}
+.kalos-reasoning-summary button {
+  display:flex; align-items:center; gap:8px; border:0; background:none; color:inherit;
+  font:inherit; text-align:left; border-radius:6px; cursor:pointer; min-width:0;
+}
+.kalos-reasoning-summary :is(button,a):focus-visible { outline:2px solid color-mix(in srgb,var(--krs-pixel) 50%,transparent); outline-offset:-2px }
+.kalos-reasoning-summary b { font-weight:500; color:var(--krs-strong) }
+.krs-main { padding:14px 16px; display:grid; grid-template-columns:minmax(0,1fr); gap:12px }
+.krs-head,.krs-foot,.krs-list>* { display:flex; align-items:center; gap:6px }
+.krs-head b,.krs-toggle { margin-left:auto }
+.krs-mark { width:16px; height:16px; display:grid; grid-template-columns:repeat(3,3px); place-content:center; gap:1.5px; color:var(--krs-pixel) }
+.krs-mark i { height:3px; border-radius:.75px; background:currentColor; opacity:0; transition:opacity 240ms }
+.krs-mark [data-lit=true] { opacity:1 }
+.krs-mark[data-busy=true] i { animation:krs-pixel 1.2s ease-in-out infinite }
+@keyframes krs-pixel { 0%,100%{opacity:1} 50%{opacity:.2} }
+.krs-live { background:linear-gradient(90deg,var(--krs-secondary) 35%,var(--krs-strong) 50%,var(--krs-secondary) 65%) 100% 0/260% 100%; background-clip:text; color:transparent; animation:krs-sheen 2s linear infinite }
+@keyframes krs-sheen { to{background-position:0 0} }
+.krs-bar { display:flex; gap:2px; height:7px; overflow:hidden }
+.krs-bar i { flex:0 1 0px; min-width:min(4px,2%); border-radius:2px; background:var(--krs-track); transition:opacity .2s }
+.krs-bar [data-dim=true] { opacity:.25 }
+.krs-kinds { margin:0 -8px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:28px; overflow:hidden; transition:height var(--krs-grow) var(--krs-ease) }
+.krs-kinds button { padding:4px 8px; transition:opacity .2s; cursor:default }
+.krs-kinds button:hover,.krs-list a:hover,.krs-toggle:hover { background:var(--krs-track) }
+.krs-kinds [data-dim=true] { opacity:.45 }
+.krs-kinds button>span:last-child { color:var(--krs-text) }
+.krs-icon,.krs-tile,.krs-mini { display:grid; flex:none; place-items:center; color:var(--krs-strong) }
+.krs-icon { width:20px; height:20px; color:var(--krs-muted) }
+.krs-icon svg,.krs-tile>* { width:13px; height:13px }
+.krs-icon svg { stroke-width:1.8 }
+.krs-name,.krs-role,.krs-model b:first-of-type,.krs-list>*>span:last-child:not(.krs-time) { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0 }
+.krs-name { flex:1 }
+.krs-models,.krs-foot,.krs-list { border-top:1px solid var(--krs-line) }
+.krs-models { padding:8px 16px }
+.krs-model { transition:opacity .24s }
+.krs-model[data-dim=true] { opacity:.4 }
+.krs-model button { margin:0 -8px; width:calc(100% + 16px); padding:5px 8px }
+.krs-tile { width:22px; height:22px; border-radius:6px; background:var(--krs-card); box-shadow:var(--krs-shadow) }
+.krs-role { flex:1 2 0; text-align:right }
+.krs-role + b { flex:none; min-width:28px; text-align:right; white-space:nowrap }
+.krs-meter { display:flex; align-items:flex-end; height:9px; padding:0 2px; gap:1.5px; flex:none }
+.krs-meter i { border-radius:.75px; width:2.5px; background:color-mix(in srgb,var(--krs-strong) 14%,transparent) }
+.krs-meter i[data-lit=true] { background:currentColor }
+.krs-fold { display:grid; grid-template-rows:0fr; transition:grid-template-rows var(--krs-fold) var(--krs-ease) }
+.krs-fold[data-open=true] { grid-template-rows:1fr }
+.krs-fold>div { min-height:0; overflow:hidden }
+.krs-details { display:grid; gap:6px; padding:2px 0 8px 30px; font-size:12px; line-height:18px; overflow-wrap:anywhere }
+.krs-details .krs-bar { height:4px }
+.krs-details>div { white-space:pre-wrap }
+.krs-details>span { color:var(--krs-muted); line-height:17px }
+.krs-foot { padding:10px 16px; gap:12px }
+.krs-foot .krs-sources { min-height:30px; margin-left:-6px; padding:0 8px 0 6px }
+.krs-sources>span { display:flex; flex:none }
+.krs-sources .krs-tile+.krs-tile { margin-left:-4px }
+.krs-foot .krs-toggle { width:28px; height:28px; flex:none; margin-right:-6px; justify-content:center }
+.krs-foot button:is(:hover,[aria-expanded=true]) { color:var(--krs-text) }
+.krs-list { display:grid; gap:2px; padding:4px 12px 12px; font-size:12px; color:var(--krs-muted) }
+.krs-list>* { min-width:0; height:30px; padding:0 4px; gap:8px; border-radius:6px }
+.krs-list .krs-name:not(.krs-live) { color:var(--krs-text) }
+.krs-list>*>span:last-child:not(.krs-time) { max-width:55% }
+.krs-mini { width:14px; height:14px }
+.krs-mini>*,.krs-sources .krs-tile>*,.krs-list .krs-tile>* { width:12px; height:12px }
+.krs-list .krs-time { flex:none; width:36px; text-align:right }
+@container (width < 340px) { .krs-role { visibility:hidden } }
+.krs-main .krs-bar i[data-dim] { position:relative; overflow:hidden; animation:krs-grow 700ms var(--krs-ease) }
+.krs-bar [data-running=true]::before,.krs-bar [data-running=true]::after { content:""; position:absolute; inset:0 }
+.krs-bar [data-running=true]::before {
+  background:linear-gradient(90deg,transparent,#ffffff8c,transparent) -48px 0 / 48px 100% no-repeat;
+  animation:krs-sweep 2.4s linear infinite;
+}
+.krs-bar [data-running=true]::after {
+  left:auto; width:12px; background:linear-gradient(90deg,transparent,#fff6);
+  animation:krs-glow 1.6s ease-in-out infinite alternate;
+}
+.krs-kinds button { animation:krs-enter var(--krs-grow) var(--krs-ease) }
+@keyframes krs-grow { from{clip-path:inset(0 100% 0 0 round 2px)} to{clip-path:inset(0 round 2px)} }
+@keyframes krs-sweep { to{background-position:calc(100% + 48px) 0} }
+@keyframes krs-glow { from{opacity:.45} to{opacity:1} }
+@keyframes krs-enter { from{opacity:0;transform:translateY(4px)} }
+
+.krs-tile>svg { width:14px; height:14px }
+@media (pointer:coarse) {
+  .krs-model button,.krs-foot button,.krs-list>* { min-height:40px }
+}

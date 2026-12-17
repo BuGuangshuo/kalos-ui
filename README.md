@@ -287,6 +287,14 @@ React UI for agent answers, thinking, collaboration, context, decisions and perm
 | [Response Stream](https://kalosui.vercel.app/components/kalos-response-stream) | Stream, stop, resume and retry an agent response. | `npx kalosui@latest add response-stream` |
 | [Agent Cursor](https://kalosui.vercel.app/components/kalos-agent-cursor) | Follow agents editing documents and tables, review suggestions and reply to comments. |
 | [Agent Steering](https://kalosui.vercel.app/components/kalos-agent-steering) | Queue instructions for the next step or interrupt a running agent immediately. |
+| [Context Map](https://kalosui.vercel.app/components/kalos-context-map) | Inspect token usage and compare context before and after compaction. |
+| [Memory Graph](https://kalosui.vercel.app/components/kalos-memory-graph) | Trace memories back to their sources and manage active tools and permissions. |
+| [Workflow Run Timeline](https://kalosui.vercel.app/components/kalos-workflow-run-timeline) | Track workflow phases, approvals, retries and scheduled runs on a shared time axis. |
+| [Inline Diff](https://kalosui.vercel.app/components/kalos-inline-diff) | Review suggested edits in place, individually or in bulk, with undo. |
+| [Reasoning Summary](https://kalosui.vercel.app/components/kalos-reasoning-summary) | Inspect step durations, model usage, costs and sources for one answer. |
+| [Cost Waterfall](https://kalosui.vercel.app/components/kalos-cost-waterfall) | Trace costs and token usage across model calls, tools and sub-agents. |
+| [Rate Limit Planner](https://kalosui.vercel.app/components/kalos-rate-limit-planner) | Drag runs to reschedule them and spread out overlapping token usage. |
+| [Model Picker Crew](https://kalosui.vercel.app/components/kalos-model-picker-crew) | Compare model ratings, latency and pricing, adjust thinking effort and toggle web search. |
 | [Agent Crew](https://kalosui.vercel.app/components/kalos-agent-crew) | Track handoffs across an agent tree, inspect usage and steer individual agents. |
 | [Agent Board](https://kalosui.vercel.app/components/kalos-agent-board) | Trace agent activity across tasks and outputs and review pending requests. |
 | [Agent Plan](https://kalosui.vercel.app/components/kalos-agent-plan) | Edit and reorder steps, track execution and retry from a failed step. |

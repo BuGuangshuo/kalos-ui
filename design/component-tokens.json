@@ -16,6 +16,281 @@
     ]
   },
   "components": {
+    "cost-waterfall": {
+      "light": {
+        "guide": "rgba(0, 0, 0, 0.08)",
+        "track": "rgba(0, 0, 0, 0.04)",
+        "error-bg": "#f52b0018",
+        "llm-edge": "color-mix(in srgb, #a651f0 30%, transparent)",
+        "llm-bg": "color-mix(in srgb, #a651f0 10%, transparent)",
+        "accent": "rgba(0, 96, 226, 0.765)",
+        "agent-out": "rgba(0, 0, 0, 0.06)",
+        "ok-fg": "#007d2ee0",
+        "line": "rgba(0, 0, 0, 0.06)",
+        "tool-out": "color-mix(in srgb, #14b3f0 17%, transparent)",
+        "text": "rgba(0, 0, 0, 0.61)",
+        "card": "#ffffff",
+        "muted": "rgba(0, 0, 0, 0.45)",
+        "shadow": "0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+        "shine": "rgba(0, 0, 0, 0.22)",
+        "tool-mark": "color-mix(in srgb, #14b3f0 62%, transparent)",
+        "selected": "rgba(0, 0, 0, 0.03)",
+        "grid": "rgba(0, 0, 0, 0.045)",
+        "error-edge": "color-mix(in srgb, #f04438 34%, transparent)",
+        "top-fg": "#b25e00",
+        "error-out": "color-mix(in srgb, #f04438 16%, transparent)",
+        "error-mark": "color-mix(in srgb, #f04438 62%, transparent)",
+        "ink": "rgba(0, 0, 0, 0.88)",
+        "hover": "rgba(0, 0, 0, 0.02)",
+        "agent-bg": "rgba(0, 0, 0, 0.045)",
+        "focus": "rgba(0, 96, 226, 0.7)",
+        "strong": "#000000",
+        "llm-out": "color-mix(in srgb, #a651f0 20%, transparent)",
+        "top-bg": "#ff9c0029",
+        "agent-edge": "rgba(0, 0, 0, 0.1)",
+        "tool-edge": "color-mix(in srgb, #14b3f0 28%, transparent)",
+        "ok-bg": "#00a43319",
+        "llm-mark": "color-mix(in srgb, #a651f0 72%, transparent)",
+        "error-ink": "#d72400da",
+        "brand-bg": "#008ff519",
+        "tool-bg": "color-mix(in srgb, #14b3f0 8.5%, transparent)",
+        "agent-mark": "rgba(0, 0, 0, 0.3)",
+        "brand-fg": "#006dcbf2"
+      },
+      "dark": {
+        "guide": "rgba(255, 255, 255, 0.1)",
+        "track": "rgba(255, 255, 255, 0.06)",
+        "error-bg": "#ff35232b",
+        "llm-edge": "color-mix(in srgb, #b98af0 38%, transparent)",
+        "llm-bg": "color-mix(in srgb, #b98af0 16%, transparent)",
+        "accent": "#4fb0fe",
+        "agent-out": "rgba(255, 255, 255, 0.08)",
+        "ok-fg": "#5fc88a",
+        "line": "rgba(255, 255, 255, 0.08)",
+        "tool-out": "color-mix(in srgb, #5cc6ee 20%, transparent)",
+        "text": "rgba(255, 255, 255, 0.62)",
+        "card": "#1c1c1f",
+        "muted": "rgba(255, 255, 255, 0.45)",
+        "shadow": "0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4)",
+        "shine": "rgba(255, 255, 255, 0.35)",
+        "tool-mark": "color-mix(in srgb, #5cc6ee 75%, transparent)",
+        "selected": "rgba(255, 255, 255, 0.035)",
+        "grid": "rgba(255, 255, 255, 0.05)",
+        "error-edge": "color-mix(in srgb, #ff6b5f 40%, transparent)",
+        "top-fg": "#ffb35c",
+        "error-out": "color-mix(in srgb, #ff6b5f 20%, transparent)",
+        "error-mark": "color-mix(in srgb, #ff6b5f 75%, transparent)",
+        "ink": "rgba(255, 255, 255, 0.9)",
+        "hover": "rgba(255, 255, 255, 0.025)",
+        "agent-bg": "rgba(255, 255, 255, 0.07)",
+        "focus": "rgba(77, 141, 255, 0.8)",
+        "strong": "#ffffff",
+        "llm-out": "color-mix(in srgb, #b98af0 22%, transparent)",
+        "top-bg": "#fb6a0025",
+        "agent-edge": "rgba(255, 255, 255, 0.14)",
+        "tool-edge": "color-mix(in srgb, #5cc6ee 34%, transparent)",
+        "ok-bg": "#00f04a1f",
+        "llm-mark": "color-mix(in srgb, #b98af0 80%, transparent)",
+        "error-ink": "#ff8a7a",
+        "brand-bg": "#0077ff3a",
+        "tool-bg": "color-mix(in srgb, #5cc6ee 13%, transparent)",
+        "agent-mark": "rgba(255, 255, 255, 0.4)",
+        "brand-fg": "#70b8ff"
+      }
+    },
+    "workflow-run-timeline": {
+      "light": {
+        "card": "#fff", "track": "#fff", "popover": "#fff", "strong": "#000", "text": "#000000e0", "id": "#000000b3", "secondary": "#0000009c", "muted": "#00000073", "quiet": "#00000045",
+        "edge": "#0000000f", "grid": "#00000017", "band": "#5e3ee00b", "now": "#5e3ee047", "chip": "#2b2552", "chip-text": "#fff",
+        "stripe": "#5e3ee026", "wash": "#5e3ee015", "shine": "#ffffffe6", "path": "#5b5585", "pixel": "#0060e2c7",
+        "live": "#f0529c", "live-text": "#c8327a", "live-bg": "#f0529c1f", "warn-text": "#d9650b", "warn-bg": "#f28a2e29",
+        "success": "#1e8a4f", "success-bg": "#5fc88a2e", "danger": "#c4320a", "fail": "#e5484d",
+        "shadow": "0 0 0 .5px #0000000f,0 1px 1px -1px #0000001a,0 1px 2px #0000000d",
+        "rail": "0 0 0 .5px #00000014,0 1px 2px #0000000f,0 2px 6px -2px #0000000f",
+        "hover": "0 0 0 .5px #0000001f,0 1px 2px #00000014,0 4px 10px -3px #0000001f",
+        "lift": "0 0 0 .5px #00000014,0 4px 12px -2px #0000001f,0 1px 2px #0000000f"
+      },
+      "dark": {
+        "card": "#1c1c1f", "track": "#26262b", "popover": "#2a2a2f", "strong": "#fff", "text": "#ffffffe6", "id": "#ffffffbf", "secondary": "#ffffff9e", "muted": "#ffffff73", "quiet": "#ffffff47",
+        "edge": "#ffffff14", "grid": "#ffffff1c", "band": "#9680ff0f", "now": "#9680ff66", "chip": "#e9e6ff", "chip-text": "#1c1a33",
+        "stripe": "#9680ff33", "wash": "#9680ff1f", "shine": "#ffffff2e", "path": "#a9a3d6", "pixel": "#4d8dffd9",
+        "live": "#ff6fb0", "live-text": "#ff8cc2", "live-bg": "#ff6fb024", "warn-text": "#ffad66", "warn-bg": "#f28a2e2e",
+        "success": "#5fc88a", "success-bg": "#5fc88a29", "danger": "#ff8a7a", "fail": "#ff6b5f",
+        "shadow": "0 0 0 .5px #ffffff1a,0 1px 2px #0006",
+        "rail": "0 0 0 .5px #ffffff1a,0 1px 2px #0006",
+        "hover": "0 0 0 .5px #0000001f,0 1px 2px #00000014,0 4px 10px -3px #0000001f",
+        "lift": "0 0 0 .5px #ffffff1f,0 16px 32px -12px #0009"
+      }
+    },
+    "context-map": {
+      "light": {
+        "accent": "rgba(0, 96, 226, 0.765)",
+        "button-hover": "0 0 0 0.5px rgba(0, 0, 0, 0.09), 0 1px 1px -1px rgba(0, 0, 0, 0.12), 0 1px 3px 0 rgba(0, 0, 0, 0.07)",
+        "card": "#ffffff",
+        "chat-bg": "color-mix(in srgb, #a651f0 9%, transparent)",
+        "chat-edge": "color-mix(in srgb, #a651f0 28%, transparent)",
+        "chat-ink": "#8a35d6",
+        "faint": "rgba(0, 0, 0, 0.27)",
+        "file-bg": "rgba(0, 96, 226, 0.08)",
+        "file-edge": "rgba(0, 96, 226, 0.26)",
+        "file-ink": "#0070d6",
+        "focus": "rgba(0, 96, 226, 0.7)",
+        "free-edge": "rgba(0, 0, 0, 0.14)",
+        "free-hatch": "rgba(0, 0, 0, 0.035)",
+        "full": "#d72400da",
+        "full-bg": "#f52b0018",
+        "high": "#b25e00",
+        "high-bg": "#ff9c0024",
+        "hover": "rgba(0, 0, 0, 0.045)",
+        "ink": "rgba(0, 0, 0, 0.88)",
+        "line": "rgba(0, 0, 0, 0.06)",
+        "memory-bg": "color-mix(in srgb, #a651f0 10%, transparent)",
+        "memory-edge": "color-mix(in srgb, #a651f0 30%, transparent)",
+        "memory-ink": "#8a35d6",
+        "muted": "rgba(0, 0, 0, 0.45)",
+        "panel": "#ffffff",
+        "pop": "0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 12px 28px -10px rgba(0, 0, 0, 0.18), 0 1px 2px rgba(0, 0, 0, 0.05)",
+        "result-bg": "color-mix(in srgb, #f28a2e 13%, transparent)",
+        "result-edge": "color-mix(in srgb, #f28a2e 36%, transparent)",
+        "result-ink": "#b25e00",
+        "shadow": "0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+        "shine": "rgba(0, 0, 0, 0.22)",
+        "strong": "#000000",
+        "summary-bg": "color-mix(in srgb, #5fc88a 13%, transparent)",
+        "summary-edge": "color-mix(in srgb, #5fc88a 34%, transparent)",
+        "summary-ink": "#16673b",
+        "system-bg": "rgba(0, 0, 0, 0.05)",
+        "system-edge": "rgba(0, 0, 0, 0.11)",
+        "system-ink": "rgba(0, 0, 0, 0.61)",
+        "text": "rgba(0, 0, 0, 0.61)",
+        "tools-bg": "color-mix(in srgb, #14b3f0 8.5%, transparent)",
+        "tools-edge": "color-mix(in srgb, #14b3f0 28%, transparent)",
+        "tools-ink": "#08658c"
+      },
+      "dark": {
+        "accent": "#4fb0fe",
+        "button-hover": "0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.45)",
+        "card": "#232326",
+        "chat-bg": "color-mix(in srgb, #b98af0 17%, transparent)",
+        "chat-edge": "color-mix(in srgb, #b98af0 42%, transparent)",
+        "chat-ink": "#d1b2f5",
+        "faint": "rgba(255, 255, 255, 0.28)",
+        "file-bg": "color-mix(in srgb, #4fb0fe 18%, transparent)",
+        "file-edge": "color-mix(in srgb, #4fb0fe 45%, transparent)",
+        "file-ink": "#8bcbfe",
+        "focus": "rgba(77, 141, 255, 0.8)",
+        "free-edge": "rgba(255, 255, 255, 0.16)",
+        "free-hatch": "rgba(255, 255, 255, 0.04)",
+        "full": "#ff8a7a",
+        "full-bg": "color-mix(in srgb, #ff6b5f 20%, transparent)",
+        "high": "#ffb35c",
+        "high-bg": "color-mix(in srgb, #f2a15c 18%, transparent)",
+        "hover": "rgba(255, 255, 255, 0.07)",
+        "ink": "rgba(255, 255, 255, 0.9)",
+        "line": "rgba(255, 255, 255, 0.08)",
+        "memory-bg": "color-mix(in srgb, #b98af0 18%, transparent)",
+        "memory-edge": "color-mix(in srgb, #b98af0 45%, transparent)",
+        "memory-ink": "#d7bcf6",
+        "muted": "rgba(255, 255, 255, 0.45)",
+        "panel": "#1c1c1f",
+        "pop": "0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 12px 28px -10px rgba(0, 0, 0, 0.6)",
+        "result-bg": "color-mix(in srgb, #f2a15c 17%, transparent)",
+        "result-edge": "color-mix(in srgb, #f2a15c 45%, transparent)",
+        "result-ink": "#ffb35c",
+        "shadow": "0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4)",
+        "shine": "rgba(255, 255, 255, 0.35)",
+        "strong": "#ffffff",
+        "summary-bg": "color-mix(in srgb, #7dcf9f 17%, transparent)",
+        "summary-edge": "color-mix(in srgb, #7dcf9f 42%, transparent)",
+        "summary-ink": "#7dcf9f",
+        "system-bg": "rgba(255, 255, 255, 0.07)",
+        "system-edge": "rgba(255, 255, 255, 0.14)",
+        "system-ink": "rgba(255, 255, 255, 0.7)",
+        "text": "rgba(255, 255, 255, 0.62)",
+        "tools-bg": "color-mix(in srgb, #5cc6ee 16%, transparent)",
+        "tools-edge": "color-mix(in srgb, #5cc6ee 42%, transparent)",
+        "tools-ink": "#5cc6ee"
+      }
+    },
+    "memory-graph": {
+      "light": {
+        "canvas": "#fafafa", "card": "#fff", "strong": "#000", "text": "#000000e0", "secondary": "#0000009c", "muted": "#00000073",
+        "soft": "#0000000a", "line": "#0000000f", "wire": "#83c7fe", "blue": "#0190fe", "pixel": "#0060e2c7",
+        "shadow": "0 0 0 .5px #0000000f,0 1px 1px -1px #0000001a,0 1px 2px #0000000d",
+        "lift": "0 0 0 .5px #00000014,0 12px 28px -10px #0000002e,0 1px 2px #0000000d"
+      },
+      "dark": {
+        "canvas": "#1f1f21", "card": "#1c1c1e", "strong": "#fff", "text": "#ffffffe6", "secondary": "#ffffff9e", "muted": "#ffffff75",
+        "soft": "#ffffff0f", "line": "#ffffff14", "wire": "#4fb0fe8c", "blue": "#4fb0fe", "pixel": "#4d8dffd9",
+        "shadow": "0 0 0 .5px #ffffff14,0 1px 2px #0006", "lift": "0 0 0 .5px #ffffff1a,0 12px 28px -10px #0009"
+      }
+    },
+    "inline-diff": {
+      "light": {
+        "card": "#fff",
+        "pop": "#fff",
+        "text": "#000000e0",
+        "muted": "#0000009c",
+        "dim": "#00000073",
+        "line": "#0000000f",
+        "ink": "#000",
+        "inverse": "#fcfcfc",
+        "hover": "#fafafa",
+        "accent": "#3883ff",
+        "red": "#f04438",
+        "green": "#5fc88a",
+        "remove": "8%",
+        "add": "10%",
+        "active": "14%",
+        "shadow": "0 0 0 .5px #0000000f,0 1px 1px -1px #0000001a,0 1px 2px #0000000d",
+        "floating": "0 0 0 .5px #00000014,0 12px 28px -10px #00000029,0 1px 2px #0000000d"
+      },
+      "dark": {
+        "card": "#1c1c1e",
+        "pop": "#232326",
+        "text": "#ffffffe6",
+        "muted": "#ffffff9e",
+        "dim": "#ffffff75",
+        "line": "#ffffff14",
+        "ink": "#fff",
+        "inverse": "#1c1c1e",
+        "hover": "#2a2a2d",
+        "accent": "#41afff",
+        "red": "#ff6b5f",
+        "green": "#7dcf9f",
+        "remove": "14%",
+        "add": "14%",
+        "active": "22%",
+        "shadow": "0 0 0 .5px #ffffff1a,0 1px 2px #0006",
+        "floating": "0 0 0 .5px #ffffff1f,0 12px 28px -10px #0009"
+      }
+    },
+    "reasoning-summary": {
+      "light": {
+        "card": "#fff", "strong": "#000", "text": "#000000e0", "secondary": "#0000009c", "muted": "#00000073",
+        "line": "#0000000f", "track": "#0000000b", "pixel": "#0060e2c7",
+        "shadow": "0 0 0 .5px #0000000f,0 1px 1px -1px #0000001a,0 1px 2px #0000000d"
+      },
+      "dark": {
+        "card": "#1c1c1e", "strong": "#fff", "text": "#ffffffe6", "secondary": "#ffffff9e", "muted": "#ffffff75",
+        "line": "#ffffff14", "track": "#ffffff0f", "pixel": "#4d8dffd9",
+        "shadow": "0 0 0 .5px #ffffff14,0 1px 2px #0006"
+      }
+    },
+    "rate-limit-planner": {
+      "light": {
+        "card": "#fff", "text": "#000000e0", "muted": "#00000073", "subtle": "#0000004d",
+        "line": "#00000014", "border": "#00000021", "quiet": "#00000008", "hover": "#0000000e", "chip": "#efefef",
+        "shadow": "0 0 0 .5px #0000000f,0 1px 1px -1px #0000001a,0 1px 2px #0000000d",
+        "ok": "#1e8a4f", "ok-bg": "#5fc88a24", "warn": "#b25e00", "warn-bg": "#f28a2e1f", "over": "#c4320a", "over-bg": "#f044381a", "red": "#f04438"
+      },
+      "dark": {
+        "card": "#1c1c1e", "text": "#ffffffe6", "muted": "#ffffff75", "subtle": "#ffffff4d",
+        "line": "#ffffff21", "border": "#ffffff33", "quiet": "#ffffff0a", "hover": "#ffffff12", "chip": "#303032",
+        "shadow": "0 0 0 .5px #ffffff1a,0 1px 2px #0006",
+        "ok": "#7dcf9f", "ok-bg": "#7dcf9f24", "warn": "#ffb35c", "warn-bg": "#f2a15c24", "over": "#ff8a7a", "over-bg": "#ff6b5f24", "red": "#ff6b5f"
+      }
+    },
     "empty-state": {
       "source": "https://www.affectui.com/r/empty-state-clean.json",
       "light": {
@@ -1731,6 +2006,52 @@
         "send": "rgb(255 255 255 / 92%)"
       }
     },
+    "model-picker-crew": {
+      "light": {
+        "canvas": "#fafafa",
+        "card": "#fff",
+        "badge": "#fff",
+        "strong": "#000",
+        "accent": "rgb(0 96 226 / 76.5%)",
+        "inverse": "#fcfcfc",
+        "thumb": "#fff",
+        "text": "rgb(0 0 0 / 88%)",
+        "secondary": "rgb(0 0 0 / 61%)",
+        "muted": "rgb(0 0 0 / 45%)",
+        "hint": "rgb(0 0 0 / 27%)",
+        "soft": "rgb(0 0 0 / 3%)",
+        "hover": "rgb(0 0 0 / 6%)",
+        "edge": "rgb(0 0 0 / 10%)",
+        "track": "rgb(0 0 0 / 10%)",
+        "bar": "rgb(0 0 0 / 20%)",
+        "send": "rgb(0 0 0 / 88%)",
+        "card-shadow": "0 0 0 .5px #0000000f,0 1px 1px -1px #0001,0 1px 2px #0000000d",
+        "badge-shadow": "0 0 0 .5px var(--kmp-edge),0 1px 1px -1px #0000001a",
+        "shadow": "0 0 0 .5px #00000014,0 12px 28px -10px #00000029,0 1px 2px #0000000d"
+      },
+      "dark": {
+        "canvas": "#1f1f21",
+        "card": "#1c1c1e",
+        "badge": "#2a2a2d",
+        "strong": "#fff",
+        "accent": "#4fb0fe",
+        "inverse": "#161618",
+        "thumb": "#fff",
+        "text": "rgb(255 255 255 / 90%)",
+        "secondary": "rgb(255 255 255 / 62%)",
+        "muted": "rgb(255 255 255 / 46%)",
+        "hint": "rgb(255 255 255 / 30%)",
+        "soft": "rgb(255 255 255 / 4%)",
+        "hover": "rgb(255 255 255 / 8%)",
+        "edge": "rgb(255 255 255 / 12%)",
+        "track": "rgb(255 255 255 / 14%)",
+        "bar": "rgb(255 255 255 / 24%)",
+        "send": "rgb(255 255 255 / 92%)",
+        "card-shadow": "0 0 0 .5px #ffffff1a,0 1px 2px #0006",
+        "badge-shadow": "0 0 0 .5px var(--kmp-edge),0 1px 2px #0006",
+        "shadow": "0 0 0 .5px var(--kmp-edge),0 12px 28px -10px #0009,0 1px 2px #0006"
+      }
+    },
     "agent-crew": {
       "light": {
         "card": "#ffffff",
@@ -2711,6 +3032,46 @@
     }
   },
   "defaults": {
+    "cost-waterfall": {
+      "width": "756px",
+      "radius": "12px",
+      "row": "32px",
+      "bar": "14px",
+      "indent": "14px",
+      "ease": "cubic-bezier(0.32, 0.72, 0.24, 1)",
+      "move": "560ms",
+      "fold": "360ms",
+      "hoverTime": "140ms"
+    },
+    "workflow-run-timeline": {
+      "trigger": "#e8b000", "lookup": "#14b3f0", "agent": "#0190fe", "approval": "#f28a2e", "action": "#5fc88a", "wait": "#a651f0", "record": "#13b3a0",
+      "ease": "cubic-bezier(.32,.72,.24,1)", "radius": "14px", "max-height": "560px", "row": "64px"
+    },
+    "context-map": {
+      "height": "280px",
+      "compact-height": "240px",
+      "meter": "rgba(0, 0, 0, 0.05)",
+      "gap": "3px",
+      "ease": "cubic-bezier(0.32, 0.72, 0.24, 1)"
+    },
+    "memory-graph": {
+      "radius": "8px", "ease": "cubic-bezier(.32,.72,.24,1)", "flow": "700ms", "width": "760px",
+      "hover": "0 0 0 .5px #0000001a,0 2px 6px -2px #0000001f", "replace": "#db9132"
+    },
+    "inline-diff": {
+      "width": "452px",
+      "radius": "10px",
+      "ease": "cubic-bezier(.22,1,.36,1)",
+      "duration": "460ms"
+    },
+    "reasoning-summary": {
+      "search": "#f04438", "analyze": "#e8b000", "code": "#5fc88a", "test": "#0190fe",
+      "ease": "cubic-bezier(.32,.72,.24,1)", "radius": "12px", "fold": "320ms", "grow": "360ms"
+    },
+    "rate-limit-planner": {
+      "blue": "#0190fe", "purple": "#a651f0", "teal": "#13b3a0", "pink": "#ee3e9e", "green": "#5fc88a", "orange": "#f28a2e",
+      "move": "700ms cubic-bezier(.22,1,.36,1)", "fade": "160ms", "radius": "10px", "width": "760px"
+    },
     "empty-state": {
       "radius": 12,
       "padding": "48px 24px 52px",
@@ -3221,6 +3582,13 @@
       "resize": 480,
       "pulse": "1600ms",
       "ease": [0.32, 0.72, 0.24, 1]
+    },
+    "model-picker-crew": {
+      "width": "320px",
+      "radius": "10px",
+      "ease": "cubic-bezier(.32,.72,.24,1)",
+      "stagger": 45,
+      "columnDelay": 70
     },
     "agent-crew": {
       "width": "208px",

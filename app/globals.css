@@ -6286,3 +6286,127 @@ pre .be-t-str { color: #0a3069; }
   outline-offset: 2px;
 }
 /* ─────────────────────────────────────────────────────────────────── */
+
+.component-preview[data-component="kalos-model-picker-crew"] { --catalog-preview-width: 360px; }
+.component-docs-panel .detail-preview:has([data-component="kalos-model-picker-crew"]) {
+  min-height: 600px;
+  padding: 64px 16px;
+  align-items: flex-start;
+}
+.kmp-demo { width: min(360px, 100%); height: 460px; container-type: inline-size; }
+.kmp-demo .kmp-menu { width: min(var(--kmp-width), 100cqw - 20px); }
+.kmp-composer {
+  padding: 14px 10px 10px;
+  border-radius: var(--kmp-radius);
+  box-shadow: var(--kmp-card-shadow);
+  background: var(--kmp-card);
+  color: var(--kmp-hint);
+  font-size: 13px;
+  line-height: 20px;
+}
+.kmp-composer > div:first-child { height: 34px; padding-left: 4px; }
+.kmp-toolbar { display: flex; align-items: center; justify-content: space-between; }
+.kmp-toolbar > span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--kmp-inverse);
+  background: var(--kmp-send);
+}
+
+.component-preview[data-component="kalos-rate-limit-planner"] { --catalog-preview-width: 760px; }
+.component-docs-panel .detail-preview-surface[data-component="kalos-rate-limit-planner"],
+.krp-demo { width: 100%; max-width: 760px; min-width: 0; }
+.component-docs-panel .detail-preview:has([data-component="kalos-rate-limit-planner"]) {
+  min-height: 640px;
+  padding: 64px clamp(16px, 3vw, 64px);
+  background: var(--preview-background);
+}
+.changelog-preview[data-component="kalos-rate-limit-planner"] .component-preview { --changelog-preview-content-height: 540px; }
+
+.component-preview[data-component="kalos-reasoning-summary"] { --catalog-preview-width: 420px; }
+.krs-demo, .component-docs-panel .detail-preview-surface[data-component="kalos-reasoning-summary"] {
+  width: 100%; max-width: 420px; min-width: 0;
+}
+.component-docs-panel .krs-demo > section.kalos-reasoning-summary { margin-top: 0; }
+.component-docs-panel .detail-preview:has([data-component="kalos-reasoning-summary"]) {
+  /* 模型详情与六个步骤同时展开，保留上下内边距和边框。 */
+  height: calc(567px + 2 * 48px + 2px);
+  overflow: auto;
+  align-items: safe center;
+  padding: 48px 16px;
+  background: var(--preview-background);
+}
+@media (max-width: 560px) {
+  .component-docs-panel .detail-preview:has([data-component="kalos-reasoning-summary"]) {
+    padding-block: 16px;
+  }
+}
+@media (pointer: coarse) {
+  .component-docs-panel .detail-preview:has([data-component="kalos-reasoning-summary"]) {
+    height: calc(661px + 2 * 48px + 2px);
+  }
+}
+
+.component-preview[data-component="kalos-workflow-run-timeline"] { --catalog-preview-width: 756px; }
+.component-docs-panel .detail-preview-surface[data-component="kalos-workflow-run-timeline"],
+.kwrt-demo { width:100%; min-width:0; max-width:756px; }
+.kwrt-demo { display:grid; align-items:center; min-height:437px; }
+.component-docs-panel .detail-preview:has([data-component="kalos-workflow-run-timeline"]) {
+  min-height:520px;
+  padding:32px 16px;
+  background:var(--preview-background);
+}
+.changelog-preview[data-component="kalos-workflow-run-timeline"] .component-preview { --changelog-preview-content-height: 460px; }
+
+.component-preview[data-component="kalos-context-map"] { --catalog-preview-width:680px; }
+.component-docs-panel .detail-preview-surface[data-component="kalos-context-map"],
+.kcm-demo { width:100%; max-width:680px; min-width:0; }
+.component-docs-panel .detail-preview:has([data-component="kalos-context-map"]) {
+  min-height:500px;
+  padding:44px 16px;
+  background:var(--preview-background);
+}
+.changelog-preview[data-full-preview][data-component="kalos-context-map"] .component-preview { height:auto; }
+
+.component-preview[data-component="kalos-memory-graph"] { --catalog-preview-width:760px; }
+.component-docs-panel .detail-preview-surface[data-component="kalos-memory-graph"],
+.kmg-demo { width:100%; max-width:760px; min-width:0; }
+.component-docs-panel .kmg-demo > section.kalos-memory-graph { margin-top:0; }
+.component-docs-panel .detail-preview:has([data-component="kalos-memory-graph"]) {
+  padding:44px clamp(16px, 3vw, 64px);
+  background:var(--preview-background);
+}
+.changelog-preview[data-full-preview][data-component="kalos-memory-graph"] .component-preview { height:auto; }
+
+.component-preview[data-component="kalos-cost-waterfall"] { --catalog-preview-width: 756px; }
+.component-docs-panel .detail-preview-surface[data-component="kalos-cost-waterfall"],
+.kcw-demo { width: 100%; max-width: 756px; min-width: 0; }
+.component-docs-panel .detail-preview:has([data-component="kalos-cost-waterfall"]) {
+  padding: 84px clamp(16px, 3vw, 44px);
+  /* 头部和表头 146px，12 行步骤，最长详情 122px。 */
+  height: calc(652px + 2 * 84px + 2px);
+  overflow: auto;
+  align-items: flex-start;
+  background: var(--preview-background);
+}
+.changelog-preview[data-full-preview][data-component="kalos-cost-waterfall"] .component-preview {
+  --changelog-preview-content-height: 652px;
+}
+.changelog-preview[data-full-preview][data-component="kalos-cost-waterfall"] .catalog-preview-content {
+  height: 100%;
+  align-items: flex-start;
+  transform-origin: center top;
+}
+
+.component-preview[data-component="kalos-inline-diff"] { --catalog-preview-width: 452px; }
+.kid-demo, .component-docs-panel .detail-preview-surface[data-component="kalos-inline-diff"] {
+  width: 100%; max-width: 452px; min-width: 0;
+}
+.component-docs-panel .detail-preview:has([data-component="kalos-inline-diff"]) {
+  min-height: 440px;
+  padding: 48px 16px;
+  background: var(--preview-background);
+}
