@@ -12,6 +12,10 @@ import {
   LayoutDashboard,
   Users,
   MessageSquareCode,
+  ChartPie,
+  PanelsTopLeft,
+  Table2,
+  Columns3,
 } from "lucide-react";
 import {
   agentAgentRunTemplate,
@@ -22,6 +26,10 @@ import {
   dashboardCardTemplate,
   dashboardUsageTemplate,
   dashboardMixBTemplate,
+  dashboardAnalyticsTemplate,
+  dashboardMixATemplate,
+  dashboardTableTemplate,
+  aiChatDoubleSidebarTemplate,
 } from "@/lib/templates";
 import { KalosTemplateReveal as TemplateReveal } from "@/registry/kalos/kalos-template-reveal";
 import { ComponentGallery } from "./gallery";
@@ -116,6 +124,10 @@ const screens = [
   [agentWorkflowBuilderTemplate, Workflow],
   [dashboardCardTemplate, LayoutDashboard],
   [dashboardMixBTemplate, ChartColumn],
+  [dashboardAnalyticsTemplate, ChartPie],
+  [dashboardMixATemplate, PanelsTopLeft],
+  [dashboardTableTemplate, Table2],
+  [aiChatDoubleSidebarTemplate, Columns3],
 ] as const;
 function Screens() {
   const [active, setActive] = useState(0);
