@@ -1,0 +1,167 @@
+.kalos-agent-mode {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  border-radius: var(--kam-radius);
+  background: var(--kam-base);
+  font-family: Inter, Roboto, sans-serif;
+}
+.kalos-agent-mode::before, .kalos-agent-mode::after {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 42% 80% at 7% 64%, var(--kam-blue), transparent),
+    radial-gradient(ellipse 60% 65% at 94% 99%, var(--kam-violet), transparent),
+    linear-gradient(var(--kam-sky) 9%, var(--kam-haze) 60%, var(--kam-violet));
+  animation: kam-sky 13s ease-in-out infinite alternate;
+}
+.kalos-agent-mode::after {
+  inset: -18%;
+  background:
+    radial-gradient(ellipse 7% 35% at 43% 91%, var(--kam-blue), transparent),
+    radial-gradient(ellipse 9% 35% at 34% 91%, var(--kam-sky), transparent),
+    radial-gradient(ellipse 26% 36% at 88% 52%, var(--kam-blue), transparent),
+    radial-gradient(ellipse 5% 30% at 29% 83%, var(--kam-blue), transparent);
+  filter: blur(15px);
+  animation: kam-clouds 11s ease-in-out infinite alternate, kam-pulse 9s ease-in-out infinite alternate;
+}
+.kam-card {
+  position: absolute;
+  top: 50%;
+  left: calc(50% - var(--kam-content, 304px) / 2 - 38px);
+  transform: translateY(-50%);
+  width: calc(100% + 480px);
+  padding: 36px 0 30px 38px;
+  border-radius: 40px;
+  background: var(--kam-composer);
+  box-shadow: var(--kam-shadow);
+}
+.kam-prompt {
+  display: grid;
+  grid-template-columns: 5px max-content;
+  color: var(--kam-placeholder);
+  font-size: 31px;
+  line-height: 40px;
+  font-weight: 400;
+  letter-spacing: -.4px;
+  white-space: nowrap;
+}
+.kam-prompt::before {
+  content: "";
+  align-self: center;
+  width: 3px;
+  height: 38px;
+  border-radius: 1px;
+  background: var(--kam-ink);
+  animation: kam-blink 1060ms steps(1) infinite;
+}
+.kam-prompt span {
+  grid-area: 1 / 2;
+  transition: opacity 320ms, filter 320ms, transform 420ms var(--kam-ease);
+}
+.kam-prompt span + span {
+  opacity: 0;
+  filter: blur(3px);
+  transform: translateY(8px);
+}
+.kam-tools {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 46px;
+  color: var(--kam-icon);
+}
+.kam-tools > svg {
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  padding: 2px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.9;
+}
+.kam-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 24px 0 19px;
+  height: 54px;
+  border-radius: 999px;
+  color: var(--kam-pill-ink);
+  box-shadow: inset 0 0 0 1.5px var(--kam-pill-edge);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -.2px;
+  transition: background-color 220ms, color 220ms, box-shadow 220ms;
+}
+.kam-pixels {
+  display: grid;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  padding: 3.4px;
+  grid-template-columns: repeat(3, 4.8px);
+  gap: 2.4px;
+}
+.kam-pixels i {
+  background: var(--kam-mark);
+  border-radius: 1.2px;
+  transition: background-color 220ms;
+}
+.kam-pointer {
+  position: absolute;
+  right: 16px;
+  top: 30px;
+  transform: translate(96px, 110px);
+  transition: transform var(--kam-glide) var(--kam-ease);
+}
+.kam-pointer svg {
+  display: block;
+  fill: var(--kam-cursor);
+  stroke: var(--kam-outline);
+  stroke-width: 1.25;
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / .2));
+  transform-origin: top left;
+}
+.kalos-agent-mode:is([data-active=true], :hover:not([data-active])) {
+  & .kam-pointer { transform: translate(0); }
+  & .kam-pointer svg { animation: kam-press 300ms 640ms; }
+  & .kam-pill {
+    color: var(--kam-on);
+    background-color: var(--kam-on-bg);
+    box-shadow: inset 0 0 0 1.5px transparent;
+    transition-delay: 700ms;
+    animation: kam-tap 340ms 640ms;
+  }
+  & .kam-pixels i {
+    background-color: var(--kam-mark-on);
+    transition-delay: 700ms;
+    animation: kam-glint 1200ms infinite;
+  }
+  & .kam-prompt span:first-child {
+    opacity: 0;
+    transform: translateY(-8px);
+    filter: blur(3px);
+    transition-delay: 720ms;
+  }
+  & .kam-prompt span + span {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    transition-delay: 760ms;
+  }
+}
+@keyframes kam-blink { 50% { opacity: 0 } }
+@keyframes kam-tap { 35% { transform: scale(.94) } 72% { transform: scale(1.02) } }
+@keyframes kam-press { 40% { transform: scale(.83) } }
+@keyframes kam-glint { 0%,100% { opacity: 1 } 50% { opacity: .28 } }
+@keyframes kam-sky { to { transform: translate(-5%, 4%) scale(1.07) } }
+@keyframes kam-clouds { to { transform: translate(9%, -6%) scale(1.08) } }
+@keyframes kam-pulse { to { opacity: .55 } }

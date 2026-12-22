@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } 
 import { KalosCommandMenu } from "@/registry/kalos/kalos-command-menu";
 import { highlightMatches, searchSite, type SearchSection } from "@/lib/search";
 
-const icons = { Block: Blocks, 组件: Layers, 模版: PanelsTopLeft, 文档: BookOpen, 设计系统: Palette, Skills: Sparkles, 页面: Home } satisfies Record<SearchSection, LucideIcon>;
+const icons = { Block: Blocks, 组件: Layers, 视觉: Palette, 模版: PanelsTopLeft, 文档: BookOpen, 设计系统: Palette, Skills: Sparkles, 页面: Home } satisfies Record<SearchSection, LucideIcon>;
 export function GlobalSearch() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");

@@ -1,0 +1,27 @@
+.kalos-blur-crossfade {
+  display: block;
+  position: relative;
+}
+.kalos-blur-crossfade[data-morph="both"] {
+  display: inline-block;
+  vertical-align: top;
+}
+.kalos-blur-crossfade > .kbc-layer { display: flow-root; }
+.kalos-blur-crossfade[data-morph="both"] > .kbc-layer { width: max-content; }
+.kalos-blur-crossfade[data-swapping] { overflow: clip; }
+.kalos-blur-crossfade[data-swapping] > .kbc-layer {
+  animation: kbc-enter var(--kbc-time) var(--kbc-ease) both;
+}
+.kalos-blur-crossfade > .kbc-layer[inert] {
+  position: absolute;
+  inset: 0 0 auto;
+  animation: kbc-leave calc(var(--kbc-time) * .8) ease-in both;
+}
+@keyframes kbc-enter {
+  from { opacity: 0; filter: blur(var(--kbc-blur)); transform: scale(.98); }
+  to { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+@keyframes kbc-leave {
+  from { opacity: 1; filter: blur(0); transform: scale(1); }
+  to { opacity: 0; filter: blur(var(--kbc-blur)); transform: scale(1.02); }
+}

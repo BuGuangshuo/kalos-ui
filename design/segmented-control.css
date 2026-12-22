@@ -27,12 +27,46 @@
 .kalos-segment__indicator { position: absolute; z-index: 0; top: 0; bottom: 0; left: 0; right: 100%; border-radius: var(--segment-pill-radius); background: var(--k-fill); pointer-events: none; opacity: 0; transition: left 200ms var(--k-ease), right 200ms var(--k-ease), scale 120ms var(--k-ease), opacity 120ms ease; }
 .kalos-segment__indicator[data-direction=right] { transition-duration: 220ms, 160ms, 120ms, 120ms; }
 .kalos-segment__indicator[data-direction=left] { transition-duration: 160ms, 220ms, 120ms, 120ms; }
-.kalos-segment[data-pressed]:not([data-variant=underline]) .kalos-segment__indicator { scale: .97; }
+.kalos-segment[data-pressed]:is([data-variant=buttons], [data-variant=tray]) .kalos-segment__indicator { scale: .97; }
 .kalos-segment[data-variant=buttons] .kalos-segment__track { gap: var(--segment-gap); }
 .kalos-segment[data-variant=buttons] .kalos-segment__option { box-shadow: inset 0 0 0 .5px var(--k-line); }
 .kalos-segment[data-variant=tray] { background: var(--k-track); }
 .kalos-segment[data-variant=tray] .kalos-segment__option { height: calc(var(--segment-height) - 4px); }
 .kalos-segment[data-variant=tray] .kalos-segment__indicator { background: var(--k-card); box-shadow: var(--k-card-shadow); }
+.kalos-segment[data-variant=pill] {
+  --segment-pill-radius: var(--pill-radius);
+  --k-text: var(--k-pill-text);
+  --k-hover-text: var(--k-pill-hover);
+  --k-wash: transparent;
+  --k-ink: var(--k-pill-ink);
+  border-radius: var(--pill-radius);
+  background: var(--k-pill-track);
+  font-weight: 500;
+}
+.kalos-segment[data-variant=pill]:not([data-size=sm]) { font-size: 14px; }
+.kalos-segment[data-variant=pill] .kalos-segment__scroller { padding: var(--pill-padding); }
+.kalos-segment[data-variant=pill] .kalos-segment__track { gap: var(--pill-gap); }
+.kalos-segment[data-variant=pill] .kalos-segment__option {
+  height: calc(var(--segment-height) + 8px);
+  padding-inline: calc(var(--segment-padding-x) + 6px);
+  transition: color 150ms;
+}
+.kalos-segment[data-variant=pill] .kalos-segment__content { gap: var(--segment-gap); }
+.kalos-segment[data-variant=pill] .kalos-segment__option .kalos-segment__count {
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  opacity: .7;
+  animation: none;
+}
+.kalos-segment[data-variant=pill] .kalos-segment__indicator {
+  background: var(--k-pill-fill);
+  transition: left var(--pill-duration) var(--k-pill-ease), right var(--pill-duration) var(--k-pill-ease);
+}
 .kalos-segment[data-variant=underline] { --segment-padding-x: 2px; border-radius: 0; box-shadow: inset 0 -.5px var(--k-line); }
 .kalos-segment[data-variant=underline] .kalos-segment__scroller { padding: 0; }
 .kalos-segment[data-variant=underline] .kalos-segment__track { gap: 20px; }

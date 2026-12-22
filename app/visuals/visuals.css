@@ -1,0 +1,17 @@
+.visual-stage {
+  height: 520px;
+  border-radius: 16px;
+  overflow: hidden;
+  container-type: inline-size;
+}
+@container (width < 410px) {
+  .visual-stage .kalos-agent-mode {
+    zoom: .76;
+  }
+}
+.visual-stage:has(.kvo-demo) { height: 480px; }
+.visual-stage:has(.ktc-demo, .kbc-demo, .orbit-preview, .cluster-preview, .layer-stack-preview) { border-radius: 18px; }
+.detail-tabs:has(.visual-stage > :is(.kalos-template-reveal, .ktc-demo)) { max-width: 894px; }
+.visual-stage:has(.kalos-template-reveal) { height: auto; border-radius: 18px; }
+.visual-stage:has(.kalos-inspect) { height: 480px; border-radius: 18px; }
+.visual-stage .kalos-inspect { box-shadow: inset 0 0 0 1px var(--kin-outline); border-radius: inherit; }

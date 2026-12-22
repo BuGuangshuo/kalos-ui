@@ -122,7 +122,7 @@ function PreviewThemeProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("storage", followSite);
   }, []);
 
-  return <ThemeProvider attribute="class" defaultTheme="light" enableSystem forcedTheme={override}>
+  return <ThemeProvider attribute="class" defaultTheme="dark" enableSystem forcedTheme={override}>
     <PreviewThemeSetter.Provider value={setOverride}>{children}</PreviewThemeSetter.Provider>
   </ThemeProvider>;
 }
@@ -144,7 +144,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   </PreviewThemeProvider>;
 
   return (
-    <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
       <KalosTooltipProvider>
         {pathname === "/" ? (
           <HomeShell>{children}</HomeShell>

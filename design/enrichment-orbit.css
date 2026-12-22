@@ -1,0 +1,35 @@
+.kalos-enrichment-orbit {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+.keo-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Comets: one full turn around the center every 7 s */
+.keo-spin {
+  transform-origin: 160px 120px;
+  animation: keo-turn var(--keo-comet-period) linear infinite;
+}
+.keo-reverse { animation-direction: reverse; }
+
+/* Nodes: one orbit every 22 s, turned back around their own center to stay upright */
+.keo-orbit {
+  transform-origin: 160px 120px;
+  animation: keo-turn var(--keo-node-period) linear infinite;
+}
+.keo-upright {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: keo-turn var(--keo-node-period) linear infinite reverse;
+}
+@keyframes keo-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

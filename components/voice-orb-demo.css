@@ -1,0 +1,28 @@
+.kalos-voice-orb.kvo-demo {
+  gap: 22px;
+  background: var(--kvo-base);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--kvo-edge);
+  container-type: inline-size;
+}
+.kvo-states {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--kvo-track);
+}
+.kvo-states button {
+  padding: 0 clamp(4px, calc(12.5cqw - 26px), 12px);
+  height: 30px;
+  font: inherit;
+  color: var(--kvo-muted);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color .18s, color .18s;
+}
+.kvo-states button:hover, .kvo-states button[aria-checked=true] { color: var(--kvo-text); }
+.kvo-states button[aria-checked=true] {
+  background: var(--kvo-panel);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%), 0 0 0 .5px rgb(0 0 0 / 6%);
+}

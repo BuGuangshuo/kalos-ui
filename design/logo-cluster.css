@@ -1,0 +1,83 @@
+.kalos-logo-cluster {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1;
+}
+.klc-frame {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.klc-mid, .klc-face {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--klc-ring), var(--klc-shadow);
+}
+.klc-mid, .klc-bubble {
+  --klc-unit: calc(100cqw / 320);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+}
+.klc-mid {
+  z-index: 1;
+  width: calc(132 * var(--klc-unit));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  scale: 0.6;
+  background: var(--klc-mid);
+  color: var(--klc-ink);
+}
+.klc-mid svg { width: 34%; height: auto; }
+.kalos-logo-cluster[data-shown] .klc-mid {
+  animation: klc-mid 420ms var(--klc-ease-out) both;
+}
+.klc-orbit { position: absolute; inset: 0; }
+.klc-bubble {
+  --klc-diameter: calc(var(--klc-size) * var(--klc-unit));
+  width: var(--klc-diameter);
+  height: var(--klc-diameter);
+  margin: calc(-0.5 * var(--klc-diameter)) 0 0 calc(-0.5 * var(--klc-diameter));
+  scale: 0.3;
+}
+.kalos-logo-cluster[data-shown] .klc-bubble {
+  animation: klc-out 520ms var(--klc-ease-out) var(--klc-delay) both;
+}
+.klc-face {
+  width: 100%;
+  height: 100%;
+  background: var(--klc-bubble);
+  transition: scale 260ms var(--klc-ease-out), box-shadow 260ms ease;
+}
+.klc-face svg { width: 50%; height: 50%; }
+
+/* Counter-rotate the faces on the same timeline to keep the marks upright. */
+.kalos-logo-cluster[data-shown] :is(.klc-orbit, .klc-face) {
+  animation: klc-spin var(--klc-spin) linear 800ms infinite;
+}
+.kalos-logo-cluster[data-shown] .klc-face { animation-direction: reverse; }
+.kalos-logo-cluster[data-paused] :is(.klc-orbit, .klc-face) { animation-play-state: paused; }
+@media (hover: hover) {
+  .klc-face:hover {
+    scale: 1.12;
+    box-shadow: 0 0 0 1px var(--klc-ring), var(--klc-shadow-hover);
+  }
+}
+@keyframes klc-mid {
+  to { opacity: 1; scale: 1; }
+}
+@keyframes klc-out {
+  0% { opacity: 0; translate: 0 0; scale: 0.3; }
+  25% { opacity: 1; }
+  100% {
+    opacity: 1;
+    translate: calc(var(--klc-unit) * var(--klc-x)) calc(var(--klc-unit) * var(--klc-y));
+    scale: 1;
+  }
+}
+@keyframes klc-spin {
+  to { rotate: 360deg; }
+}

@@ -1,367 +1,419 @@
 "use client";
-
-import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { AnimatePresence, LayoutGroup, motion, useInView, useReducedMotion } from "motion/react";
-import { ArrowRight, Bell, Check, CircleCheck, Loader2, Plus, Save, Sparkles, X } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { KalosInput } from "@/registry/kalos/kalos-input";
-import { KalosCheckbox } from "@/registry/kalos/kalos-checkbox";
-import { toast } from "sonner";
-import { CopyCommand } from "./hero";
-import { AutoplayScope } from "./vignettes";
-import { easeOut, reveal, useAutoplay } from "./runtime";
+import dynamic from "next/dynamic";
+import { KalosSegmentedControl } from "@/registry/kalos/kalos-segmented-control";
+import { type CSSProperties, useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
+import {
+  Monitor,
+  Workflow,
+  MessagesSquare,
+  ChartColumn,
+  ChartSpline,
+  LayoutDashboard,
+  Users,
+  MessageSquareCode,
+} from "lucide-react";
+import {
+  agentAgentRunTemplate,
+  agentAiWorkflowBuilderTemplate,
+  aiChatStartTemplate,
+  agentThreadTemplate,
+  agentWorkflowBuilderTemplate,
+  dashboardCardTemplate,
+  dashboardUsageTemplate,
+  dashboardMixBTemplate,
+} from "@/lib/templates";
+import { KalosTemplateReveal as TemplateReveal } from "@/registry/kalos/kalos-template-reveal";
+import { ComponentGallery } from "./gallery";
+import { showcaseGroups } from "./groups";
 
-const scenes = [
-  {
-    id: "save",
-    label: "保存按钮",
-    prompt: "给保存按钮加上加载状态，完成后显示「已保存」。",
-    steps: [
-      "按需安装按钮组件。",
-      "保存期间禁用按钮，防止重复点击。",
-      "处理加载和完成两种状态。",
-      "显示「已保存」，再恢复按钮。",
-    ],
-  },
-  {
-    id: "bell",
-    label: "图标按钮",
-    prompt: "做个通知按钮，支持点击和键盘操作。",
-    steps: ["使用带有清晰标签的图标按钮。", "保留键盘操作和焦点提示。", "点击时提供轻量反馈。", "适配浅色与深色主题。"],
-  },
-  {
-    id: "list",
-    label: "待办清单",
-    prompt: "做个待办清单，可以添加和删除任务。",
-    steps: ["用列表呈现每一条任务。", "加入新增和删除操作。", "让内容变化保持清楚。", "点点加号和关闭按钮，试试看。"],
-  },
-  {
-    id: "form",
-    label: "设置表单",
-    prompt: "做个偏好设置表单，能填写邮箱、选择通知方式。",
-    steps: ["为输入项配好标签和提示。", "用复选框选择通知方式。", "提交后给出完成反馈。", "浅色、深色主题都能用。"],
-  },
-];
+const AgentModePreview = dynamic(() => import("@/components/agent-mode-preview").then(m => m.AgentModePreview));
+const VoiceOrbPreview = dynamic(() => import("@/components/voice-orb-demo").then(m => m.VoiceOrbPreview));
+const VoiceCapture = dynamic(() => import("@/registry/kalos/kalos-voice-capture").then(m => m.KalosVoiceCapture));
+const LogoCluster = dynamic(() => import("@/registry/kalos/kalos-logo-cluster").then(m => m.KalosLogoCluster));
+const EnrichmentOrbit = dynamic(() => import("@/registry/kalos/kalos-enrichment-orbit").then(m => m.KalosEnrichmentOrbit));
+const InspectAgentCard = dynamic(() => import("@/registry/kalos/kalos-inspect-agent-card").then(m => m.KalosInspectAgentCard));
+const InspectComposer = dynamic(() => import("@/registry/kalos/kalos-inspect-composer").then(m => m.KalosInspectComposer));
+const LayerStack = dynamic(() => import("@/registry/kalos/kalos-layer-stack").then(m => m.KalosLayerStack));
+const BlurCrossfadeDemo = dynamic(() => import("@/components/blur-crossfade-demo").then(m => m.BlurCrossfadeDemo));
+const TiltCardDemo = dynamic(() => import("@/components/tilt-card-demo").then(m => m.TiltCardDemo));
+const TextRevealDemo = dynamic(() => import("@/components/text-reveal-demo").then(m => m.TextRevealDemo));
+const IrisGradient = dynamic(() => import("@/registry/kalos/kalos-iris-gradient").then(m => m.KalosIrisGradient));
+const CatalogPreview = dynamic(() => import("@/components/catalog-preview").then((m) => m.CatalogPreview));
+const CatalogBlockPreview = dynamic(() =>
+  import("@/components/catalog-block-preview").then((m) => m.CatalogBlockPreview),
+);
 
-function SavePreview({ playing }: { playing: boolean }) {
-  const [state, setState] = useState<"idle" | "loading" | "saved">("idle");
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
-  const save = () => {
-    if (state === "loading") return;
-    timers.current.forEach(clearTimeout);
-    setState("loading");
-    timers.current = [setTimeout(() => setState("saved"), 1360), setTimeout(() => setState("idle"), 2800)];
-  };
-  useAutoplay(
-    () => {
-      if (playing) save();
-    },
-    3600,
-    300,
-  );
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
-  const label = state === "loading" ? "正在保存…" : state === "saved" ? "已保存" : "保存更改";
-  const Icon = state === "loading" ? Loader2 : state === "saved" ? Check : Save;
+const visualPreviews = {
+  "kalos-agent-mode": <AgentModePreview />,
+  "kalos-inspect-agent-card": <InspectAgentCard />,
+  "kalos-inspect-composer": <InspectComposer />,
+  "kalos-voice-capture": <VoiceCapture />,
+  "kalos-voice-orb": <VoiceOrbPreview />,
+  "kalos-logo-cluster": <LogoCluster className="cluster-preview" />,
+  "kalos-enrichment-orbit": <EnrichmentOrbit />,
+  "kalos-layer-stack": <LayerStack />,
+  "kalos-template-reveal": <TemplateReveal />,
+  "kalos-blur-crossfade": <BlurCrossfadeDemo />,
+  "kalos-tilt-card": <TiltCardDemo compact />,
+  "kalos-text-reveal": <TextRevealDemo compact />,
+  "kalos-iris-gradient": <IrisGradient />,
+};
+
+function PreviewGrid({ items }: { items: (typeof showcaseGroups)[number]["items"] }) {
   return (
-    <Button
-      className="motion-save-button"
-      disabled={state === "loading"}
-      aria-busy={state === "loading" || undefined}
-      onClick={save}
-    >
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={state}
-          initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
-          transition={{ duration: 0.3, ease: easeOut }}
-        >
-          <Icon data-icon="inline-start" className={state === "loading" ? "animate-spin" : undefined} />
-          {label}
-        </motion.span>
-      </AnimatePresence>
-    </Button>
-  );
-}
-
-function BellPreview({ playing }: { playing: boolean }) {
-  const reduce = useReducedMotion();
-  const [rings, setRings] = useState(0);
-  return (
-    <div className="motion-bell-preview">
-      <motion.button
-        type="button"
-        aria-label="通知按钮"
-        onClick={() => setRings((n) => n + 1)}
-        whileTap={{ scale: 0.92 }}
-        whileHover={{ scale: 1.04 }}
-      >
-        <motion.span
-          key={rings}
-          animate={(playing || rings > 0) && !reduce ? { rotate: [0, -20, 16, -12, 8, 0] } : { rotate: 0 }}
-          transition={{
-            duration: 0.8,
-            ease: "easeInOut",
-            repeat: playing && !reduce ? Infinity : 0,
-            repeatDelay: 0.7,
-          }}
-        >
-          <Bell />
-        </motion.span>
-      </motion.button>
+    <div className="kh-grid">
+      {items.map((item) => {
+        const href = "href" in item ? item.href : "/components/" + item.slug;
+        return (
+          <article key={item.slug}>
+            <div className="kh-stage">
+              <div className="kh-live">
+                {"href" in item ? (
+                  item.slug === "kalos-tilt-card" || item.slug === "kalos-layer-stack" || item.slug === "kalos-blur-crossfade" ? (
+                    <div className="kh-visual-preview">{visualPreviews[item.slug]}</div>
+                  ) : item.slug === "kalos-template-reveal" ? (
+                    <>
+                      <div className="kh-visual-preview" inert>{visualPreviews[item.slug]}</div>
+                      <Link className="absolute inset-0" href={href} tabIndex={-1} aria-hidden="true" prefetch={false} />
+                    </>
+                  ) : (
+                    <Link className="kh-visual-preview" href={href} tabIndex={-1} aria-hidden="true" prefetch={false}>
+                      {visualPreviews[item.slug]}
+                    </Link>
+                  )
+                ) : item.category === "Block" ? (
+                  <CatalogBlockPreview slug={item.slug} />
+                ) : (
+                  <CatalogPreview slug={item.slug} />
+                )}
+              </div>
+            </div>
+            <div className="kh-meta">
+              <Link href={href} prefetch={false}>
+                {item.english}
+                <span>{item.title}</span>
+              </Link>
+              <p>
+                {item.slug === "kalos-voice-orb"
+                  ? "粒子球随待机、聆听、思考和说话状态变形。"
+                  : item.description}
+              </p>
+            </div>
+          </article>
+        );
+      })}
     </div>
   );
 }
 
-const allTasks = ["撰写更新说明", "发布你的作品", "评审合并请求", "回复团队反馈", "完善设计规范"];
-function TodoPreview() {
-  const [tasks, setTasks] = useState([allTasks[0], allTasks[2]]);
-  const next = useRef(0);
-  useAutoplay(
-    () => {
-      const n = next.current++;
-      setTasks((list) =>
-        n % 2 === 0
-          ? [...list, allTasks[(n + 1) % 5]].filter((x, i, a) => a.indexOf(x) === i)
-          : list.filter((_, i) => i !== 0),
-      );
-    },
-    1400,
-    500,
-  );
-  return (
-    <div className="motion-todo-preview">
-      <ul>
-        <AnimatePresence initial={false} mode="popLayout">
-          {tasks.map((task) => (
-            <motion.li
-              key={task}
-              layout
-              initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, scale: 0.94, filter: "blur(4px)" }}
-              transition={{ type: "spring", stiffness: 300, damping: 28 }}
-            >
-              <span className="motion-todo-checkbox" />
-              <span>{task}</span>
-              <button aria-label={`移除${task}`} onClick={() => setTasks((list) => list.filter((t) => t !== task))}>
-                <X />
-              </button>
-            </motion.li>
-          ))}
-        </AnimatePresence>
-      </ul>
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={() =>
-          setTasks((list) => {
-            const missing = allTasks.find((t) => !list.includes(t));
-            return missing ? [...list, missing] : list;
-          })
-        }
-      >
-        <Plus data-icon="inline-start" />
-        添加任务
-      </Button>
-    </div>
-  );
-}
+const screens = [
+  [dashboardUsageTemplate, ChartSpline],
+  [agentAgentRunTemplate, Users],
+  [agentAiWorkflowBuilderTemplate, MessageSquareCode],
+  [aiChatStartTemplate, Monitor],
+  [agentThreadTemplate, MessagesSquare],
+  [agentWorkflowBuilderTemplate, Workflow],
+  [dashboardCardTemplate, LayoutDashboard],
+  [dashboardMixBTemplate, ChartColumn],
+] as const;
+function Screens() {
+  const [active, setActive] = useState(0);
+  const [current, setCurrent] = useState(0);
+  const [finished, setFinished] = useState(false);
+  const [requested, setRequested] = useState(() => new Set([0]));
+  const [loaded, setLoaded] = useState<Set<number>>(() => new Set());
+  const sliding = active !== current;
 
-function FormPreview() {
-  return (
-    <form
-      className="motion-form-preview"
-      onSubmit={(event) => {
+  // Warm one interactive preview at a time after the reveal. A tab can
+  // always jump the queue, even while another frame is still loading.
+  useEffect(() => {
+    if (!finished || sliding || requested.size !== loaded.size) return;
+    const index = screens.findIndex((_, i) => !requested.has(i));
+    if (index === -1) return;
+    const warm = () => setRequested(previous => new Set(previous).add(index));
+    if (typeof window.requestIdleCallback === "function") {
+      const idle = window.requestIdleCallback(warm, { timeout: 1000 });
+      return () => window.cancelIdleCallback(idle);
+    }
+    const timer = window.setTimeout(warm, 250);
+    return () => window.clearTimeout(timer);
+  }, [finished, sliding, requested, loaded]);
+
+  function preloadScreen(index: number) {
+    if (!finished || index === active || requested.has(index)) return;
+    setRequested(previous => new Set(previous).add(index));
+  }
+
+  function selectScreen(index: number) {
+    if (index === active) return;
+    preloadScreen(index);
+    if (sliding) setCurrent(active);
+    setActive(index);
+  }
+
+  const [focus, setFocus] = useState<{ x: number; y: number }>();
+  const section = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+  const started = inView && !!focus;
+  const isLoading = useEffectEvent(() => !started);
+
+  useEffect(() => {
+    const target = section.current;
+    if (!target || started) return;
+
+    // Fall back to half the viewport only when half the section cannot fit.
+    let observer: IntersectionObserver;
+    const observe = () => {
+      observer?.disconnect();
+      const height = target.getBoundingClientRect().height;
+      const threshold = height > window.innerHeight * 2 ? window.innerHeight / (2 * height) : 0.5;
+      observer = new IntersectionObserver(([entry]) => {
+        setInView(entry.intersectionRatio >= threshold);
+      }, { threshold });
+      observer.observe(target);
+    };
+    const resize = new ResizeObserver(observe);
+    resize.observe(target);
+    window.addEventListener("resize", observe);
+    return () => {
+      resize.disconnect();
+      observer?.disconnect();
+      window.removeEventListener("resize", observe);
+    };
+  }, [started]);
+
+  useLayoutEffect(() => {
+    const target = section.current;
+    if (!target || finished) return;
+
+    window.dispatchEvent(new Event("kh-scroll-ready"));
+    const top = 88;
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    // Preserve deep links and history restoration, but catch scrolling before hydration.
+    let armed = !location.hash && navigation?.type !== "back_forward";
+    let loadingTimeout: number | undefined;
+
+    const root = document.documentElement;
+    let locked = false;
+    const unlock = () => {
+      if (!locked) return;
+      locked = false;
+      root.classList.remove("kh-screens-locked");
+      window.clearTimeout(loadingTimeout);
+      loadingTimeout = undefined;
+    };
+    const align = () => {
+      const offset = target.getBoundingClientRect().top - top;
+      if (Math.abs(offset) > 0.5) {
+        window.scrollTo({ top: window.scrollY + offset, behavior: "instant" });
+      }
+    };
+    const hold = () => {
+      locked = true;
+      root.classList.add("kh-screens-locked");
+      align();
+      // A single large scroll can skip every IntersectionObserver threshold.
+      setInView(true);
+      // Release a stalled load, but let a late-starting animation finish.
+      loadingTimeout = window.setTimeout(() => {
+        if (isLoading()) release();
+      }, 8000);
+    };
+    const onScroll = () => {
+      // Inertial scroll updates can still arrive after overflow is locked.
+      if (locked) return align();
+      const offset = target.getBoundingClientRect().top - top;
+      if (offset >= -1) armed = true;
+      if (armed && offset <= 1) hold();
+    };
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || event.defaultPrevented || !event.deltaY) return;
+      const unit = event.deltaMode === 1 ? 20 : event.deltaMode === 2 ? window.innerHeight : 1;
+      if (event.deltaY < 0) {
+        if (!locked) return;
+        // The first upward wheel event still targets the non-scrollable root.
         event.preventDefault();
-        toast.success("偏好已保存");
-      }}
-    >
-      <KalosInput label="邮箱地址" type="email" placeholder="you@example.com" required />
-      <KalosCheckbox label="接收活动动态" defaultChecked />
-      <Button type="submit">保存偏好</Button>
-    </form>
-  );
-}
+        unlock();
+        window.scrollBy({ top: event.deltaY * unit, behavior: "instant" });
+        return;
+      }
+      if (locked) {
+        event.preventDefault();
+        return;
+      }
+      const offset = target.getBoundingClientRect().top - top;
+      if (offset >= -1) armed = true;
+      if (!armed || offset > Math.max(1, event.deltaY * unit)) return;
+      event.preventDefault();
+      hold();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (["ArrowUp", "PageUp", "Home"].includes(event.key) || (event.shiftKey && event.key === " ")) {
+        unlock();
+      }
+    };
+    function release() {
+      unlock();
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", onWheel);
+    }
 
-function TypingPrompt({ text, running }: { text: string; running: boolean }) {
-  const reduce = useReducedMotion();
-  const [count, setCount] = useState(0);
-  useEffect(() => {
-    if (!running || reduce) return;
-    let current = 0;
-    const timer = setInterval(() => {
-      current++;
-      setCount(current);
-      if (current >= text.length) clearInterval(timer);
-    }, 26);
-    return () => clearInterval(timer);
-  }, [text, running, reduce]);
-  return (
-    <span>
-      {running && !reduce ? text.slice(0, count) : text}
-      <span className="motion-type-caret" aria-hidden="true" />
-    </span>
-  );
-}
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("scroll", onScroll);
+    onScroll();
+    return release;
+  }, [finished]);
 
-function ScenarioPane({
-  scene,
-  running,
-  onDone,
-}: {
-  scene: (typeof scenes)[number];
-  running: boolean;
-  onDone: () => void;
-}) {
-  const reduce = useReducedMotion();
-  const [step, setStep] = useState(-1);
-  const advance = useEffectEvent(onDone);
-  useEffect(() => {
-    if (!running || reduce) return;
-    const typed = scene.prompt.length * 26 + 450;
-    const timers = scene.steps.map((_, i) => setTimeout(() => setStep(i), typed + i * 750));
-    timers.push(setTimeout(() => setStep(scene.steps.length), typed + scene.steps.length * 750));
-    timers.push(setTimeout(() => advance(), typed + scene.steps.length * 750 + 5600));
-    return () => timers.forEach(clearTimeout);
-  }, [running, reduce, scene]);
-  const progress = reduce ? scene.steps.length : step;
-  const complete = progress >= scene.steps.length;
+  const measurePreview = useCallback((frame: HTMLIFrameElement | null) => {
+    if (!frame) return;
+    const screen = frame.parentElement!;
+    const measure = () => {
+      const logo = frame.contentDocument?.querySelector(".usage-showcase[data-reveal-state] .ac-logo");
+      if (!frame.offsetWidth || !logo) return;
+      const box = logo.getBoundingClientRect();
+      // The iframe is scaled from its top left, independently of the camera.
+      const scale = screen.clientWidth / frame.offsetWidth;
+      setFocus({
+        x: (frame.clientLeft + box.left + box.width / 2) * scale,
+        y: (frame.clientTop + box.top + box.height / 2) * scale,
+      });
+    };
+    // The preview can hydrate either before or after the parent attaches its ref.
+    const onReady = (event: MessageEvent) => {
+      if (event.source === frame.contentWindow && event.origin === location.origin &&
+          event.data?.type === "kalos-template-ready") measure();
+    };
+    window.addEventListener("message", onReady);
+    const observer = new ResizeObserver(measure);
+    observer.observe(screen);
+    frame.addEventListener("load", measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      frame.removeEventListener("load", measure);
+      window.removeEventListener("message", onReady);
+    };
+  }, []);
+
   return (
-    <div className="motion-scenario-grid">
-      <div className="motion-scenario-steps">
-        <div className="motion-scenario-prompt">
-          <ArrowRight />
-          <TypingPrompt text={scene.prompt} running={running} />
-        </div>
-        <ol>
-          {scene.steps.map((text, i) =>
-            progress >= i ? (
-              <motion.li
-                key={text}
-                initial={{ opacity: 0, y: 6, filter: "blur(4px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                transition={{ duration: 0.35, ease: easeOut }}
-              >
-                {progress > i ? <CircleCheck /> : <Loader2 className="animate-spin" />}
-                <span>{text}</span>
-              </motion.li>
-            ) : null,
+    <section ref={section} id="screens" className="kh-screens">
+      <div className="kh-heading">
+        <h2>完整的模版应用</h2>
+        <p>开箱即用的响应式模板，更快地启动项目。具备高效的灵活性、可编辑性和生产就绪性。</p>
+      </div>
+      <div className="kh-layout" inert={!finished}>
+        <div className="kh-side kh-screen-tabs" data-ready={started}>
+          {finished && (
+            <span aria-hidden="true" className="kh-screen-indicator"
+              style={{ transform: `translateY(calc(${active} * (100% + var(--tab-gap))))` }} />
           )}
-        </ol>
-        <AnimatePresence>
-          {complete ? (
-            <motion.div
-              className="motion-scenario-complete"
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
+          {screens.map(([{ slug, title }, Icon], i) => (
+            <button
+              key={slug}
+              style={{ animationDelay: `${2184 + i * 53}ms` }}
+              aria-pressed={active === i}
+              onPointerEnter={() => preloadScreen(i)}
+              onFocus={() => preloadScreen(i)}
+              onClick={() => selectScreen(i)}
             >
-              <Sparkles />
-              做好了，试试右边的效果。
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
+              <Icon />
+              {title}
+            </button>
+          ))}
+        </div>
+        <div className="kh-screen-stage" data-ready={started}>
+          <TemplateReveal
+            className="kh-screen-reveal"
+            trigger="view"
+            focus={focus}
+            onDone={() => setFinished(true)}
+            zoom={2.25}
+          >
+            <div className="kh-screen" data-reveal="workspace" data-direction={active > current ? "down" : "up"}>
+              {screens.map(([template], index) => {
+                // Keep the original Usage iframe mounted so its sidebar state survives tab changes.
+                const opening = index === 0;
+                const ready = opening || loaded.has(index);
+                const incoming = sliding && index === active;
+                const visible = index === current;
+                return (
+                  <div key={template.slug} className="kh-screen-frame"
+                    data-motion={incoming ? "enter" : visible && sliding ? "exit" : undefined}
+                    data-loading={opening ? undefined : !ready}
+                    style={{
+                      visibility: visible || incoming ? "visible" : "hidden",
+                      "--thumbnail-light": `url("/templates/${template.slug}-light.webp")`,
+                      "--thumbnail-dark": `url("/templates/${template.slug}-dark.webp")`,
+                    } as CSSProperties}
+                    inert={!visible || sliding || !ready}
+                    onAnimationEnd={incoming ? () => setCurrent(index) : undefined}
+                  >
+                    {requested.has(index) && (
+                      <iframe
+                        ref={opening ? measurePreview : undefined}
+                        title={`${template.title}模版交互预览`}
+                        onLoad={() => setLoaded(previous => new Set(previous).add(index))}
+                        src={opening ? `${template.previewHref}?reveal=1` : template.previewHref} />
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </TemplateReveal>
+        </div>
       </div>
-      <div className="motion-scenario-preview">
-        <span className="motion-localhost-label">localhost:3000</span>
-        <AutoplayScope paused={!running || !complete}>
-          {scene.id === "save" ? (
-            <SavePreview playing={running && complete} />
-          ) : scene.id === "bell" ? (
-            <BellPreview playing={running && complete} />
-          ) : scene.id === "list" ? (
-            <TodoPreview />
-          ) : (
-            <FormPreview />
-          )}
-        </AutoplayScope>
+    </section>
+  );
+}
+function LibraryShowcase() {
+  const [category, setCategory] = useState(showcaseGroups[0].label);
+  return (
+    <section id="library" className="kh-section">
+      <div className="kh-heading">
+        <h2>
+          专为智能体设计
+          <br />
+          随心搭配您的应用
+        </h2>
+        <p>
+          提供Agent看板、工具调用、工作流轨迹与审批等模块，以及周边的界面、组件和动效。各模块均为独立文件，可按需自定义修改。
+        </p>
       </div>
-    </div>
+      <div className="flex flex-col gap-6">
+        <KalosSegmentedControl
+          className="self-center"
+          variant="pill"
+          kind="tabs"
+          aria-label="示例分类"
+          value={category}
+          onChange={setCategory}
+          options={showcaseGroups.map(({ label, Icon, count }) => ({
+            value: label,
+            label,
+            icon: <Icon strokeWidth={1.6} />,
+            count,
+            controls: `library-${label}`,
+          }))}
+        />
+        {showcaseGroups.map(({ label, items }) => (
+          <div key={label} id={`library-${label}`} role="tabpanel" aria-label={label} hidden={category !== label}>
+            {category === label && <PreviewGrid items={items} />}
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 
 export function ExamplesSection() {
-  const [active, setActive] = useState(scenes[0].id);
-  const [auto, setAuto] = useState(true);
-  const ref = useRef<HTMLDivElement>(null);
-  const visible = useInView(ref, { margin: "-100px" });
   return (
-    <section id="skills" className="motion-examples-section">
-      <motion.span {...reveal(0)} className="motion-examples-badge">
-        <Sparkles />
-        Kalos UI · Skills
-      </motion.span>
-      <motion.h2 {...reveal(1)}>借助 AI 搭建界面。</motion.h2>
-      <motion.p {...reveal(2)} className="motion-examples-subtitle">
-        支持Codex、Claude Code、Cursor等主流AI平台，自动选取所需要的组件。
-      </motion.p>
-      <motion.div {...reveal(2)} className="motion-skill-command">
-        <CopyCommand kind="skill" id="skill-command" />
-        <p>装好 Skill，就可以向 AI 描述你的想法。</p>
-      </motion.div>
-      <motion.div {...reveal(3)} ref={ref} className="motion-example-window">
-        <LayoutGroup id="home-scenarios">
-          <Tabs
-            value={active}
-            onValueChange={(value) => {
-              setAuto(false);
-              setActive(value);
-            }}
-          >
-            <TabsList aria-label="交互示例" variant="line" className="motion-scenario-tabs">
-              {scenes.map((scene) => (
-                <TabsTrigger key={scene.id} value={scene.id}>
-                  {scene.id === active ? (
-                    <motion.span
-                      layoutId="scenario-active"
-                      className="motion-scenario-highlight"
-                      transition={{
-                        type: "spring",
-                        stiffness: 360,
-                        damping: 30,
-                      }}
-                    />
-                  ) : null}
-                  <span>{scene.label}</span>
-                </TabsTrigger>
-              ))}
-            </TabsList>
-            <div className="motion-terminal">
-              <div className="motion-terminal-bar">
-                <span />
-                <span />
-                <span />
-                <span>Kalos UI Skill · 使用示例</span>
-              </div>
-              {scenes.map((scene) => (
-                <TabsContent key={scene.id} value={scene.id}>
-                  <ScenarioPane
-                    scene={scene}
-                    running={visible && active === scene.id}
-                    onDone={() => {
-                      if (auto) setActive(scenes[(scenes.findIndex((s) => s.id === active) + 1) % scenes.length].id);
-                    }}
-                  />
-                </TabsContent>
-              ))}
-            </div>
-          </Tabs>
-        </LayoutGroup>
-      </motion.div>
-      <motion.div {...reveal(4)} className="motion-examples-install">
-        <p>支持 Codex、Claude Code、Cursor，以及其他支持 Skill 的 AI 工具。</p>
-        <div className="motion-hero-actions">
-          <Link href="/docs/skills" className="motion-primary-link">
-            阅读 Skill 文档
-          </Link>
-          <Link href="/components" className="motion-secondary-link">
-            查看组件
-          </Link>
-        </div>
-      </motion.div>
-    </section>
+    <>
+      <LibraryShowcase />
+      <Screens />
+      <ComponentGallery />
+    </>
   );
 }

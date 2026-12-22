@@ -1,4 +1,5 @@
 export const segmentedExampleVariants = [
+  { variant: "pill", title: "胶囊" },
   { variant: "sizes", title: "尺寸" },
   { variant: "icons", title: "图标选项" },
   { variant: "full-width", title: "等宽与禁用选项" },
@@ -54,6 +55,25 @@ export default function Example() {
         />
       </div>
     </div>
+  );
+}
+`,
+  pill: `"use client";
+
+import { KalosSegmentedControl } from "@/components/ui/kalos-segmented-control";
+import { List, Columns3, CalendarDays } from "lucide-react";
+
+export default function Example() {
+  return (
+    <KalosSegmentedControl
+      variant="pill"
+      aria-label="文件布局"
+      options={[
+        { value: "list", label: "列表", icon: <List /> },
+        { value: "board", label: "看板", icon: <Columns3 /> },
+        { value: "calendar", label: "日历", icon: <CalendarDays /> },
+      ]}
+    />
   );
 }
 `,

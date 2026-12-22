@@ -1,5 +1,6 @@
 "use client";
 
+import { WorkspaceLogo } from "@/components/ui/kalos-workspace-logo";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { useThemeReveal } from "@/components/use-theme-reveal";
 import { ChatTree, type Chat } from "./chat-tree";
@@ -9,20 +10,13 @@ import { Flag, ShellMenu, ShellThemeContext, type MenuEntry, type ShellTheme } f
 import { GettingStarted, type GuideGroup } from "./side-cards";
 import { DismissWorkSheet, WorkAreaProvider, WorkPanes, WorkTabs, type WorkArea } from "./workspace";
 
-export type NavItem = { label: string; icon: IconName; count?: number };
+export type NavItem = { label: string; icon: IconName; glyph?: ReactNode; count?: number };
 export type Rail = { items: NavItem[]; bottom?: NavItem[]; active?: string };
 export type ThemePreference = "system" | "light" | "dark";
 
 const NARROW = 900;
 const WIDE = 1440;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-const firstLetter = (text: string) => {
-  const value = text.trim();
-  if (!value) return "";
-  const Segmenter = Intl.Segmenter;
-  if (Segmenter) for (const part of new Segmenter().segment(value)) return part.segment;
-  return Array.from(value)[0];
-};
 const countLabel = (count: number) => (count > 999 ? "999+" : String(Math.max(0, Math.round(count))));
 const focusable = (root: HTMLElement) =>
   [...root.querySelectorAll<HTMLElement>("button, [href], input, select, textarea, [tabindex]")].find(
@@ -251,6 +245,8 @@ export function AppShell({
   active,
   onNavigate,
   workspace = "Acme",
+  workspaceLogo,
+  folderLabel,
   workspaceMeta = "专业版 · 8 位成员",
   user = { name: "Alex Morgan", initials: "AM" },
   nav = [],
@@ -274,6 +270,8 @@ export function AppShell({
   active?: string;
   onNavigate?: (label: string) => void;
   workspace?: string;
+  workspaceLogo?: ReactNode;
+  folderLabel?: string;
   workspaceMeta?: string;
   user?: { name: string; initials: string; email?: string };
   nav?: NavItem[];
@@ -485,8 +483,8 @@ export function AppShell({
       className="ac-menu-wide"
       items={workspaceItems}
       trigger={
-        <button className="ac-workspace" type="button">
-          <span className="ac-logo">{firstLetter(workspaceName).toUpperCase()}</span>
+        <button className="ac-workspace" type="button" aria-label={workspaceName}>
+          <span className="ac-logo">{workspaceName === workspace && workspaceLogo ? workspaceLogo : <WorkspaceLogo />}</span>
           <span className="ac-workspace-name" title={workspaceName}>{workspaceName}</span>
           <Icon name="chevronDown" size={13} />
         </button>
@@ -575,7 +573,7 @@ export function AppShell({
       title={collapsed ? item.label : undefined}
       onClick={() => go(item.label)}
     >
-      <Icon name={item.icon} size={16} />
+      {item.glyph ?? <Icon name={item.icon} size={16} />}
       <span className="ac-item-text" title={item.label}>{item.label}</span>
       {item.count ? <span className="ac-count" title={item.count.toLocaleString()}>{countLabel(item.count)}</span> : null}
     </button>
@@ -656,6 +654,7 @@ export function AppShell({
             key={project ?? "all"}
             chats={project ? chats.filter((chat) => chat.folder === project) : chats}
             projects={project ? [project] : projects}
+            folderLabel={folderLabel}
             loose={!project}
             collapsed={collapsed}
             active={active}
@@ -683,7 +682,7 @@ export function AppShell({
         items={workspaceItems}
         trigger={
           <button className="ac-rail-logo" type="button" aria-label={workspaceName} title={workspaceName}>
-            {firstLetter(workspaceName).toUpperCase()}
+            {workspaceName === workspace && workspaceLogo ? workspaceLogo : <WorkspaceLogo size={30} />}
           </button>
         }
       />

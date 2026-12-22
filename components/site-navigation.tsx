@@ -12,6 +12,7 @@ const links = [
   { href: "/", section: "/", label: "首页" },
   { href: "/docs/getting-started", section: "/docs", label: "文档" },
   { href: "/components", section: "/components", label: "组件" },
+  { href: "/visuals", section: "/visuals", label: "视觉" },
   { href: "/templates", section: "/templates", label: "模版" },
 ];
 

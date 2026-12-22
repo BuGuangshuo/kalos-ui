@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254">
+  <title>折纸</title>
+  <defs>
+    <linearGradient id="paper" x2=".8" y2="1">
+      <stop offset=".36" stop-color="#fff"/>
+      <stop offset=".64" stop-color="#f9faff"/>
+      <stop offset=".8" stop-color="#fff"/>
+      <stop offset="1" stop-color="#f4f5fd"/>
+    </linearGradient>
+    <linearGradient id="silver" x1=".32" y1=".42" x2="1" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".6" stop-color="#d8dbe4"/>
+      <stop offset="1" stop-color="#afb3c0"/>
+    </linearGradient>
+    <linearGradient id="pearl" gradientUnits="userSpaceOnUse" x1="445" y1="385" x2="660" y2="749">
+      <stop stop-color="#fdfbf9"/>
+      <stop offset=".23" stop-color="#e4f0fb"/>
+      <stop offset=".49" stop-color="#c5dff9"/>
+      <stop offset=".78" stop-color="#d7d5fb"/>
+      <stop offset="1" stop-color="#e2c8fb"/>
+    </linearGradient>
+    <linearGradient id="light" x2="1" y2=".15">
+      <stop stop-color="#fff" stop-opacity=".88"/>
+      <stop offset=".65" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="graphite" gradientUnits="userSpaceOnUse" x1="825" y1="493" x2="620" y2="952">
+      <stop stop-color="#08080b"/>
+      <stop offset=".45" stop-color="#303137"/>
+      <stop offset=".8" stop-color="#56585f"/>
+      <stop offset="1" stop-color="#83858e"/>
+    </linearGradient>
+    <linearGradient id="tip" x1=".37" y1=".4" x2=".95" y2=".83">
+      <stop stop-color="#fff"/>
+      <stop offset=".68" stop-color="#e8e9ee"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <path id="fold" d="M318 490C387 408 453 362 538 362C637 362 697 417 778 464C679 539 588 601 579 697C575 740 585 780 603 825Z"/>
+  </defs>
+  <path fill="#0d0d10" d="M385 75H863C963 75 1005 78 1064 120C1149 181 1179 248 1179 353V899C1179 1003 1148 1075 1060 1135C1004 1174 952 1181 867 1181H374C280 1181 231 1175 164 1126C90 1069 68 1003 68 901V355C68 252 94 184 168 129C230 82 273 75 385 75Z"/>
+  <path fill="url(#graphite)" d="M798 449L932 587Q974 639 923 690L648 971L483 653Z"/>
+  <path fill="url(#paper)" d="M798 449C707 355 654 276 530 277C440 277 383 329 346 366L283 430C250 464 249 507 282 547L337 606Q342 611 340 617L309 710Q289 772 352 803L648 971C636 914 620 868 603 825C585 780 575 740 579 697C588 601 679 539 778 464L798 449Z"/>
+  <path fill="url(#silver)" d="M340 613L309 710Q289 772 352 803L648 971C562 861 435 726 340 613Z"/>
+  <use href="#fold" fill="url(#pearl)"/>
+  <use href="#fold" fill="url(#light)"/>
+  <path fill="url(#tip)" d="M798 449C863 402 923 362 945 303C987 380 914 493 926 564Q928 578 933 588Z"/>
+</svg>

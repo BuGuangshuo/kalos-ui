@@ -31,6 +31,7 @@ function FileDiffRun({ onDone }: { onDone?: () => void }) {
       setStatus("streaming");
     });
 
+    let completion: ReturnType<typeof setTimeout> | undefined;
     let idx = 0;
     const timer = setInterval(() => {
       if (doneRef.current) return;
@@ -40,7 +41,7 @@ function FileDiffRun({ onDone }: { onDone?: () => void }) {
       });
       if (idx >= ALL_LINES.length) {
         clearInterval(timer);
-        setTimeout(() => {
+        completion = setTimeout(() => {
           if (!doneRef.current) {
             React.startTransition(() => {
               setStatus("complete");
@@ -53,6 +54,7 @@ function FileDiffRun({ onDone }: { onDone?: () => void }) {
 
     return () => {
       doneRef.current = true;
+      clearTimeout(completion);
       clearInterval(timer);
     };
   }, [onDone]);

@@ -35,7 +35,7 @@ const dropdownVars = vars("dropdown-menu", dropdownMapping);
 const switchVars = vars("switch", Object.fromEntries(["off", "off-hover", "on", "on-hover", "thumb", "thumb-shadow", "ease"].map(k => [k, `--ui-swc-${k}`])));
 const checkVars = vars("checkbox", Object.fromEntries(["surface", "edge", "edge-hover", "fill", "on-fill", "ease"].map(k => [k, `--ui-chkc-${k}`])));
 const tabVars = vars("segmented-control", Object.fromEntries(["ink", "text", "track", "card", "card-shadow", "ease"].map(k => [k, `--ui-segc-${k}`])));
-const segmentVars = vars("segmented-control", Object.fromEntries(["ink", "text", "hover-text", "line", "wash", "fill", "track", "card", "card-shadow", "accent", "accent-soft", "focus", "ease"].map(k => [k, `--ui-segc-${k}`])));
+const segmentVars = vars("segmented-control", Object.fromEntries(["ink", "text", "hover-text", "line", "wash", "fill", "pill-track", "pill-text", "pill-hover", "pill-fill", "pill-ink", "pill-ease", "track", "card", "card-shadow", "accent", "accent-soft", "focus", "ease"].map(k => [k, `--ui-segc-${k}`])));
 const segment = inventory.defaults["segmented-control"];
 const previewTabs = inventory.defaults["preview-tabs"];
 const toolbar = inventory.defaults["preview-toolbar"];
@@ -256,7 +256,7 @@ const styles = {
   buttonGhost: "bg-transparent text-[color:var(--k-ink)] shadow-none hover:bg-[var(--k-wash)]",
   switch: `${validation} ${focus} ${switchVars} relative h-5 w-8 shrink-0 rounded-full border-0 p-0.5 bg-[var(--k-off)]! hover:bg-[var(--k-off-hover)]! transition-colors duration-200 ${state}:bg-[var(--k-on)]! ${state}:hover:bg-[var(--k-on-hover)]! [&_[data-slot=switch-thumb]]:size-4 [&_[data-slot=switch-thumb]]:bg-[var(--k-thumb)]! [&_[data-slot=switch-thumb]]:shadow-[var(--k-thumb-shadow)] [&_[data-slot=switch-thumb]]:transition-[transform,width] [&_[data-slot=switch-thumb]]:duration-[260ms] [&_[data-slot=switch-thumb]]:ease-[var(--k-ease)] ${state}:[&_[data-slot=switch-thumb]]:translate-x-3 disabled:opacity-40`,
   checkbox: `${validation} ${focus} ${checkVars} size-4 shrink-0 rounded-[4.5px] border-0 bg-[var(--k-surface)]! shadow-[inset_0_0_0_1px_var(--k-edge),0_1px_1px_rgba(0,0,0,.04)] hover:shadow-[inset_0_0_0_1px_var(--k-edge-hover),0_1px_1px_rgba(0,0,0,.04)] transition-[background-color,box-shadow,transform] duration-[160ms] ease-[var(--k-ease)] active:scale-[.93] ${state}:bg-[var(--k-fill)]! ${state}:text-[color:var(--k-on-fill)] ${state}:shadow-none ${state}:hover:shadow-none [&_svg]:size-4 [&_svg]:text-current disabled:opacity-40`,
-  segmentedControl: `${font} ${segmentVars} [--segment-radius:${segment.radius}px] [--segment-pill-radius:${segment.pillRadius}px]`,
+  segmentedControl: `${font} ${segmentVars} [--segment-radius:${segment.radius}px] [--segment-pill-radius:${segment.pillRadius}px] [--pill-padding:${segment.pill.padding}px] [--pill-gap:${segment.pill.gap}px] [--pill-radius:${segment.pill.radius}px] [--pill-duration:${segment.pill.duration}ms]`,
   previewTabsList: `h-[${previewTabs.height}px]! rounded-[${previewTabs.radius}px]! p-[${previewTabs.padding}px]! before:rounded-[${previewTabs.radius}px]!`,
   previewTabsTrigger: `h-[${previewTabs.optionHeight}px]! rounded-[${previewTabs.radius}px]! px-[${previewTabs.paddingX}px]! gap-1.5!`,
   tabsList: `${font} ${tabVars} h-7! rounded-[8px] border-0 bg-[var(--k-track)] p-0.5 text-[color:var(--k-text)] before:rounded-[6px] before:bg-[var(--k-card)] before:shadow-[var(--k-card-shadow)] before:duration-200 before:ease-[var(--k-ease)]`,
@@ -864,3 +864,25 @@ export const contextMapHref = ${JSON.stringify(contextMapHref)};
 export const contextMapCss = ${JSON.stringify(contextMapCss)};
 export const contextMapGap = ${parseFloat(inventory.defaults["context-map"].gap)};
 `);
+
+const homepageColors = Object.entries(inventory.homepage).map(([theme, values]) => {
+  const selector = theme === "dark" ? '.dark .kh, .kh [data-night="true"]' : '.kh, .kh [data-night="false"]';
+  const properties = Object.entries(values).map(([name, value]) => `  --kh-${name}: ${value};`);
+  return [`${selector} {`, ...properties, "}"].join("\n");
+});
+await writeFile("components/home/colors.css", `/* Generated from design/component-tokens.json */\n${homepageColors.join("\n")}\n`);
+
+for (const [slug, prefix] of [["inspect", "kin"], ["logo-cluster", "klc"], ["enrichment-orbit", "keo"], ["layer-stack", "kls"], ["agent-mode", "kam"], ["voice-capture", "kvc"], ["voice-orb", "kvo"], ["iris-gradient", "kig"], ["blur-crossfade", "kbc"], ["text-reveal", "ktr"], ["tilt-card", "ktc"], ["template-reveal", "ktv"]]) {
+  const themes = inventory.components[slug];
+  const variables = mode => Object.entries(themes[mode]).map(([key, value]) => `--${prefix}-${key}:${value}`).join(";");
+  const styles = [
+    `.kalos-${slug}{${variables("light")}}`,
+    `:is(.dark,[data-theme=dark]) .kalos-${slug}{${variables("dark")}}`,
+    await readFile(`design/${slug}.css`, "utf8"),
+  ].join("\n");
+  const href = `kalos-${slug}-${createHash("sha256").update(styles).digest("hex").slice(0,12)}`;
+  await writeFile(`components/ui/kalos-${slug}-styles.ts`, `// Generated from design tokens and design/${slug}.css.
+${["enrichment-orbit", "logo-cluster", "layer-stack"].includes(slug) ? `/*\n${componentLicense}\n*/\n` : ""}export const styleHref = ${JSON.stringify(href)};
+export const styleText = ${JSON.stringify(styles)};
+`);
+}

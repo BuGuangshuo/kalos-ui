@@ -33,7 +33,7 @@ export type KalosSegmentedControlProps<T extends string = string> = {
   defaultValue?: T;
   onChange?: (value: T) => void;
   size?: "sm" | "md" | "lg";
-  variant?: "buttons" | "tray" | "underline";
+  variant?: "buttons" | "tray" | "pill" | "underline";
   fullWidth?: boolean;
   kind?: "radio" | "tabs";
   disabled?: boolean;

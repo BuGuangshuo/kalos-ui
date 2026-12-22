@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir, readdir, rm } from "node:fs/promises";
 import { dirname, resolve, relative } from "node:path";
 import assert from "node:assert/strict";
 import { blocks } from "../lib/blocks.ts";
+import { visuals } from "../lib/visuals.ts";
 import { templates } from "../lib/templates.ts";
 import { templateRegistryItem } from "./template-registry.mjs";
 import { catalog } from "../lib/catalog.ts";
@@ -42,7 +43,7 @@ async function dependencies(files, baseDependencies = ["@base-ui/react", "cn"]) 
   return [...names].sort();
 }
 
-const items = await Promise.all(catalog.map(async item => {
+const items = await Promise.all([...catalog, ...visuals].map(async item => {
   const files = [...(await collect(`registry/kalos/${item.slug}.tsx`)).values()];
   return {
     name: item.slug, type: "registry:ui", title: `Kalos ${item.title}`,

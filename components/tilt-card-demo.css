@@ -1,0 +1,16 @@
+.ktc-demo {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding-inline: 16px;
+  border-radius: 18px;
+  background: var(--ktc-base);
+  box-shadow: inset 0 0 0 1px var(--ktc-edge);
+  color: var(--ktc-caption);
+  font: 400 13px/1.4 Inter, system-ui, sans-serif;
+}
+.ktc-demo[data-compact] { border-radius: 0; box-shadow: none; }
+.ktc-demo[data-compact] .ktc-root { zoom: .72; }

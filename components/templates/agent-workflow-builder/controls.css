@@ -32,19 +32,6 @@
 .wf-crumb:hover, .wf-crumb[data-popup-open] { background: var(--ac-hover); }
 .wf-crumb svg { color: var(--ac-faint); }
 .wf-crumb-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.wf-logo {
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  flex: none;
-  background: var(--ac-ink);
-  color: var(--ac-on-ink);
-  border-radius: 5px;
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 18px;
-}
 .wf-badge, .wf-caption { font-size: 10px; font-weight: 500; line-height: 16px; letter-spacing: .5px; color: var(--ac-muted); }
 .wf-badge { padding-inline: 5px; background: var(--ac-chip); white-space: nowrap; border-radius: 4px; }
 .wf-org .wf-badge { color: var(--ac-accent); background: var(--ac-accent-soft); }

@@ -10,13 +10,13 @@ const categoryCards: Record<string, { name: string; label: string; icon: typeof 
     name: "Dashboard",
     label: "仪表盘",
     icon: LayoutDashboard,
-    description: "侧边导航、指标卡片、趋势图表与排行榜，围绕数据分析与后台管理场景组织。加载和空数据状态齐全，浅色与深色主题随时切换。",
+    description: "提供从整体概览到详细列表的多种布局。可用卡片突出关键信息，用图表对比变化趋势，也可以在表格中筛选、排序和编辑数据。",
   },
   Agent: {
     name: "Agent",
     label: "智能体",
     icon: Bot,
-    description: "从输入框或快捷操作开口，对话在左侧会话列表里延续，生成的文档与表格则在右侧工作区展开。适合搭建智能助手、问答和内容生成类产品。",
+    description: "涵盖对话、流程编排和多智能体协作等交互方式。可以在对话中提出需求、跟进任务，也可以在画布上连接各个步骤，查看执行进度与结果。",
   },
 };
 

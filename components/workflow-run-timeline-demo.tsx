@@ -17,7 +17,7 @@ type Stage = [
   note?: string,
   options?: { failed?: boolean; agentPattern?: string },
 ];
-type Sequence = {
+export type Sequence = {
   label: string;
   subject: string;
   until?: number;
@@ -87,21 +87,21 @@ const sequences: Sequence[] = [
       ["wait", "等待回复", 76, 92],
     ],
   },
-  {
-    label: "下一批",
-    subject: "12 条销售线索",
-    scheduled: true,
-    stages: [
-      ["lookup", "补全资料", 82, 83],
-      ["agent", "起草邮件", 83, 85, undefined, { agentPattern: "111111000" }],
-      ["approval", "审批", 85, 90],
-    ],
-  },
 ];
+const nextBatch: Sequence = {
+  label: "下一批",
+  subject: "12 条销售线索",
+  scheduled: true,
+  stages: [
+    ["lookup", "补全资料", 82, 83],
+    ["agent", "起草邮件", 83, 85, undefined, { agentPattern: "111111000" }],
+    ["approval", "审批", 85, 90],
+  ],
+};
 const hour = 3600000;
-function runsAt(from: number, offset: number): WorkflowRun[] {
+function runsAt(from: number, offset: number, additional: Sequence[]): WorkflowRun[] {
   const at = (h: number) => from + Math.round(h * hour);
-  return sequences
+  return [...sequences, ...additional, nextBatch]
     .filter((s) => s.scheduled || s.stages[0][2] <= offset)
     .map((s) => {
       const phases = s.stages
@@ -138,7 +138,7 @@ function runsAt(from: number, offset: number): WorkflowRun[] {
       };
     });
 }
-export function WorkflowRunTimelineDemo() {
+export function WorkflowRunTimelineDemo({ additional = [] }: { additional?: Sequence[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const visible = useInView(ref);
   const [clock, setClock] = useState({ from: 0, offset: 30 });
@@ -164,7 +164,7 @@ export function WorkflowRunTimelineDemo() {
           from={clock.from}
           to={clock.from + 96 * hour}
           now={clock.from + clock.offset * hour}
-          runs={runsAt(clock.from, clock.offset)}
+          runs={runsAt(clock.from, clock.offset, additional)}
           labels={{
             lookup: "补全资料",
             action: "发送邮件",

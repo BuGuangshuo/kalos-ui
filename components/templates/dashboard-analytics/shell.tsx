@@ -1,5 +1,6 @@
 "use client";
 
+import { WorkspaceLogo } from "@/components/ui/kalos-workspace-logo";
 import * as React from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { Menu } from "@base-ui/react/menu";
@@ -308,7 +309,7 @@ export function DashboardAnalyticsShell({ children, preference, theme, inheritTh
     <button className="dashboard01-scrim" aria-label="关闭侧栏" onClick={() => setDrawer(false)} />
     <aside className="dashboard01-sidebar">
       <div className="dashboard01-sidebar-head">
-        <ShellMenu trigger={<button className="dashboard01-workspace" aria-label={workspace}><span className="dashboard01-workspace-logo">{workspace[0]}</span><span className="dashboard01-hide-collapsed">{workspace}</span><ChevronDown size={12} /></button>}>
+        <ShellMenu trigger={<button className="dashboard01-workspace" aria-label={workspace}><span className="dashboard01-workspace-logo"><WorkspaceLogo /></span><span className="dashboard01-hide-collapsed">{workspace}</span><ChevronDown size={12} /></button>}>
           <MenuAction icon={UserPlus} onClick={() => notify("邀请成员")}>邀请成员</MenuAction>
           <Menu.Separator className="dashboard01-menu-separator" />
           <MenuAction icon={Settings}>工作区设置</MenuAction><MenuAction icon={BarChart3}>数据分析</MenuAction>

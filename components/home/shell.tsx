@@ -1,188 +1,177 @@
 "use client";
-
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  MotionConfig,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { KalosIrisGradient } from "@/registry/kalos/kalos-iris-gradient";
+import { ArrowUp, Menu } from "lucide-react";
 import { GlobalSearch } from "@/components/global-search";
+import { GithubIcon } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { MobileNavTrigger, SiteNavigation } from "@/components/site-navigation";
 import { site } from "@/lib/site";
-import { KalosLogo } from "./logo";
-import { easeOut, IntroContext, PackageManagerContext } from "./runtime";
+import { visualGroups } from "@/lib/visuals";
+import { newComponentSlugs } from "@/lib/changelog-releases";
+import { groups, menuColumns } from "./groups";
+import { HomeMark } from "./mark";
+import "./colors.css";
+import "./home.css";
 
-const logoGlide = {
-  type: "spring",
-  stiffness: 150,
-  damping: 24,
-  mass: 0.9,
-} as const;
+function Logo() {
+  return (
+    <Link className="kh-logo" href="/" aria-label="Kalos UI 首页">
+      <HomeMark />
+      Kalos UI
+    </Link>
+  );
+}
+function Navigation() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", escape);
+    const scroll = () => setScrolled(window.scrollY > 0);
+    scroll();
+    window.addEventListener("scroll", scroll);
+
+    return () => {
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("keydown", escape);
+    };
+  }, []);
+  return (
+    <header className="kh-nav" data-scrolled={scrolled}>
+      <Logo />
+      <nav aria-label="首页导航" className="kh-links">
+        <div
+          className="kh-disclosure"
+          onMouseEnter={() => {
+            if (matchMedia("(hover:hover)").matches) setOpen(true);
+          }}
+          onMouseLeave={() => setOpen(false)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              setOpen(false);
+              e.currentTarget.querySelector("button")?.focus();
+            }
+          }}
+        >
+          <button
+            aria-expanded={open}
+            aria-controls={open ? "kh-menu" : undefined}
+            onClick={(e) => setOpen(e.detail && matchMedia("(hover:hover)").matches ? true : !open)}
+          >
+            <span>组件</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M3 4.5h6L6 7.7Z" fill="currentColor" stroke="currentColor" strokeLinejoin="round" />
+            </svg>
+            <Menu size={17} aria-label="菜单" />
+          </button>
+          {open && (
+            <div id="kh-menu" className="kh-menu" onClick={() => setOpen(false)}>
+              <div className="kh-menu-card">
+                {menuColumns.map(({ title, entries }) => (
+                  <div className="kh-menu-column" key={title}>
+                    <span>{title}</span>
+                    {entries.map(({ label, items, href, caption }) => (
+                      <Link key={label} href={href}>
+                        <strong>
+                          {label}
+                          <small>{items.length}</small>
+                          {items.some((item) => newComponentSlugs.has(item.slug)) && <span>New</span>}
+                        </strong>
+                        {caption}
+                      </Link>
+                    ))}
+                  </div>
+                ))}
+              </div>
+              <div className="kh-menu-footer">
+                <Link href="/docs/getting-started">快速开始</Link>
+                <Link href="/docs/changelog">查看更新日志</Link>
+              </div>
+            </div>
+          )}
+        </div>
+        <Link href="/docs/getting-started">使用文档</Link>
+      </nav>
+      <div className="kh-actions">
+        <ThemeToggle />
+        <a className="kh-btn kh-github" aria-label="GitHub" href={site.github} target="_blank" rel="noreferrer">
+          <GithubIcon />
+        </a>
+        <GlobalSearch />
+        <Link className="kh-btn kh-primary" href="/docs/getting-started">
+          开始使用
+        </Link>
+      </div>
+    </header>
+  );
+}
 
 export function HomeShell({ children }: { children: ReactNode }) {
-  const reduce = useReducedMotion();
-  const [menu, setMenu] = useState(false);
-  const [playing, setPlaying] = useState(true);
-  const [done, setDone] = useState(false);
-  const [manager, setManager] = useState("npm");
-  const intro = playing && !reduce;
-  useEffect(() => {
-    if (reduce) return;
-    const root = document.documentElement;
-    const previous = root.style.overflow;
-    root.style.overflow = "hidden";
-    const glide = setTimeout(() => setPlaying(false), 2050);
-    const finish = setTimeout(() => {
-      root.style.overflow = previous;
-      setDone(true);
-    }, 2388);
-    return () => {
-      clearTimeout(glide);
-      clearTimeout(finish);
-      root.style.overflow = previous;
-    };
-  }, [reduce]);
-
   return (
-    <MotionConfig reducedMotion="user">
-      <LayoutGroup id="kalos-home">
-        <IntroContext value={{ playing: intro, done: done || Boolean(reduce) }}>
-          <PackageManagerContext value={{ manager, setManager }}>
-            <div
-              className="kalos-motion-home"
-              data-intro={intro ? "playing" : "done"}
-            >
-              <a className="skip-link" href="#main-content">
-                跳至主要内容
-              </a>
-              <AnimatePresence>
-                {intro ? (
-                  <motion.div
-                    key="intro"
-                    className="motion-intro-overlay"
-                    aria-hidden="true"
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.6, ease: easeOut }}
-                  >
-                    <motion.div
-                      className="motion-intro-glow"
-                      initial={{ opacity: 0, scale: 0.4 }}
-                      animate={{
-                        opacity: [0, 0, 1, 0.6],
-                        scale: [0.4, 0.4, 1.1, 1],
-                      }}
-                      transition={{
-                        duration: 2.05,
-                        times: [0, 1.3 / 2.05, 0.85, 1],
-                        ease: easeOut,
-                      }}
-                    />
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
-              {intro ? (
-                <div className="motion-intro-logo" aria-hidden="true">
-                  <motion.div
-                    layoutId="home-logo"
-                    transition={{ layout: logoGlide }}
-                    className="motion-intro-wordmark"
-                  >
-                    <KalosLogo draw />
-                  </motion.div>
-                </div>
-              ) : null}
-              {intro ? (
-                <button
-                  className="motion-skip-intro"
-                  onClick={() => {
-                    setPlaying(false);
-                    setDone(true);
-                    document.documentElement.style.overflow = "";
-                  }}
-                >
-                  跳过开场动画
-                </button>
-              ) : null}
-              <header className="motion-home-header" aria-label="首页导航">
-                <div className="motion-header-inner">
-                  <Link
-                    href="/"
-                    aria-label="Kalos UI 首页"
-                    className="motion-header-brand"
-                  >
-                    {!intro ? (
-                      <motion.div
-                        layoutId="home-logo"
-                        transition={{ layout: logoGlide }}
-                      >
-                        <KalosLogo />
-                      </motion.div>
-                    ) : null}
-                  </Link>
-                  <motion.div
-                    className="motion-header-actions"
-                    inert={intro}
-                    initial={false}
-                    animate={
-                      intro
-                        ? { opacity: 0, x: 24, filter: "blur(6px)" }
-                        : { opacity: 1, x: 0, filter: "blur(0px)" }
-                    }
-                    transition={{ duration: 0.6, ease: easeOut, delay: 0.25 }}
-                  >
-                    <SiteNavigation />
-                    <GlobalSearch />
-                    <motion.a
-                      className="motion-github-link"
-                      href={site.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="GitHub 仓库"
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.94 }}
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path d="M12 2C6.48 2 2 6.48 2 12a10 10 0 0 0 6.84 9.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82c.85 0 1.71.12 2.51.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
-                      </svg>
-                      <span>GitHub</span>
-                    </motion.a>
-                    <ThemeToggle className="motion-theme-toggle" />
-                    <MobileNavTrigger open={menu} onClick={() => setMenu(!menu)} />
-                  </motion.div>
-                </div>
-                {menu && <SiteNavigation className="mobile-nav" label="移动导航" onNavigate={() => setMenu(false)} />}
-              </header>
-              <main
-                id="main-content"
-                tabIndex={-1}
-                inert={intro}
-                aria-busy={intro}
-              >
-                {children}
-              </main>
-              <footer className="motion-home-footer">
-                <p>
-                  由 <a href={site.github}>Alan</a> 制作，源码在{" "}
-                  <a href={site.github}>GitHub</a>。
-                </p>
-                <nav aria-label="页脚导航">
-                  <Link href="/docs/getting-started">文档</Link>
-                  <Link href="/docs/skills">Skills</Link>
-                  <Link href="/components">组件库</Link>
-                </nav>
-              </footer>
-            </div>
-          </PackageManagerContext>
-        </IntroContext>
-      </LayoutGroup>
-    </MotionConfig>
+    <div className="kh" id="page-top">
+      <a className="skip-link" href="#main-content">
+        跳至主要内容
+      </a>
+      <Navigation />
+      <main id="main-content" tabIndex={-1}>
+        {children}
+      </main>
+      <footer className="kh-footer">
+        <div className="kh-footer-background" aria-hidden="true">
+          <KalosIrisGradient />
+        </div>
+        <div className="kh-footer-inner">
+          <div>
+            <Logo />
+            <p>用于构建 AI 产品的 React 组件、Block 和模版。</p>
+          </div>
+          <div>
+            <h3>组件库</h3>
+            {groups.map((g) => (
+              <Link href={g.href} key={g.label}>
+                {g.label}
+              </Link>
+            ))}
+          </div>
+          <div>
+            <h3>视觉</h3>
+            {visualGroups.map(({ label, items }) => (
+              <Link href={items[0].href} key={label}>
+                {label}
+              </Link>
+            ))}
+          </div>
+          <div>
+            <h3>文档</h3>
+            <Link href="/docs/getting-started">快速开始</Link>
+            <Link href="/docs/tokens">设计系统</Link>
+            <Link href="/docs/registry">注册表</Link>
+            <Link href="/docs/changelog">更新日志</Link>
+          </div>
+          <div>
+            <h3>开发者</h3>
+            <Link href="/docs/skills">AI Skill</Link>
+            <Link href="/docs/mcp">MCP</Link>
+            <a href={site.github}>GitHub</a>
+          </div>
+          <div className="kh-footer-bottom">
+            <p>
+              © 2026 Kalos UI · 由{" "}
+              <a href="https://github.com/BuGuangshuo" target="_blank" rel="noreferrer">
+                <GithubIcon /> BuGuangshuo
+              </a>{" "}
+              制作
+            </p>
+            <a href="#page-top">返回顶部 <ArrowUp size={14} aria-hidden="true" /></a>
+          </div>
+        </div>
+      </footer>
+    </div>
   );
 }

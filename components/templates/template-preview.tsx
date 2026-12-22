@@ -18,13 +18,12 @@ export function TemplateManualSource({ href, entry }: { href: string; entry: str
   return <TemplateSourceViewer href={href} defaultPath={entry} visible registry />;
 }
 
-export function TemplatePreview({ name, previewHref, sourceHref, sources, modes, floatingPreview, prompt }: {
+export function TemplatePreview({ name, previewHref, sourceHref, sources, modes, prompt }: {
   name: string;
   previewHref: string;
   sourceHref: string;
   sources: TemplateSources;
   modes: readonly TemplatePreviewMode[];
-  floatingPreview?: boolean;
   prompt: string;
 }) {
   const [mode, setMode] = useState<TemplatePreviewMode>(modes[0]);
@@ -83,7 +82,7 @@ export function TemplatePreview({ name, previewHref, sourceHref, sources, modes,
         <DocTabsTrigger value="code"><Code2 data-icon="inline-start" />源码</DocTabsTrigger>
       </DocTabsList>
       <ComponentToolbar source={loadCompleteSource} prompt={prompt} copyLabel="复制模版全部源码" onRefresh={refresh} previewHref={`${activeHref}#state=${mode}`}
-        previewControl={view === "preview" && !floatingPreview && <TemplateModePicker mode={mode} modes={modes} onChange={value => {
+        previewControl={view === "preview" && <TemplateModePicker mode={mode} modes={modes} onChange={value => {
           setMode(value);
           sendMode(value);
         }} />}

@@ -31,6 +31,8 @@ export function SegmentedControlDemo({
   Control: ComponentType<KalosSegmentedControlProps>;
   variant?: SegmentedExampleVariant;
 }) {
+  if (variant === "pill")
+    return <Control variant="pill" aria-label="文件布局" options={layoutOptions} />;
   if (variant === "sizes")
     return (
       <div className="flex flex-col items-start gap-5">

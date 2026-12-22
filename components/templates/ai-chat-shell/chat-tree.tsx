@@ -45,9 +45,10 @@ function dragImage(event: DragEvent<HTMLElement>, label: string, done: () => voi
   });
 }
 
-export function ChatTree({ chats: initialChats, projects: names, loose = true, collapsed, active, onOpen, onOpenProject, notify }: {
+export function ChatTree({ chats: initialChats, projects: names, folderLabel = "项目", loose = true, collapsed, active, onOpen, onOpenProject, notify }: {
   chats: Chat[];
   projects: string[];
+  folderLabel?: string;
   loose?: boolean;
   collapsed?: boolean;
   active?: string;
@@ -421,8 +422,8 @@ export function ChatTree({ chats: initialChats, projects: names, loose = true, c
           {pinnedChats.map((chat) => chatRow(chat))}
         </div>
       ) : null}
-      <div className="ac-group" role="group" aria-label="项目">
-        <span className="ac-label">项目</span>
+      <div className="ac-group" role="group" aria-label={folderLabel}>
+        <span className="ac-label">{folderLabel}</span>
         {plainProjects.length === 0 ? <span className="ac-empty">暂无项目</span> : null}
         {plainProjects.map(folderRow)}
       </div>

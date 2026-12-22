@@ -1,0 +1,35 @@
+.ktr-readable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  user-select: none;
+}
+.ktr-word, .ktr-piece {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.kalos-text-reveal[data-reveal="waiting"] .ktr-piece {
+  opacity: 0;
+}
+.kalos-text-reveal[data-reveal="playing"] .ktr-piece {
+  animation-name: ktr-enter;
+  animation-duration: var(--ktr-duration);
+  animation-timing-function: var(--ktr-ease);
+  animation-fill-mode: backwards;
+}
+@keyframes ktr-enter {
+  from {
+    opacity: 0;
+    filter: blur(var(--ktr-blur));
+    transform: translateY(var(--ktr-rise));
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}

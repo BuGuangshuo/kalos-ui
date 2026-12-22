@@ -58,7 +58,7 @@ source, wordmark_viewbox_count = re.subn(
 assert path_count == viewbox_count == wordmark_viewbox_count == 1, "Expected one wordmark and matching viewBoxes."
 source = re.sub(
     r"^//[^\n]*",
-    "// Kalos UI: an AnimateIcons Disc3 mark and Outfit SemiBold (600) with merged contours.",
+    "// Kalos UI: Outfit SemiBold (600) with merged contours.",
     source,
     count=1,
 )

@@ -179,6 +179,27 @@
     ]
   },
   {
+    "title": "更新日志 · v1.3.0 — 新增视觉模块",
+    "href": "/docs/changelog#v1-3-0",
+    "section": "文档",
+    "paragraphs": [
+      "自动演示光标点击和提示文字切换，也可固定在开启或关闭状态。",
+      "依次标注智能体信息、任务和费用，展示行宽、内边距与对齐线。",
+      "选框从消息移到工具栏，再标注上方输入框的应用连接区。",
+      "模拟听写声波和录音计时，可暂停动画或设置起始秒数。",
+      "语音球在呼吸、聆听、旋转圆环与声波之间过渡，支持音量驱动和鼠标避让。",
+      "品牌图标依次弹出，围绕中心标志旋转，悬停时放大。",
+      "三个数据节点围绕 Grok 图标公转，内外两圈流光反向移动。",
+      "五层插图随列表轮播，点击或按上下方向键可固定高亮图层。",
+      "对照用量预测与智能体排名，通过时间线跟踪工作流运行进度。",
+      "镜头从侧栏拉远，依次展现标题与卡片，可切换五个界面。",
+      "循环流动的 WebGL 渐变背景，支持调整配色、周期和顶部淡出强度。",
+      "按钮状态和多行消息可在模糊淡入淡出时同步过渡宽高。",
+      "标题或正文进入视口时逐词或逐字渐显，可设置播放间隔、延迟和重复播放。",
+      "McLaren 联名卡或自定义卡面随指针倾斜并反光，移出后回弹复位。"
+    ]
+  },
+  {
     "title": "更新日志 · v1.2.0 — 新增 8 个 Agent 组件",
     "href": "/docs/changelog#v1-2-0",
     "section": "文档",
@@ -374,7 +395,7 @@
     "href": "/docs/changelog#v0-3-2",
     "section": "文档",
     "paragraphs": [
-      "修复 Segmented 在缩放预览中的高亮偏移与宽度异常，覆盖按钮、滑块和下划线样式，以及 Skeleton 的 Data / Loading 切换；溢出选项聚焦时仍正确滚动到可见区域。",
+      "修复 Skeleton 缩放预览中切换 Data / Loading 时的高亮偏移与宽度异常。",
       "对齐 Skeleton 列表图标与首行占位条，并同步调整 Data 状态的图标位置。",
       "移除旧品牌组件页与注册表地址的兼容重定向，统一使用 Kalos UI 地址。",
       "更新部署规范：按用户发布指令直接提交、推送和部署，无需额外人工审核；保留发布前验证与更新日志维护。"
@@ -389,11 +410,11 @@
       "新增 Date Picker、Range Picker 和 Time Picker。星期按一至日显示，支持日期与时间限制、键盘操作和弹层动画；日期范围支持悬停预览，仅在应用后保存，关闭时丢弃未应用的选择，并支持清空。",
       "骨架屏保留内容布局，提供同步扫光与延迟淡入；加载指示器使用持续旋转的细圆弧，跟随文字颜色，并支持多种尺寸。",
       "新增可排序、筛选和编辑的表格。默认示例增加 Options 操作，与 Dropdown Menu 共用菜单项；提供带表格线模式，合并单元格采用表格线。单元格文字溢出时显示省略号，仅在实际溢出时通过 Tooltip 展示完整内容。",
-      "新增 Dropdown Menu、Number Input、Hover Card 和 Tooltip；分段控制器独立为 Segmented Control，更新头像与卡片示例。悬停卡片初始保持关闭，悬停或键盘聚焦时展开。",
+      "新增 Dropdown Menu、Number Input、Hover Card 和 Tooltip，更新头像与卡片示例。悬停卡片初始保持关闭，悬停或键盘聚焦时展开。",
       "基础库统一为 Base UI，移除 Radix UI 与 React Aria 的实现、依赖和切换入口。安装器保留宿主项目的主题、目录与别名；已有其他基础库的项目需先手动迁移。",
       "组件工具栏增加主题切换、刷新、Claude、Codex、Cursor、v0、MCP 与复制。AI 入口携带经过 URL 编码的中文提示词，主题切换沿用顶部导航的圆形展开动画。",
       "新增 MCP 配置文档及 Claude Code、Codex、Cursor 的项目配置；通过 shadcn MCP 检索组件、查看信息与依赖并生成安装命令。",
-      "组件总览自动缩放较大的表单、表格和分段控制器；Dropdown Menu 使用独立“更多菜单”按钮预览；组件详情的安装介绍省略基础库名称。",
+      "组件总览自动缩放较大的表单和表格。Dropdown Menu 使用独立“更多菜单”按钮预览；组件详情的安装介绍省略基础库名称。",
       "首页轮播改为 Kalos UI、Base UI、Template，固定轮播区域宽度，前面的文字保持原位；精简首页介绍与 Skill 文档入口。",
       "设计基础导航按章节滚动定位，“在项目中使用”改为“使用变量”；左侧导航使用细浅灰滚动条，长菜单保持单行，切换页面时保留滚动位置。",
       "组件详情统一使用英文主标题与中文小标题；API 表格内单个标签完整展示且不换行，较长的使用代码限制高度并支持滚动。",
@@ -565,7 +586,31 @@
     "href": "/",
     "section": "页面",
     "paragraphs": [
-      "精美优雅的React组件，按需安装源码，自由调整样式和交互。"
+      "为智能体对话、工具调用、任务审批和工作流打造的 React 组件库。"
+    ]
+  },
+  {
+    "title": "首页",
+    "href": "/#screens",
+    "section": "页面",
+    "paragraphs": [
+      "开箱即用的响应式模板，更快地启动项目。具备高效的灵活性、可编辑性和生产就绪性。"
+    ]
+  },
+  {
+    "title": "首页",
+    "href": "/#library",
+    "section": "页面",
+    "paragraphs": [
+      "提供Agent看板、工具调用、工作流轨迹与审批等模块，以及周边的界面、组件和动效。各模块均为独立文件，可按需自定义修改。"
+    ]
+  },
+  {
+    "title": "首页",
+    "href": "/",
+    "section": "页面",
+    "paragraphs": [
+      "独立设置两套主题的背景、文字和边缘颜色"
     ]
   },
   {
@@ -573,9 +618,19 @@
     "href": "/#skills",
     "section": "页面",
     "paragraphs": [
-      "支持Codex、Claude Code、Cursor等主流AI平台，自动选取所需要的组件。",
-      "装好 Skill，就可以向 AI 描述你的想法。",
-      "支持 Codex、Claude Code、Cursor，以及其他支持 Skill 的 AI 工具。"
+      "把 Kalos UI 接入编程助手，检索组件并安装到本地。按产品需求修改源码和设计变量",
+      "用自然语言描述需求，Kalos UI Skill 会引导 AI 工具检索组件、查阅文档并安装到项目中。",
+      "在编程工具中检索组件和依赖",
+      "保留现有目录安装源码、别名和主题配置",
+      "纯 React 与 CSS 主题变量实现"
+    ]
+  },
+  {
+    "title": "首页 · 开始搭建",
+    "href": "/#install",
+    "section": "页面",
+    "paragraphs": [
+      "创建 Next.js、Vite 或 React Router 应用并安装完整组件库"
     ]
   },
   {
@@ -585,6 +640,15 @@
     "paragraphs": [
       "侧栏可收起，命令面板支持键盘检索；指标卡、趋势图与排行列表自上而下排布，浅色与深色主题即时切换。",
       "分析概览 · Dashboard · Dashboard/Analytics · KalosDashboardAnalytics"
+    ]
+  },
+  {
+    "title": "Dashboard/Usage 模型用量",
+    "href": "/templates/dashboard-usage",
+    "section": "模版",
+    "paragraphs": [
+      "查看 Token 用量预测和智能体排名，跟踪工作流运行进度。",
+      "模型用量 · Dashboard · Dashboard/Usage · KalosDashboardUsage"
     ]
   },
   {
@@ -675,6 +739,293 @@
     "paragraphs": [
       "多个智能体在画布上分工协作，连线标出任务流转；连接申请和失败重试可在智能体卡片或步骤详情中直接处理，完成前可选择发送或保留草稿。",
       "智能体协作 · Agent · Agent/Agent-Run · KalosAgentAgentRun"
+    ]
+  },
+  {
+    "title": "Agent Mode 智能体模式",
+    "href": "/visuals/agent-mode",
+    "section": "视觉",
+    "paragraphs": [
+      "光标点击 Agent 按钮，像素图标亮起，输入提示切换为任务指令。"
+    ]
+  },
+  {
+    "title": "Agent Mode 智能体模式 · API",
+    "href": "/visuals/agent-mode#api",
+    "section": "视觉",
+    "paragraphs": [
+      "固定开启或关闭，省略时跟随鼠标悬停。",
+      "关闭时的输入提示。",
+      "开启时的任务提示。",
+      "按钮文字。",
+      "决定九宫格像素图案的标识。",
+      "根元素的附加类名。",
+      "设置容器尺寸或覆盖颜色变量。"
+    ]
+  },
+  {
+    "title": "Inspect Agent Card 智能体卡片标注",
+    "href": "/visuals/inspect-agent-card",
+    "section": "视觉",
+    "paragraphs": [
+      "依次标注智能体信息、任务和费用，展示行宽、内边距与对齐线。"
+    ]
+  },
+  {
+    "title": "Inspect Agent Card 智能体卡片标注 · API",
+    "href": "/visuals/inspect-agent-card#api",
+    "section": "视觉",
+    "paragraphs": [
+      "设置 name、model、avatar、tools、task、status、cost 和 time。状态支持 running 和 done。",
+      "上方渐隐的智能体卡片，传 null 隐藏。",
+      "自动切换选区，关闭时固定显示第一行。",
+      "选区显示后的停留时间（毫秒）。",
+      "首次显示选区前的等待时间（毫秒）。",
+      "反转倾斜和渐隐方向，将边缘标注移至右侧。",
+      "取消透视倾斜。",
+      "根元素的附加类名。",
+      "设置容器尺寸或覆盖颜色变量。"
+    ]
+  },
+  {
+    "title": "Inspect Composer 输入框标注",
+    "href": "/visuals/inspect-composer",
+    "section": "视觉",
+    "paragraphs": [
+      "选框从消息移到工具栏，再标注上方输入框的应用连接区。"
+    ]
+  },
+  {
+    "title": "Inspect Composer 输入框标注 · API",
+    "href": "/visuals/inspect-composer#api",
+    "section": "视觉",
+    "paragraphs": [
+      "输入框中的消息。",
+      "上方消息，传 null 改为标注当前输入框的底栏。",
+      "工具栏模式名称。",
+      "自动切换选区，关闭时固定显示第一行。",
+      "选区显示后的停留时间（毫秒）。",
+      "首次显示选区前的等待时间（毫秒）。",
+      "反转倾斜和渐隐方向，将边缘标注移至右侧。",
+      "取消透视倾斜。",
+      "根元素的附加类名。",
+      "设置容器尺寸或覆盖颜色变量。"
+    ]
+  },
+  {
+    "title": "Voice Capture 语音采集",
+    "href": "/visuals/voice-capture",
+    "section": "视觉",
+    "paragraphs": [
+      "模拟听写时起伏的声波、录音计时与底部流光。仅作演示，不访问麦克风。"
+    ]
+  },
+  {
+    "title": "Voice Capture 语音采集 · API",
+    "href": "/visuals/voice-capture#api",
+    "section": "视觉",
+    "paragraphs": [
+      "播放或暂停声波、计时、录音指示灯与流光。",
+      "起始秒数，修改后从新时间开始计时。",
+      "根元素的附加类名。",
+      "设置容器尺寸或覆盖颜色变量。"
+    ]
+  },
+  {
+    "title": "Voice Orb 语音球",
+    "href": "/visuals/voice-orb",
+    "section": "视觉",
+    "paragraphs": [
+      "粒子球随待机、聆听、思考和说话状态变形。点击球体切换到下一状态，演示使用模拟音量。"
+    ]
+  },
+  {
+    "title": "Voice Orb 语音球 · API",
+    "href": "/visuals/voice-orb#api",
+    "section": "视觉",
+    "paragraphs": [
+      "语音助手的当前状态。",
+      "聆听和说话时的音量，范围 0 到 1，省略时模拟音量。",
+      "画布边长，单位为像素。",
+      "球体的粒子数量。",
+      "活跃粒子和光晕的颜色，浅色为 #2f6bff，深色为 #6f9bff。",
+      "按状态替换文字，设为 false 隐藏。",
+      "鼠标靠近时粒子避让。",
+      "传入后球体可点击，也可按 Enter 或空格触发。",
+      "根元素的附加类名。",
+      "设置容器尺寸或覆盖颜色变量。"
+    ]
+  },
+  {
+    "title": "Logo Cluster 品牌图标簇",
+    "href": "/visuals/logo-cluster",
+    "section": "视觉",
+    "paragraphs": [
+      "七个品牌图标从中心依次弹出，沿顺时针方向旋转并保持直立。悬停时放大单个图标。"
+    ]
+  },
+  {
+    "title": "Logo Cluster 品牌图标簇 · API",
+    "href": "/visuals/logo-cluster#api",
+    "section": "视觉",
+    "paragraphs": [
+      "屏幕阅读器朗读的插图说明。",
+      "根元素的附加类名。",
+      "设置容器尺寸或覆盖颜色变量。"
+    ]
+  },
+  {
+    "title": "Enrichment Orbit 数据环轨",
+    "href": "/visuals/enrichment-orbit",
+    "section": "视觉",
+    "paragraphs": [
+      "两道流光沿内外环反向旋转，三个数据节点环绕 Grok 图标运行，始终保持直立。"
+    ]
+  },
+  {
+    "title": "Enrichment Orbit 数据环轨 · API",
+    "href": "/visuals/enrichment-orbit#api",
+    "section": "视觉",
+    "paragraphs": [
+      "屏幕阅读器朗读的插图说明。",
+      "根元素的附加类名。",
+      "设置容器尺寸或覆盖颜色变量。"
+    ]
+  },
+  {
+    "title": "Layer Stack 图层堆叠",
+    "href": "/visuals/layer-stack",
+    "section": "视觉",
+    "paragraphs": [
+      "列表与等距图层同步切换。悬停或聚焦时暂停轮播，手动选择后保持选中。"
+    ]
+  },
+  {
+    "title": "Layer Stack 图层堆叠 · API",
+    "href": "/visuals/layer-stack#api",
+    "section": "视觉",
+    "paragraphs": [
+      "从上到下最多五项。每项包含 title，可选 hint 和 icon（bolt、database、plug、spark、pulse）。",
+      "初始选中项的索引，从 0 开始。",
+      "自动切换间隔，单位为毫秒。设为 0 关闭轮播。",
+      "仅在手动选择时触发。",
+      "根元素的附加类名。",
+      "设置容器尺寸或覆盖颜色变量。"
+    ]
+  },
+  {
+    "title": "Template Reveal 模版展演",
+    "href": "/visuals/template-reveal",
+    "section": "视觉",
+    "paragraphs": [
+      "从品牌图标拉远至完整界面，切换模型用量、概览、工作流、运行详情和看板。"
+    ]
+  },
+  {
+    "title": "Template Reveal 模版展演 · API",
+    "href": "/visuals/template-reveal#api",
+    "section": "视觉",
+    "paragraphs": [
+      "自定义画面。用 data-reveal 标记 rail 侧栏、title 标题、rise 卡片或 after 收尾内容。",
+      "自定义画面的缩放中心，相对左上角的像素坐标。",
+      "自定义画面的初始缩放倍数。",
+      "入场时长，单位为毫秒。",
+      "进入视口或挂载时播放。",
+      "改变值重新播放。",
+      "入场结束时触发。",
+      "根元素的附加类名。",
+      "设置容器尺寸或覆盖颜色变量。"
+    ]
+  },
+  {
+    "title": "Iris Gradient 鸢尾渐变",
+    "href": "/visuals/iris-gradient",
+    "section": "视觉",
+    "paragraphs": [
+      "紫色与粉色光带在背景中循环流动，顶部逐渐淡出，可叠放标题或其他内容。"
+    ]
+  },
+  {
+    "title": "Iris Gradient 鸢尾渐变 · API",
+    "href": "/visuals/iris-gradient#api",
+    "section": "视觉",
+    "paragraphs": [
+      "显示在渐变上方的内容。",
+      "依次设置底色、浅色、中间色、深色和强调色，默认跟随主题。",
+      "每轮动画的秒数，设为 0 时静止。",
+      "顶部淡出强度，范围 0 到 1。",
+      "渐变颜色强度，范围 0 到 1。",
+      "根元素的附加类名。",
+      "设置容器尺寸或覆盖颜色变量。"
+    ]
+  },
+  {
+    "title": "Blur Crossfade 模糊交替",
+    "href": "/visuals/blur-crossfade",
+    "section": "视觉",
+    "paragraphs": [
+      "切换内容时，旧内容模糊淡出，新内容逐渐清晰，容器平滑调整到新尺寸。"
+    ]
+  },
+  {
+    "title": "Blur Crossfade 模糊交替 · API",
+    "href": "/visuals/blur-crossfade#api",
+    "section": "视觉",
+    "paragraphs": [
+      "当前内容的标识。标识改变时触发动效。",
+      "当前内容。退出中的内容不接受交互，也不会被读屏软件朗读。",
+      "切换时长（毫秒）。",
+      "淡入起点和淡出终点的模糊半径（像素）。",
+      "默认过渡高度。both 按内容宽高过渡，none 直接更新尺寸。",
+      "根元素和内容层标签。在按钮中使用 span。",
+      "根元素的附加类名。",
+      "设置容器尺寸或覆盖颜色变量。"
+    ]
+  },
+  {
+    "title": "Text Reveal 文字渐显",
+    "href": "/visuals/text-reveal",
+    "section": "视觉",
+    "paragraphs": [
+      "文字进入视口时逐词或逐字上移，从模糊渐变为清晰。"
+    ]
+  },
+  {
+    "title": "Text Reveal 文字渐显 · API",
+    "href": "/visuals/text-reveal#api",
+    "section": "视觉",
+    "paragraphs": [
+      "要显示的完整文本。",
+      "按空白分词，或按字符播放。连续中文建议使用 char。",
+      "渲染文本的 HTML 元素。",
+      "首个词或字符开始前的等待时间（毫秒）。",
+      "相邻词或字符开始播放的间隔（毫秒）。",
+      "单个词或字符的动画时长（毫秒）。",
+      "设为 false 时，完全离开视口后再次进入会重播。",
+      "根元素的附加类名。",
+      "设置容器尺寸或覆盖颜色变量。"
+    ]
+  },
+  {
+    "title": "Tilt Card 倾斜卡片",
+    "href": "/visuals/tilt-card",
+    "section": "视觉",
+    "paragraphs": [
+      "卡片随指针位置倾斜，柔光跟随移动，指针移出后卡片回弹复位。"
+    ]
+  },
+  {
+    "title": "Tilt Card 倾斜卡片 · API",
+    "href": "/visuals/tilt-card#api",
+    "section": "视觉",
+    "paragraphs": [
+      "替换卡面内容，卡片尺寸随内容变化。内部控件获得焦点时卡面上浮。",
+      "沿每个轴的最大倾斜角度（度）。触摸操作不触发倾斜。",
+      "显示跟随指针的反光。",
+      "悬停或内部控件聚焦时的缩放倍数。",
+      "透视距离（像素），数值越小，近大远小的效果越明显。",
+      "根元素类名，可通过 --ktc-radius 调整卡面圆角，默认 20px。",
+      "设置容器尺寸或覆盖颜色变量。"
     ]
   },
   {
@@ -1864,7 +2215,7 @@
     "href": "/components/kalos-segmented-control",
     "section": "组件",
     "paragraphs": [
-      "在一组选项间即时切换，支持独立按钮、轨道与下划线，以及图标、数量和徽标。"
+      "在一组选项间即时切换，支持独立按钮、轨道、胶囊与下划线，以及图标、数量和徽标。"
     ]
   },
   {
@@ -1878,8 +2229,8 @@
       "受控选中值，与 onChange 配合",
       "非受控初始值",
       "点击、拖拽或键盘切换时回调新值",
-      "独立按钮、浅灰轨道或下划线",
-      "高度 24 / 28 / 32px；触屏至少 40px",
+      "独立按钮、浅灰轨道、胶囊或下划线",
+      "胶囊高度为 40 / 44 / 48px，浅灰轨道为 24 / 28 / 32px",
       "等宽选项填满容器，宽度不足时在内部横向滚动",
       "单选组或切换内容面板的标签页",
       "禁用整个分段控制器",

@@ -4,6 +4,7 @@ import ts from "typescript";
 import { blocks } from "../lib/blocks.ts";
 import { catalog } from "../lib/catalog.ts";
 import { componentReference } from "../lib/component-reference.ts";
+import { visuals } from "../lib/visuals.ts";
 import { templates } from "../lib/templates.ts";
 
 const excluded = new Set(["code", "pre", "nav", "aside", "button", "kbd", "script", "style", "CodeBlock", "InstallCommand", "Sidebar", "OnThisPage", "PagePagination", "DocsPagination"]);
@@ -65,6 +66,7 @@ export async function buildSearchIndex() {
     ["app/templates/page.tsx", "/templates", "Template", "模版"],
     ["components/home/hero.tsx", "/", "首页", "页面"],
     ["components/home/examples.tsx", "/", "首页", "页面"],
+    ["components/home/features.tsx", "/", "首页", "页面"],
   ]) {
     entries.push(...extractPageParagraphs(await readFile(file, "utf8"), { path, title, section }));
   }
@@ -77,6 +79,11 @@ export async function buildSearchIndex() {
       section: "模版",
       paragraphs: [...(template.description ? [template.description] : []), identity],
     });
+  }
+  for (const item of visuals) {
+    const title = `${item.english} ${item.title}`;
+    entries.push({ title, href: item.href, section: "视觉", paragraphs: [item.description] });
+    entries.push({ title: `${title} · API`, href: `${item.href}#api`, section: "视觉", paragraphs: item.props.map(row => row[3]) });
   }
   for (const item of catalog) {
     const title = `${item.english} ${item.title}`;

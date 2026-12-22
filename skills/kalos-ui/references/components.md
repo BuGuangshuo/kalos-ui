@@ -50,7 +50,7 @@ Use the slug with the Base UI registry URL in SKILL.md. React named exports use 
 | kalos-badge        | `tone`: neutral / info / success / warning / danger / purple / pink；`variant`: soft（浅色底＋状态色文字）/ solid（全色底＋白字）/ ghost（无背景、无外框）；`size`、`dot`、`live`、`icon`、`count`、`max`；兼容 `status` |
 | kalos-switch       | `label`, `description`, `error`, disabled/name               |
 | kalos-checkbox     | `label`, `description`, `error`, disabled/name               |
-| kalos-segmented-control | options; value/defaultValue; onChange; buttons/tray/underline; sm/md/lg; radio/tabs |
+| kalos-segmented-control | options; value/defaultValue; onChange; buttons/tray/pill/underline; sm/md/lg; radio/tabs |
 | kalos-accordion    | items with question/answer, single open item        |
 | kalos-alert-dialog | `trigger`, `title`, `description`, `actionLabel`, `cancelLabel`, `onConfirm`, `open`, `onOpenChange` |
 | kalos-drawer | `trigger`, `title`, `children`, optional `footer`; Base UI `swipeDirection` up/right/down/left (default right), `showSwipeHandle` (default true), open/defaultOpen/onOpenChange with native event details; `loading` shows KalosSkeleton. The footer has cancel and confirm buttons: only confirm shows KalosSpinner with `confirming`; `onConfirm` requires caller-controlled open/confirming. Cancel and X close immediately, including while confirming; clean up pending work on cancellation. Default focus is the popup, with optional `initialFocus`. Keep the main preview default-only and show four directions in a separate example section. The contact form example includes a date range and a same-row channel Select/contact Input. Name, email and reminder time are required; validate before showing Spinner, keep invalid forms open and focus the first invalid field. |

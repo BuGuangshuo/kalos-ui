@@ -1,0 +1,38 @@
+.ktc-root { width: fit-content; max-width: 100%; }
+.ktc-surface {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ktc-radius, 20px);
+  box-shadow: var(--ktc-shadow);
+  transform: translateY(0) rotateX(0deg) rotateY(0deg) scale(1);
+  transition: transform 700ms cubic-bezier(.34, 1.36, .64, 1), box-shadow 500ms;
+}
+.ktc-surface:focus-within, .ktc-surface[data-tracking] {
+  transform: translateY(-2px) scale(var(--ktc-scale));
+  box-shadow: var(--ktc-raised);
+  transition: transform 140ms ease-out, box-shadow 300ms;
+}
+.ktc-surface[data-tracking] {
+  transform: translateY(-2px) rotateX(var(--ktc-rx)) rotateY(var(--ktc-ry)) scale(var(--ktc-scale));
+}
+.ktc-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--ktc-x, 50%) var(--ktc-y, 50%), var(--ktc-glare), transparent 55%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 400ms;
+}
+.ktc-surface[data-tracking] > .ktc-glare { opacity: 1; }
+.ktc-face {
+  display: block;
+  width: 340px;
+  max-width: 100%;
+  height: auto;
+  background: var(--ktc-face);
+  color: var(--ktc-ink);
+  font-family: Inter, Arial, sans-serif;
+  user-select: none;
+}

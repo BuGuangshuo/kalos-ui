@@ -36,9 +36,6 @@ export function TemplatePreviewHost({ modes, floatingPreview, children }: { mode
   // Hydrate with the server's default view before applying the fullscreen link's state.
   return <TemplateModeContext.Provider value={hydrated ? view : defaultView}>
     {children}
-    {hydrated && (floatingPreview || isStandalone()) && <TemplateModePicker mode={view.mode} modes={modes} onChange={mode => {
-      select(mode);
-      if (!isStandalone()) window.parent.postMessage({ type: "kalos-template-mode-changed", mode }, window.location.origin);
-    }} floating />}
+    {hydrated && (floatingPreview || isStandalone()) && <TemplateModePicker mode={view.mode} modes={modes} onChange={select} floating />}
   </TemplateModeContext.Provider>;
 }

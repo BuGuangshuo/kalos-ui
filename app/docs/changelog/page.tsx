@@ -1,3 +1,16 @@
+import { KalosInspectAgentCard } from "@/registry/kalos/kalos-inspect-agent-card";
+import { KalosInspectComposer } from "@/registry/kalos/kalos-inspect-composer";
+import { KalosLayerStack } from "@/registry/kalos/kalos-layer-stack";
+import { KalosTemplateReveal } from "@/registry/kalos/kalos-template-reveal";
+import { KalosLogoCluster } from "@/registry/kalos/kalos-logo-cluster";
+import { KalosEnrichmentOrbit } from "@/registry/kalos/kalos-enrichment-orbit";
+import { AgentModePreview } from "@/components/agent-mode-preview";
+import { VoiceOrbDemo } from "@/components/voice-orb-demo";
+import { KalosVoiceCapture } from "@/registry/kalos/kalos-voice-capture";
+import { BlurCrossfadeDemo } from "@/components/blur-crossfade-demo";
+import { TiltCardDemo } from "@/components/tilt-card-demo";
+import { TextRevealDemo } from "@/components/text-reveal-demo";
+import { KalosIrisGradient } from "@/registry/kalos/kalos-iris-gradient";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { OnThisPage } from "@/components/docs-parts";
@@ -41,6 +54,81 @@ export default function ChangelogPage() {
           <h1>更新日志</h1>
           <p>组件、安装器与文档的更新。</p>
         </header>
+
+        <section id="v1-3-0" className="changelog-entry">
+          <h2>v1.3.0 — 新增视觉模块</h2>
+          <ReleaseMeta version="1.3.0" />
+          <div className="changelog-block">
+            <h3><Link href="/visuals/agent-mode">Agent Mode 智能体模式</Link></h3>
+            <p>自动演示光标点击和提示文字切换，也可固定在开启或关闭状态。</p>
+            <AgentModePreview style={{ height: 400, borderRadius: 16 }} />
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/visuals/inspect-agent-card">Inspect Agent Card 智能体卡片标注</Link></h3>
+            <p>依次标注智能体信息、任务和费用，展示行宽、内边距与对齐线。</p>
+            <KalosInspectAgentCard style={{ height: 400, borderRadius: 16 }} />
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/visuals/inspect-composer">Inspect Composer 输入框标注</Link></h3>
+            <p>选框从消息移到工具栏，再标注上方输入框的应用连接区。</p>
+            <KalosInspectComposer style={{ height: 400, borderRadius: 16 }} />
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/visuals/voice-capture">Voice Capture 语音采集</Link></h3>
+            <p>模拟听写声波和录音计时，可暂停动画或设置起始秒数。</p>
+            <KalosVoiceCapture style={{ height: 400, borderRadius: 16 }} />
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/visuals/voice-orb">Voice Orb 语音球</Link></h3>
+            <p>语音球在呼吸、聆听、旋转圆环与声波之间过渡，支持音量驱动和鼠标避让。</p>
+            <VoiceOrbDemo height={400} />
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/visuals/logo-cluster">Logo Cluster 品牌图标簇</Link></h3>
+            <p>品牌图标依次弹出，围绕中心标志旋转，悬停时放大。</p>
+            <KalosLogoCluster className="cluster-preview" style={{ height: 400 }} />
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/visuals/enrichment-orbit">Enrichment Orbit 数据环轨</Link></h3>
+            <p>三个数据节点围绕 Grok 图标公转，内外两圈流光反向移动。</p>
+            <KalosEnrichmentOrbit className="orbit-preview" style={{ height: 400 }} />
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/visuals/layer-stack">Layer Stack 图层堆叠</Link></h3>
+            <p>五层插图随列表轮播，点击或按上下方向键可固定高亮图层。</p>
+            <KalosLayerStack className="layer-stack-preview" style={{ height: 400 }} />
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/templates/dashboard-usage">Dashboard/Usage 模型用量</Link></h3>
+            <p>对照用量预测与智能体排名，通过时间线跟踪工作流运行进度。</p>
+            <ChangelogPreview slug="dashboard-usage" caption={false} full />
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/visuals/template-reveal">Template Reveal 模版展演</Link></h3>
+            <p>镜头从侧栏拉远，依次展现标题与卡片，可切换五个界面。</p>
+            <KalosTemplateReveal />
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/visuals/iris-gradient">Iris Gradient 鸢尾渐变</Link></h3>
+            <p>循环流动的 WebGL 渐变背景，支持调整配色、周期和顶部淡出强度。</p>
+            <KalosIrisGradient style={{ height: 400, borderRadius: 16 }} />
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/visuals/blur-crossfade">Blur Crossfade 模糊交替</Link></h3>
+            <p>按钮状态和多行消息可在模糊淡入淡出时同步过渡宽高。</p>
+            <BlurCrossfadeDemo height={400} />
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/visuals/text-reveal">Text Reveal 文字渐显</Link></h3>
+            <p>标题或正文进入视口时逐词或逐字渐显，可设置播放间隔、延迟和重复播放。</p>
+            <TextRevealDemo height={400} />
+          </div>
+          <div className="changelog-block">
+            <h3><Link href="/visuals/tilt-card">Tilt Card 倾斜卡片</Link></h3>
+            <p>McLaren 联名卡或自定义卡面随指针倾斜并反光，移出后回弹复位。</p>
+            <TiltCardDemo height={400} />
+          </div>
+        </section>
 
         <section id="v1-2-0" className="changelog-entry">
           <h2>v1.2.0 — 新增 8 个 Agent 组件</h2>
@@ -532,10 +620,7 @@ export default function ChangelogPage() {
           <h2>v0.3.2 — 组件预览与旧路由清理</h2>
           <ReleaseMeta version="0.3.2" />
           <ul className="changelog-list">
-            <li>
-              修复 Segmented 在缩放预览中的高亮偏移与宽度异常，覆盖按钮、滑块和下划线样式，以及 Skeleton 的 Data /
-              Loading 切换；溢出选项聚焦时仍正确滚动到可见区域。
-            </li>
+            <li>修复 Skeleton 缩放预览中切换 Data / Loading 时的高亮偏移与宽度异常。</li>
             <li>对齐 Skeleton 列表图标与首行占位条，并同步调整 Data 状态的图标位置。</li>
             <li>移除旧品牌组件页与注册表地址的兼容重定向，统一使用 Kalos UI 地址。</li>
             <li>更新部署规范：按用户发布指令直接提交、推送和部署，无需额外人工审核；保留发布前验证与更新日志维护。</li>
@@ -584,8 +669,7 @@ export default function ChangelogPage() {
           <div className="changelog-block">
             <h3>更多组件与交互</h3>
             <p>
-              新增 Dropdown Menu、Number Input、Hover Card 和 Tooltip；分段控制器独立为 Segmented
-              Control，更新头像与卡片示例。悬停卡片初始保持关闭，悬停或键盘聚焦时展开。
+              新增 Dropdown Menu、Number Input、Hover Card 和 Tooltip，更新头像与卡片示例。悬停卡片初始保持关闭，悬停或键盘聚焦时展开。
             </p>
             <div className="changelog-preview-grid">
               <ChangelogPreview slug="kalos-dropdown-menu" />
@@ -620,7 +704,7 @@ export default function ChangelogPage() {
             <h3>网站与文档</h3>
             <ul className="changelog-list">
               <li>
-                组件总览自动缩放较大的表单、表格和分段控制器；Dropdown Menu
+                组件总览自动缩放较大的表单和表格。Dropdown Menu
                 使用独立“更多菜单”按钮预览；组件详情的安装介绍省略基础库名称。
               </li>
               <li>

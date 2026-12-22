@@ -1,267 +1,155 @@
-"use client";
 import Link from "next/link";
-import { use, useEffect, useState, useSyncExternalStore } from "react";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useReducedMotion,
-} from "motion/react";
-import { Check, Copy } from "lucide-react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { site } from "@/lib/site";
-import { installerCommand, type InstallationMode } from "@/lib/installer";
-import { easeOut, PackageManagerContext, useIntro } from "./runtime";
+import { ArrowRight, ArrowUp, Check, ChevronDown, Folder, Hand, Mic, Plus } from "lucide-react";
+import { ClickUpMark, GmailMark, SlackMark } from "@/components/templates/dashboard-analytics/brand-icons";
+import { GithubIcon } from "@/components/brand";
+import { AgentElapsed } from "./agent-elapsed";
+import { technologies } from "./technology-icons";
+import { groups } from "./groups";
 
-const managers = ["npm", "pnpm", "yarn", "bun"] as const;
-const runners = {
-  npm: "npx",
-  pnpm: "pnpm dlx",
-  yarn: "yarn dlx",
-  bun: "bun x",
-};
-const subscribeOrigin = () => () => {};
-const getOrigin = () => window.location.origin;
-const getServerOrigin = () => site.url;
-
-export function CopyCommand({
-  name = "kalos-all",
-  id = "hero-command",
-  kind = "component",
-  mode = "add",
-}: {
-  name?: string;
-  id?: string;
-  kind?: "component" | "skill";
-  mode?: InstallationMode;
-}) {
-  const { manager, setManager } = use(PackageManagerContext);
-  const [copied, setCopied] = useState(false);
-  const origin = useSyncExternalStore(
-    subscribeOrigin,
-    getOrigin,
-    getServerOrigin,
-  );
-  const command = (value: string) =>
-    kind === "skill"
-      ? `${runners[value as keyof typeof runners]} skills add BuGuangshuo/kalos-ui --skill kalos-ui`
-      : installerCommand(origin, value, name, mode);
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 1600);
-    return () => clearTimeout(timer);
-  }, [copied]);
+function Measure({ name, width }: { name: string; width: number }) {
   return (
-    <LayoutGroup id={id}>
-      <Tabs
-        value={manager}
-        onValueChange={setManager}
-        className="motion-copy-command"
-      >
-        <TabsList
-          aria-label="包管理器"
-          variant="line"
-          className="motion-manager-list"
-        >
-          {managers.map((value) => (
-            <TabsTrigger
-              key={value}
-              value={value}
-              className="motion-manager-trigger"
-            >
-              {manager === value ? (
-                <motion.span
-                  layoutId="manager-highlight"
-                  className="motion-manager-highlight"
-                  transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                />
-              ) : null}
-              <span>{value}</span>
-            </TabsTrigger>
-          ))}
-        </TabsList>
-        <div className="motion-command-box">
-          {managers.map((value) => (
-            <TabsContent
-              key={value}
-              value={value}
-              className="motion-command-content"
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={manager}
-                  initial={{ opacity: 0, y: 7, filter: "blur(4px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -7 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  <span aria-hidden="true">$</span>
-                  <code>{command(value)}</code>
-                </motion.div>
-              </AnimatePresence>
-            </TabsContent>
-          ))}
-          <button
-            type="button"
-            className="motion-command-copy"
-            aria-label={copied ? "安装命令已复制" : "复制安装命令"}
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(command(manager));
-                setCopied(true);
-              } catch {
-                setCopied(false);
-              }
-            }}
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={copied ? "copied" : "copy"}
-                initial={{ opacity: 0, scale: 0.6, filter: "blur(3px)" }}
-                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, scale: 0.6 }}
-              >
-                {copied ? <Check /> : <Copy />}
-              </motion.span>
-            </AnimatePresence>
-          </button>
-        </div>
-      </Tabs>
-    </LayoutGroup>
-  );
-}
-
-const libraryWords = ["Kalos UI", "Base UI", "Template"];
-function CyclingLibrary({ done }: { done: boolean }) {
-  const words = libraryWords;
-  const [index, setIndex] = useState(0);
-  const reduce = useReducedMotion();
-  useEffect(() => {
-    if (!done || reduce) return;
-    let interval: ReturnType<typeof setInterval> | undefined;
-    const timer = setTimeout(() => {
-      setIndex((i) => (i + 1) % words.length);
-      interval = setInterval(
-        () => setIndex((i) => (i + 1) % words.length),
-        2600,
-      );
-    }, 4000);
-    return () => {
-      clearTimeout(timer);
-      clearInterval(interval);
-    };
-  }, [done, reduce, words]);
-  return (
-    <span className="motion-library-word" aria-hidden="true">
-      <span className="motion-library-measure">
-        {words.map(word => <span key={word}>{word}</span>)}
-      </span>
-      <AnimatePresence initial={false}>
-        <motion.span
-          className="motion-library-current"
-          key={words[index % words.length]}
-          initial={{ opacity: 0, y: "65%", filter: "blur(8px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          exit={{ opacity: 0, y: "-65%", filter: "blur(8px)" }}
-          transition={{ duration: 0.45, ease: easeOut }}
-        >
-          {words[index % words.length]}
-        </motion.span>
-      </AnimatePresence>
+    <span className="kh-measure" data-part={name}>
+      <i />
+      <i />
+      <i />
+      <i />
+      <b>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor">
+          <rect x="1" y="1" width="8" height="3" rx="0.5" />
+          <rect x="1" y="6" width="5" height="3" rx="0.5" />
+        </svg>
+        {name}
+      </b>
+      <em>10</em>
+      <em>10</em>
+      <em>0</em>
+      <small>W Fill {width}px</small>
     </span>
   );
 }
 
-function SplitLine({
-  parts,
-  done,
-  delay = 0,
-}: {
-  parts: string[];
-  done: boolean;
-  delay?: number;
-}) {
+function DemoPointer() {
   return (
-    <>
-      {parts.map((part, index) => (
-        <motion.span
-          key={part}
-          className="motion-split-word"
-          initial={{ opacity: 0, y: 24, filter: "blur(12px)" }}
-          animate={
-            done
-              ? { opacity: 1, y: 0, filter: "blur(0px)" }
-              : { opacity: 0, y: 24, filter: "blur(12px)" }
-          }
-          transition={{
-            duration: 0.7,
-            ease: easeOut,
-            delay: delay + index * 0.07,
-          }}
-        >
-          {part}
-        </motion.span>
-      ))}
-    </>
+    <svg className="kh-demo-pointer" width="16" height="16" viewBox="0 0 16 16" fill="white">
+      <path
+        d="M5 9V2a1.25 1.25 0 0 1 2.5 0v4a1.25 1.25 0 0 1 2.5 0v1a1.25 1.25 0 0 1 2.5 0v1a1.25 1.25 0 0 1 2.5 0v2a5 5 0 0 1-5 5H8c-2 0-3-.8-4-2L1 9.5C0 8 1.5 7 2.8 7.8L5 9Z"
+        stroke="#222"
+        strokeWidth=".85"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
-export function MotionHero() {
-  const { done } = useIntro();
-  const rise = (index: number) => ({
-    initial: { opacity: 0, y: 20, filter: "blur(10px)" },
-    animate: done
-      ? { opacity: 1, y: 0, filter: "blur(0px)" }
-      : { opacity: 0, y: 20, filter: "blur(10px)" },
-    transition: { duration: 0.7, ease: easeOut, delay: index * 0.09 },
-  });
+function Composer({ previous = false }: { previous?: boolean }) {
   return (
-    <section className="motion-home-hero">
-      <h1 className="motion-hero-title" aria-label="构建界面，从组件开始。">
-        <span className="motion-hero-first-line">
+    <div className="kh-sample kh-composer">
+      <div className="kh-compose-panel">
+        <div className="kh-message">
+          {previous ? "整理这次更新的组件与使用文档" : "让智能体搭建并发布新版订阅定价页面"}
+          {!previous && <Measure name="Message" width={292} />}
+        </div>
+        <div className="kh-tools">
+          <Plus />
+          <Hand />
           <span>
-            <SplitLine parts={["构建界面，从"]} done={done} />
-          </span>{" "}
-          <motion.span
-            className="motion-library-entrance"
-            initial={{ opacity: 0, y: 24, filter: "blur(12px)" }}
-            animate={
-              done
-                ? { opacity: 1, y: 0, filter: "blur(0px)" }
-                : { opacity: 0, y: 24, filter: "blur(12px)" }
-            }
-            transition={{ duration: 0.7, ease: easeOut, delay: 0.14 }}
-          >
-            <CyclingLibrary done={done} />
-          </motion.span>
+            自动 <ChevronDown size={13} />
+          </span>
+          <Mic />
+          <ArrowUp />
+          {!previous && <Measure name="Toolbar" width={300} />}
+        </div>
+      </div>
+      <div className="kh-compose-footer">
+        <Folder />
+        在文件夹中工作
+        <span>连接应用</span>
+        <GmailMark />
+        <SlackMark />
+        <ClickUpMark />
+        {previous && <Measure name="Footer" width={308} />}
+      </div>
+      {!previous && <DemoPointer />}
+    </div>
+  );
+}
+
+function Agent({ previous = false }: { previous?: boolean }) {
+  return (
+    <div className="kh-sample kh-agent">
+      <div className="kh-person">
+        <i className="kh-model-icon" />
+        <div>
+          {previous ? "Researcher" : "Coder"}
+          <small>{previous ? "Sonnet 5.5" : "GPT-6 Sol"}</small>
+        </div>
+        <span className="kh-run-status">
+          {previous ? <Check size={12} /> : <i />}
+          {previous ? "已完成" : "运行中"}
         </span>
-        <span>
-          <SplitLine parts={["组件", "开始。"]} done={done} delay={0.3} />
+        {!previous && <Measure name="Header" width={236} />}
+      </div>
+      <p>
+        <span className="kh-app-icons">
+          {!previous && <GithubIcon />}
+          <i />
         </span>
-      </h1>
-      <motion.p {...rise(5)} className="motion-hero-subtitle">
-        精美优雅的React组件，按需安装源码，自由调整样式和交互。
-      </motion.p>
-      <motion.div {...rise(6)} className="motion-hero-install">
-        <div className="hero-init-command"><CopyCommand mode="init" id="hero-init-command" /></div>
-        <div className="motion-hero-actions">
-          <Link href="/docs/getting-started" className="motion-primary-link">
-            开始使用
+        {previous ? "对比五家服务商的价格" : "搭建订阅页面并接入"}
+        <br />
+        {previous ? "与套餐权益" : "支付结算流程"}
+        {!previous && <Measure name="Task" width={232} />}
+      </p>
+      <div className="kh-cost">
+        <strong>{previous ? "$0.18" : "$0.42"}</strong> · {previous ? "55s" : <AgentElapsed />}
+        {!previous && <Measure name="Meta" width={236} />}
+      </div>
+      {!previous && <DemoPointer />}
+    </div>
+  );
+}
+export function Hero() {
+  return (
+    <section className="kh-hero">
+      <div className="kh-copy">
+        <Link href="#library" className="kh-eyebrow">
+          {/* <strong>UI</strong> */}
+          {groups.reduce((sum, g) => sum + g.items.length, 0)} 个组件、Block 和模版 <ArrowRight size={14} />
+        </Link>
+        <h1>UI for AI agents</h1>
+        <p>为智能体对话、工具调用、任务审批和工作流打造的 React 组件库。</p>
+        <div className="kh-ctas">
+          <Link className="kh-btn kh-primary" href="/components">
+            浏览组件库
           </Link>
-          <Link href="/components" className="motion-secondary-link">
-            查看组件
+          <Link className="kh-btn" href="/docs/getting-started">
+            快速开始
           </Link>
         </div>
-      </motion.div>
-      <motion.div {...rise(7)} className="motion-stack-logos">
-        <span>
-          <svg viewBox="0 0 17 24" fill="currentColor" aria-hidden="true">
-            <path d="M9.5001 7.01537C9.2245 6.99837 9 7.22385 9 7.49999V23C13.4183 23 17 19.4183 17 15C17 10.7497 13.6854 7.27351 9.5001 7.01537Z" />
-            <path d="M8 9.8V12V23C3.58172 23 0 19.0601 0 14.2V12V1C4.41828 1 8 4.93989 8 9.8Z" />
-          </svg>
-          Base UI
-        </span>
-      </motion.div>
+        {[Composer, Agent].map((Sample, i) => (
+          <div key={i} className="kh-wing" data-left={!i} aria-hidden="true">
+            <div>
+              <Sample previous />
+              <Sample />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="kh-stack">
+        <div>
+          <div>
+            {[0, 1].map((i) => (
+              <div key={i} aria-hidden={!!i}>
+                {technologies.map(({ name, icon, id }) => (
+                  <span key={name} data-tech={id}>
+                    {icon}
+                    {name}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

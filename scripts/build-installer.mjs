@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { resolve, join } from "node:path";
 import { blocks } from "../lib/blocks.ts";
 import { catalog } from "../lib/catalog.ts";
+import { visuals } from "../lib/visuals.ts";
 import { templates } from "../lib/templates.ts";
 
 const directory = resolve("packages/cli");
@@ -12,7 +13,7 @@ const pkg = JSON.parse(await readFile(join(directory, "package.json"), "utf8"));
 const ossRegistryUrl = process.env.OSS_REGISTRY_URL || "https://kalos-ui.oss-cn-beijing.aliyuncs.com";
 await writeFile(join(directory, "manifest.json"), JSON.stringify({
   registry: ossRegistryUrl.replace(/\/$/, ""),
-  components: [...catalog.map(item => item.slug), ...[...blocks, ...templates].map(item => `kalos-${item.slug}`)],
+  components: [...[...catalog, ...visuals].map(item => item.slug), ...[...blocks, ...templates].map(item => `kalos-${item.slug}`)],
 }, null, 2) + "\n");
 await chmod(join(directory, "bin/kalos-ui.mjs"), 0o755);
 const temporary = await mkdtemp(join(tmpdir(), "kalos-installer-"));

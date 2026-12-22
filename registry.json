@@ -1638,7 +1638,7 @@
       "name": "kalos-segmented-control",
       "type": "registry:ui",
       "title": "Kalos 分段控制器",
-      "description": "在一组选项间即时切换，支持独立按钮、轨道与下划线，以及图标、数量和徽标。",
+      "description": "在一组选项间即时切换，支持独立按钮、轨道、胶囊与下划线，以及图标、数量和徽标。",
       "author": "Alan Bu <https://github.com/BuGuangshuo>",
       "dependencies": [
         "@base-ui/react",
@@ -2298,6 +2298,297 @@
         },
         {
           "path": "components/ui/kalos-shared-layout-bg.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-agent-mode",
+      "type": "registry:ui",
+      "title": "Kalos 智能体模式",
+      "description": "光标点击 Agent 按钮，像素图标亮起，输入提示切换为任务指令。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-agent-mode.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-agent-mode-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-inspect-agent-card",
+      "type": "registry:ui",
+      "title": "Kalos 智能体卡片标注",
+      "description": "依次标注智能体信息、任务和费用，展示行宽、内边距与对齐线。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-inspect-agent-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-inspect.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-inspect-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-inspect-composer",
+      "type": "registry:ui",
+      "title": "Kalos 输入框标注",
+      "description": "选框从消息移到工具栏，再标注上方输入框的应用连接区。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-inspect-composer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-inspect.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-inspect-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-voice-capture",
+      "type": "registry:ui",
+      "title": "Kalos 语音采集",
+      "description": "模拟听写时起伏的声波、录音计时与底部流光。仅作演示，不访问麦克风。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-voice-capture.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-voice-capture-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-voice-orb",
+      "type": "registry:ui",
+      "title": "Kalos 语音球",
+      "description": "粒子球随待机、聆听、思考和说话状态变形。点击球体切换到下一状态，演示使用模拟音量。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-voice-orb.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-voice-orb-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-logo-cluster",
+      "type": "registry:ui",
+      "title": "Kalos 品牌图标簇",
+      "description": "七个品牌图标从中心依次弹出，沿顺时针方向旋转并保持直立。悬停时放大单个图标。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-logo-cluster.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-logo-cluster-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-enrichment-orbit",
+      "type": "registry:ui",
+      "title": "Kalos 数据环轨",
+      "description": "两道流光沿内外环反向旋转，三个数据节点环绕 Grok 图标运行，始终保持直立。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-enrichment-orbit.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-enrichment-orbit-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-layer-stack",
+      "type": "registry:ui",
+      "title": "Kalos 图层堆叠",
+      "description": "列表与等距图层同步切换。悬停或聚焦时暂停轮播，手动选择后保持选中。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-layer-stack.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-layer-stack-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-template-reveal",
+      "type": "registry:ui",
+      "title": "Kalos 模版展演",
+      "description": "从品牌图标拉远至完整界面，切换模型用量、概览、工作流、运行详情和看板。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-template-reveal.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-usage-screen.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-template-reveal-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-iris-gradient",
+      "type": "registry:ui",
+      "title": "Kalos 鸢尾渐变",
+      "description": "紫色与粉色光带在背景中循环流动，顶部逐渐淡出，可叠放标题或其他内容。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-iris-gradient.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-iris-gradient-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-blur-crossfade",
+      "type": "registry:ui",
+      "title": "Kalos 模糊交替",
+      "description": "切换内容时，旧内容模糊淡出，新内容逐渐清晰，容器平滑调整到新尺寸。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-blur-crossfade.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-blur-crossfade-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-text-reveal",
+      "type": "registry:ui",
+      "title": "Kalos 文字渐显",
+      "description": "文字进入视口时逐词或逐字上移，从模糊渐变为清晰。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-text-reveal.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-text-reveal-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kalos-tilt-card",
+      "type": "registry:ui",
+      "title": "Kalos 倾斜卡片",
+      "description": "卡片随指针位置倾斜，柔光跟随移动，指针移出后卡片回弹复位。",
+      "author": "Alan Bu <https://github.com/BuGuangshuo>",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/kalos/kalos-tilt-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-tilt-card-styles.ts",
           "type": "registry:ui"
         }
       ]
@@ -3005,6 +3296,118 @@
         },
         {
           "path": "components/ui/kalos-shared-layout-bg.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-agent-mode.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-agent-mode-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-inspect-agent-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-inspect.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-inspect-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-inspect-composer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-voice-capture.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-voice-capture-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-voice-orb.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-voice-orb-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-logo-cluster.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-logo-cluster-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-enrichment-orbit.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-enrichment-orbit-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-layer-stack.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-layer-stack-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-template-reveal.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-usage-screen.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-template-reveal-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-iris-gradient.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-iris-gradient-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-blur-crossfade.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-blur-crossfade-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-text-reveal.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-text-reveal-styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kalos/kalos-tilt-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kalos-tilt-card-styles.ts",
           "type": "registry:ui"
         }
       ]
@@ -3929,6 +4332,11 @@
           "type": "registry:file"
         },
         {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "target": "@ui/kalos-workspace-logo.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/theme-toggle-icon.tsx",
           "target": "@components/theme-toggle-icon.tsx",
           "type": "registry:component"
@@ -3962,6 +4370,181 @@
           "path": "components/templates/sidebar-resizer.css",
           "target": "@components/templates/sidebar-resizer.css",
           "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "kalos-dashboard-usage",
+      "type": "registry:block",
+      "title": "Dashboard/Usage",
+      "description": "查看 Token 用量预测和智能体排名，跟踪工作流运行进度。",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "@fontsource/inter@^5.3.0",
+        "lucide-react@^1.70.0",
+        "motion@^14.10.1"
+      ],
+      "devDependencies": [],
+      "files": [
+        {
+          "path": "components/templates/dashboard-usage/data.tsx",
+          "target": "@components/templates/dashboard-usage/data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-usage/index.tsx",
+          "target": "@components/templates/dashboard-usage/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-usage/screen.css",
+          "target": "@components/templates/dashboard-usage/screen.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "LICENSE",
+          "target": "@components/kalos-ui/LICENSE",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/workflow-run-timeline-demo.tsx",
+          "target": "@components/workflow-run-timeline-demo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-template-reveal-styles.ts",
+          "target": "@ui/kalos-template-reveal-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-usage-screen.tsx",
+          "target": "@ui/kalos-usage-screen.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/app-shell.tsx",
+          "target": "@components/templates/ai-chat-shell/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-template-reveal.tsx",
+          "target": "@components/kalos-template-reveal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/template-mode-context.ts",
+          "target": "@components/templates/template-mode-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/tokens.css",
+          "target": "@components/templates/ai-chat-shell/tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/shell.css",
+          "target": "@components/templates/ai-chat-shell/shell.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.css",
+          "target": "@components/templates/ai-chat-shell/menu.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.css",
+          "target": "@components/templates/ai-chat-shell/command.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.css",
+          "target": "@components/templates/ai-chat-shell/side-cards.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/kalos-workflow-run-timeline.tsx",
+          "target": "@components/kalos-workflow-run-timeline.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "target": "@ui/kalos-workspace-logo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/use-theme-reveal.ts",
+          "target": "@components/use-theme-reveal.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tree.tsx",
+          "target": "@components/templates/ai-chat-shell/chat-tree.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.tsx",
+          "target": "@components/templates/ai-chat-shell/command.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/icons.tsx",
+          "target": "@components/templates/ai-chat-shell/icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.tsx",
+          "target": "@components/templates/ai-chat-shell/menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.tsx",
+          "target": "@components/templates/ai-chat-shell/side-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.tsx",
+          "target": "@components/templates/ai-chat-shell/workspace.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/template-preview-modes.ts",
+          "target": "@lib/template-preview-modes.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tokens.css",
+          "target": "@components/templates/ai-chat-shell/chat-tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/ui/kalos-workflow-run-timeline-styles.ts",
+          "target": "@ui/kalos-workflow-run-timeline-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/brand.tsx",
+          "target": "@components/templates/ai-chat-shell/brand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/doc-editor.tsx",
+          "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/sheet.tsx",
+          "target": "@components/templates/ai-chat-shell/sheet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/toolbar.tsx",
+          "target": "@components/templates/ai-chat-shell/toolbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/formula.ts",
+          "target": "@components/templates/ai-chat-shell/formula.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -4064,6 +4647,11 @@
         {
           "path": "components/templates/ai-chat-shell/brand.tsx",
           "target": "@components/templates/ai-chat-shell/brand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "target": "@ui/kalos-workspace-logo.tsx",
           "type": "registry:component"
         },
         {
@@ -4271,6 +4859,11 @@
         {
           "path": "components/ui/kalos-pagination-model.ts",
           "target": "@ui/kalos-pagination-model.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "target": "@ui/kalos-workspace-logo.tsx",
           "type": "registry:component"
         },
         {
@@ -4492,6 +5085,11 @@
         {
           "path": "components/templates/ai-chat-shell/brand.tsx",
           "target": "@components/templates/ai-chat-shell/brand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "target": "@ui/kalos-workspace-logo.tsx",
           "type": "registry:component"
         },
         {
@@ -4822,6 +5420,11 @@
           "type": "registry:component"
         },
         {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "target": "@ui/kalos-workspace-logo.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/use-theme-reveal.ts",
           "target": "@components/use-theme-reveal.ts",
           "type": "registry:component"
@@ -5114,6 +5717,11 @@
           "type": "registry:component"
         },
         {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "target": "@ui/kalos-workspace-logo.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/use-theme-reveal.ts",
           "target": "@components/use-theme-reveal.ts",
           "type": "registry:component"
@@ -5288,6 +5896,11 @@
         {
           "path": "components/templates/ai-chat-shell/menu.tsx",
           "target": "@components/templates/ai-chat-shell/menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "target": "@ui/kalos-workspace-logo.tsx",
           "type": "registry:component"
         },
         {
@@ -5509,6 +6122,11 @@
           "type": "registry:file"
         },
         {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "target": "@ui/kalos-workspace-logo.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/use-theme-reveal.ts",
           "target": "@components/use-theme-reveal.ts",
           "type": "registry:component"
@@ -5678,6 +6296,11 @@
         {
           "path": "components/templates/ai-chat-shell/icons.tsx",
           "target": "@components/templates/ai-chat-shell/icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "target": "@ui/kalos-workspace-logo.tsx",
           "type": "registry:component"
         },
         {
@@ -5928,6 +6551,11 @@
           "type": "registry:file"
         },
         {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "target": "@ui/kalos-workspace-logo.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/use-theme-reveal.ts",
           "target": "@components/use-theme-reveal.ts",
           "type": "registry:component"
@@ -6098,6 +6726,11 @@
           "path": "components/templates/ai-chat-shell/composer.css",
           "target": "@components/templates/ai-chat-shell/composer.css",
           "type": "registry:file"
+        },
+        {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "target": "@ui/kalos-workspace-logo.tsx",
+          "type": "registry:component"
         },
         {
           "path": "components/use-theme-reveal.ts",

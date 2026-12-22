@@ -1,5 +1,6 @@
 "use client";
 
+import { WorkspaceLogo } from "@/components/ui/kalos-workspace-logo";
 import { useState } from "react";
 import { useFrame } from "../ai-chat-shell/app-shell";
 import { Icon, type IconName } from "../ai-chat-shell/icons";
@@ -27,7 +28,7 @@ export function PathBar({ workspace, project, branch, onNavigate, onPublish }: P
     <div className={`wf-segment wf-${part}`}>
       {part !== "org" && <span aria-hidden="true">/</span>}
       <ShellMenu trigger={<button type="button" className="wf-crumb" title={name}>
-        {part === "org" && <span className="wf-logo">{Array.from(name)[0]}</span>}
+        {part === "org" && <WorkspaceLogo />}
         <span dir="auto" className="wf-crumb-text">{name}</span>
         {badge && <span className="wf-badge">{badge}</span>}
         <Icon name="chevronDown" size={12} />
@@ -37,7 +38,7 @@ export function PathBar({ workspace, project, branch, onNavigate, onPublish }: P
   return <div className="wf-top">
     <nav className="wf-path" aria-label="工作流路径">
       {crumb(org, [
-        { label: workspace, description: "团队 · 12 位成员", logo: <span className="wf-logo">{Array.from(workspace)[0]}</span>, checked: org === workspace, onSelect: () => setOrg(workspace) },
+        { label: workspace, description: "团队 · 12 位成员", logo: <WorkspaceLogo />, checked: org === workspace, onSelect: () => setOrg(workspace) },
         { label: "个人空间", description: "免费版", icon: "user", checked: org !== workspace, onSelect: () => setOrg("个人空间") },
         action("组织设置", "settings", true), action("成员", "users"), action("新建组织", "plus", true),
       ], "org", org === workspace ? "团队" : "免费版")}

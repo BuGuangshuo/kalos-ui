@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kalos-text-reveal",
+  "title": "Kalos 文字渐显",
+  "author": "Alan Bu <https://github.com/BuGuangshuo>",
+  "description": "文字进入视口时逐词或逐字上移，从模糊渐变为清晰。",
+  "dependencies": [
+    "@base-ui/react",
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "registry/kalos/kalos-text-reveal.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, type CSSProperties } from \"react\";\nimport { styleHref, styleText } from \"@/components/ui/kalos-text-reveal-styles\";\n\nexport type KalosTextRevealProps = {\n  text: string;\n  as?: \"p\" | \"h1\" | \"h2\" | \"h3\" | \"span\";\n  by?: \"word\" | \"char\";\n  delay?: number;\n  stagger?: number;\n  duration?: number;\n  once?: boolean;\n  className?: string;\n  style?: CSSProperties;\n};\n\nconst characters = typeof Intl.Segmenter === \"function\" ? new Intl.Segmenter() : null;\n\nexport function KalosTextReveal({\n  text, as: Tag = \"p\", by = \"word\", delay = 0, stagger = 40, duration = 700,\n  once = true, className = \"\", style,\n}: KalosTextRevealProps) {\n  const root = useRef<HTMLElement | null>(null);\n\n  useEffect(() => {\n    const element = root.current;\n    if (!element) return;\n    if (typeof IntersectionObserver === \"undefined\") {\n      element.dataset.reveal = \"playing\";\n      return;\n    }\n    const observer = new IntersectionObserver(entries => {\n      for (const entry of entries) {\n        element.dataset.reveal = entry.isIntersecting ? \"playing\" : \"waiting\";\n        if (once && entry.isIntersecting) {\n          observer.disconnect();\n          break;\n        }\n      }\n    });\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, [Tag, once]);\n\n  let index = 0;\n  const pieces = text.split(/(\\s+)/).map((word, position) => {\n    if (!word.trim()) return word;\n    const parts = by === \"word\" ? [word] : characters\n      ? Array.from(characters.segment(word), part => part.segment)\n      : Array.from(word);\n    return (\n      <span className=\"ktr-word\" key={position}>\n        {parts.map(part => {\n          const order = index++;\n          return (\n            <span key={order} className=\"ktr-piece\" style={{ animationDelay: `${delay + stagger * order}ms` }}>\n              {part}\n            </span>\n          );\n        })}\n      </span>\n    );\n  });\n\n  return (\n    <Tag ref={node => { root.current = node; }} data-reveal=\"waiting\" className={`kalos-text-reveal ${className}`} style={{ \"--ktr-duration\": `${duration}ms`, ...style } as CSSProperties}>\n      <style href={styleHref} precedence=\"default\">{styleText}</style>\n      <span className=\"ktr-readable\">{text}</span>\n      <span aria-hidden=\"true\" key={by + text}>{pieces}</span>\n    </Tag>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "components/ui/kalos-text-reveal-styles.ts",
+      "content": "// Generated from design tokens and design/text-reveal.css.\nexport const styleHref = \"kalos-text-reveal-5648283d94e5\";\nexport const styleText = \".kalos-text-reveal{--ktr-blur:8px;--ktr-rise:0.35em;--ktr-ease:cubic-bezier(0.2, 0.7, 0.2, 1);--ktr-base:#fafafa;--ktr-edge:rgb(10 10 10 / 10%);--ktr-ink:#171717;--ktr-muted:#8f8f8f;--ktr-button:#fff;--ktr-hover:#fafafa;--ktr-outline:#e5e5e5}\\n:is(.dark,[data-theme=dark]) .kalos-text-reveal{--ktr-blur:6px;--ktr-base:#1f1f21;--ktr-edge:rgb(255 255 255 / 7%);--ktr-ink:#ededed;--ktr-button:#232326;--ktr-hover:#2a2a2e;--ktr-outline:rgb(255 255 255 / 8%)}\\n.ktr-readable {\\n  position: absolute;\\n  width: 1px;\\n  height: 1px;\\n  overflow: hidden;\\n  clip-path: inset(50%);\\n  white-space: nowrap;\\n  user-select: none;\\n}\\n.ktr-word, .ktr-piece {\\n  display: inline-block;\\n  max-width: 100%;\\n  overflow-wrap: anywhere;\\n}\\n.kalos-text-reveal[data-reveal=\\\"waiting\\\"] .ktr-piece {\\n  opacity: 0;\\n}\\n.kalos-text-reveal[data-reveal=\\\"playing\\\"] .ktr-piece {\\n  animation-name: ktr-enter;\\n  animation-duration: var(--ktr-duration);\\n  animation-timing-function: var(--ktr-ease);\\n  animation-fill-mode: backwards;\\n}\\n@keyframes ktr-enter {\\n  from {\\n    opacity: 0;\\n    filter: blur(var(--ktr-blur));\\n    transform: translateY(var(--ktr-rise));\\n  }\\n  to {\\n    opacity: 1;\\n    filter: blur(0);\\n    transform: none;\\n  }\\n}\\n\";\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

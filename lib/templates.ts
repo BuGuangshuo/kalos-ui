@@ -16,8 +16,8 @@ type Template = {
   title: string;
   description?: string;
   componentName: string;
-  modes: readonly TemplatePreviewMode[];
   floatingPreview?: boolean;
+  modes: readonly TemplatePreviewMode[];
   sources: TemplateSources;
 };
 
@@ -38,6 +38,23 @@ export const dashboardAnalyticsTemplate: Template = {
   },
 };
 
+export const dashboardUsageTemplate: Template = {
+  slug: "dashboard-usage",
+  category: "Dashboard",
+  href: "/templates/dashboard-usage",
+  previewHref: "/templates/dashboard-usage/preview",
+  english: "Dashboard/Usage",
+  title: "模型用量",
+  description: "查看 Token 用量预测和智能体排名，跟踪工作流运行进度。",
+  componentName: "KalosDashboardUsage",
+  modes: previewModes,
+  sources: {
+    defaultPage: "overview",
+    pages: { overview: { scope: "overview", file: "components/templates/dashboard-usage/index.tsx" } },
+    fallback: { scope: "overview", file: "components/templates/dashboard-usage/index.tsx" },
+  },
+};
+
 export const dashboardMixATemplate: Template = {
   slug: "dashboard-mix-a",
   category: "Dashboard",
@@ -47,7 +64,6 @@ export const dashboardMixATemplate: Template = {
   title: "混合仪表盘-A",
   description: "时间段切换后图表与明细同步刷新；图例可点选组合趋势，点击表格行聚焦单个系列，加载时保留占位。",
   componentName: "KalosDashboardMixA",
-  floatingPreview: true,
   modes: previewModes,
   sources: {
     defaultPage: "overview",
@@ -65,7 +81,6 @@ export const dashboardMixBTemplate: Template = {
   title: "混合仪表盘-B",
   description: "对比各版本的通过率，逐条审阅提示词改动。重新运行评测时可跟踪每条测试用例的输出、评分与耗时。",
   componentName: "KalosDashboardMixB",
-  floatingPreview: true,
   modes: previewModes,
   sources: {
     defaultPage: "overview",
@@ -83,7 +98,6 @@ export const dashboardCardTemplate: Template = {
   title: "卡片列表",
   description: "状态筛选与卡片、列表视图即时切换，列表支持分页；点开条目在右侧详情中查看，新建表单以对话框打开。",
   componentName: "KalosDashboardCard",
-  floatingPreview: true,
   modes: previewModes,
   sources: {
     defaultPage: "overview",
@@ -101,7 +115,6 @@ export const dashboardTableTemplate: Template = {
   title: "表格管理",
   description: "标准后台系统表格页，支持分页与列排序；支持双击单元格内联编辑，拖选区域批量复制粘贴；新建与编辑可呼出表单 Dialog 完成操作。",
   componentName: "KalosDashboardTable",
-  floatingPreview: true,
   modes: previewModes,
   sources: {
     defaultPage: "overview",
@@ -170,7 +183,6 @@ export const agentWorkflowBuilderTemplate: Template = {
   title: "工作流编辑器",
   description: "节点列表拖入画布并连线，设置与运行面板可调整高度；试运行按顺序高亮节点，画布支持缩放、搜索和评论。",
   componentName: "KalosAgentWorkflowBuilder",
-  floatingPreview: true,
   modes: previewModes,
   sources: {
     defaultPage: "overview",
@@ -188,7 +200,6 @@ export const agentAiWorkflowBuilderTemplate: Template = {
   title: "对话式工作流",
   description: "对话逐步驱动画布生成，选中节点可核对输入与输出；确认后在结果视图中查看，对话与画布保持同步。",
   componentName: "KalosAgentAiWorkflowBuilder",
-  floatingPreview: true,
   modes: previewModes,
   sources: {
     defaultPage: "overview",
@@ -206,7 +217,6 @@ export const agentAgentRunTemplate: Template = {
   title: "智能体协作",
   description: "多个智能体在画布上分工协作，连线标出任务流转；连接申请和失败重试可在智能体卡片或步骤详情中直接处理，完成前可选择发送或保留草稿。",
   componentName: "KalosAgentAgentRun",
-  floatingPreview: true,
   modes: previewModes,
   sources: {
     defaultPage: "overview",
@@ -217,6 +227,7 @@ export const agentAgentRunTemplate: Template = {
 
 export const templates = [
   dashboardAnalyticsTemplate,
+  dashboardUsageTemplate,
   dashboardMixATemplate,
   dashboardMixBTemplate,
   dashboardCardTemplate,
@@ -230,4 +241,4 @@ export const templates = [
 ] as const;
 
 // 模版首页每个类型只展示一个代表模版
-export const featuredTemplates = [dashboardAnalyticsTemplate, aiChatStartTemplate] as const;
+export const featuredTemplates = [dashboardUsageTemplate, aiChatStartTemplate] as const;

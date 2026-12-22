@@ -1,0 +1,48 @@
+.ktr-demo {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 28px;
+  height: 100%;
+  padding: 0 24px;
+  border-radius: 16px;
+  background: var(--ktr-base);
+  box-shadow: inset 0 0 0 1px var(--ktr-edge);
+  font-family: Inter, system-ui, sans-serif;
+  text-align: center;
+}
+.ktr-demo .ktr-copy {
+  display: grid;
+  gap: 14px;
+  max-width: 460px;
+  min-width: 0;
+}
+.ktr-demo .ktr-copy h2 {
+  margin: 0;
+  color: var(--ktr-ink);
+  font: 600 clamp(30px, 5vw, 44px)/1.1 Inter, system-ui, sans-serif;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.ktr-demo .ktr-copy p {
+  margin: 0;
+  color: var(--ktr-muted);
+  font: 400 16px/1.55 Inter, system-ui, sans-serif;
+  text-wrap: pretty;
+}
+.ktr-demo button {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: var(--ktr-ink);
+  font: 500 12.5px/1 Inter, system-ui, sans-serif;
+  background: var(--ktr-button);
+  box-shadow: 0 0 0 1px var(--ktr-outline);
+  cursor: pointer;
+}
+.ktr-demo button:hover { background: var(--ktr-hover); }
+.ktr-demo[data-compact] { padding: 0 28px; box-shadow: none; }
+.ktr-demo[data-compact] .ktr-copy { max-width: 280px; gap: 8px; }
+.ktr-demo[data-compact] h2 { font-size: 24px; }
+.ktr-demo[data-compact] p { font-size: 12.5px; }
+.ktr-demo .ktr-piece { will-change: opacity, filter, transform; }

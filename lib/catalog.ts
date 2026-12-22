@@ -453,9 +453,9 @@ export const catalog = [
     title: "分段控制器",
     english: "Segmented",
     category: "导航",
-    description: "在一组选项间即时切换，支持独立按钮、轨道与下划线，以及图标、数量和徽标。",
+    description: "在一组选项间即时切换，支持独立按钮、轨道、胶囊与下划线，以及图标、数量和徽标。",
     dependencies: [],
-    props: 'options: KalosSegmentOption[]；value?: string；defaultValue?: string；onChange?: (value: string) => void；variant?: "buttons" | "tray" | "underline"；size?: "sm" | "md" | "lg"；fullWidth?: boolean；kind?: "radio" | "tabs"；disabled?: boolean。',
+    props: 'options: KalosSegmentOption[]；value?: string；defaultValue?: string；onChange?: (value: string) => void；variant?: "buttons" | "tray" | "pill" | "underline"；size?: "sm" | "md" | "lg"；fullWidth?: boolean；kind?: "radio" | "tabs"；disabled?: boolean。',
     usage: '<KalosSegmentedControl aria-label="显示方式" defaultValue="list" options={[{ value: "list", label: "列表" }, { value: "board", label: "看板" }]} />',
   },
   {

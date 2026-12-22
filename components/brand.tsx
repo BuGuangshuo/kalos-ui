@@ -1,20 +1,9 @@
-import type { ComponentProps } from "react";
-import { Disc3Icon } from "@/components/ui/disc-3-icon";
+import { WorkspaceLogo } from "@/components/ui/kalos-workspace-logo";
 import { KALOS_WORDMARK_VIEWBOX, KALOS_WORDMARK } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
-export function BrandMark({
-  className,
-  ...props
-}: ComponentProps<typeof Disc3Icon>) {
-  return (
-    <Disc3Icon
-      size={64}
-      {...props}
-      className={cn("brand-symbol", className)}
-      aria-hidden="true"
-    />
-  );
+export function BrandMark({ size = 64 }: { size?: number }) {
+  return <WorkspaceLogo framed={false} className="brand-symbol" size={size} />;
 }
 
 export function BrandLogo({ className }: { className?: string }) {

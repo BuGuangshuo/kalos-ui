@@ -1,0 +1,223 @@
+.kg {
+  --kg-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --kg-width: 368px;
+  --kg-gap: 16px;
+  --kg-height: 256px;
+  padding: 128px 0;
+  position: relative;
+  scroll-margin-top: 56px;
+}
+.kg > header,
+.kg-rows {
+  transition:
+    opacity 0.7s var(--kg-ease),
+    transform 0.7s var(--kg-ease);
+}
+.kg[data-entered="false"] :is(header, .kg-rows) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.kg > header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+}
+.kg h2 {
+  font-size: 36px;
+  line-height: 40px;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.kg > header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+.kg > header a svg {
+  transition: transform 0.2s var(--kg-ease);
+}
+.kg > header a:hover {
+  color: var(--kh-dim);
+}
+.kg > header a:hover svg {
+  transform: translateX(2px);
+}
+.kg-rows {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kg-gap);
+  min-height: calc(2 * var(--kg-height) + var(--kg-gap));
+  transition-delay: 80ms;
+}
+.kg-row {
+  overflow: clip;
+  mask-image: linear-gradient(90deg, transparent, black 8% 92%, transparent);
+}
+.kg-track,
+.kg-track > ul {
+  display: flex;
+  width: max-content;
+}
+.kg-track > ul {
+  gap: var(--kg-gap);
+  padding-right: var(--kg-gap);
+  margin: 0;
+  list-style: none;
+}
+.kg-track {
+  animation: kg-loop 80s linear infinite;
+}
+.kg-track[data-reverse="true"] {
+  animation-direction: reverse;
+  animation-duration: 96s;
+}
+@keyframes kg-loop {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.kg[data-playing="false"] .kg-track,
+.kg-track:focus-within {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .kg-row:hover .kg-track {
+    animation-play-state: paused;
+  }
+}
+.kg-track li[data-preview] {
+  width: var(--kg-width);
+  height: var(--kg-height);
+  border-radius: 18px;
+  padding: 8px;
+  position: relative;
+  background: color-mix(in oklab, var(--kh-gallery-frame) 45%, transparent);
+  transition: background-color 0.15s var(--kg-ease);
+}
+.kg-track li[data-preview]:hover {
+  background: color-mix(in oklab, var(--kh-gallery-frame) 70%, transparent);
+}
+.kg-tile {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--kh-page);
+}
+.kg-tile .component-preview {
+  width: 100%;
+  height: 100%;
+  padding: 18px 26px;
+  border-radius: 0;
+  background: transparent;
+}
+.kg-tile .catalog-preview-content {
+  width: max(340px, var(--catalog-preview-width, 0px));
+}
+.kg-tile
+  .component-preview:is(
+    [data-component="kalos-card"],
+    [data-component="kalos-otp-input"]
+  ) {
+  --catalog-preview-width: 360px;
+}
+.kg-tile .component-preview[data-component="kalos-command-menu"] {
+  --catalog-preview-width: 560px;
+}
+.kg-tile .component-preview[data-component="kalos-file-diff"] {
+  --catalog-preview-width: 540px;
+}
+.kg-track li[data-preview] > a {
+  position: absolute;
+  inset: 8px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+@media (max-width: 639px) {
+  .kg {
+    --kg-width: 288px;
+    --kg-height: 220px;
+    padding: 96px 0;
+  }
+  .kg h2 {
+    font-size: 30px;
+    line-height: 36px;
+  }
+}
+.kg-select {
+  width: 260px;
+  display: grid;
+  gap: 8px;
+}
+.kg-select > div:first-child {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding-inline: 10px;
+}
+.kg-select > div:first-child span {
+  color: var(--kh-dim);
+}
+.kg-select svg {
+  margin-left: auto;
+}
+.kg-select > div:last-child {
+  position: relative;
+}
+.kg-select i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.kg-cursor {
+  position: absolute;
+  inset: 4px 4px auto;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--kh-soft);
+  transition: transform 0.18s var(--kg-ease);
+}
+.kg-panel,
+.kg-toast {
+  width: 100%;
+  border-radius: 12px;
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  background: var(--kh-page);
+  font-size: 13px;
+  line-height: 20px;
+  animation: kg-popup 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.kg-panel[data-drawer="true"] {
+  margin-left: auto;
+  width: 76%;
+  --kg-from: translateX(100%);
+}
+.kg-toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  --kg-from: translateY(16px);
+}
+@keyframes kg-popup {
+  0%,
+  100% {
+    opacity: 0;
+    transform: var(--kg-from, scale(0.95));
+  }
+  11%,
+  89% {
+    opacity: 1;
+    transform: none;
+  }
+}

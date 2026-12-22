@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import tokens from "@/design/tokens.json";
 import sitePackage from "@/package.json";
-import { aiChatStartTemplate, aiChatDoubleSidebarTemplate, agentThreadTemplate, dashboardCardTemplate, dashboardTableTemplate, agentWorkflowBuilderTemplate, agentAiWorkflowBuilderTemplate, agentAgentRunTemplate, dashboardMixATemplate, dashboardMixBTemplate, dashboardAnalyticsTemplate } from "@/lib/templates";
+import { dashboardUsageTemplate, aiChatStartTemplate, aiChatDoubleSidebarTemplate, agentThreadTemplate, dashboardCardTemplate, dashboardTableTemplate, agentWorkflowBuilderTemplate, agentAiWorkflowBuilderTemplate, agentAgentRunTemplate, dashboardMixATemplate, dashboardMixBTemplate, dashboardAnalyticsTemplate } from "@/lib/templates";
 import { templateSourceFile } from "@/lib/template-source";
 
 export type TemplateFile = { path: string; content: string };
@@ -134,6 +134,7 @@ export async function getDashboardAnalyticsSourceFiles(complete = false): Promis
 }
 
 const sharedShellItems = {
+  "dashboard-usage": { template: dashboardUsageTemplate, load: () => import("@/public/r/base-ui/kalos-dashboard-usage.json") },
   "dashboard-mix-a": { template: dashboardMixATemplate, load: () => import("@/public/r/base-ui/kalos-dashboard-mix-a.json") },
   "dashboard-mix-b": { template: dashboardMixBTemplate, load: () => import("@/public/r/base-ui/kalos-dashboard-mix-b.json") },
   "aichat-start": { template: aiChatStartTemplate, load: () => import("@/public/r/base-ui/kalos-aichat-start.json") },
@@ -152,6 +153,7 @@ export async function getShellSourceFiles(slug: keyof typeof sharedShellItems, c
   const { default: item } = await load();
   const files = item.files.map(templateSourceFile);
   if (complete) return standaloneFiles(files, template);
+  if (slug === "dashboard-usage") return files.filter(file => file.path !== "components/kalos-ui/LICENSE");
   return files.filter(file => file.path.startsWith("components/templates/") && !file.path.includes("/licenses/"));
 }
 
