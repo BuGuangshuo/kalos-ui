@@ -124,72 +124,72 @@
 
 ### 视觉预览
 
-点击图片查看交互动效和源码。
+点击动图可试用组件并查看源码。
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/visuals/agent-mode"><img src="./public/readme/agent-mode.webp" alt="智能体模式" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/agent-mode"><img src="./public/readme/agent-mode.gif" alt="智能体模式" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/visuals/agent-mode"><b>Agent Mode · 智能体模式</b></a><br><sub>光标点亮 Agent 按钮，输入提示切换为任务指令。</sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/visuals/voice-capture"><img src="./public/readme/voice-capture.webp" alt="语音采集" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/voice-capture"><img src="./public/readme/voice-capture.gif" alt="语音采集" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/visuals/voice-capture"><b>Voice Capture · 语音采集</b></a><br><sub>模拟听写时的声波起伏与录音计时。</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/visuals/inspect-agent-card"><img src="./public/readme/inspect-agent-card.webp" alt="智能体卡片标注" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/inspect-agent-card"><img src="./public/readme/inspect-agent-card.gif" alt="智能体卡片标注" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/visuals/inspect-agent-card"><b>Inspect Agent Card · 智能体卡片标注</b></a><br><sub>逐行标注智能体信息、任务和费用的间距与对齐线。</sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/visuals/inspect-composer"><img src="./public/readme/inspect-composer.webp" alt="输入框标注" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/inspect-composer"><img src="./public/readme/inspect-composer.gif" alt="输入框标注" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/visuals/inspect-composer"><b>Inspect Composer · 输入框标注</b></a><br><sub>选框从消息移到工具栏，再定位到已连接的应用。</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/visuals/logo-cluster"><img src="./public/readme/logo-cluster.webp" alt="品牌图标簇" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/logo-cluster"><img src="./public/readme/logo-cluster.gif" alt="品牌图标簇" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/visuals/logo-cluster"><b>Logo Cluster · 品牌图标簇</b></a><br><sub>品牌图标环绕中心旋转，悬停时单独放大。</sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/visuals/enrichment-orbit"><img src="./public/readme/enrichment-orbit.webp" alt="数据环轨" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/enrichment-orbit"><img src="./public/readme/enrichment-orbit.gif" alt="数据环轨" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/visuals/enrichment-orbit"><b>Enrichment Orbit · 数据环轨</b></a><br><sub>三个数据节点环绕标志公转，两道流光反向移动。</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/visuals/layer-stack"><img src="./public/readme/layer-stack.webp" alt="图层堆叠" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/layer-stack"><img src="./public/readme/layer-stack.gif" alt="图层堆叠" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/visuals/layer-stack"><b>Layer Stack · 图层堆叠</b></a><br><sub>选择列表项，突出显示对应的图层。</sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/visuals/voice-orb"><img src="./public/readme/voice-orb.webp" alt="语音球" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/voice-orb"><img src="./public/readme/voice-orb.gif" alt="语音球" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/visuals/voice-orb"><b>Voice Orb · 语音球</b></a><br><sub>切换聆听、思考和说话状态，观察粒子球的形态变化。</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/visuals/blur-crossfade"><img src="./public/readme/blur-crossfade.webp" alt="模糊交替" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/blur-crossfade"><img src="./public/readme/blur-crossfade.gif" alt="模糊交替" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/visuals/blur-crossfade"><b>Blur Crossfade · 模糊交替</b></a><br><sub>消息模糊淡入淡出，面板随内容调整尺寸。</sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/visuals/text-reveal"><img src="./public/readme/text-reveal.webp" alt="文字渐显" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/text-reveal"><img src="./public/readme/text-reveal.gif" alt="文字渐显" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/visuals/text-reveal"><b>Text Reveal · 文字渐显</b></a><br><sub>文字进入视口后逐词或逐字上移，渐渐变清晰。</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/visuals/iris-gradient"><img src="./public/readme/iris-gradient.webp" alt="鸢尾渐变" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/iris-gradient"><img src="./public/readme/iris-gradient.gif" alt="鸢尾渐变" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/visuals/iris-gradient"><b>Iris Gradient · 鸢尾渐变</b></a><br><sub>粉紫色光带循环流动，顶部渐隐，便于叠放文字。</sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/visuals/tilt-card"><img src="./public/readme/tilt-card.webp" alt="倾斜卡片" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/tilt-card"><img src="./public/readme/tilt-card.gif" alt="倾斜卡片" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/visuals/tilt-card"><b>Tilt Card · 倾斜卡片</b></a><br><sub>卡片随指针倾斜，反光跟随移动，移出后回弹。</sub>
 </td>
 </tr>
 <tr>
 <td colspan="2" align="center">
-<a href="https://kalosui.vercel.app/visuals/template-reveal"><img src="./public/readme/template-reveal.webp" alt="模版展演" width="74%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/template-reveal"><img src="./public/readme/template-reveal.gif" alt="模版展演" width="74%"></a><br>
 <a href="https://kalosui.vercel.app/visuals/template-reveal"><b>Template Reveal · 模版展演</b></a><br><sub>从品牌标志拉远到完整页面，依次展示模型用量、概览、工作流、运行详情和看板。</sub>
 </td>
 </tr>
