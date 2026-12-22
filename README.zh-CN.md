@@ -62,62 +62,135 @@
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/dashboard-analytics"><img src="./public/templates/dashboard-analytics-dark.webp" alt="分析概览模版深色预览" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/dashboard-analytics"><img src="./public/templates/dashboard-analytics-light.webp" alt="分析概览模版浅色预览" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/dashboard-analytics"><b>Dashboard/Analytics · 分析概览</b></a>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/dashboard-usage"><img src="./public/templates/dashboard-usage-dark.webp" alt="模型用量模版深色预览" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/dashboard-usage"><img src="./public/templates/dashboard-usage-light.webp" alt="模型用量模版浅色预览" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/dashboard-usage"><b>Dashboard/Usage · 模型用量</b></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/dashboard-mix-a"><img src="./public/templates/dashboard-mix-a-dark.webp" alt="混合仪表盘-A模版深色预览" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/dashboard-mix-a"><img src="./public/templates/dashboard-mix-a-light.webp" alt="混合仪表盘-A模版浅色预览" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/dashboard-mix-a"><b>Dashboard/Mix-A · 混合仪表盘-A</b></a>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><img src="./public/templates/dashboard-mix-b-dark.webp" alt="混合仪表盘-B模版深色预览" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><img src="./public/templates/dashboard-mix-b-light.webp" alt="混合仪表盘-B模版浅色预览" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><b>Dashboard/Mix-B · 混合仪表盘-B</b></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/dashboard-card"><img src="./public/templates/dashboard-card-dark.webp" alt="卡片列表模版深色预览" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/dashboard-card"><img src="./public/templates/dashboard-card-light.webp" alt="卡片列表模版浅色预览" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/dashboard-card"><b>Dashboard/Card · 卡片列表</b></a>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/dashboard-table"><img src="./public/templates/dashboard-table-dark.webp" alt="表格管理模版深色预览" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/dashboard-table"><img src="./public/templates/dashboard-table-light.webp" alt="表格管理模版浅色预览" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/dashboard-table"><b>Dashboard/Table · 表格管理</b></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/aichat-start"><img src="./public/templates/aichat-start-dark.webp" alt="助手首页模版深色预览" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/aichat-start"><img src="./public/templates/aichat-start-light.webp" alt="助手首页模版浅色预览" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/aichat-start"><b>AIChat/Start · 助手首页</b></a>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/aichat-double-sidebar"><img src="./public/templates/aichat-double-sidebar-dark.webp" alt="双侧边栏AI对话模版深色预览" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/aichat-double-sidebar"><img src="./public/templates/aichat-double-sidebar-light.webp" alt="双侧边栏AI对话模版浅色预览" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/aichat-double-sidebar"><b>AIChat/DoubleSidebar · 双侧边栏AI对话</b></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/agent-thread"><img src="./public/templates/agent-thread-dark.webp" alt="智能体会话模版深色预览" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/agent-thread"><img src="./public/templates/agent-thread-light.webp" alt="智能体会话模版浅色预览" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/agent-thread"><b>Agent/Thread · 智能体会话</b></a>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/agent-workflow-builder"><img src="./public/templates/agent-workflow-builder-dark.webp" alt="工作流编辑器模版深色预览" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/agent-workflow-builder"><img src="./public/templates/agent-workflow-builder-light.webp" alt="工作流编辑器模版浅色预览" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/agent-workflow-builder"><b>Agent/WorkflowBuilder · 工作流编辑器</b></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/agent-ai-workflow-builder"><img src="./public/templates/agent-ai-workflow-builder-dark.webp" alt="对话式工作流模版深色预览" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/agent-ai-workflow-builder"><img src="./public/templates/agent-ai-workflow-builder-light.webp" alt="对话式工作流模版浅色预览" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/agent-ai-workflow-builder"><b>Agent/AI-WorkflowBuilder · 对话式工作流</b></a>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/agent-agent-run"><img src="./public/templates/agent-agent-run-dark.webp" alt="智能体协作模版深色预览" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/agent-agent-run"><img src="./public/templates/agent-agent-run-light.webp" alt="智能体协作模版浅色预览" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/agent-agent-run"><b>Agent/Agent-Run · 智能体协作</b></a>
+</td>
+</tr>
+</table>
+
+### 视觉预览
+
+点击图片查看交互动效和源码。
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/agent-mode"><img src="./public/readme/agent-mode.webp" alt="智能体模式" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/agent-mode"><b>Agent Mode · 智能体模式</b></a><br><sub>光标点亮 Agent 按钮，输入提示切换为任务指令。</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/voice-capture"><img src="./public/readme/voice-capture.webp" alt="语音采集" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/voice-capture"><b>Voice Capture · 语音采集</b></a><br><sub>模拟听写时的声波起伏与录音计时。</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/inspect-agent-card"><img src="./public/readme/inspect-agent-card.webp" alt="智能体卡片标注" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/inspect-agent-card"><b>Inspect Agent Card · 智能体卡片标注</b></a><br><sub>逐行标注智能体信息、任务和费用的间距与对齐线。</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/inspect-composer"><img src="./public/readme/inspect-composer.webp" alt="输入框标注" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/inspect-composer"><b>Inspect Composer · 输入框标注</b></a><br><sub>选框从消息移到工具栏，再定位到已连接的应用。</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/logo-cluster"><img src="./public/readme/logo-cluster.webp" alt="品牌图标簇" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/logo-cluster"><b>Logo Cluster · 品牌图标簇</b></a><br><sub>品牌图标环绕中心旋转，悬停时单独放大。</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/enrichment-orbit"><img src="./public/readme/enrichment-orbit.webp" alt="数据环轨" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/enrichment-orbit"><b>Enrichment Orbit · 数据环轨</b></a><br><sub>三个数据节点环绕标志公转，两道流光反向移动。</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/layer-stack"><img src="./public/readme/layer-stack.webp" alt="图层堆叠" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/layer-stack"><b>Layer Stack · 图层堆叠</b></a><br><sub>选择列表项，突出显示对应的图层。</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/voice-orb"><img src="./public/readme/voice-orb.webp" alt="语音球" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/voice-orb"><b>Voice Orb · 语音球</b></a><br><sub>切换聆听、思考和说话状态，观察粒子球的形态变化。</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/blur-crossfade"><img src="./public/readme/blur-crossfade.webp" alt="模糊交替" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/blur-crossfade"><b>Blur Crossfade · 模糊交替</b></a><br><sub>消息模糊淡入淡出，面板随内容调整尺寸。</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/text-reveal"><img src="./public/readme/text-reveal.webp" alt="文字渐显" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/text-reveal"><b>Text Reveal · 文字渐显</b></a><br><sub>文字进入视口后逐词或逐字上移，渐渐变清晰。</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/iris-gradient"><img src="./public/readme/iris-gradient.webp" alt="鸢尾渐变" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/iris-gradient"><b>Iris Gradient · 鸢尾渐变</b></a><br><sub>粉紫色光带循环流动，顶部渐隐，便于叠放文字。</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/tilt-card"><img src="./public/readme/tilt-card.webp" alt="倾斜卡片" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/tilt-card"><b>Tilt Card · 倾斜卡片</b></a><br><sub>卡片随指针倾斜，反光跟随移动，移出后回弹。</sub>
+</td>
+</tr>
+<tr>
+<td colspan="2" align="center">
+<a href="https://kalosui.vercel.app/visuals/template-reveal"><img src="./public/readme/template-reveal.webp" alt="模版展演" width="74%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/template-reveal"><b>Template Reveal · 模版展演</b></a><br><sub>从品牌标志拉远到完整页面，依次展示模型用量、概览、工作流、运行详情和看板。</sub>
 </td>
 </tr>
 </table>

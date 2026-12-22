@@ -65,62 +65,135 @@ Open a template to switch themes and inspect its source.
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/dashboard-analytics"><img src="./public/templates/dashboard-analytics-dark.webp" alt="Dashboard/Analytics in dark mode" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/dashboard-analytics"><img src="./public/templates/dashboard-analytics-light.webp" alt="Dashboard/Analytics in light mode" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/dashboard-analytics"><b>Dashboard/Analytics</b></a>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/dashboard-usage"><img src="./public/templates/dashboard-usage-dark.webp" alt="Dashboard/Usage in dark mode" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/dashboard-usage"><img src="./public/templates/dashboard-usage-light.webp" alt="Dashboard/Usage in light mode" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/dashboard-usage"><b>Dashboard/Usage</b></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/dashboard-mix-a"><img src="./public/templates/dashboard-mix-a-dark.webp" alt="Dashboard/Mix-A in dark mode" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/dashboard-mix-a"><img src="./public/templates/dashboard-mix-a-light.webp" alt="Dashboard/Mix-A in light mode" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/dashboard-mix-a"><b>Dashboard/Mix-A</b></a>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><img src="./public/templates/dashboard-mix-b-dark.webp" alt="Dashboard/Mix-B in dark mode" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><img src="./public/templates/dashboard-mix-b-light.webp" alt="Dashboard/Mix-B in light mode" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/dashboard-mix-b"><b>Dashboard/Mix-B</b></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/dashboard-card"><img src="./public/templates/dashboard-card-dark.webp" alt="Dashboard/Card in dark mode" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/dashboard-card"><img src="./public/templates/dashboard-card-light.webp" alt="Dashboard/Card in light mode" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/dashboard-card"><b>Dashboard/Card</b></a>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/dashboard-table"><img src="./public/templates/dashboard-table-dark.webp" alt="Dashboard/Table in dark mode" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/dashboard-table"><img src="./public/templates/dashboard-table-light.webp" alt="Dashboard/Table in light mode" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/dashboard-table"><b>Dashboard/Table</b></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/aichat-start"><img src="./public/templates/aichat-start-dark.webp" alt="AIChat/Start in dark mode" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/aichat-start"><img src="./public/templates/aichat-start-light.webp" alt="AIChat/Start in light mode" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/aichat-start"><b>AIChat/Start</b></a>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/aichat-double-sidebar"><img src="./public/templates/aichat-double-sidebar-dark.webp" alt="AIChat/DoubleSidebar in dark mode" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/aichat-double-sidebar"><img src="./public/templates/aichat-double-sidebar-light.webp" alt="AIChat/DoubleSidebar in light mode" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/aichat-double-sidebar"><b>AIChat/DoubleSidebar</b></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/agent-thread"><img src="./public/templates/agent-thread-dark.webp" alt="Agent/Thread in dark mode" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/agent-thread"><img src="./public/templates/agent-thread-light.webp" alt="Agent/Thread in light mode" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/agent-thread"><b>Agent/Thread</b></a>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/agent-workflow-builder"><img src="./public/templates/agent-workflow-builder-dark.webp" alt="Agent/WorkflowBuilder in dark mode" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/agent-workflow-builder"><img src="./public/templates/agent-workflow-builder-light.webp" alt="Agent/WorkflowBuilder in light mode" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/agent-workflow-builder"><b>Agent/WorkflowBuilder</b></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/agent-ai-workflow-builder"><img src="./public/templates/agent-ai-workflow-builder-dark.webp" alt="Agent/AI-WorkflowBuilder in dark mode" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/agent-ai-workflow-builder"><img src="./public/templates/agent-ai-workflow-builder-light.webp" alt="Agent/AI-WorkflowBuilder in light mode" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/agent-ai-workflow-builder"><b>Agent/AI-WorkflowBuilder</b></a>
 </td>
 <td width="50%" valign="top">
-<a href="https://kalosui.vercel.app/templates/agent-agent-run"><img src="./public/templates/agent-agent-run-dark.webp" alt="Agent/Agent-Run in dark mode" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/templates/agent-agent-run"><img src="./public/templates/agent-agent-run-light.webp" alt="Agent/Agent-Run in light mode" width="100%"></a><br>
 <a href="https://kalosui.vercel.app/templates/agent-agent-run"><b>Agent/Agent-Run</b></a>
+</td>
+</tr>
+</table>
+
+### Visual previews
+
+Open a preview to see the animation and explore its source.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/agent-mode"><img src="./public/readme/agent-mode.webp" alt="Agent Mode" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/agent-mode"><b>Agent Mode</b></a><br><sub>See the prompt change as the cursor switches on Agent mode.</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/voice-capture"><img src="./public/readme/voice-capture.webp" alt="Voice Capture" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/voice-capture"><b>Voice Capture</b></a><br><sub>Follow a simulated recording with a live waveform and timer.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/inspect-agent-card"><img src="./public/readme/inspect-agent-card.webp" alt="Inspect Agent Card" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/inspect-agent-card"><b>Inspect Agent Card</b></a><br><sub>Trace the spacing and alignment of agent details, tasks and costs.</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/inspect-composer"><img src="./public/readme/inspect-composer.webp" alt="Inspect Composer" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/inspect-composer"><b>Inspect Composer</b></a><br><sub>Follow the selection from a message to the toolbar and connected apps.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/logo-cluster"><img src="./public/readme/logo-cluster.webp" alt="Logo Cluster" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/logo-cluster"><b>Logo Cluster</b></a><br><sub>Hover over a rotating brand icon to enlarge it.</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/enrichment-orbit"><img src="./public/readme/enrichment-orbit.webp" alt="Enrichment Orbit" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/enrichment-orbit"><b>Enrichment Orbit</b></a><br><sub>Watch three data nodes orbit a logo along two light trails.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/layer-stack"><img src="./public/readme/layer-stack.webp" alt="Layer Stack" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/layer-stack"><b>Layer Stack</b></a><br><sub>Select a list item to highlight its layer in the stack.</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/voice-orb"><img src="./public/readme/voice-orb.webp" alt="Voice Orb" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/voice-orb"><b>Voice Orb</b></a><br><sub>Switch between listening, thinking and speaking to reshape the particles.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/blur-crossfade"><img src="./public/readme/blur-crossfade.webp" alt="Blur Crossfade" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/blur-crossfade"><b>Blur Crossfade</b></a><br><sub>Fade between messages as the panel adjusts to fit each one.</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/text-reveal"><img src="./public/readme/text-reveal.webp" alt="Text Reveal" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/text-reveal"><b>Text Reveal</b></a><br><sub>Bring text into focus one word or character at a time.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/iris-gradient"><img src="./public/readme/iris-gradient.webp" alt="Iris Gradient" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/iris-gradient"><b>Iris Gradient</b></a><br><sub>Layer text over slowly shifting bands of pink and violet.</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://kalosui.vercel.app/visuals/tilt-card"><img src="./public/readme/tilt-card.webp" alt="Tilt Card" width="100%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/tilt-card"><b>Tilt Card</b></a><br><sub>Move the pointer to tilt the card and shift its reflection.</sub>
+</td>
+</tr>
+<tr>
+<td colspan="2" align="center">
+<a href="https://kalosui.vercel.app/visuals/template-reveal"><img src="./public/readme/template-reveal.webp" alt="Template Reveal" width="74%"></a><br>
+<a href="https://kalosui.vercel.app/visuals/template-reveal"><b>Template Reveal</b></a><br><sub>Zoom out from the logo to see five screens, from model usage to the task board.</sub>
 </td>
 </tr>
 </table>
