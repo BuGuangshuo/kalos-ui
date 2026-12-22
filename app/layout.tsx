@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.name} — 从组件开始。`,
+    default: `${site.name} — 面向智能体应用的UI组件库。`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
