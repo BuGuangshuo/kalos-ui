@@ -4397,10 +4397,13 @@ body:has(> .site-header) > [data-base-ui-portal]:has(> [data-side][data-align]) 
 .changelog-list > li {
   padding-left: 2px;
 }
+.changelog-block > p + div,
+.changelog-preview {
+  margin: 20px 0;
+}
 .changelog-preview {
   --changelog-preview-padding: 24px;
   min-width: 0;
-  margin: 20px 0;
 }
 .changelog-preview[data-full-preview] {
   container: changelog-preview / inline-size;
