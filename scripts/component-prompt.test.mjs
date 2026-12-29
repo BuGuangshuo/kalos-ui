@@ -34,3 +34,19 @@ test("component handoffs include an executable installation, typed usage and mat
   assert.match(prompt, /https:\/\/kalos.example\/r\/kalos-dialog.json/);
   assert.match(prompt, /https:\/\/kalos.example\/components\/kalos-dialog/);
 });
+
+test("all AI links use the installed preview entry and matching MCP name", () => {
+  const prompt = componentPrompt({
+    name: "Agent Overview",
+    installation: "npx kalosui@latest add agent-overview",
+    demo: "kalos-agent-overview",
+    docsUrl: "https://kalos.example/components/agent-overview",
+    registryUrl: "https://kalos.example/r/kalos-agent-overview.json",
+  });
+  for (const tool of aiTools) {
+    const text = new URL(aiToolUrl(tool.id, prompt)).searchParams.get(tool.parameter);
+    assert.match(text, /@kalos-ui\/kalos-agent-overview/);
+    assert.match(text, /import Demo from "@\/components\/demos\/agent-overview"/);
+    assert.match(text, /return <Demo \/>/);
+  }
+});

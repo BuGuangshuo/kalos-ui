@@ -6,7 +6,7 @@ import { ArrowUpRight, Layers } from "lucide-react";
 import { filterLibraryItems, libraryItems, libraryTypes, typeLabel, type LibraryType } from "@/components/library-items";
 import { CatalogBlockPreview } from "@/components/catalog-block-preview";
 import { CatalogPreview } from "@/components/catalog-preview";
-import { DropdownMenuPanelPreview } from "@/components/dropdown-menu-demo";
+import { DropdownMenuPanelPreview } from "@/components/demos/dropdown-menu";
 import { LibrarySidebar } from "@/components/library-sidebar";
 import { PagePagination } from "@/components/page-pagination";
 import {

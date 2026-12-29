@@ -1,7 +1,7 @@
 "use client";
 
 import { Code2, Eye } from "lucide-react";
-import { DrawerDemo } from "@/components/drawer-demo";
+import { DrawerDemo } from "@/components/demos/drawer";
 import { CodeBlock } from "@/components/code-block";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { DocTabsList, DocTabsTrigger } from "@/components/doc-tabs";
@@ -17,7 +17,7 @@ export function DrawerExamples() {
           <DocTabsTrigger value="code"><Code2 data-icon="inline-start" />使用</DocTabsTrigger>
         </DocTabsList>
       </div>
-      <TabsContent value="preview"><div className="detail-preview"><div className="detail-preview-surface" data-component="kalos-drawer">
+      <TabsContent value="preview"><div className="detail-preview"><div className="kalos-demo-surface" data-component="kalos-drawer">
         <div className="flex flex-wrap items-center justify-center gap-3">
           <DrawerDemo direction="up" trigger="上方抽屉" />
           <DrawerDemo direction="right" trigger="右侧抽屉" />

@@ -1,5 +1,5 @@
 import { Code2, Eye } from "lucide-react";
-import { ColorPickerDemo } from "@/components/color-picker-demo";
+import { ColorPickerDemo } from "@/components/demos/color-picker";
 import { CodeBlock } from "@/components/code-block";
 import { DocTabsList, DocTabsTrigger } from "@/components/doc-tabs";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
@@ -17,7 +17,7 @@ export function ColorPickerExamples() {
       </div>
       <TabsContent value="preview">
         <div className="detail-preview">
-          <div className="detail-preview-surface"><ColorPickerDemo variant={variant} /></div>
+          <div className="kalos-demo-surface"><ColorPickerDemo variant={variant} /></div>
         </div>
       </TabsContent>
       <TabsContent value="code"><CodeBlock code={colorPickerExample(variant)} filename={`color-picker-${variant}.tsx`} language="tsx" /></TabsContent>

@@ -38,8 +38,10 @@ export function extractPageParagraphs(source, { path, title, section }) {
         const heading = ts.isJsxElement(node) && node.children.find(child => ts.isJsxElement(child) && /^h[1-6]$/.test(tagOf(child)));
         context = { id: attribute(node, "id"), heading: heading ? normalize(textOf(heading)) : "" };
       }
-      if (prose.has(tag)) {
-        const paragraph = normalize(textOf(node));
+      if (prose.has(tag) || tag === "TemplateEntry") {
+        const paragraph = normalize(tag === "TemplateEntry"
+          ? templates.find(item => item.slug === attribute(node, "slug"))?.description ?? ""
+          : textOf(node));
         if (!paragraph) return;
         const href = `${path}${context.id ? `#${context.id}` : ""}`;
         const entry = entries.get(href) ?? { title: `${title}${context.heading ? ` · ${context.heading}` : ""}`, href, section, paragraphs: [] };

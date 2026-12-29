@@ -1,4 +1,4 @@
-import type { Sequence } from "@/components/workflow-run-timeline-demo";
+import type { Sequence } from "@/components/demos/workflow-run-timeline";
 
 // Weekly usage in thousands.
 export const agents = [

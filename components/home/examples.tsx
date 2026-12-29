@@ -16,6 +16,14 @@ import {
   PanelsTopLeft,
   Table2,
   Columns3,
+  Factory,
+  Images,
+  Camera,
+  Zap,
+  SquareTerminal,
+  NotebookText,
+  Headset,
+  Activity,
 } from "lucide-react";
 import {
   agentAgentRunTemplate,
@@ -30,6 +38,10 @@ import {
   dashboardMixATemplate,
   dashboardTableTemplate,
   aiChatDoubleSidebarTemplate,
+  landingPageIMCTemplate,
+  landingPageAction5ProTemplate,
+  landingPageSvhitTemplate,
+  sidebarTemplates,
 } from "@/lib/templates";
 import { KalosTemplateReveal as TemplateReveal } from "@/registry/kalos/kalos-template-reveal";
 import { ComponentGallery } from "./gallery";
@@ -128,6 +140,14 @@ const screens = [
   [dashboardMixATemplate, PanelsTopLeft],
   [dashboardTableTemplate, Table2],
   [aiChatDoubleSidebarTemplate, Columns3],
+  [landingPageIMCTemplate, Images],
+  [landingPageAction5ProTemplate, Camera],
+  [landingPageSvhitTemplate, Factory],
+  [sidebarTemplates[0], Zap],
+  [sidebarTemplates[1], SquareTerminal],
+  [sidebarTemplates[2], NotebookText],
+  [sidebarTemplates[3], Headset],
+  [sidebarTemplates[4], Activity],
 ] as const;
 function Screens() {
   const [active, setActive] = useState(0);
@@ -141,7 +161,9 @@ function Screens() {
   // always jump the queue, even while another frame is still loading.
   useEffect(() => {
     if (!finished || sliding || requested.size !== loaded.size) return;
-    const index = screens.findIndex((_, i) => !requested.has(i));
+    // Landing pages and sidebars load on hover, focus or selection.
+    const index = screens.findIndex(([template], i) =>
+      template.category !== "Landing Page" && template.category !== "Sidebar" && !requested.has(i));
     if (index === -1) return;
     const warm = () => setRequested(previous => new Set(previous).add(index));
     if (typeof window.requestIdleCallback === "function") {
@@ -357,8 +379,8 @@ function Screens() {
                     data-loading={opening ? undefined : !ready}
                     style={{
                       visibility: visible || incoming ? "visible" : "hidden",
-                      "--thumbnail-light": `url("/templates/${template.slug}-light.webp")`,
-                      "--thumbnail-dark": `url("/templates/${template.slug}-dark.webp")`,
+                      "--thumbnail-light": `url("/templates/${template.slug}-${template.fixedTheme ?? "light"}.webp")`,
+                      "--thumbnail-dark": `url("/templates/${template.slug}-${template.fixedTheme ?? "dark"}.webp")`,
                     } as CSSProperties}
                     inert={!visible || sliding || !ready}
                     onAnimationEnd={incoming ? () => setCurrent(index) : undefined}

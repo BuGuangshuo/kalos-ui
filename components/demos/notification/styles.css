@@ -1,0 +1,19 @@
+.notification-demo {
+  display: flex;
+  width: 100%;
+  max-width: 400px;
+  min-height: 260px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+.notification-demo--compact {
+  min-height: 208px;
+}
+.notification-floating-demo {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}

@@ -1,4 +1,5 @@
-export type NumberInputExampleVariant = "default" | "states" | "locale" | "form";
+import { type NumberInputExampleVariant } from "@/components/demos/number-input/data";
+export { type NumberInputExampleVariant } from "@/components/demos/number-input/data";
 
 export const numberInputExampleVariants = [
   { variant: "states", title: "字段状态" },

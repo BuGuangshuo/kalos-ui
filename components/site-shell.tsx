@@ -17,7 +17,6 @@ import {
 } from "@/components/ui/dialog";
 import { Toaster } from "@/components/ui/sonner";
 import { KalosToaster } from "@/registry/kalos/kalos-toast";
-import { catalog } from "@/lib/catalog";
 import { site } from "@/lib/site";
 import { TemplatePreviewHost } from "@/components/templates/template-preview-host";
 import { templates } from "@/lib/templates";
@@ -31,14 +30,15 @@ import { MobileNavTrigger, SiteNavigation } from "@/components/site-navigation";
 const HomeShell = dynamic(() =>
   import("@/components/home/shell").then((module) => module.HomeShell),
 );
-function Header() {
+
+function Header({ overlay }: { overlay: boolean }) {
   const [menu, setMenu] = useState(false);
   return (
     <>
       <a className="skip-link" href="#main-content">
         跳至主要内容
       </a>
-      <header className="site-header">
+      <header className="site-header" data-overlay={overlay}>
         <div className="header-inner">
           <Link href="/" className="brand" aria-label="Kalos UI 首页">
             <BrandLogo className="brand-lockup" />
@@ -99,7 +99,7 @@ export function BundleInstall() {
         <DialogTitle>将 Kalos UI 添加到项目</DialogTitle>
         <DialogDescription>
           在项目根目录运行，安装器会识别框架并安装 Base UI 组件源码。
-          全部 {catalog.length} 个组件及所需基础组件会自动安装。
+          同时安装组件、Block 和对应的 Demo。
         </DialogDescription>
         <InstallCommand slug="kalos-all" />
       </DialogContent>
@@ -112,7 +112,7 @@ function focusPreview(main: HTMLElement | null) {
   }
 }
 
-function PreviewThemeProvider({ children }: { children: React.ReactNode }) {
+function PreviewThemeProvider({ children, defaultTheme }: { children: React.ReactNode; defaultTheme: "system" | "dark" }) {
   const [override, setOverride] = useState<"light" | "dark">();
   useEffect(() => {
     const followSite = (event: StorageEvent) => {
@@ -122,7 +122,7 @@ function PreviewThemeProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("storage", followSite);
   }, []);
 
-  return <ThemeProvider attribute="class" defaultTheme="dark" enableSystem forcedTheme={override}>
+  return <ThemeProvider attribute="class" defaultTheme={defaultTheme} enableSystem forcedTheme={override}>
     <PreviewThemeSetter.Provider value={setOverride}>{children}</PreviewThemeSetter.Provider>
   </ThemeProvider>;
 }
@@ -137,7 +137,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       window.parent.postMessage({ type: "kalos-template-route", pathname }, window.location.origin);
     }
   }, [previewTemplate, pathname]);
-  if (previewTemplate) return <PreviewThemeProvider>
+  const standaloneLanding = previewTemplate?.category === "Landing Page" &&
+    typeof window !== "undefined" && window.parent === window;
+  if (previewTemplate) return <PreviewThemeProvider defaultTheme={standaloneLanding ? "system" : "dark"}>
     <main id="main-content" ref={focusPreview}>
       <TemplatePreviewHost key={previewTemplate.slug} modes={previewTemplate.modes} floatingPreview={previewTemplate.floatingPreview}>{children}</TemplatePreviewHost>
     </main>
@@ -150,7 +152,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <HomeShell>{children}</HomeShell>
         ) : (
           <>
-            <Header />
+            <Header overlay={pathname === "/templates"} />
             <main id="main-content">{children}</main>
           </>
         )}

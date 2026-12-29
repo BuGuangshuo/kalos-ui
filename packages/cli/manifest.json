@@ -96,6 +96,14 @@
     "kalos-agent-thread",
     "kalos-agent-workflow-builder",
     "kalos-agent-ai-workflow-builder",
-    "kalos-agent-agent-run"
+    "kalos-agent-agent-run",
+    "kalos-landing-page-imc",
+    "kalos-landing-page-action5-pro",
+    "kalos-landing-page-svhit",
+    "kalos-sidebar-automation",
+    "kalos-sidebar-platform",
+    "kalos-sidebar-research",
+    "kalos-sidebar-support",
+    "kalos-sidebar-agent-ops"
   ]
 }

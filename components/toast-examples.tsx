@@ -1,7 +1,7 @@
 "use client";
 
 import { Code2, Eye } from "lucide-react";
-import { ToastDemo } from "@/components/toast-demo";
+import { ToastDemo } from "@/components/demos/toast";
 import { CodeBlock } from "@/components/code-block";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { DocTabsList as TabsList, DocTabsTrigger as TabsTrigger } from "@/components/doc-tabs";
@@ -18,7 +18,7 @@ export function ToastExamples() {
           <TabsTrigger value="code"><Code2 data-icon="inline-start" />使用</TabsTrigger>
         </TabsList>
       </div>
-      <TabsContent value="preview"><div className="detail-preview"><div className="detail-preview-surface" data-component="kalos-toast"><ToastDemo variant={variant} /></div></div></TabsContent>
+      <TabsContent value="preview"><div className="detail-preview"><div className="kalos-demo-surface" data-component="kalos-toast"><ToastDemo variant={variant} /></div></div></TabsContent>
       <TabsContent value="code"><CodeBlock code={toastExample(variant)} filename={`toast-${variant}.tsx`} language="tsx" /></TabsContent>
     </Tabs>
   </section>);

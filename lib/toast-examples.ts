@@ -1,10 +1,5 @@
-export const toastExampleVariants = [
-  { variant: "types", title: "提示类型" },
-  { variant: "action", title: "操作按钮" },
-  { variant: "stack", title: "堆叠" },
-] as const;
-
-export type ToastExampleVariant = "default" | typeof toastExampleVariants[number]["variant"];
+import { type ToastExampleVariant } from "@/components/demos/toast/data";
+export { toastExampleVariants, type ToastExampleVariant } from "@/components/demos/toast/data";
 
 export const toasterSetupExample = `import { KalosToaster } from "@/components/ui/kalos-toast";
 

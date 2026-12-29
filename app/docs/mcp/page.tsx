@@ -1,3 +1,7 @@
+import { Suspense } from "react";
+import { catalog } from "@/lib/catalog";
+import { blocks } from "@/lib/blocks";
+import { McpDemoPrompt } from "@/components/mcp-demo-prompt";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CodeBlock, OnThisPage } from "@/components/docs-parts";
@@ -50,7 +54,9 @@ ${JSON.stringify({ registries: mcpRegistry(site.url).registries }, null, 2)}
 2. 将以下内容写入项目根目录的 .mcp.json（如已存在则合并 mcpServers 字段）：
 ${mcpJson}
 
-完成后告诉我 MCP 是否配置成功，以及需要重启哪个工具。`}
+3. 连接后查询 @kalos-ui/kalos-dialog，检查文件列表是否包含 components/demos/dialog/index.tsx。
+
+告诉我 MCP 是否配置成功，以及需要重启哪个工具。`}
           />
           <p>也可以参照下方针对各工具的具体步骤手动完成配置。</p>
         </section>
@@ -78,17 +84,10 @@ ${mcpJson}
         </section>
         <section id="use">
           <h2>验证与使用</h2>
-          <p>
-            连接后可以检索组件和 Block，查看条目类型、文件数量与依赖，再生成安装命令。确认宿主使用 Base UI
-            后执行命令。Block 的源码、样式和共享文件会安装到组件目录的 blocks 子目录。
-          </p>
-          <CodeBlock
-            language="text"
-            filename="给 AI 的提示词"
-            code={
-              "列出 @kalos-ui 注册表中的组件。\n\n在 @kalos-ui 搜索 task-board，查看 @kalos-ui/kalos-task-board 的文件数量与依赖，生成安装命令。\n\n安装 @kalos-ui/kalos-dialog 和 @kalos-ui/kalos-input，添加一个包含姓名和邮箱地址的联系人对话框。保留现有主题、目录和路径别名。"
-            }
-          />
+          <p>Agent、Block 和基础组件的注册表条目包含详情页 Demo、组件、样式和示例数据。可直接渲染 Demo，也可按文档中的「使用」和 API 单独调用组件。</p>
+          <Suspense>
+            <McpDemoPrompt names={[...catalog.map(item => item.slug), ...blocks.map(item => `kalos-${item.slug}`)]} />
+          </Suspense>
           <p>
             已克隆本仓库时，也可以运行 npm run mcp:config，生成三个客户端的项目级配置并更新 Kalos UI
             注册表地址；已有其他 MCP 服务和自定义 shadcn 配置会保留。

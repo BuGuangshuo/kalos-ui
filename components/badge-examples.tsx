@@ -19,7 +19,7 @@ export function BadgeExamples() {
       </div>
       <TabsContent value="preview">
         <div className="detail-preview badge-variant-preview">
-          <div className="detail-preview-surface badge-variant-surface flex-wrap items-center gap-3">
+          <div className="kalos-demo-surface badge-variant-surface flex-wrap items-center gap-3">
             <KalosBadge variant={variant} tone="info" live>进行中</KalosBadge>
             <KalosBadge variant={variant} tone="warning" dot>待处理</KalosBadge>
             <KalosBadge variant={variant} tone="success">已完成</KalosBadge>

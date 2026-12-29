@@ -49,7 +49,7 @@ export default function RegistryPage() {
           <h3>完整组件库与主题</h3>
           <p><code>kalos-all</code> 安装全部组件；需要 Kalos 主题时，另外添加 <code>kalos-theme</code>。已有项目可继续使用原来的主题。</p>
           <CodeBlock language="bash" code={"npx shadcn@latest add @kalos-ui/kalos-all\nnpx shadcn@latest add @kalos-ui/kalos-theme"} />
-          <p>安装后的源码位于 <code>aliases.ui</code> 对应目录，可直接修改。再次安装同名组件时，先核对本地改动，再决定是否覆盖。</p>
+          <p>Demo 位于 <code>aliases.components</code> 对应目录下的 <code>demos/</code>，组件实现位于 <code>aliases.ui</code> 或 <code>blocks/</code>。再次安装同名组件时，先核对本地改动，再决定是否覆盖。</p>
         </section>
         <section id="custom-registry">
           <h2>自定义地址</h2>

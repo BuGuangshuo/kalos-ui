@@ -7,7 +7,7 @@ agents:
 
 # Kalos UI
 
-Kalos UI is a Base UI React source registry for Next.js, Vite and React Router. Its components inherit the host project's shadcn semantic variables. Documentation: https://kalos-ui-six.vercel.app/docs/getting-started
+Kalos UI is a Base UI React source registry for Next.js, Vite and React Router. Its components inherit the host project's shadcn semantic variables. Documentation: https://kalosui.vercel.app/docs/getting-started
 
 ## Unified installer
 
@@ -15,6 +15,8 @@ Kalos UI is a Base UI React source registry for Next.js, Vite and React Router. 
 - **Existing project** — `npx kalosui@latest add [components...]`. Detect the framework and preserve the existing theme, directories and aliases. Use `add button card` for individual components. Interactive and noninteractive installs default to Base UI. Do not apply the optional theme unless requested.
 
 Without a subcommand, the terminal offers both modes. `--dry-run` previews without modifying files or creating directories. Never run `init` to add components to an existing app; do not change frameworks or silently migrate primitive bases.
+
+For Agent, Block and basic component previews, install the entire registry item, including the demo, data, styles and assets. For example, use `npx kalosui@latest add agent-overview` or the MCP item `@kalos-ui/kalos-agent-overview`. Import the default export from `@/components/demos/agent-overview` and render `<Demo />`. Use the host components alias, reuse an existing toaster, and preserve local edits. For custom compositions, follow the documented usage and API of the named component in `ui/` or `blocks/`.
 
 Direct registry URLs below remain supported for explicit installs and advanced configuration.
 
@@ -38,7 +40,7 @@ Templates use the same `add` command as components and Blocks. For example, run 
 
 Read `package.json`, `components.json`, and nearby component imports. Follow the project's package manager and aliases. All supported frameworks share the React registry. Do not change frameworks to install a component. For manual detection overrides, use `--framework next`, `--framework vite` or `--framework react-router`.
 
-All components use Base UI and the canonical registry URL `https://kalos-ui-six.vercel.app/r/{name}.json`. The `/r/base-ui/` path is an alias for the same source.
+All components use Base UI and the canonical registry URL `https://kalosui.vercel.app/r/{name}.json`. The `/r/base-ui/` path is an alias for the same source.
 
 For a new project, use `init my-app --template next|vite|react-router --yes`. For an existing project, check TypeScript, Tailwind, aliases and Base UI configuration before running `add`. Other primitive configurations must be migrated before installation; never silently rewrite them. Read [references/components.md](references/components.md) before composing a screen.
 
@@ -48,12 +50,12 @@ For a new project, use `init my-app --template next|vite|react-router --yes`. Fo
 - React + Vite: configure Tailwind CSS, import global CSS in the entry point and resolve aliases in both TypeScript and Vite.
 - React Router: framework and library modes share the same React components. Preserve the existing `~/` or `@/` aliases and global CSS path.
 
-The installer delegates framework-specific initialization to shadcn. Existing `components.json`, aliases, theme and primitive base must be preserved. The examples below use `@/`; adapt application imports to the host alias.
+Existing `components.json`, aliases, theme and primitive base must be preserved. The examples below use `@/`; adapt application imports to the host alias.
 
 Install only the needed component, for example:
 
 ```sh
-npx shadcn@latest add https://kalos-ui-six.vercel.app/r/kalos-button.json
+npx shadcn@latest add https://kalosui.vercel.app/r/kalos-button.json
 ```
 
 `kalos-all.json` installs all components and their Base UI foundations. `kalos-theme.json` installs the optional neutral theme; apply it only when requested. Install individual Blocks with `add pricing-plans`, `add logo-marquee`, `add invoice-credit`, `add testimonial-wall`, `add task-board` or `add agent-overview`. They install under the configured components alias in `blocks/`. The Block group in the component library links to interactive previews, source files and APIs at `/components/<slug>`. Read the installed source before editing. Preserve the host project's aliases and configuration.

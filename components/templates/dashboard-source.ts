@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import tokens from "@/design/tokens.json";
 import sitePackage from "@/package.json";
-import { dashboardUsageTemplate, aiChatStartTemplate, aiChatDoubleSidebarTemplate, agentThreadTemplate, dashboardCardTemplate, dashboardTableTemplate, agentWorkflowBuilderTemplate, agentAiWorkflowBuilderTemplate, agentAgentRunTemplate, dashboardMixATemplate, dashboardMixBTemplate, dashboardAnalyticsTemplate } from "@/lib/templates";
+import { sidebarTemplates, landingPageSvhitTemplate, landingPageAction5ProTemplate, landingPageIMCTemplate, dashboardUsageTemplate, aiChatStartTemplate, aiChatDoubleSidebarTemplate, agentThreadTemplate, dashboardCardTemplate, dashboardTableTemplate, agentWorkflowBuilderTemplate, agentAiWorkflowBuilderTemplate, agentAgentRunTemplate, dashboardMixATemplate, dashboardMixBTemplate, dashboardAnalyticsTemplate } from "@/lib/templates";
 import { templateSourceFile } from "@/lib/template-source";
 
 export type TemplateFile = { path: string; content: string };
@@ -134,6 +134,14 @@ export async function getDashboardAnalyticsSourceFiles(complete = false): Promis
 }
 
 const sharedShellItems = {
+  "sidebar-automation": { template: sidebarTemplates[0], load: () => import("@/public/r/base-ui/kalos-sidebar-automation.json") },
+  "sidebar-platform": { template: sidebarTemplates[1], load: () => import("@/public/r/base-ui/kalos-sidebar-platform.json") },
+  "sidebar-research": { template: sidebarTemplates[2], load: () => import("@/public/r/base-ui/kalos-sidebar-research.json") },
+  "sidebar-support": { template: sidebarTemplates[3], load: () => import("@/public/r/base-ui/kalos-sidebar-support.json") },
+  "sidebar-agent-ops": { template: sidebarTemplates[4], load: () => import("@/public/r/base-ui/kalos-sidebar-agent-ops.json") },
+  "landing-page-svhit": { template: landingPageSvhitTemplate, load: () => import("@/public/r/base-ui/kalos-landing-page-svhit.json") },
+  "landing-page-action5-pro": { template: landingPageAction5ProTemplate, load: () => import("@/public/r/base-ui/kalos-landing-page-action5-pro.json") },
+  "landing-page-imc": { template: landingPageIMCTemplate, load: () => import("@/public/r/base-ui/kalos-landing-page-imc.json") },
   "dashboard-usage": { template: dashboardUsageTemplate, load: () => import("@/public/r/base-ui/kalos-dashboard-usage.json") },
   "dashboard-mix-a": { template: dashboardMixATemplate, load: () => import("@/public/r/base-ui/kalos-dashboard-mix-a.json") },
   "dashboard-mix-b": { template: dashboardMixBTemplate, load: () => import("@/public/r/base-ui/kalos-dashboard-mix-b.json") },
@@ -153,7 +161,7 @@ export async function getShellSourceFiles(slug: keyof typeof sharedShellItems, c
   const { default: item } = await load();
   const files = item.files.map(templateSourceFile);
   if (complete) return standaloneFiles(files, template);
-  if (slug === "dashboard-usage") return files.filter(file => file.path !== "components/kalos-ui/LICENSE");
+  if (slug === "dashboard-usage" || slug.startsWith("sidebar-")) return files.filter(file => file.path !== "components/kalos-ui/LICENSE");
   return files.filter(file => file.path.startsWith("components/templates/") && !file.path.includes("/licenses/"));
 }
 

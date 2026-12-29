@@ -18,7 +18,7 @@ export function TableExamples({ examples }: { examples: Record<string, string> }
           <TabsTrigger value="code"><Code2 data-icon="inline-start" />使用</TabsTrigger>
         </TabsList>
       </div>
-      <TabsContent value="preview"><div className="detail-preview"><div className="detail-preview-surface" data-component="kalos-table"><ComponentDemo slug="kalos-table" tableVariant={variant} /></div></div></TabsContent>
+      <TabsContent value="preview"><div className="detail-preview"><div className="kalos-demo-surface" data-component="kalos-table"><ComponentDemo slug="kalos-table" tableVariant={variant} /></div></div></TabsContent>
       <TabsContent value="code"><CodeBlock code={examples[variant]} filename={`table-${variant}.tsx`} language="tsx" /></TabsContent>
     </Tabs>
   </section>);

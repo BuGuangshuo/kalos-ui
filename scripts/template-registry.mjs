@@ -16,13 +16,24 @@ async function resolveImport(from, specifier) {
   for (const suffix of ["", ".ts", ".tsx", "/index.ts", "/index.tsx"]) {
     if (await stat(path + suffix).then(entry => entry.isFile(), () => false)) return path + suffix;
   }
-  throw new Error(`Missing template import ${specifier} in ${from}`);
+  throw new Error(`Missing registry import ${specifier} in ${from}`);
 }
 
 // Each template installs as a React component; the host owns its router and entry points.
 export async function templateRegistryItem(template) {
-  const { slug } = template;
-  const components = `components/templates/${slug}`;
+  return reactRegistryItem(template, await directoryFiles(`components/templates/${template.slug}`));
+}
+
+export function demoRegistryItem(item, block = false) {
+  const slug = item.slug.replace(/^kalos-/, "");
+  const entry = `components/demos/${slug}/index.tsx`;
+  const component = block ? `registry/kalos/blocks/${slug}/index.tsx` : `registry/kalos/kalos-${slug}.tsx`;
+  return reactRegistryItem({ ...item, slug }, [entry, component], block ? "registry:block" : "registry:ui");
+}
+
+async function reactRegistryItem({ slug, english, description }, roots, demoType) {
+  const targetFor = path => demoType && path.startsWith("registry/kalos/kalos-")
+    ? path.replace("registry/kalos/", "@ui/") : templateFileTarget(path);
   const files = new Map();
   const packages = new Set();
   const add = (path, target) => {
@@ -32,21 +43,30 @@ export async function templateRegistryItem(template) {
     files.set(target, { path, target, type });
   };
 
-  for (const path of await directoryFiles(components)) add(path, templateFileTarget(path));
+  for (const path of roots) add(path, targetFor(path));
   add("LICENSE", "@components/kalos-ui/LICENSE");
 
-  // Walk the imported shared components as well as the template's own files.
+  // Map iteration includes files discovered through transitive imports.
   for (const { path } of files.values()) {
     if (!/\.(?:tsx?|css)$/.test(path)) continue;
     const source = await readFile(path, "utf8");
+    if (demoType) {
+      assert(!/from ["'](?:radix-ui|@radix-ui\/|react-aria-components)/.test(source), `${path}: unsupported primitive`);
+      for (const [, asset] of source.matchAll(/["'(]\/([\w/-]+\.svg)["')]/g)) {
+        add(`public/${asset}`, `public/${asset}`);
+      }
+    }
     const imports = path.endsWith(".css")
       ? [...source.matchAll(/@import\s+["']([^"']+)["']/g)].map(match => match[1])
       : ts.preProcessFile(source, true, true).importedFiles.map(file => file.fileName);
     for (const name of imports) {
-      if (name === "@/lib/utils") continue; // shadcn resolves the configured cn helper.
+      if (name === "@/lib/utils") {
+        if (demoType) packages.add("cn");
+        continue;
+      }
       if (name.startsWith(".") || name.startsWith("@/")) {
         const local = await resolveImport(path, name);
-        const target = templateFileTarget(local);
+        const target = targetFor(local);
         if (!files.has(target)) add(local, target);
       } else {
         packages.add(name.split("/").slice(0, name.startsWith("@") ? 2 : 1).join("/"));
@@ -65,7 +85,8 @@ export async function templateRegistryItem(template) {
     assert.ok(version || pkg.devDependencies[types], `Missing package for ${slug}: ${name}`);
   }
   return {
-    name: `kalos-${slug}`, type: "registry:block", title: template.english, description: template.description,
+    name: `kalos-${slug}`, type: demoType ?? "registry:block", title: english, description,
+    ...(demoType && { meta: { demo: roots[0] } }),
     dependencies, devDependencies, files: [...files.values()],
   };
 }

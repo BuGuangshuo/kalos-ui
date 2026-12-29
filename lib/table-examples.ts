@@ -1,4 +1,5 @@
-export type TableExampleVariant = "data" | "basic" | "bordered" | "footer" | "actions" | "merged" | "reorder" | "filters" | "pagination";
+import { type TableExampleVariant } from "@/components/demos/table/data";
+export { type TableExampleVariant } from "@/components/demos/table/data";
 
 export const tableExampleVariants = [
   { variant: "basic", title: "基础表格" },
@@ -65,7 +66,7 @@ export default function Example() {
   if (variant === "merged" || variant === "reorder") {
     const definitions = variant === "merged"
       ? demoSource.slice(demoSource.indexOf("export const mergedColumns"), demoSource.indexOf("export const reorderColumns"))
-      : demoSource.slice(demoSource.indexOf("export const reorderColumns"), demoSource.indexOf("type TableActionComponents"));
+      : demoSource.slice(demoSource.indexOf("export const reorderColumns"), demoSource.indexOf("function FileRowActions"));
     return `"use client";
 
 ${importTable}
@@ -82,10 +83,7 @@ export default function Example() {
 }`;
   }
   if (variant === "actions") {
-    const source = demoSource.slice(demoSource.indexOf("function FileRowActions"), demoSource.indexOf("export function TableDemo"))
-      .replace("row, onSave, onDelete, components", "row, onSave, onDelete")
-      .replace("  components: TableActionComponents;\n", "")
-      .replace("  const { KalosButton, KalosDialog, KalosAlertDialog, KalosInput } = components;\n", "");
+    const source = demoSource.slice(demoSource.indexOf("function FileRowActions"), demoSource.indexOf("export function TableDemo"));
     return `"use client";
 
 import { useState } from "react";

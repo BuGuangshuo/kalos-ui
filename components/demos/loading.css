@@ -1,0 +1,209 @@
+.loading-demo-card[data-slot="card"] {
+  width: 100%;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.loading-demo-card > [data-slot="card-header"] {
+  min-height: var(--loading-demo-header-height);
+  align-items: center;
+  border-bottom: 1px solid var(--k-loading-demo-edge);
+}
+@layer utilities {
+  .loading-demo-card > [data-slot="card-header"] {
+    padding: 8px 16px !important;
+  }
+}
+.loading-demo-card [data-slot="card-action"] {
+  height: auto;
+  margin-inline-start: auto;
+}
+.loading-demo-card .loading-demo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.detail-content .loading-demo-card h3,
+.loading-demo-card [data-slot="card-title"] {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+}
+.skeleton-demo[data-slot="card"] {
+  max-width: var(--loading-demo-skeleton-width);
+}
+.skeleton-demo .loading-demo-list {
+  padding-block: 4px;
+}
+.detail-content .skeleton-demo-row,
+.skeleton-demo-row {
+  display: flex;
+  min-width: 0;
+  min-height: var(--loading-demo-skeleton-row-height);
+  align-items: start;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--k-loading-demo-edge);
+}
+.skeleton-demo-row:last-child,
+.spinner-demo-row:last-child {
+  border-bottom: 0;
+}
+.skeleton-demo-row > svg {
+  margin-top: 3px;
+}
+.skeleton-demo-row > [data-slot="skeleton"] {
+  margin-top: 5px;
+}
+.skeleton-demo-text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+.skeleton-demo-name {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.skeleton-demo-meta {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--k-loading-demo-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.skeleton-demo-time {
+  flex: none;
+  margin-inline-start: auto;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--k-loading-demo-faint);
+  white-space: nowrap;
+}
+.skeleton-demo-mark {
+  flex: none;
+}
+.skeleton-demo-mark[data-tone="blue"] {
+  color: var(--k-loading-demo-mark-blue);
+}
+.skeleton-demo-mark[data-tone="purple"] {
+  color: var(--k-loading-demo-mark-purple);
+}
+.skeleton-demo-mark[data-tone="teal"] {
+  color: var(--k-loading-demo-mark-teal);
+}
+.skeleton-demo-mark[data-tone="orange"] {
+  color: var(--k-loading-demo-mark-orange);
+}
+.skeleton-demo-mark[data-tone="green"] {
+  color: var(--k-loading-demo-mark-green);
+}
+.spinner-demo {
+  display: flex;
+  width: 100%;
+  max-width: var(--loading-demo-spinner-width);
+  flex-direction: column;
+  gap: 24px;
+}
+.spinner-demo-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.spinner-demo-title [role="status"] {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--k-loading-demo-muted);
+}
+.spinner-demo-action {
+  height: var(--loading-demo-action-height);
+  min-height: var(--loading-demo-action-height);
+  padding-inline: var(--loading-demo-action-padding);
+}
+.spinner-demo-action svg {
+  width: var(--loading-demo-action-icon-size);
+  height: var(--loading-demo-action-icon-size);
+}
+.detail-content .spinner-demo-row,
+.spinner-demo-row {
+  display: flex;
+  min-height: var(--loading-demo-spinner-row-height);
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--k-loading-demo-edge);
+}
+.spinner-demo-icon {
+  display: flex;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--k-loading-demo-muted);
+}
+.spinner-demo-icon > svg {
+  width: 14px;
+  height: 14px;
+}
+.spinner-demo-check path {
+  stroke-dasharray: 24;
+  animation: loading-demo-check var(--loading-demo-check-duration) var(--ease-standard) both;
+}
+.spinner-demo-name {
+  min-width: 0;
+  flex: 1;
+  font-size: 13px;
+  line-height: 20px;
+}
+.spinner-demo-duration {
+  flex: none;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--k-loading-demo-faint);
+  animation: loading-demo-duration var(--loading-demo-check-duration) ease both;
+}
+.spinner-demo-sizes {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  color: var(--k-loading-demo-muted);
+}
+.spinner-demo-sizes > div {
+  display: flex;
+  min-width: 24px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.spinner-demo-size-icon {
+  display: flex;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+}
+@keyframes loading-demo-check {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes loading-demo-duration {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,715 @@
+.action5 {
+  color-scheme: dark;
+  --base: #0d0a0e;
+  --panel: #17171a;
+  --ink: #faf9fc;
+  --sub: #a29fa6;
+  --line: #ffffff21;
+  --accent: #234ff0;
+  --edge: 14.2%;
+  --gap: min(8cqw, 118px);
+  container-type: inline-size;
+  overflow: clip;
+  background: var(--base);
+  color: var(--ink);
+  font:
+    400 14px/1.6 Roboto,
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    sans-serif;
+}
+.action5 :where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+.action5 :where(h1, h2, h3, p, dl, dt, dd, ul, header, section, article, footer, nav) {
+  margin: 0;
+  padding: 0;
+}
+.action5 :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-decoration: none;
+  text-align: inherit;
+  transition:
+    color 0.25s,
+    background 0.25s,
+    transform 0.35s;
+}
+.action5 :is(button, a):focus-visible {
+  outline: 2px solid #548bff;
+  outline-offset: 3px;
+}
+.action5 :is(button, a):hover {
+  color: #548bff;
+}
+.action5 svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+.action5 :is(header, section, footer) {
+  position: relative;
+  padding-inline: var(--edge);
+  font-size: clamp(12px, 1.14cqw, 14px);
+}
+.action5 :is(h1, h2, h3, small) {
+  font-family: "Avenir Next", "Century Gothic", Roboto, sans-serif;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+.action5 :is(h1, h2) {
+  font-size: min(3.6cqw, 48px);
+  font-weight: 600;
+  line-height: 1.34;
+}
+.action5 em {
+  color: var(--accent);
+  font-style: normal;
+}
+.action5 small {
+  display: block;
+  font-size: min(2.65cqw, 30px);
+  line-height: 1.45;
+  opacity: 0.45;
+}
+.action5 h3 {
+  font-size: min(1.72cqw, 21px);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.action5 p {
+  color: var(--sub);
+  margin-top: 1.45em;
+}
+.action5 header,
+.action5 nav {
+  display: flex;
+  align-items: center;
+  gap: min(2cqw, 34px);
+}
+.action5 header {
+  height: clamp(48px, 3.8cqw, 62px);
+  background: var(--panel);
+  gap: 1.1em;
+  font-size: 13px;
+  color: var(--sub);
+}
+.action5 .a5-logo {
+  width: 40px;
+  height: 32px;
+  margin-right: auto;
+  mask: var(--a5-brand) center/100% auto no-repeat;
+  background: var(--ink);
+}
+.action5 nav button:first-child {
+  color: var(--ink);
+}
+.action5 .a5-hero {
+  height: clamp(490px, 47cqw, 77vh);
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(#25263055, #20233022),
+    var(--a5-rock) center/100% 100%;
+  color: white;
+}
+.a5-hero > div:first-child {
+  transform: translateY(-20%);
+}
+.a5-hero p {
+  font-size: min(1.75cqw, 22px);
+  margin-top: 0.36em;
+  color: #efeff4;
+}
+.a5-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: min(2.5cqw, 38px);
+}
+.a5-actions :is(a, button) {
+  width: clamp(100px, 9.4cqw, 132px);
+  height: 34px;
+  border: 1px solid #ffffff90;
+  border-radius: 3px;
+  font-size: 13px;
+}
+.a5-actions a {
+  background: white;
+  color: #0e0c10;
+  font-weight: 500;
+}
+.a5-actions :is(a, button):hover {
+  background: #204bec;
+  border-color: #204bec;
+  color: white;
+}
+.action5 .a5-product {
+  position: absolute;
+  width: min(32%, 51vh);
+  aspect-ratio: 860/740;
+  right: 15%;
+  top: 50%;
+  translate: 0 -50%;
+  background: var(--a5-hero) 58.14% 74.1%/150% auto no-repeat;
+  clip-path: polygon(
+    4% 39%,
+    5% 37%,
+    7% 35.5%,
+    42% 18.9%,
+    43.7% 16%,
+    48% 11%,
+    52% 8%,
+    57% 6%,
+    62% 6%,
+    65.6% 7.7%,
+    69% 6.5%,
+    72% 7%,
+    74% 8.4%,
+    83.3% 17.5%,
+    85% 20%,
+    86% 24%,
+    93.5% 63%,
+    93% 66%,
+    91% 69%,
+    89% 70%,
+    28% 95.3%,
+    26% 95.4%,
+    12% 88%,
+    10% 86%,
+    9.4% 84%,
+    3.8% 43%
+  );
+}
+#a5-camera {
+  padding-top: min(4.7cqw, 78px);
+}
+#a5-camera h2 {
+  margin-bottom: 0.7em;
+}
+.a5-lens {
+  height: 32cqw;
+  margin-top: 3cqw;
+  background: var(--a5-lens) center/contain no-repeat;
+  background-color: #000;
+  border-radius: 8px;
+  mask-image: linear-gradient(transparent, black 14%, black 73%, transparent);
+}
+.a5-views,
+.a5-highlights,
+.action5 footer {
+  isolation: isolate;
+}
+:is(.a5-views, .a5-highlights, .action5 footer)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(currentColor 12%, transparent 15%) 0 0/16px 14px;
+  opacity: 0.14;
+  mask-image:
+    radial-gradient(ellipse at 0 60%, #000, transparent 49%),
+    radial-gradient(ellipse at 100% 40%, #000, transparent 36%);
+  transform: skewY(-7deg);
+}
+.a5-views {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1fr;
+  gap: 1cqw;
+  align-items: start;
+  padding-block: var(--gap);
+}
+.a5-views h2 {
+  position: absolute;
+  top: var(--gap);
+  left: var(--edge);
+}
+.action5 .a5-picture {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  font-size: min(2cqw, 23px);
+  font-weight: 500;
+  gap: 0.32em;
+}
+.a5-picture span {
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.78;
+  background-color: #17171a;
+  background-size: cover;
+  background-position: center;
+  border-radius: 6px;
+}
+.a5-views figure:first-of-type {
+  margin-top: 13cqw;
+}
+.a5-views figure:first-of-type span {
+  aspect-ratio: 1.14;
+}
+.a5-views figure:last-child {
+  margin-top: 7.8cqw;
+}
+.a5-resolution {
+  padding-block: 5cqw var(--gap);
+  background:
+    radial-gradient(ellipse at 65% 80%, #a5b4cb55, transparent 53%),
+    linear-gradient(transparent 8%, #9ba1ae77 56%, transparent);
+}
+.a5-resolution h2 {
+  float: right;
+  text-align: right;
+}
+.a5-resolution h3 {
+  padding-top: 0.45em;
+}
+.a5-landscape {
+  clear: both;
+  position: relative;
+  aspect-ratio: 1.74;
+  margin-top: 3.8cqw;
+  background: var(--a5-mountain) center 22% / cover;
+  isolation: isolate;
+}
+.a5-landscape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: grayscale(0.87);
+  background: linear-gradient(#12151b77, transparent 39%);
+}
+.a5-landscape button {
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: 100%;
+  height: 100%;
+  border: 3px solid #ffffffc9;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 1.25cqw;
+}
+.a5-landscape button:nth-child(2) {
+  width: 70%;
+  height: 70%;
+}
+.a5-landscape button:nth-child(3) {
+  width: 50%;
+  height: 50%;
+}
+.a5-landscape span {
+  background: #11151bd1;
+  color: white;
+  padding: 0.1em 0.45em;
+  border-radius: 2px;
+}
+.a5-landscape button[aria-pressed="true"] {
+  border-color: white;
+}
+.a5-landscape button:not(:first-child)[aria-pressed="true"] {
+  box-shadow: 0 0 0 100cqw #0305116e;
+}
+.a5-landscape {
+  overflow: clip;
+}
+.a5-sizes {
+  display: flex;
+  gap: 9%;
+  margin-top: 1em;
+}
+.a5-sizes span {
+  color: var(--sub);
+}
+.a5-sizes [aria-pressed="true"] {
+  font-weight: 600;
+}
+.a5-console,
+.a5-features {
+  background:
+    linear-gradient(90deg, var(--line) 1px, transparent 1px), linear-gradient(var(--line) 1px, transparent 1px);
+  background-position: 50% 0;
+  background-size: 7.16cqw 7.16cqw;
+  padding-block: 5.6cqw;
+}
+.a5-strip {
+  display: flex;
+  gap: 1.5cqw;
+  margin: 3cqw -14.2cqw 0;
+  padding-inline: 14.2cqw;
+  overflow: auto;
+
+  scrollbar-width: none;
+  scroll-padding: 14.2cqw;
+}
+.a5-strip > div {
+  flex: 0 0 35cqw;
+  aspect-ratio: 1.63;
+  display: grid;
+  gap: 0.75cqw;
+  color: white;
+  background: #060208;
+  border: 3px solid #2e2c32;
+  border-radius: 9px;
+  padding: 2.6cqw 1.5cqw;
+}
+.a5-quick {
+  grid-template-columns: repeat(4, 1fr);
+}
+.a5-quick button,
+.a5-settings button {
+  background: #1b191f;
+  border-radius: 10px;
+}
+.a5-strip button {
+  color: #b3b0b7;
+}
+.a5-strip [aria-pressed="true"] {
+  background: #162c70;
+  color: white;
+}
+.a5-strip svg {
+  width: 2.7cqw;
+  height: 2.7cqw;
+}
+.a5-usb {
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+}
+.a5-usb b {
+  grid-column: 1/-1;
+  font-size: 1.2em;
+}
+.a5-usb button {
+  flex-direction: column;
+  border-radius: 10px;
+}
+.a5-settings {
+  grid-template-columns: 1fr 2fr;
+}
+.a5-settings svg {
+  grid-row: span 3;
+  place-self: center;
+}
+.a5-split,
+.a5-audio {
+  display: grid;
+  grid-template-columns: 47% 49%;
+  justify-content: space-between;
+  padding-top: var(--gap);
+  align-items: start;
+}
+.a5-split h2 {
+  grid-area: 1/2;
+  text-align: right;
+}
+.a5-split > div:first-of-type {
+  grid-area: 1/1/3/2;
+}
+.a5-frame {
+  position: relative;
+  margin: 3.5cqw -14.2cqw 0 4.5cqw;
+  aspect-ratio: 1.58;
+  background: center/cover;
+}
+.a5-frame::before,
+.a5-frame::after {
+  content: "";
+  position: absolute;
+  border: 1px solid var(--line);
+  inset: -1cqw -3cqw;
+  border-inline: none;
+  pointer-events: none;
+}
+.a5-frame::after {
+  inset: -3cqw -1cqw;
+  border: 0;
+  border-inline: 1px solid var(--line);
+}
+.a5-snow {
+  background-image: var(--a5-snow);
+}
+.a5-dive h2 {
+  grid-area: 1/1;
+  text-align: left;
+}
+.a5-dive > div:first-of-type {
+  grid-area: 2/2;
+  text-align: right;
+  margin-top: 3cqw;
+}
+.a5-dive h3 + p {
+  margin-block: 1.4em;
+}
+.a5-water {
+  grid-area: 2/1;
+  background-image: var(--a5-water);
+  margin: 3.5cqw 2cqw 0 -14.2cqw;
+}
+.a5-modes {
+  padding-block: var(--gap);
+  background: radial-gradient(ellipse at 90% 45%, #9aa8bf6b, transparent 48%);
+}
+.a5-modes h2,
+.a5-highlights h2,
+#a5-gear {
+  text-align: right;
+}
+.a5-modes > div {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(3, 14.32cqw);
+  margin-top: 9cqw;
+  background:
+    linear-gradient(90deg, var(--line) 1px, transparent 1px), linear-gradient(var(--line) 1px, transparent 1px);
+  background-size: 20% 33.333%;
+}
+.a5-modes .a5-picture {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  font-size: min(1.3cqw, 16px);
+  line-height: 1;
+  text-align: center;
+  transform: translateY(-2em);
+}
+.a5-modes span {
+  position: absolute;
+  top: 2em;
+  aspect-ratio: 1;
+  border-radius: 0;
+}
+.a5-modes figure:nth-child(2) {
+  grid-area: 2/2;
+}
+.a5-modes figure:nth-child(3) {
+  grid-area: 1/4/3/6;
+}
+.a5-modes figure:nth-child(4) {
+  grid-area: 3/1;
+}
+.a5-modes figure:nth-child(5) {
+  grid-area: 3/3;
+}
+.a5-features > div {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 6cqw;
+}
+.a5-features button {
+  flex-direction: column;
+  width: 8cqw;
+  text-align: center;
+  justify-content: flex-start;
+}
+.a5-features span {
+  display: grid;
+  place-items: center;
+  width: 7.16cqw;
+  aspect-ratio: 1;
+}
+.a5-features svg {
+  width: 3.4cqw;
+  height: auto;
+}
+.a5-features [aria-pressed="true"] span {
+  background: linear-gradient(transparent, #113edb);
+  color: white;
+}
+.a5-features p {
+  text-align: center;
+}
+.action5 .a5-highlights {
+  padding: 5cqw 0;
+}
+.a5-highlights h2 {
+  padding-right: var(--edge);
+  margin-bottom: 1em;
+}
+.a5-highlights > div {
+  display: flex;
+  gap: 1cqw;
+  overflow: auto;
+  padding-inline: 2cqw;
+  margin-block: 1cqw;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  scrollbar-width: none;
+}
+.a5-highlights article {
+  flex: 0 0 29cqw;
+  min-height: min(13.5cqw, 174px);
+  padding: 2cqw;
+  background: var(--panel);
+  border-radius: 6px;
+  transition: filter 0.3s;
+}
+.a5-highlights article:hover {
+  filter: brightness(1.2);
+}
+.a5-highlights h3 {
+  font-size: min(1.6cqw, 20px);
+}
+.a5-specs h2,
+.a5-table h2 {
+  margin-inline: -14.2cqw;
+  padding: 3.3cqw 14.2cqw;
+  background: linear-gradient(110deg, var(--panel), transparent);
+  border-bottom: 1px solid var(--line);
+}
+.a5-specs > div {
+  display: grid;
+  grid-template-columns: 43fr 57fr;
+}
+.a5-specs dl,
+.a5-table :is(th, td) {
+  padding: 1.5cqw;
+  border: 1px solid var(--line);
+}
+.a5-specs dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+}
+.a5-specs dt,
+.a5-table th {
+  color: var(--sub);
+  font-weight: 400;
+  text-align: left;
+}
+.a5-power {
+  padding-block: var(--gap);
+  min-height: 43cqw;
+  isolation: isolate;
+  background: #020203;
+  color: white;
+}
+.a5-power::before {
+  content: "";
+  position: absolute;
+  inset: 10% 0 0 43%;
+  background: var(--a5-battery) center/contain no-repeat;
+  z-index: -1;
+}
+.a5-power ul {
+  margin-top: 3cqw;
+  padding-left: 1.4em;
+  line-height: 2;
+  list-style: disc;
+}
+.a5-power li::marker {
+  color: #315bfd;
+}
+.a5-power p {
+  max-width: 28cqw;
+  color: #b3b5c1;
+}
+.a5-audio {
+  background: radial-gradient(ellipse at 25% 95%, #7383a044, transparent 68%);
+  padding-bottom: var(--gap);
+}
+.a5-audio h2 {
+  grid-column: 1/-1;
+  margin-bottom: 4cqw;
+  font-size: min(3cqw, 39px);
+}
+.a5-audio .a5-frame {
+  margin-top: 0;
+  background-image: var(--a5-audio);
+}
+#a5-gear {
+  padding-block: 6cqw;
+}
+#a5-gear > div {
+  display: flex;
+  gap: 2cqw;
+  margin-top: 3cqw;
+}
+#a5-gear figure {
+  width: 33%;
+  font-size: 1em;
+}
+#a5-gear span {
+  aspect-ratio: 1.2;
+}
+.a5-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.a5-table th {
+  width: 36%;
+}
+#a5-about {
+  padding: 6cqw 0;
+}
+#a5-about h2 {
+  text-align: center;
+  font-size: min(4.7cqw, 54px);
+  margin-bottom: 7cqw;
+}
+#a5-about > div {
+  display: flex;
+  padding-inline: var(--edge);
+  align-items: center;
+  background: var(--panel);
+  gap: 4.5cqw;
+}
+#a5-about [role="img"] {
+  flex: 0 0 24cqw;
+  aspect-ratio: 0.735;
+  background: var(--a5-office) center/cover;
+  margin-top: -4cqw;
+}
+#a5-about p {
+  margin: 0;
+  line-height: 2;
+}
+.action5 footer {
+  padding-block: 4cqw;
+  background: linear-gradient(112deg, #113ac3, #0d193f);
+  display: flex;
+  align-items: center;
+  gap: 9cqw;
+  color: white;
+  overflow: hidden;
+}
+.action5 footer a {
+  display: flex;
+  justify-content: space-between;
+  gap: 3em;
+  padding: 0.45em 0;
+}
+.action5 footer a:hover {
+  color: #bbdbff;
+}
+.action5 .a5-top {
+  width: 32px;
+  aspect-ratio: 1;
+  background: var(--ink);
+  color: var(--base);
+  border-radius: 50%;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 2;
+  box-shadow: 0 2px 14px #0002;
+}
+.a5-highlights > div:active {
+  cursor: grabbing;
+}
+.a5-highlights > div:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.a5-strip {
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}

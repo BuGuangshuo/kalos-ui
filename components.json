@@ -23,6 +23,6 @@
   "menuAccent": "subtle",
   "registries": {
     "@animateicons": "https://animateicons.in/r/{name}.json",
-    "@kalos-ui": "https://kalos-ui-six.vercel.app/r/{name}.json"
+    "@kalos-ui": "https://kalosui.vercel.app/r/{name}.json"
   }
 }

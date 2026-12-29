@@ -1,0 +1,19 @@
+.picker-demo-card[data-slot="card"] {
+  width: 100%;
+  max-width: 320px;
+  padding: 20px;
+}
+.picker-demo-card > [data-slot="card-content"] {
+  padding: 0;
+}
+.picker-demo-card [data-slot="field-group"] {
+  gap: 18px;
+}
+.range-picker-demo {
+  width: 100%;
+  max-width: 652px;
+  min-height: 420px;
+}
+.range-picker-demo-compact {
+  min-height: 0;
+}

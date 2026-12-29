@@ -1,6 +1,7 @@
 import { dirname, join, normalize } from "node:path";
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
+import { demoEntry } from "../lib/component-prompt.ts";
 import { templateFileTarget } from "../lib/template-source.ts";
 import { registrySchema, registryItemSchema } from "shadcn/schema";
 const registry = registrySchema.parse(
@@ -15,11 +16,27 @@ for (const item of registry.items) {
   assert.ok(!(output.dependencies || []).some(name => /^(radix-ui|@radix-ui\/|react-aria-components)/.test(name)), `${item.name}: retired dependency`);
   const installed = new Set((output.files || []).map(file => file.target ?? file.path.split("/").at(-1).replace(/\.(tsx?|jsx?)$/, "")));
   assert.equal(installed.size, (output.files || []).length, `${item.name}: duplicate installation filenames`);
+  const demo = output.meta?.demo || output.name === "kalos-all";
+  if (output.meta?.demo) {
+    assert.equal(output.meta.demo, demoEntry(item.name));
+    assert.equal(output.files[0].path, output.meta.demo);
+    assert.match(output.files[0].content, /export default /);
+  }
   for (const file of output.files || []) {
     assert.equal(typeof file.content, "string");
     assert.ok(file.content.length > 0);
-    assert.equal(file.content, await readFile(file.path, "utf8"));
-    if (!/\.[jt]sx?$/.test(file.path)) continue;
+    const source = await readFile(file.path, "utf8");
+    const isCode = /\.[jt]sx?$/.test(file.path);
+    // Publish portable imports in both the MCP and CLI registry files.
+    const portable = demo && isCode
+      ? source.replaceAll("@/registry/kalos/blocks/", "@/components/blocks/")
+        .replaceAll("@/registry/kalos/", "@/components/ui/")
+        .replaceAll('from "@/lib/utils"', 'from "cn"')
+        .replace(/(from "\.[^"]+)\.ts"/g, '$1"')
+      : source;
+    assert.ok(file.content === source || file.content === portable, `${item.name}: stale ${file.path}`);
+    file.content = portable;
+    if (!isCode) continue;
     for (const [, name] of file.content.matchAll(/\b(?:from\s*|import\s*)["']([^"']+)["']/g)) {
       if (file.target && (name.startsWith(".") || name.startsWith("@/"))) {
         if (name === "@/lib/utils") continue;
@@ -33,6 +50,7 @@ for (const item of registry.items) {
       }
     }
   }
+  if (demo) await writeFile(`public/r/${item.name}.json`, JSON.stringify(output, null, 2) + "\n");
   publicItems.push(output);
 }
 await writeFile(

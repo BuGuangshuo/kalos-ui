@@ -1,7 +1,7 @@
 "use client";
 
 import { Code2, Eye } from "lucide-react";
-import { TextAreaDemo } from "@/components/text-area-demo";
+import { TextAreaDemo } from "@/components/demos/text-area";
 import { CodeBlock } from "@/components/code-block";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { DocTabsList, DocTabsTrigger } from "@/components/doc-tabs";
@@ -17,7 +17,7 @@ export function TextAreaExamples() {
           <DocTabsTrigger value="code"><Code2 data-icon="inline-start" />使用</DocTabsTrigger>
         </DocTabsList>
       </div>
-      <TabsContent value="preview"><div className="detail-preview"><div className="detail-preview-surface" data-component="kalos-text-area"><TextAreaDemo variant={variant} /></div></div></TabsContent>
+      <TabsContent value="preview"><div className="detail-preview"><div className="kalos-demo-surface" data-component="kalos-text-area"><TextAreaDemo variant={variant} /></div></div></TabsContent>
       <TabsContent value="code"><CodeBlock code={textAreaExample(variant)} filename={`text-area-${variant}.tsx`} language="tsx" /></TabsContent>
     </Tabs>
   </section>);

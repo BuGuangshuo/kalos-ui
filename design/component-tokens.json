@@ -108,6 +108,50 @@
     ]
   },
   "components": {
+    "sidebar-template": {
+      "light": {
+        "page": "#fff",
+        "panel": "#f8f8f8",
+        "inset": "#fafafa",
+        "raised": "#fff",
+        "card": "#fff",
+        "ink": "#000e",
+        "secondary": "#0000009c",
+        "muted": "#00000073",
+        "edge": "#00000014",
+        "hover": "rgb(0 0 0 / .035)",
+        "active": "#0000000f",
+        "solid": "#1f1f1f",
+        "blue": "#0090ff",
+        "pink": "#ff3999",
+        "green": "#1baa59",
+        "red": "#f44",
+        "amber": "#edaa10",
+        "knob": "#fff",
+        "shade": "#0000000a"
+      },
+      "dark": {
+        "page": "#0f0f0f",
+        "panel": "#141414",
+        "inset": "#161616",
+        "raised": "#1c1c1c",
+        "card": "#222",
+        "ink": "#ffffffeb",
+        "secondary": "#ffffffa3",
+        "muted": "#ffffff80",
+        "edge": "#ffffff1a",
+        "hover": "#ffffff0d",
+        "active": "#ffffff14",
+        "solid": "#f2f2f2",
+        "blue": "#46b1ff",
+        "pink": "#ff5cae",
+        "green": "#48c774",
+        "red": "#ff6262",
+        "amber": "#ffb82e",
+        "knob": "#fff",
+        "shade": "#0009"
+      }
+    },
     "logo-cluster": {
       "light": {
         "bubble": "#ffffff",

@@ -16,7 +16,8 @@ import type { Metadata } from "next";
 import { OnThisPage } from "@/components/docs-parts";
 import { DocsPagination } from "@/components/page-pagination";
 import { ChangelogPreview } from "@/components/changelog-preview";
-import { CommandMenuDemo } from "@/components/command-menu-demo";
+import { CommandMenuDemo } from "@/components/demos/command-menu";
+import { templates } from "@/lib/templates";
 import { changelogReleases } from "@/lib/changelog-releases";
 
 export const metadata: Metadata = { title: "更新日志" };
@@ -46,6 +47,18 @@ function ReleaseMeta({ version }: { version: keyof typeof changelogReleases }) {
   );
 }
 
+function TemplateEntry({ slug }: { slug: string }) {
+  const template = templates.find(item => item.slug === slug);
+  if (!template) throw new Error(`Unknown changelog template: ${slug}`);
+  return (
+    <div className="changelog-block">
+      <h3><Link href={template.href}>{template.english} {template.title}</Link></h3>
+      {template.description && <p>{template.description}</p>}
+      <ChangelogPreview slug={slug} caption={false} full />
+    </div>
+  );
+}
+
 export default function ChangelogPage() {
   return (
     <div className="docs-grid">
@@ -54,6 +67,24 @@ export default function ChangelogPage() {
           <h1>更新日志</h1>
           <p>组件、安装器与文档的更新。</p>
         </header>
+
+        <section id="v1-4-0" className="changelog-entry">
+          <h2>v1.4.0 — 组件 Demo 源码与新模版</h2>
+          <ReleaseMeta version="1.4.0" />
+          <TemplateEntry slug="sidebar-automation" />
+          <TemplateEntry slug="sidebar-platform" />
+          <TemplateEntry slug="sidebar-research" />
+          <TemplateEntry slug="sidebar-support" />
+          <TemplateEntry slug="sidebar-agent-ops" />
+          <TemplateEntry slug="landing-page-svhit" />
+          <TemplateEntry slug="landing-page-action5-pro" />
+          <TemplateEntry slug="landing-page-imc" />
+          <div className="changelog-block">
+            <h3>其他改动</h3>
+            <p>Agent、Block 和基础组件现在随安装命令一起提供详情页 Demo。源码和手动安装使用文件树，默认打开 Demo 入口。原有组件用法和 API 保持不变。</p>
+            <p>AI 工具和 MCP 提示词可直接接入当前 Demo。安装器按目标路径合并共享依赖，遇到已有文件时保留本地内容。</p>
+          </div>
+        </section>
 
         <section id="v1-3-0" className="changelog-entry">
           <h2>v1.3.0 — 新增视觉模块</h2>

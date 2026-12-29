@@ -17,7 +17,8 @@ import { basicTableExample } from "@/lib/table-examples";
 import { skeletonExample, spinnerExample } from "@/lib/loading-examples";
 import { datePickerExample, dateRangePickerExample, timePickerExample } from "@/lib/date-time-examples";
 
-export type PopoverExampleVariant = "default" | "basic" | "align" | "form";
+import { type PopoverExampleVariant } from "@/components/demos/popover/data";
+export { type PopoverExampleVariant } from "@/components/demos/popover/data";
 
 export function popoverExample(variant: PopoverExampleVariant = "default") {
   if (variant === "default") return `"use client";

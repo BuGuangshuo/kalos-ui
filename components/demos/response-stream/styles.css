@@ -1,0 +1,19 @@
+.response-stream-demo {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+.response-stream-demo-question {
+  justify-self: end;
+  max-width: min(100%, 384px);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  background: var(--card);
+  color: var(--card-foreground);
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}

@@ -89,7 +89,7 @@ import { KalosInput } from '@/components/ui/kalos-input'
 <KalosCheckbox label="部分选择" indeterminate />
 ```
 
-Documentation and source: `https://kalos-ui-six.vercel.app/components/{slug}`. Next.js, Vite and React Router share these Base UI components.
+Documentation and source: `https://kalosui.vercel.app/components/{slug}`. Next.js, Vite and React Router share these Base UI components.
 
 Form fields use unique `name` keys and `type`: `text`, `email`, `password`, `select`, `checkbox`, or `switch`. Add `required`, `minLength`, `items`, `hint`, `autoComplete`, and `disabled` only when needed. Errors replace hints and are linked to their controls. Cancel restores initial or last successfully saved values; changing `defaultValues` later requires remounting with a new key. Keep password values out of logs and persistent storage.
 

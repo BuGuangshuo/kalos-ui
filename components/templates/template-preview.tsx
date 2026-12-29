@@ -12,13 +12,14 @@ import { isPreviewMode, type TemplatePreviewMode } from "@/lib/template-preview-
 import { TemplateModePicker } from "./template-mode-picker";
 import { TemplatePreviewFrame } from "./template-preview-frame";
 
-const TemplateSourceViewer = dynamic(() => import("./template-source-viewer"));
+const TemplateSourceViewer = dynamic(() => import("@/components/source-viewer"));
 
 export function TemplateManualSource({ href, entry }: { href: string; entry: string }) {
   return <TemplateSourceViewer href={href} defaultPath={entry} visible registry />;
 }
 
-export function TemplatePreview({ name, previewHref, sourceHref, sources, modes, prompt }: {
+export function TemplatePreview({ name, previewHref, sourceHref, sources, modes, prompt, showThemeToggle }: {
+  showThemeToggle: boolean;
   name: string;
   previewHref: string;
   sourceHref: string;
@@ -81,7 +82,7 @@ export function TemplatePreview({ name, previewHref, sourceHref, sources, modes,
         <DocTabsTrigger value="preview"><Eye data-icon="inline-start" />预览</DocTabsTrigger>
         <DocTabsTrigger value="code"><Code2 data-icon="inline-start" />源码</DocTabsTrigger>
       </DocTabsList>
-      <ComponentToolbar source={loadCompleteSource} prompt={prompt} copyLabel="复制模版全部源码" onRefresh={refresh} previewHref={`${activeHref}#state=${mode}`}
+      <ComponentToolbar showThemeToggle={showThemeToggle} source={loadCompleteSource} prompt={prompt} copyLabel="复制模版全部源码" onRefresh={refresh} previewHref={`${activeHref}#state=${mode}`}
         previewControl={view === "preview" && <TemplateModePicker mode={mode} modes={modes} onChange={value => {
           setMode(value);
           sendMode(value);

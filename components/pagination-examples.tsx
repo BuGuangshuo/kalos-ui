@@ -20,7 +20,7 @@ export function PaginationExamples() {
           <DocTabsTrigger value="code"><Code2 data-icon="inline-start" />使用</DocTabsTrigger>
         </DocTabsList>
       </div>
-      <TabsContent value="preview"><div className="detail-preview pagination-example-preview"><div className="detail-preview-surface"><KalosPagination aria-label="简洁分页" page={page} onPageChange={setPage} total={1284} pageSize={20} compact /></div></div></TabsContent>
+      <TabsContent value="preview"><div className="detail-preview pagination-example-preview"><div className="kalos-demo-surface"><KalosPagination aria-label="简洁分页" page={page} onPageChange={setPage} total={1284} pageSize={20} compact /></div></div></TabsContent>
       <TabsContent value="code"><CodeBlock code={paginationExample("compact")} filename="pagination-compact.tsx" language="tsx" /></TabsContent>
     </Tabs>
   </section>;

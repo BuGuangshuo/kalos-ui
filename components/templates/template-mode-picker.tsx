@@ -61,6 +61,7 @@ export function TemplateModePicker({ mode, modes, onChange, floating = false }: 
 }) {
   const [open, setOpen] = useState(false);
   const highlight = useDropdownHighlight();
+  if (modes.length < 2) return null;
   const label = `预览状态，当前为 ${previewModeLabels[mode]}`;
   const Icon = icons[mode];
   return <Menu.Root modal={false} open={open} onOpenChange={setOpen}>

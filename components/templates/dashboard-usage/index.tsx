@@ -5,7 +5,7 @@ import { ChartSpline } from "lucide-react";
 import { useState } from "react";
 import { Forecast, Pixel, UsageHeading, usageChats, usageFolders, usageActions, usageWorkspace } from "@/components/ui/kalos-usage-screen";
 import { AppShell, ChatFrame, Skel, type NavItem } from "../ai-chat-shell/app-shell";
-import { WorkflowRunTimelineDemo } from "@/components/workflow-run-timeline-demo";
+import { WorkflowRunTimelineDemo } from "@/components/demos/workflow-run-timeline";
 import { KalosTemplateReveal } from "@/registry/kalos/kalos-template-reveal";
 import { useTemplateMode } from "../template-mode-context";
 import { additionalRuns, agents, total } from "./data";

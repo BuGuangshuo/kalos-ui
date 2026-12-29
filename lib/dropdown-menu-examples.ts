@@ -1,4 +1,5 @@
-export type DropdownExampleVariant = "default" | "basic" | "choices" | "submenu" | "states";
+import { type DropdownExampleVariant } from "@/components/demos/dropdown-menu/data";
+export { type DropdownExampleVariant } from "@/components/demos/dropdown-menu/data";
 
 export const dropdownExampleVariants = [
   { variant: "basic", title: "图标与快捷键" },

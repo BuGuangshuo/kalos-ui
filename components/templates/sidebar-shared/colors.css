@@ -1,0 +1,43 @@
+/* Generated from design/component-tokens.json */
+.ksb {
+  --sb-page: #fff;
+  --sb-panel: #f8f8f8;
+  --sb-inset: #fafafa;
+  --sb-raised: #fff;
+  --sb-card: #fff;
+  --sb-ink: #000e;
+  --sb-secondary: #0000009c;
+  --sb-muted: #00000073;
+  --sb-edge: #00000014;
+  --sb-hover: rgb(0 0 0 / .035);
+  --sb-active: #0000000f;
+  --sb-solid: #1f1f1f;
+  --sb-blue: #0090ff;
+  --sb-pink: #ff3999;
+  --sb-green: #1baa59;
+  --sb-red: #f44;
+  --sb-amber: #edaa10;
+  --sb-knob: #fff;
+  --sb-shade: #0000000a;
+}
+:is(.dark, [data-theme=dark]) .ksb {
+  --sb-page: #0f0f0f;
+  --sb-panel: #141414;
+  --sb-inset: #161616;
+  --sb-raised: #1c1c1c;
+  --sb-card: #222;
+  --sb-ink: #ffffffeb;
+  --sb-secondary: #ffffffa3;
+  --sb-muted: #ffffff80;
+  --sb-edge: #ffffff1a;
+  --sb-hover: #ffffff0d;
+  --sb-active: #ffffff14;
+  --sb-solid: #f2f2f2;
+  --sb-blue: #46b1ff;
+  --sb-pink: #ff5cae;
+  --sb-green: #48c774;
+  --sb-red: #ff6262;
+  --sb-amber: #ffb82e;
+  --sb-knob: #fff;
+  --sb-shade: #0009;
+}

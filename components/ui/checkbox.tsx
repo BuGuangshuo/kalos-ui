@@ -1,4 +1,5 @@
 "use client";
+import "./checkbox.css";
 
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import { cn } from "cn";

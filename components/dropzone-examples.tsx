@@ -1,7 +1,7 @@
 import { Code2, Eye } from "lucide-react";
 import { CodeBlock } from "@/components/code-block";
 import { DocTabsList, DocTabsTrigger } from "@/components/doc-tabs";
-import { DropzoneDemo } from "@/components/dropzone-demo";
+import { DropzoneDemo } from "@/components/demos/dropzone";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { dropzoneButtonExample } from "@/lib/dropzone-example";
 
@@ -18,7 +18,7 @@ export function DropzoneExamples() {
         </div>
         <TabsContent value="preview">
           <div className="detail-preview dropzone-button-preview">
-            <div className="detail-preview-surface"><DropzoneDemo variant="button" /></div>
+            <div className="kalos-demo-surface"><DropzoneDemo variant="button" /></div>
           </div>
         </TabsContent>
         <TabsContent value="code"><CodeBlock code={dropzoneButtonExample} filename="dropzone-button.tsx" /></TabsContent>

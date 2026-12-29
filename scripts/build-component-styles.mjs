@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 const inventory = JSON.parse(await readFile("design/component-tokens.json", "utf8"));
 const css = (value) => value.replace(/\s+/g, "_");
@@ -761,10 +761,18 @@ ${lightGroup("picker", "picker")}
 `);
 
 // Keep the installed React template independent of the documentation site's public directory.
-const { reviewers } = await import("../lib/combobox-examples.ts");
-const portraits = await Promise.all(reviewers.map(async ({ avatar }) =>
-  "data:image/webp;base64," + (await readFile("public" + avatar)).toString("base64")
-));
+async function demoImages(directory, extension, output, name) {
+  const files = (await readdir(directory)).filter(file => file.endsWith("." + extension)).sort();
+  const entries = await Promise.all(files.map(async file => [
+    file.slice(0, -extension.length - 1),
+    `data:image/${extension};base64,${(await readFile(`${directory}/${file}`)).toString("base64")}`,
+  ]));
+  await writeFile(output, `// Generated from ${directory} by pnpm styles:build.\nexport const ${name} = ${JSON.stringify(Object.fromEntries(entries), null, 2)};\n`);
+}
+await demoImages("public/avatars/combobox", "webp", "components/demos/portraits.ts", "portraits");
+await demoImages("public/ai-answer", "png", "components/demos/ai-answer/icons.ts", "icons");
+const { reviewers } = await import("../components/demos/combobox/data.ts");
+const portraits = reviewers.map(({ avatar }) => avatar);
 await writeFile("components/templates/dashboard-table/avatars.ts", `// Generated from the Combobox reviewer portraits.
 export const portraits: readonly string[] = ${JSON.stringify(portraits, null, 2)};
 `);
@@ -886,3 +894,9 @@ ${["enrichment-orbit", "logo-cluster", "layer-stack"].includes(slug) ? `/*\n${co
 export const styleText = ${JSON.stringify(styles)};
 `);
 }
+
+const sidebarThemes = Object.entries(inventory.components["sidebar-template"]).map(([mode, values]) => {
+  const selector = mode === "dark" ? ":is(.dark, [data-theme=dark]) .ksb" : ".ksb";
+  return [selector + " {", ...Object.entries(values).map(([key, value]) => `  --sb-${key}: ${value};`), "}"].join("\n");
+});
+await writeFile("components/templates/sidebar-shared/colors.css", "/* Generated from design/component-tokens.json */\n" + sidebarThemes.join("\n") + "\n");

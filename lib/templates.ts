@@ -17,6 +17,7 @@ type Template = {
   description?: string;
   componentName: string;
   floatingPreview?: boolean;
+  fixedTheme?: "dark" | "light";
   modes: readonly TemplatePreviewMode[];
   sources: TemplateSources;
 };
@@ -113,7 +114,8 @@ export const dashboardTableTemplate: Template = {
   previewHref: "/templates/dashboard-table/preview",
   english: "Dashboard/Table",
   title: "表格管理",
-  description: "标准后台系统表格页，支持分页与列排序；支持双击单元格内联编辑，拖选区域批量复制粘贴；新建与编辑可呼出表单 Dialog 完成操作。",
+  description:
+    "标准后台系统表格页，支持分页与列排序；支持双击单元格内联编辑，拖选区域批量复制粘贴；新建与编辑可呼出表单 Dialog 完成操作。",
   componentName: "KalosDashboardTable",
   modes: previewModes,
   sources: {
@@ -215,7 +217,8 @@ export const agentAgentRunTemplate: Template = {
   previewHref: "/templates/agent-agent-run/preview",
   english: "Agent/Agent-Run",
   title: "智能体协作",
-  description: "多个智能体在画布上分工协作，连线标出任务流转；连接申请和失败重试可在智能体卡片或步骤详情中直接处理，完成前可选择发送或保留草稿。",
+  description:
+    "多个智能体在画布上分工协作，连线标出任务流转；连接申请和失败重试可在智能体卡片或步骤详情中直接处理，完成前可选择发送或保留草稿。",
   componentName: "KalosAgentAgentRun",
   modes: previewModes,
   sources: {
@@ -224,6 +227,87 @@ export const agentAgentRunTemplate: Template = {
     fallback: { scope: "overview", file: "components/templates/agent-agent-run/index.tsx" },
   },
 };
+
+const landingSource = { scope: "overview", file: "components/templates/landing-page-imc/index.tsx" };
+
+export const landingPageIMCTemplate: Template = {
+  slug: "landing-page-imc",
+  category: "Landing Page",
+  href: "/templates/landing-page-imc",
+  previewHref: "/templates/landing-page-imc/preview",
+  english: "Landing Page/VisualShowcase",
+  title: "影像展示官网",
+  description: "以大幅影像为核心，呈现自然景观、机构项目与相关资讯，适用于影像内容丰富的机构官网。",
+  componentName: "KalosLandingPageIMC",
+  modes: ["data"],
+  sources: { defaultPage: "overview", pages: { overview: landingSource }, fallback: landingSource },
+};
+
+const actionSource = { scope: "overview", file: "components/templates/landing-page-action5-pro/index.tsx" };
+
+export const landingPageAction5ProTemplate: Template = {
+  slug: "landing-page-action5-pro",
+  category: "Landing Page",
+  href: "/templates/landing-page-action5-pro",
+  previewHref: "/templates/landing-page-action5-pro/preview",
+  english: "Landing Page/ProductIntro",
+  title: "产品介绍",
+  description: "围绕单一产品呈现核心卖点、功能细节、技术参数与相关配件。",
+  componentName: "KalosLandingPageAction5Pro",
+  fixedTheme: "dark",
+  modes: ["data"],
+  sources: { defaultPage: "overview", pages: { overview: actionSource }, fallback: actionSource },
+};
+
+const svhitSource = { scope: "overview", file: "components/templates/landing-page-svhit/index.tsx" };
+
+export const landingPageSvhitTemplate: Template = {
+  slug: "landing-page-svhit",
+  category: "Landing Page",
+  href: "/templates/landing-page-svhit",
+  previewHref: "/templates/landing-page-svhit/preview",
+  english: "Landing Page/Manufacturing",
+  title: "工业制造业官网",
+  description: "面向工业与制造企业，展示产品矩阵、技术能力、行业解决方案和企业动态。",
+  componentName: "KalosLandingPageSvhit",
+  fixedTheme: "light",
+  modes: ["data"],
+  sources: { defaultPage: "overview", pages: { overview: svhitSource }, fallback: svhitSource },
+};
+
+function sidebarTemplate(slug: string, name: string, title: string, description: string): Template {
+  const source = { scope: "overview", file: `components/templates/${slug}/index.tsx` };
+  return {
+    slug,
+    category: "Sidebar",
+    english: `Sidebar/${name}`,
+    title,
+    description,
+    href: `/templates/${slug}`,
+    previewHref: `/templates/${slug}/preview`,
+    componentName: `KalosSidebar${name}`,
+    modes: ["data"],
+    sources: { defaultPage: "overview", pages: { overview: source }, fallback: source },
+  };
+}
+
+export const sidebarTemplates = [
+  sidebarTemplate(
+    "sidebar-automation",
+    "Automation",
+    "工作流平台",
+    "查看置顶工作流的应用连接、最近运行结果与任务用量。",
+  ),
+  sidebarTemplate(
+    "sidebar-platform",
+    "Platform",
+    "AI 办公工作台",
+    "标准 AI 办公工作台侧边栏，可切换 Work 和 Code 模式，按项目浏览对话，访问资料空间、代码审查和插件。",
+  ),
+  sidebarTemplate("sidebar-research", "Research", "研究工作台", "展开课题目录，浏览研究记录，切换深度研究模式。"),
+  sidebarTemplate("sidebar-support", "Support", "客户支持", "按会话状态、渠道和成员浏览工单，跟踪首次响应时间。"),
+  sidebarTemplate("sidebar-agent-ops", "AgentOps", "智能体平台", "启停置顶智能体，查看近 24 小时运行量与重试记录。"),
+] as const;
 
 export const templates = [
   dashboardAnalyticsTemplate,
@@ -238,7 +322,16 @@ export const templates = [
   agentWorkflowBuilderTemplate,
   agentAiWorkflowBuilderTemplate,
   agentAgentRunTemplate,
+  landingPageIMCTemplate,
+  landingPageAction5ProTemplate,
+  landingPageSvhitTemplate,
+  ...sidebarTemplates,
 ] as const;
 
 // 模版首页每个类型只展示一个代表模版
-export const featuredTemplates = [dashboardUsageTemplate, aiChatStartTemplate] as const;
+export const featuredTemplates = [
+  dashboardUsageTemplate,
+  aiChatStartTemplate,
+  landingPageSvhitTemplate,
+  sidebarTemplates[0],
+] as const;

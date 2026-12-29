@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CodeBlock, OnThisPage } from "@/components/docs-parts";
 import { InstallCommand } from "@/components/site-shell";
 import { DocsPagination } from "@/components/page-pagination";
+import { demoUsage } from "@/lib/component-prompt";
 import { FrameworkCards } from "@/components/framework-cards";
 export const metadata: Metadata = { title: "快速开始" };
 const links = [
@@ -37,9 +38,8 @@ export default function DocsPage() {
           <section id="usage">
             <h2>使用组件</h2>
             <InstallCommand />
-            <p>
-              从本地组件目录导入，源码可直接修改。
-            </p>
+            <p>安装后可直接导入详情页 Demo，或单独使用组件。</p>
+            <CodeBlock filename="demo.tsx" code={demoUsage("kalos-button")} />
             <CodeBlock
               filename="example.tsx"
               code={
@@ -71,12 +71,12 @@ export default function DocsPage() {
               filename="项目结构"
               language="text"
               code={
-                "registry/kalos/      Base UI 组件源码\nskills/kalos-ui/     可安装的 AI Skill\nlib/catalog.ts      组件目录与依赖\ndesign/tokens.json  共享语义设计变量\npublic/r/           Base UI 注册表 JSON"
+                "components/demos/    详情页 Demo 入口和数据\nregistry/kalos/      Base UI 组件源码\nskills/kalos-ui/     可安装的 AI Skill\nlib/catalog.ts      组件目录与依赖\ndesign/tokens.json  共享语义设计变量\npublic/r/           Base UI 注册表 JSON"
               }
             />
             <ol>
               <li>
-                在 <code>registry/kalos/</code> 中添加组件源码。
+                在 <code>registry/kalos/</code> 添加组件源码，在 <code>components/demos/</code> 下按安装名创建含默认导出的 <code>index.tsx</code>。
               </li>
               <li>
                 在 <code>lib/catalog.ts</code> 中登记组件信息与依赖。

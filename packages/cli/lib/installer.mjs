@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir, lstat, mkdtemp, rename, rm } from "node:fs/promises";
-import { resolve, join, dirname } from "node:path";
+import { resolve, join, dirname, relative, isAbsolute } from "node:path";
+import { createRequire } from "node:module";
 import { request as httpRequest } from "node:http";
 import { request as httpsRequest } from "node:https";
 import { connect as tlsConnect } from "node:tls";
@@ -68,6 +69,7 @@ function fetchDirect(target) {
 
 async function proxyFetch(urlStr) {
   const target = new NodeURL(urlStr);
+  if (target.protocol === "http:") return fetch(target);
   const proxyUrl = detectSystemProxy();
   if (proxyUrl) {
     return fetchViaTunnel(proxyUrl, target);
@@ -90,6 +92,37 @@ async function proxyFetch(urlStr) {
 const CSS_VARS = `@import "tailwindcss";
 @import "tw-animate-css";
 @source "../components";
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --text-sm: 13px;
+  --text-sm--line-height: 20px;
+  --font-sans: var(--font-ui);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+  ::selection { background: var(--selection-background); color: var(--selection-foreground); }
+}
 
 :root {
   --background: #ffffff;
@@ -186,9 +219,9 @@ const SHARED_DEPS = {
   "@base-ui/react": "^1.0.0",
   "class-variance-authority": "^0.7.1",
   "cn": "^0.2.5",
-  "lucide-react": "^0.400.0",
-  "react": "19.0.0",
-  "react-dom": "19.0.0",
+  "lucide-react": "^1.70.0",
+  "react": "^19.2.0",
+  "react-dom": "^19.2.0",
   "tailwindcss": "^4",
   "tw-animate-css": "^1.0.0",
   "typescript": "^5",
@@ -282,28 +315,79 @@ export async function fetchRegistryItems(urls) {
   return items;
 }
 
-export function planRegistryWrites(items, projectDir) {
-  const files = [];
+// Resolve the host's TypeScript aliases, including JSONC and inherited paths.
+async function projectPaths(directory) {
+  const require = createRequire(join(directory, "package.json"));
+  let ts;
+  try { ts = require("typescript"); }
+  catch (error) { if (error.code !== "MODULE_NOT_FOUND") throw error; }
+  for (const file of ["tsconfig.json", "tsconfig.app.json", "jsconfig.json"]) {
+    const path = join(directory, file);
+    if (!await exists(path)) continue;
+    const options = ts
+      ? ts.getParsedCommandLineOfConfigFile(path, { noEmit: true }, {
+          ...ts.sys, readDirectory: () => [], onUnRecoverableConfigFileDiagnostic: () => {},
+        })?.options
+      : (await readJson(path))?.compilerOptions;
+    if (!options?.paths) continue;
+    const base = resolve(directory, options.baseUrl || options.pathsBasePath || ".");
+    return Object.entries(options.paths)
+      .filter(([key, values]) => key.endsWith("/*") && values[0]?.endsWith("/*"))
+      .map(([key, values]) => [key.slice(0, -1), resolve(base, values[0].slice(0, -1))])
+      .sort(([a], [b]) => b.length - a.length);
+  }
+  return [];
+}
+
+function fileTarget(file) {
+  // Older template entries target the components root for shared Kalos controls.
+  if (file.path.startsWith("registry/kalos/kalos-")) return file.path.replace("registry/kalos/", "@ui/");
+  if (file.target) return file.target;
+  if (file.path === "LICENSE") return "@components/kalos-ui/LICENSE";
+  return file.path.replace(/^registry\/kalos\/blocks\//, "@components/blocks/")
+    .replace(/^components\/ui\//, "@ui/");
+}
+
+export function planRegistryWrites(items, projectDir, config, paths = []) {
+  const components = config?.aliases?.components ?? "@/components";
+  const aliases = { components, ui: config?.aliases?.ui ?? `${components}/ui`,
+    lib: config?.aliases?.lib ?? "@/lib", hooks: config?.aliases?.hooks ?? "@/hooks" };
+  const files = new Map();
   const deps = new Set();
-  const seen = new Set();
+  const sources = new Map();
   for (const item of items) {
     for (const dep of item.dependencies || []) deps.add(dep);
-    if (item.type === "registry:theme") continue; // theme handled separately
+    if (item.type === "registry:theme") continue;
     for (const f of item.files || []) {
-      if (seen.has(f.path)) continue;
-      seen.add(f.path);
-      // Template licenses belong alongside the library, never at the host's root.
-      const targetPath = f.path === "LICENSE"
-        ? "components/kalos-ui/LICENSE"
-        : f.path.replace(/^registry\/kalos\//, "components/ui/");
-      // Template imports must follow registry components into the host UI directory.
-      const content = f.path.startsWith("components/templates/") && /\.tsx?$/.test(f.path)
-        ? f.content.replace(/(from\s+["'])@\/registry\/kalos\//g, "$1@/components/ui/")
+      const target = fileTarget(f);
+      const specifier = target.replace(/^@(components|ui|hooks|lib)\//, (_, key) => aliases[key] + "/");
+      const mapping = paths.find(([prefix]) => specifier.startsWith(prefix));
+      const path = mapping ? resolve(mapping[1], specifier.slice(mapping[0].length))
+        : resolve(projectDir, specifier.replace(/^[@~]\//, ""));
+      const local = relative(projectDir, path);
+      if (!local || local.startsWith("..") || isAbsolute(local)) throw new Error(`安装路径超出项目目录：${target}`);
+      // The demo version of a shared source is self-contained, even if the
+      // template version refers to a host utility such as @/lib/utils.
+      const previous = sources.get(path);
+      if (previous && previous.path !== f.path) throw new Error(`安装文件冲突：${local}`);
+      const demo = Boolean(item.meta?.demo || item.name === "kalos-all");
+      if (previous && (previous.demo || !demo)) continue;
+      sources.set(path, { path: f.path, demo });
+      const content = /\.tsx?$/.test(target)
+        ? f.content.replace(/(\bfrom\s*|\bimport\s*(?:\(\s*)?)(["'])@\/([^"']+)\2/g, (full, prefix, quote, name) => {
+            const canonical = name.replace(/^registry\/kalos\/blocks\//, "components/blocks/")
+              .replace(/^registry\/kalos\//, "components/ui/");
+            const imported = canonical === "lib/utils" && config?.aliases?.utils
+              ? config.aliases.utils
+              : canonical.replace(/^(components\/ui|components|hooks|lib)\//, (_, key) =>
+                  aliases[key === "components/ui" ? "ui" : key] + "/");
+            return imported === canonical ? full : prefix + quote + imported + quote;
+          })
         : f.content;
-      files.push({ path: join(projectDir, targetPath), content });
+      files.set(path, { path, content });
     }
   }
-  return { files, dependencies: [...deps] };
+  return { files: [...files.values()], dependencies: [...deps] };
 }
 
 export async function mergeThemeVars(projectDir, existingConfig, items) {
@@ -577,13 +661,24 @@ export async function install(options = {}, hooks = {}) {
         target = plan.cwd;
       }
       const items = await (hooks.fetchRegistry || fetchRegistryItems)(plan.urls);
-      const { files, dependencies } = planRegistryWrites(items, target);
+      const { files, dependencies } = planRegistryWrites(items, target, plan.config, await projectPaths(target));
+      let written = 0;
       for (const file of files) {
         await mkdir(dirname(file.path), { recursive: true });
-        await writeFile(file.path, file.content, "utf8");
+        try {
+          await writeFile(file.path, file.content, { encoding: "utf8", flag: "wx" });
+          written++;
+        } catch (error) {
+          if (error.code !== "EEXIST") throw error;
+          if (await readFile(file.path, "utf8") !== file.content) log(`保留已有文件：${relative(target, file.path)}`);
+        }
       }
-      log(`写入 ${files.length} 个组件文件`);
-      await mergeThemeVars(target, plan.config, items);
+      log(`写入 ${written} 个组件文件`);
+      for (const item of items) {
+        if (item.meta?.demo) log(`Demo 入口：${item.meta.demo.replace(/^components/, plan.config?.aliases?.components ?? "@/components")}`);
+      }
+      const config = plan.mode === "init" ? await readJson(join(target, "components.json")) : plan.config;
+      await mergeThemeVars(target, config, items);
       const added = await mergeDependencies(join(target, "package.json"), dependencies);
       if (added.length) log(`新增依赖：${added.join(", ")}`);
     } else if (plan.mode === "init") {

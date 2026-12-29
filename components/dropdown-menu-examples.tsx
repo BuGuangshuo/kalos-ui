@@ -15,7 +15,7 @@ export function DropdownMenuExamples() {
         <TabsTrigger value="preview"><Eye data-icon="inline-start" />预览</TabsTrigger>
         <TabsTrigger value="code"><Code2 data-icon="inline-start" />使用</TabsTrigger>
       </TabsList></div>
-      <TabsContent value="preview"><div className="detail-preview"><div className="detail-preview-surface" data-component="kalos-dropdown-menu"><ComponentDemo slug="kalos-dropdown-menu" dropdownVariant={variant} /></div></div></TabsContent>
+      <TabsContent value="preview"><div className="detail-preview"><div className="kalos-demo-surface" data-component="kalos-dropdown-menu"><ComponentDemo slug="kalos-dropdown-menu" dropdownVariant={variant} /></div></div></TabsContent>
       <TabsContent value="code"><CodeBlock code={dropdownMenuExample(variant)} filename={`dropdown-${variant}.tsx`} language="tsx" /></TabsContent>
     </Tabs>
   </section>);

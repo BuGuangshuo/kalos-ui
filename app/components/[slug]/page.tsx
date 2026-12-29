@@ -31,6 +31,12 @@ import { componentPrompt } from "@/lib/component-prompt";
 import { installerCommand } from "@/lib/installer";
 import { site } from "@/lib/site";
 
+// Usage examples keep the underlying component without the demo layout.
+async function usageSource(name: string) {
+  const source = await readFile(path.join(process.cwd(), "components/demos", name, "index.tsx"), "utf8");
+  return source.split("export default function Demo(")[0].replace('import "../surface.css";\n', "").trim();
+}
+
 const componentPages = [...catalog, ...blocks];
 
 function chapterLink(item: { slug: string; title: string }) {
@@ -61,18 +67,15 @@ export default async function DetailPage({ params }: PageProps<"/components/[slu
   const item = componentPages[index];
   const type = libraryItems.find((entry) => entry.slug === slug)?.type ?? "Components";
   if (!("category" in item)) return <BlockDetails item={item} pagination={pagination} type={type} />;
-  const [source, hoverCardDemoSource, tableDemoSource, tableOptionsSource, tablePaginationSource, tableIconsSource, designStackSource, stepperDemoSource, contextWindowDemoSource] = await Promise.all([
-    slug === "kalos-command-menu"
-      ? readFile(path.join(process.cwd(), "components/ui/kalos-command-menu-panel.tsx"), "utf8")
-      : readFile(path.join(process.cwd(), "registry/kalos", `${item.slug}.tsx`), "utf8"),
-    slug === "kalos-hover-card" ? readFile(path.join(process.cwd(), "components/hover-card-activity-demo.tsx"), "utf8") : "",
-    slug === "kalos-table" ? readFile(path.join(process.cwd(), "components/table-demo.tsx"), "utf8") : "",
+  const [hoverCardDemoSource, tableDemoSource, tableOptionsSource, tablePaginationSource, tableIconsSource, designStackSource, stepperDemoSource, contextWindowDemoSource] = await Promise.all([
+    slug === "kalos-hover-card" ? usageSource("hover-card") : "",
+    slug === "kalos-table" ? readFile(path.join(process.cwd(), "components/demos/table/index.tsx"), "utf8") : "",
     slug === "kalos-table" ? readFile(path.join(process.cwd(), "components/table-row-options.tsx"), "utf8") : "",
     slug === "kalos-table" ? readFile(path.join(process.cwd(), "components/table-pagination-demo.tsx"), "utf8") : "",
     slug === "kalos-table" ? readFile(path.join(process.cwd(), "components/stack-brand-icons.tsx"), "utf8") : "",
     slug === "kalos-table" ? readFile(path.join(process.cwd(), "components/design-stack-table.tsx"), "utf8") : "",
-    slug === "kalos-stepper-form" ? readFile(path.join(process.cwd(), "components/stepper-form-demo.tsx"), "utf8") : "",
-    slug === "kalos-context-window" ? readFile(path.join(process.cwd(), "components/context-window-demo.tsx"), "utf8") : "",
+    slug === "kalos-stepper-form" ? usageSource("stepper-form") : "",
+    slug === "kalos-context-window" ? usageSource("context-window") : "",
   ]);
   const example = stepperDemoSource
     ? stepperDemoSource.replace("@/registry/kalos/kalos-stepper-form", "@/components/ui/kalos-stepper-form").trim()
@@ -98,18 +101,17 @@ export default async function DetailPage({ params }: PageProps<"/components/[slu
       <section id="preview">
         <ComponentDetails
           slug={slug}
-          source={source}
           prompt={componentPrompt({
             name: `${item.title} ${item.english}`,
             description: item.description,
             installation: installerCommand(site.url, "npm", item.slug),
-            example,
+            demo: slug,
             docsUrl: `${site.url}/components/${item.slug}`,
             registryUrl: `${site.url}/r/${item.slug}.json`,
           })}
         />
       </section>
-      <ComponentInstallation slug={slug} />
+      <ComponentInstallation slug={slug} demo />
       {slug === "kalos-toast" ? <section id="toaster-setup">
         <h2>接入应用</h2>
         <p>在应用根部放置一次 KalosToaster，再从客户端调用 toast。默认位于页面顶部居中，3 秒后关闭。</p>
@@ -119,8 +121,8 @@ export default async function DetailPage({ params }: PageProps<"/components/[slu
         <h2>使用</h2>
         {slug === "kalos-ai-answer" ? <p>示例使用本地数据演示分段生成。接入模型时，每收到一段就追加到 <code>answer</code>，流结束后将 <code>streaming</code> 设为 false，并在 <code>onStop</code> 中取消请求。</p> : null}
         {slug === "kalos-dropzone" ? <p>将示例中的 <code>/api/uploads</code> 替换为你的上传端点，并在服务端校验文件类型与大小。省略 <code>onUpload</code> 时使用本地模拟进度。</p> : null}
-        {slug === "kalos-drawer" ? <p>表单示例还需安装 Input、Select、Time Picker、Range Picker 与 Checkbox：运行安装命令时追加 input select time-picker date-range-picker checkbox。示例计时器演示初始化与确认加载，实际接入时由数据请求与保存操作控制。</p> : null}
-        {slug === "kalos-table" ? <p>默认示例的 Options 使用 Dropdown Menu、Dialog、Input 和 Button；同时安装这些组件，并运行 npm install sonner 以显示操作结果。已有 Toaster 时复用原有入口。</p> : null}
+        {slug === "kalos-drawer" ? <p>示例计时器演示初始化与确认加载，实际接入时由数据请求与保存操作控制。</p> : null}
+        {slug === "kalos-table" ? <p>Demo 已包含 Toaster。应用中已有 Toaster 时，只保留一个入口。</p> : null}
         <CodeBlock
           code={slug === "kalos-hover-card" ? hoverCardActivityExample(hoverCardDemoSource) : slug === "kalos-table" ? tableExample("data", tableDemoSource, tableOptionsSource, tablePaginationSource, tableIconsSource, designStackSource) : example}
           language="tsx"

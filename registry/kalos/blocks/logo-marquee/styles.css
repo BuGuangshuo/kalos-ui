@@ -114,6 +114,13 @@
   white-space: nowrap;
 }
 
+.kalos-logo-marquee--classic[data-grayscale] svg[data-multicolor] > * {
+  transition: fill 260ms var(--ui-lm-ease);
+}
+.kalos-logo-marquee--classic[data-grayscale] .kalos-logo-marquee--classic__link:not(:hover, :focus-visible) svg[data-multicolor] > *,
+.kalos-logo-marquee--classic[data-grayscale] [data-dragging] svg[data-multicolor] > * {
+  fill: currentColor;
+}
 .kalos-logo-marquee--classic[data-grayscale] .kalos-logo-marquee--classic__mark > img { filter: grayscale(1); opacity: 0.6; transition: filter 260ms var(--ui-lm-ease), opacity 260ms var(--ui-lm-ease); }
 .kalos-logo-marquee--classic:not([data-grayscale]) .kalos-logo-marquee--classic__mark { color: var(--ui-lm-brand, var(--ui-lm-ink)); }
 .kalos-logo-marquee--classic:not([data-grayscale]) .kalos-logo-marquee--classic__link { color: var(--ui-lm-ink); }
@@ -276,6 +283,13 @@
   white-space: nowrap;
 }
 
+.kalos-logo-marquee--clean[data-grayscale] svg[data-multicolor] > * {
+  transition: fill 240ms var(--ui-lmc-ease);
+}
+.kalos-logo-marquee--clean[data-grayscale] .kalos-logo-marquee--clean__link:not(:hover, :focus-visible) svg[data-multicolor] > *,
+.kalos-logo-marquee--clean[data-grayscale] [data-dragging] svg[data-multicolor] > * {
+  fill: currentColor;
+}
 .kalos-logo-marquee--clean[data-grayscale] .kalos-logo-marquee--clean__mark > img { filter: grayscale(1); opacity: 0.5; transition: filter 240ms var(--ui-lmc-ease), opacity 240ms var(--ui-lmc-ease); }
 .kalos-logo-marquee--clean:not([data-grayscale]) .kalos-logo-marquee--clean__mark { color: var(--ui-lmc-brand, var(--ui-lmc-ink)); }
 .kalos-logo-marquee--clean:not([data-grayscale]) .kalos-logo-marquee--clean__link { color: var(--ui-lmc-ink); }

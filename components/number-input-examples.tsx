@@ -17,7 +17,7 @@ export function NumberInputExamples() {
           <DocTabsTrigger value="code"><Code2 data-icon="inline-start" />使用</DocTabsTrigger>
         </DocTabsList>
       </div>
-      <TabsContent value="preview"><div className="detail-preview"><div className="detail-preview-surface" data-component="kalos-number-input"><ComponentDemo slug="kalos-number-input" numberVariant={variant} /></div></div></TabsContent>
+      <TabsContent value="preview"><div className="detail-preview"><div className="kalos-demo-surface" data-component="kalos-number-input"><ComponentDemo slug="kalos-number-input" numberVariant={variant} /></div></div></TabsContent>
       <TabsContent value="code"><CodeBlock code={numberInputExample(variant)} filename={`number-${variant}.tsx`} language="tsx" /></TabsContent>
     </Tabs>
   </section>);

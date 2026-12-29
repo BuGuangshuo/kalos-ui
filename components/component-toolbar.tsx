@@ -22,12 +22,14 @@ function PreviewAction({ label, children, ...props }: React.ComponentProps<typeo
   </ToolHint>;
 }
 
-export function ComponentToolbar({ source, prompt, onRefresh, previewHref, previewControl, copyLabel = "复制组件源码" }: {
+export function ComponentToolbar({ source, prompt, demo, onRefresh, previewHref, previewControl, showThemeToggle = true, copyLabel = "复制组件源码" }: {
   source: string | (() => Promise<string>);
   prompt: string;
+  demo?: string;
   onRefresh: () => void;
   previewHref?: string;
   previewControl?: ReactNode;
+  showThemeToggle?: boolean;
   copyLabel?: string;
 }) {
   const [copiedTool, setCopiedTool] = useState<AITool | null>(null);
@@ -45,9 +47,9 @@ export function ComponentToolbar({ source, prompt, onRefresh, previewHref, previ
   return <>
     <div className={`component-toolbar-controls ${controlStyles.previewToolbar}`} role="group" aria-label="预览设置">
       {previewControl}
-      <div className="component-toolbar-theme" role="group" aria-label="主题">
+      {showThemeToggle && <div className="component-toolbar-theme" role="group" aria-label="主题">
         <ToolHint label="切换深浅主题"><ThemeToggle className="component-toolbar-control" /></ToolHint>
-      </div>
+      </div>}
       {previewHref && <ToolHint label="在新标签页全屏预览模版">
         <a href={previewHref} target="_blank" rel="noopener noreferrer" aria-label="在新标签页全屏预览模版"
           className={buttonVariants({ variant: "ghost", size: "icon", className: "component-toolbar-control" })}>
@@ -65,7 +67,7 @@ export function ComponentToolbar({ source, prompt, onRefresh, previewHref, previ
         </a>
       </ToolHint>)}
       <ToolHint label="配置 MCP">
-        <Link href="/docs/mcp" className={buttonVariants({ variant: "outline", className: "component-toolbar-tool component-toolbar-mcp" })} aria-label="配置 MCP">MCP</Link>
+        <Link href={demo ? `/docs/mcp?demo=${encodeURIComponent(demo)}#use` : "/docs/mcp"} className={buttonVariants({ variant: "outline", className: "component-toolbar-tool component-toolbar-mcp" })} aria-label="配置 MCP">MCP</Link>
       </ToolHint>
       <CopyButton value={source} label="复制" ariaLabel={copyLabel} variant="default" className="component-toolbar-copy" />
     </div>

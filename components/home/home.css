@@ -1095,6 +1095,10 @@ html.kh-screens-locked {
   display: none;
 }
 @media (width > 1000px) {
+  .kh-screen-tabs {
+    --tab-height: 30px;
+    --tab-gap: 1px;
+  }
   .kh-screen-indicator {
     display: block;
     position: absolute;

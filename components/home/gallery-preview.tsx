@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { Check, ChevronUp, CircleCheck, X } from "lucide-react";
 import { KalosButton } from "@/registry/kalos/kalos-button";
-import { CommandMenuDemo } from "@/components/command-menu-demo";
+import { CommandMenuDemo } from "@/components/demos/command-menu";
 import { CatalogPreview } from "@/components/catalog-preview";
-import { DropdownMenuPanelPreview } from "@/components/dropdown-menu-demo";
+import { DropdownMenuPanelPreview } from "@/components/demos/dropdown-menu";
 import { controlStyles } from "@/components/ui/kalos-styles";
 import { KalosProgress } from "@/registry/kalos/kalos-progress";
 import { KalosSwitch } from "@/registry/kalos/kalos-switch";

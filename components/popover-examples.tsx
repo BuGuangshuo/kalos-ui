@@ -25,7 +25,7 @@ export function PopoverExamples() {
       </div>
       <TabsContent value="preview">
         <div className="detail-preview">
-          <div className="detail-preview-surface" data-component="kalos-popover">
+          <div className="kalos-demo-surface" data-component="kalos-popover">
             <ComponentDemo slug="kalos-popover" popoverVariant={variant} />
           </div>
         </div>

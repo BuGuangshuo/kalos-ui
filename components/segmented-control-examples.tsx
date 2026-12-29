@@ -33,7 +33,7 @@ export function SegmentedControlExamples() {
         <TabsContent value="preview">
           <div className="detail-preview">
             <div
-              className="detail-preview-surface"
+              className="kalos-demo-surface"
               data-component="kalos-segmented-control"
             >
               <ComponentDemo

@@ -8,7 +8,7 @@ import { planRegistryWrites, createInstallPlan, detectFramework, install, select
 
 // Mock registry items returned by fetchRegistry hook
 const mockItems = (extra = []) => [
-  { type: "registry:theme", cssVars: { light: { "--kalos-color": "#fff" }, dark: { "--kalos-color": "#000" } }, files: [] },
+  { type: "registry:theme", cssVars: { light: { "kalos-color": "#fff" }, dark: { "kalos-color": "#000" } }, files: [] },
   ...extra,
 ];
 
@@ -277,6 +277,10 @@ test("Next.js init wires Tailwind v4 into PostCSS", async (t) => {
   const { default: config } = await import(pathToFileURL(join(projectDir, "postcss.config.mjs")).href);
   assert.equal(pkg.devDependencies["@tailwindcss/postcss"], pkg.dependencies.tailwindcss);
   assert.deepEqual(config.plugins["@tailwindcss/postcss"], {});
+  const css = await readFile(join(projectDir, "app/globals.css"), "utf8");
+  assert.match(css, /--color-destructive: var\(--destructive\)/);
+  assert.match(css, /--kalos-color: #fff/);
+  assert.match(css, /--kalos-color: #000/);
 });
 
 test("init stages the new scaffold separately and moves it without modifying the parent project", async (t) => {
@@ -382,4 +386,32 @@ test("template imports resolve to the installed pagination component", () => {
   ] }], "/demo");
   assert.equal(files[0].content, 'import { KalosPagination } from "@/components/ui/kalos-pagination";');
   assert.equal(files[1].path, join("/demo", "components/ui/kalos-pagination.tsx"));
+});
+
+test("demo installs use host aliases, deduplicate shared files and preserve edits", async t => {
+  const cwd = await project(t, { style: "base-nova", config: {
+    aliases: { components: "~/widgets", ui: "~/shared/ui" },
+  } });
+  await writeFile(join(cwd, "tsconfig.json"), JSON.stringify({ compilerOptions: { paths: { "~/*": ["./src/*"] } } }));
+  const names = ["button", "dialog", "agent-overview"];
+  const items = await Promise.all(names.map(async name =>
+    JSON.parse(await readFile(new URL(`../../../public/r/kalos-${name}.json`, import.meta.url), "utf8"))));
+  const hooks = { fetchRegistry: mockFetch(items), log() {}, run: async () => {} };
+  await install({ cwd, components: names }, hooks);
+  const source = path => readFile(join(cwd, "src", path), "utf8");
+  assert.match(await source("widgets/demos/dialog/index.tsx"), /from "~\/shared\/ui\/kalos-input"/);
+  assert.match(await source("widgets/demos/agent-overview/index.tsx"), /from "~\/widgets\/blocks\/agent-overview\/component"/);
+  await access(join(cwd, "src/widgets/blocks/agent-overview/styles.css"));
+  await access(join(cwd, "src/widgets/demos/button/styles.css"));
+  const button = "shared/ui/kalos-button.tsx";
+  await writeFile(join(cwd, "src", button), "// local edit");
+  await install({ cwd, components: names }, hooks);
+  assert.equal(await source(button), "// local edit");
+  const { files } = planRegistryWrites(items, cwd);
+  assert.equal(files.filter(file => file.path.endsWith("/kalos-button.tsx")).length, 1);
+});
+
+test("registry targets cannot escape the host project", () => {
+  const files = [{ path: "components/demos/sample.tsx", target: "@components/../../outside.tsx", content: "sample" }];
+  assert.throws(() => planRegistryWrites([{ files }], "/project"), /安装路径超出/);
 });

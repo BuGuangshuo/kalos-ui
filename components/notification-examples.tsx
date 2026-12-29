@@ -1,7 +1,7 @@
 "use client";
 
 import { Code2, Eye } from "lucide-react";
-import { NotificationDemo } from "@/components/notification-demo";
+import { NotificationDemo } from "@/components/demos/notification";
 import { CodeBlock } from "@/components/code-block";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { DocTabsList as TabsList, DocTabsTrigger as TabsTrigger } from "@/components/doc-tabs";

@@ -1,0 +1,155 @@
+.kalos-demo-surface {
+  --duration-fast: 140ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  margin-inline: auto;
+  font-size: 13px;
+  line-height: 20px;
+  justify-content: center;
+  width: 100%;
+  max-width: 440px;
+}
+.kalos-demo-surface[data-component="kalos-agent-steering"] { max-width: 460px; }
+.kalos-demo-surface[data-component="kalos-agent-crew"] { max-width: 760px; min-width: 0; }
+.kalos-demo-surface[data-component="kalos-agent-board"] { max-width: 772px; min-width: 0; }
+.kalos-demo-surface[data-component="kalos-context-compaction"] { max-width: 460px; }
+.kalos-demo-surface[data-component="kalos-agent-cursor"] { max-width: 700px; min-width: 0; }
+.kalos-demo-surface[data-component="kalos-command-menu"] {
+  max-width: 560px;
+  align-items: flex-start;
+  min-height: calc(88px + min(352px, 55dvh));
+}
+@media (max-width: 460px) {
+  .kalos-demo-surface[data-component="kalos-command-menu"] {
+    min-height: calc(110px + min(352px, 55dvh));
+  }
+}
+.kalos-demo-surface[data-component="kalos-table"] {
+  max-width: 804px;
+  min-width: 0;
+}
+.kalos-demo-surface[data-component="kalos-dropzone"] {
+  max-width: 520px;
+  min-width: 0;
+}
+.kalos-demo-surface[data-component="kalos-stepper-form"] {
+  max-width: 480px;
+  min-width: 0;
+  min-height: 372px;
+  align-items: flex-start;
+}
+.kalos-demo-surface[data-component="kalos-ai-answer"] {
+  max-width: 640px;
+}
+.kalos-demo-surface[data-component="kalos-response-stream"] {
+  max-width: 520px;
+  min-width: 0;
+}
+.kalos-demo-surface[data-component="kalos-thinking-state"] {
+  min-width: 0;
+  min-height: 280px;
+  align-items: flex-start;
+}
+.kalos-demo-surface[data-component="kalos-breakdown-chart"] {
+  max-width: 560px;
+  min-width: 0;
+}
+.kalos-demo-surface[data-component="kalos-breakdown-chart"] > section {
+  margin: 0;
+}
+.kalos-demo-surface[data-component="kalos-usage-meter"] {
+  max-width: 460px;
+  min-width: 0;
+  min-block-size: calc(472px + 44px + var(--usage-preview-touch, 0px));
+  align-items: flex-start;
+}
+@container usage-meter-preview (width <= 400px) {
+  .kalos-demo-surface[data-component="kalos-usage-meter"] {
+    min-block-size: calc(534px + 44px + var(--usage-preview-touch, 0px));
+  }
+}
+@container usage-meter-preview (width < 260px) {
+  .kalos-demo-surface[data-component="kalos-usage-meter"] {
+    min-block-size: calc(558px + 44px + var(--usage-preview-touch, 0px));
+  }
+}
+@media (pointer: coarse) {
+  .kalos-demo-surface[data-component="kalos-usage-meter"] { --usage-preview-touch: 28px; }
+  @container usage-meter-preview (width <= 400px) {
+    .kalos-demo-surface[data-component="kalos-usage-meter"] { --usage-preview-touch: 36px; }
+  }
+}
+.kalos-demo-surface[data-component="kalos-collaboration-stream"] {
+  max-width: 760px;
+  min-width: 0;
+}
+.kalos-demo-surface[data-component="kalos-collaboration-stream"] .kalos-collaboration-stream {
+  margin: 0;
+}
+.kalos-demo-surface[data-component="kalos-decision-card"] {
+  max-width: 600px;
+  min-width: 0;
+}
+.kalos-demo-surface[data-component="kalos-permission-request"] {
+  max-width: 420px;
+  min-width: 0;
+}
+.kalos-demo-surface[data-component="kalos-pagination"] {
+  max-width: 700px;
+  min-width: 0;
+}
+.kalos-demo-surface[data-component="kalos-dropdown-menu"] {
+  max-width: 400px;
+  min-width: 0;
+}
+.kalos-demo-surface[data-component="kalos-tooltip"] {
+  max-width: 400px;
+}
+.kalos-demo-surface[data-component="kalos-date-range-picker"] {
+  max-width: 652px;
+}
+.kalos-demo-surface:is([data-component="kalos-date-picker"], [data-component="kalos-time-picker"]) {
+  min-height: 360px;
+  align-items: start;
+}
+.kalos-demo-surface:is(
+  [data-component="kalos-input"],
+  [data-component="kalos-number-input"],
+  [data-component="kalos-select"],
+  [data-component="kalos-switch"],
+  [data-component="kalos-checkbox"]
+) {
+  max-width: 360px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 1px 3px #00000005;
+}
+.kalos-demo-surface[data-component="kalos-select"] {
+  max-width: 362px;
+  padding: 20px;
+}
+.kalos-demo-surface[data-component="kalos-rate-limit-planner"] { width: 100%; max-width: 760px; min-width: 0; }
+.kalos-demo-surface[data-component="kalos-reasoning-summary"] {
+  width: 100%; max-width: 420px; min-width: 0;
+}
+.kalos-demo-surface[data-component="kalos-workflow-run-timeline"] { width:100%; min-width:0; max-width:756px; }
+.kalos-demo-surface[data-component="kalos-context-map"] { width:100%; max-width:680px; min-width:0; }
+.kalos-demo-surface[data-component="kalos-memory-graph"] { width:100%; max-width:760px; min-width:0; }
+.kalos-demo-surface[data-component="kalos-cost-waterfall"] { width: 100%; max-width: 756px; min-width: 0; }
+.kalos-demo-surface[data-component="kalos-inline-diff"] {
+  width: 100%; max-width: 452px; min-width: 0;
+}
+.kalos-demo-surface[data-component="kalos-command-menu"] [role="listbox"] { max-height: min(352px, 55dvh); }
+@media (max-width: 700px) {
+  .kalos-demo-surface:is(
+    [data-component="kalos-input"],
+    [data-component="kalos-number-input"],
+    [data-component="kalos-select"],
+    [data-component="kalos-switch"],
+    [data-component="kalos-checkbox"]
+  ) {
+    padding: 20px;
+  }
+}

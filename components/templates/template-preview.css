@@ -58,3 +58,32 @@
     margin-inline-end: auto;
   }
 }
+
+/* Keep the fade outside the iframe so fullscreen and installed templates stay intact. */
+.template-preview-stage[data-sidebar] {
+  aspect-ratio: 894 / 632;
+  max-height: 880px;
+  background: var(--preview-background);
+}
+
+.template-preview-stage[data-sidebar] .template-preview-viewport {
+  top: 50%;
+  left: 50%;
+  width: 760px;
+  aspect-ratio: 760 / 800;
+  transform-origin: center;
+  transform: translate(-50%, -50%) scale(min(1, tan(atan2(100cqw, 1240px))));
+  border-radius: 16px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, black 55%, transparent 100%);
+}
+
+/* Keep the frame inside the mask and above the opaque iframe. */
+.template-preview-stage[data-sidebar] .template-preview-viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--border);
+  pointer-events: none;
+}

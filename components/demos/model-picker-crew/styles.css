@@ -1,0 +1,22 @@
+.kmp-demo { width: min(360px, 100%); height: 460px; container-type: inline-size; }
+.kmp-demo .kmp-menu { width: min(var(--kmp-width), 100cqw - 20px); }
+.kmp-composer {
+  padding: 14px 10px 10px;
+  border-radius: var(--kmp-radius);
+  box-shadow: var(--kmp-card-shadow);
+  background: var(--kmp-card);
+  color: var(--kmp-hint);
+  font-size: 13px;
+  line-height: 20px;
+}
+.kmp-composer > div:first-child { height: 34px; padding-left: 4px; }
+.kmp-toolbar { display: flex; align-items: center; justify-content: space-between; }
+.kmp-toolbar > span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--kmp-inverse);
+  background: var(--kmp-send);
+}

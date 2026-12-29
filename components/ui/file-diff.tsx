@@ -1,4 +1,5 @@
 "use client";
+import "./file-diff.css";
 
 import * as React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
