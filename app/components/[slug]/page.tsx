@@ -1,3 +1,4 @@
+import { UseCaseSection } from "@/components/use-case-section";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import Link from "next/link";
@@ -111,6 +112,7 @@ export default async function DetailPage({ params }: PageProps<"/components/[slu
           })}
         />
       </section>
+      <UseCaseSection slug={slug} />
       <ComponentInstallation slug={slug} demo />
       {slug === "kalos-toast" ? <section id="toaster-setup">
         <h2>接入应用</h2>

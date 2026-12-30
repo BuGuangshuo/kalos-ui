@@ -1,3 +1,4 @@
+import { UseCaseSection } from "@/components/use-case-section";
 import { readFile } from "node:fs/promises";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -144,6 +145,7 @@ export default function Example() {
           </div>
         </PreviewTabs>
       </section>
+      <UseCaseSection slug={slug} />
       <ComponentInstallation slug={slug} />
       <section id="usage"><h2>使用</h2><CodeBlock code={example} language="tsx" /></section>
       <ReferenceTable props={item.props} keyboard={slug === "kalos-layer-stack" ? [

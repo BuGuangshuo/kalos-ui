@@ -1,5 +1,5 @@
 /* Generated from design/component-tokens.json */
-.ksb {
+.ksb, .mi-screen .ac-app, .ksb-account[data-account-theme] {
   --sb-page: #fff;
   --sb-panel: #f8f8f8;
   --sb-inset: #fafafa;
@@ -20,7 +20,7 @@
   --sb-knob: #fff;
   --sb-shade: #0000000a;
 }
-:is(.dark, [data-theme=dark]) .ksb {
+:is(.dark, [data-theme=dark]) .ksb:where(:not(.mi-screen[data-theme=light] *)), .mi-screen:is([data-theme=dark], :where(html.dark) [data-theme=inherit]) .ac-app, .ksb-account[data-account-theme=dark] {
   --sb-page: #0f0f0f;
   --sb-panel: #141414;
   --sb-inset: #161616;
@@ -40,4 +40,33 @@
   --sb-amber: #ffb82e;
   --sb-knob: #fff;
   --sb-shade: #0009;
+}
+.ksb-account-popup.light {
+  --muted-foreground: rgba(0, 0, 0, 0.61);
+  --border: #00000014;
+}
+.ksb-account-popup.light :is([role="menu"], [role="dialog"]) {
+  --k-ink: rgba(0, 0, 0, 0.88);
+  --k-menu: #ffffff;
+  --k-glow: rgba(0, 0, 0, 0.045);
+  --k-shadow-menu: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 8px 24px -6px rgba(0, 0, 0, 0.14), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+  --k-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --k-dropdown-danger: #c4320a;
+  --k-dropdown-danger-highlight: rgba(240, 68, 56, 0.08);
+  --k-dropdown-muted: rgba(0, 0, 0, 0.45);
+  --k-dropdown-focus: rgba(0, 96, 226, 0.7);
+}
+.ksb-account-popup.light[role="tooltip"] {
+  --k-tooltip-surface: rgba(24, 24, 27, 0.92);
+  --k-tooltip-ink: #fcfcfc;
+  --k-tooltip-muted: rgba(255, 255, 255, 0.6);
+  --k-tooltip-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.24);
+  --k-tooltip-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ksb-account-popup.dark[role="tooltip"] {
+  --k-tooltip-surface: rgba(250, 250, 250, 0.94);
+  --k-tooltip-ink: #111113;
+  --k-tooltip-muted: rgba(0, 0, 0, 0.5);
+  --k-tooltip-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.6);
+  --k-tooltip-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }

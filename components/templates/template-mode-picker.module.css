@@ -65,12 +65,24 @@
   padding-bottom: max(48px, calc(36px + env(safe-area-inset-bottom)));
 }
 /* Keep the page size selector clear of the floating preview control. */
+:global(.mi-screen):has(:global(.ac-app[data-panel="open"])) ~ .orb {
+  --size: 32px;
+  --inset-y: max(204px, env(safe-area-inset-bottom));
+  --inset-x: max(8px, env(safe-area-inset-right));
+}
 :global(.ag-screen):has(:global(.ac-app[data-panel="closed"])) ~ .orb,
 :global(.crm-screen) ~ .orb,
 :global(.mixb) ~ .orb {
   --size: 32px;
   --inset-y: max(84px, env(safe-area-inset-bottom));
   --inset-x: max(8px, env(safe-area-inset-right));
+}
+@supports (left: anchor(--mail-panel left)) {
+  :global(.mi-screen .ac-panel) { anchor-name: --mail-panel; }
+  :global(.mi-screen):has(:global(.ac-app[data-panel="open"])) ~ .orb {
+    --orb-left: calc(anchor(--mail-panel left) - 48px);
+    --inset-y: max(16px, env(safe-area-inset-bottom));
+  }
 }
 .orb:focus-visible, .picker:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 .menu { width: 160px; max-height: var(--available-height); overflow-y: auto; }

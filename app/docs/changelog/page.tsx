@@ -68,6 +68,16 @@ export default function ChangelogPage() {
           <p>组件、安装器与文档的更新。</p>
         </header>
 
+        <section id="v1-5-0" className="changelog-entry">
+          <h2>v1.5.0 — 邮件收件箱、任务看板、客户数据库、助手概览与提示词探索模版</h2>
+          <ReleaseMeta version="1.5.0" />
+          <TemplateEntry slug="dashboard-mail-inbox" />
+          <TemplateEntry slug="dashboard-database" />
+          <TemplateEntry slug="dashboard-task-board" />
+          <TemplateEntry slug="agent-assistant-overview" />
+          <TemplateEntry slug="agent-prompt-explorer" />
+        </section>
+
         <section id="v1-4-0" className="changelog-entry">
           <h2>v1.4.0 — 组件 Demo 源码与新模版</h2>
           <ReleaseMeta version="1.4.0" />

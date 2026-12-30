@@ -4,15 +4,15 @@ import { useState, type ComponentProps } from "react";
 import { AppShell, useFrame, type NavItem } from "./app-shell";
 import type { Chat } from "./chat-tree";
 
-const NAV: NavItem[] = [
+export const NAV: NavItem[] = [
   { label: "新对话", icon: "pencil" },
   { label: "文件夹", icon: "folder" },
   { label: "集成", icon: "apps" },
 ];
 
-const PROJECTS = ["Q3 营销活动", "品牌素材", "招聘", "市场调研"];
+export const PROJECTS = ["Q3 营销活动", "品牌素材", "招聘", "市场调研"];
 
-const CHATS: Chat[] = [
+export const CHATS: Chat[] = [
   { id: "c-q3-messaging", title: "Q3 发布文案", pinned: true, folder: "Q3 营销活动" },
   { id: "c-ad-hooks", title: "亚麻衬衫的广告开场", unread: true, folder: "Q3 营销活动" },
   { id: "c-budget", title: "Q3 各渠道预算分配", folder: "Q3 营销活动" },

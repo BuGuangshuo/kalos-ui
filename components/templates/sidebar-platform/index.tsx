@@ -1,10 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { Popover } from "@base-ui/react/popover";
+import { useState } from "react";
 import { KalosSegmentedControl } from "@/registry/kalos/kalos-segmented-control";
-import { KalosTooltip } from "@/registry/kalos/kalos-tooltip";
-import { controlStyles } from "@/components/ui/kalos-styles";
 import {
   Blocks,
   BriefcaseBusiness,
@@ -32,88 +29,6 @@ function BotMark() {
       <path d="M8 8.2C9.3 3.5 14.5 1.8 18.4 4.9C23 3.6 27.6 7 26.9 12.2C30.4 15.7 28.5 21.8 23.9 23.1C22.6 28.1 17.1 30.2 13.4 27C8.6 28.4 4.3 24.5 5 19.8C1.1 16 3.2 9.7 8 8.2Z" />
       <path d="M9.3 15.5Q10.5 12.8 13.1 14.2M17.4 13.5Q18.8 10.8 21.4 12.4" />
     </svg>
-  );
-}
-
-const quota = { session: 18, weekly: 87, credits: 0 };
-
-function UsageOverview() {
-  const { select } = useNav();
-  const [open, setOpen] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const popup = useRef<HTMLDivElement>(null);
-  return (
-    <span className="ksb-quota">
-      <Popover.Root
-        open={open}
-        onOpenChange={(next) => {
-          setHovered(false);
-          setOpen(next);
-        }}
-      >
-        <KalosTooltip
-          content="用量概览"
-          side="right"
-          delay={200}
-          open={hovered && !open}
-          onOpenChange={setHovered}
-        >
-          <Popover.Trigger aria-label="用量概览">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <g stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-                <path d="M1 10.5a11.1 11.1 0 0 0 21.5 4" opacity=".28" />
-                <path
-                  d="M1 10.5a11.1 11.1 0 0 0 21.5 4"
-                  pathLength="100"
-                  strokeDasharray={`${quota.weekly} 100`}
-                />
-                <path d="M3 5.8a11 11 0 0 1 18.6 1" opacity=".22" />
-                <path
-                  d="M3 5.8a11 11 0 0 1 18.6 1"
-                  pathLength="100"
-                  strokeDasharray={`${quota.session} 100`}
-                />
-              </g>
-              <path fill="currentColor" opacity=".32" d="m12 7 5 5-5 5-5-5z" />
-            </svg>
-          </Popover.Trigger>
-        </KalosTooltip>
-        <Popover.Portal>
-          <Popover.Positioner side="right" align="end" sideOffset={8} collisionPadding={12} className="z-50">
-            <Popover.Popup
-              ref={popup}
-              initialFocus={() => popup.current}
-              aria-label="用量详情"
-              className={`${controlStyles.popover} ${controlStyles.popoverMotion} origin-[var(--transform-origin)] text-[13px] leading-5`}
-            >
-              <div className="mx-2 border-b border-border py-2 text-muted-foreground">
-                额度来源：你的 Plus 套餐
-              </div>
-              <dl className="mx-2 grid gap-3 border-b border-border py-3">
-                <div className="flex justify-between">
-                  <dt>5 小时用量上限</dt>
-                  <dd>剩余 {quota.session}%</dd>
-                </div>
-                <div className="flex justify-between">
-                  <dt>每周限额</dt>
-                  <dd>剩余 {quota.weekly}%</dd>
-                </div>
-                <div className="flex justify-between">
-                  <dt>额度</dt>
-                  <dd>额度：{quota.credits}</dd>
-                </div>
-              </dl>
-              <Popover.Close
-                className="mt-1 flex h-8 w-full items-center rounded-md px-2 hover:bg-[var(--k-glow)] focus-visible:bg-[var(--k-glow)]"
-                onClick={() => select("管理用量", "账户")}
-              >
-                管理用量
-              </Popover.Close>
-            </Popover.Popup>
-          </Popover.Positioner>
-        </Popover.Portal>
-      </Popover.Root>
-    </span>
   );
 }
 
@@ -179,7 +94,6 @@ export function KalosSidebarPlatform() {
   return (
     <Shell
       variant="platform"
-      accountAction={<UsageOverview />}
       title="新聊天"
       group={mode}
       tools={<Action icon={Search} label="搜索" />}

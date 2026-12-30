@@ -6,8 +6,8 @@ import { Dialog } from "@base-ui/react/dialog";
 import { Menu } from "@base-ui/react/menu";
 import {
   ArrowLeftRight, BarChart3, Check, ChevronDown, ChevronRight,
-  BookOpen, CircleHelp, CreditCard, Download, FileText, Languages, Palette, Plus, Upload,
-  LifeBuoy, LogOut, Monitor, Moon, Plug,
+  BookOpen, CircleHelp, CreditCard, FileText, Plus, Upload,
+  LifeBuoy, Monitor, Moon,
   Settings, Sparkles, Sun, UserPlus, UsersRound, Wallet,
   X,
 } from "lucide-react";
@@ -18,6 +18,7 @@ import {
 } from "./navigation-icons";
 import { ThemeToggleIcon } from "@/components/theme-toggle-icon";
 import "@/components/theme-toggle.css";
+import { AccountMenu } from "../sidebar-shared/account";
 import { SidebarResizer } from "../sidebar-resizer";
 import "./dashboard-tokens.css";
 import "./shell.css";
@@ -278,7 +279,6 @@ export function DashboardAnalyticsShell({ children, preference, theme, inheritTh
   const [drawer, setDrawer] = React.useState(false);
   const [searchOpen, setSearchOpen] = React.useState(false);
   const [workspace, setWorkspace] = React.useState("Acme");
-  const [language, setLanguage] = React.useState("简体中文");
   const [toast, setToast] = React.useState<{ message: string } | null>(null);
   const notify = React.useCallback((message: string) => setToast({ message }), []);
   React.useEffect(() => {
@@ -328,18 +328,7 @@ export function DashboardAnalyticsShell({ children, preference, theme, inheritTh
       </nav>
       <div className="dashboard01-sidebar-footer">
         <GettingStarted />
-        <ShellMenu side="top" className="dashboard01-user-menu" trigger={<button className="dashboard01-user"><span className="dashboard01-avatar">AM</span><span className="dashboard01-user-name">Alex Morgan</span><ChevronDown size={12} /></button>}>
-          <div className="dashboard01-user-profile"><span className="dashboard01-avatar">AM</span><span>Alex Morgan<small>alex@acme.com</small></span></div><Menu.Separator className="dashboard01-menu-separator" />
-          <Submenu icon={Languages} label="语言">
-            {["简体中文", "英语", "德语", "法语", "西班牙语"].map((name) => <MenuAction key={name} onClick={() => setLanguage(name)}>{name}{language === name && <Check size={13} />}</MenuAction>)}
-          </Submenu>
-          <Submenu icon={Palette} label="外观">
-            <ThemeOptions preference={preference} onThemeChange={onThemeChange} />
-          </Submenu>
-          <MenuAction icon={Plug}>应用集成</MenuAction><MenuAction icon={Settings}>设置</MenuAction><Menu.Separator className="dashboard01-menu-separator" />
-          <MenuAction icon={Download}>下载应用</MenuAction><Menu.Separator className="dashboard01-menu-separator" />
-          <MenuAction icon={CircleHelp}>更新日志</MenuAction><LearnMoreMenu /><Menu.Separator className="dashboard01-menu-separator" /><MenuAction icon={LogOut}>退出登录</MenuAction>
-        </ShellMenu>
+        <AccountMenu theme={theme} collapsed={collapsed} onAction={notify} />
       </div>
     </aside>
     <SidebarResizer initialWidth={272} />

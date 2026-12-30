@@ -152,7 +152,7 @@ function CommandList({ groups, onRun, onClose }: { groups: CommandGroup[]; onRun
       .filter((group) => group.rows.length);
     const suggestions = result.find((group) => groups[Number(group.key.slice(1))]?.id === "suggestions");
     suggestions?.rows.forEach((row, index) => { if (index < 5) row.n = index + 1; });
-    if (needle) {
+    if (needle && groups.some(group => group.commands.some(command => command.id === "ask"))) {
       result.unshift({
         key: "ask",
         label: "助手",
@@ -273,6 +273,7 @@ function CommandList({ groups, onRun, onClose }: { groups: CommandGroup[]; onRun
             <span className="ac-cmc-pill" data-lit={lit || undefined} style={{ transform: `translateY(${pill.y}px)`, height: pill.h }} aria-hidden="true" />
           ) : null}
           <div ref={inner}>
+            {!shown.length && <div className="ac-cmc-label" role="status">没有匹配的结果</div>}
             {shown.map((group) => (
               <div key={group.key} role="group" aria-label={group.label} className="ac-cmc-group">
                 {group.key !== "ask" ? <span className="ac-cmc-label">{group.label}</span> : null}

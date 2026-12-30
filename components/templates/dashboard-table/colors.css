@@ -39,6 +39,15 @@
   --background: var(--popover);
   --accent: rgba(0, 0, 0, 0.045);
 }
+.crm-controls.light [data-slot="switch"] {
+  --k-off: rgba(0, 0, 0, 0.12);
+  --k-off-hover: rgba(0, 0, 0, 0.18);
+  --k-on: rgba(0, 0, 0, 0.88);
+  --k-on-hover: rgba(0, 0, 0, 0.78);
+  --k-thumb: #ffffff;
+  --k-thumb-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  --k-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
 .crm-controls.light [role="dialog"] {
   --k-dialog-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 8px 24px -6px rgba(0, 0, 0, 0.14), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
 }

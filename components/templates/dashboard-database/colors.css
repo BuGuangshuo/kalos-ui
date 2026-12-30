@@ -1,0 +1,41 @@
+/* Generated from design/component-tokens.json */
+.db-screen {
+  --ac-db-blue: #0070e8;
+  --ac-db-pink: #e30072;
+  --ac-db-teal: #009989;
+  --ac-db-violet: #9239eb;
+  --ac-db-orange: #db6100;
+  --ac-db-cyan: #0098d9;
+  --ac-db-green: #10a34a;
+  --ac-db-gold: #ff9d00;
+  --ac-db-peak: #285fff;
+  --ac-db-purple: #7445ff;
+  --ac-db-rose: #ff4899;
+  --ac-db-sun: #ffcc10;
+  --ac-db-sea: #00bddb;
+  --ac-db-slate: #64748b;
+  --ac-db-tag-opacity: 10%;
+  --ac-db-tile: var(--ac-card);
+  --ac-db-control: var(--ac-tray);
+  --ac-db-agent: #4087ff;
+}
+.db-screen:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) {
+  --ac-db-blue: #009aff;
+  --ac-db-pink: #ff4c9f;
+  --ac-db-teal: #16ccba;
+  --ac-db-violet: #ba78ff;
+  --ac-db-orange: #ff9334;
+  --ac-db-cyan: #15baf5;
+  --ac-db-green: #21c764;
+  --ac-db-gold: #ffa509;
+  --ac-db-peak: #3975ff;
+  --ac-db-purple: #9664ff;
+  --ac-db-rose: #ff70ae;
+  --ac-db-sun: #ffd425;
+  --ac-db-sea: #00c5e0;
+  --ac-db-slate: #8294aa;
+  --ac-db-tag-opacity: 16%;
+  --ac-db-tile: var(--ac-card);
+  --ac-db-control: #232326;
+  --ac-db-agent: #4087ff;
+}

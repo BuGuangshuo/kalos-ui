@@ -416,9 +416,14 @@ Kalos UI 可配合 [shadcn MCP 服务](https://kalosui.vercel.app/docs/mcp)使�
 | [Dashboard/Usage · 模型用量](https://kalosui.vercel.app/templates/dashboard-usage) | 查看 Token 用量预测和智能体排名，跟踪工作流运行进度。 | `npx kalosui@latest add dashboard-usage` |
 | [Dashboard/Mix-A · 混合仪表盘-A](https://kalosui.vercel.app/templates/dashboard-mix-a) | 按时间段对比模型的运行次数、Token 用量、费用和成功率，支持图表与表格联动 | `npx kalosui@latest add dashboard-mix-a` |
 | [Dashboard/Mix-B · 混合仪表盘-B](https://kalosui.vercel.app/templates/dashboard-mix-b) | 对比提示词版本、审阅改动并逐条查看模拟评测结果 | `npx kalosui@latest add dashboard-mix-b` |
+| [Dashboard/MailInbox · 邮件收件箱](https://kalosui.vercel.app/templates/dashboard-mail-inbox) | 按渠道或团队成员筛选邮件，分配负责人并撰写回复 | `npx kalosui@latest add dashboard-mail-inbox` |
+| [Dashboard/TaskBoard · 任务看板](https://kalosui.vercel.app/templates/dashboard-task-board) | 拖动任务调整优先级、切换列表并跟踪子任务 | `npx kalosui@latest add dashboard-task-board` |
+| [Dashboard/Database · 客户数据库](https://kalosui.vercel.app/templates/dashboard-database) | 筛选企业信号，比较匹配度并查看客户档案 | `npx kalosui@latest add dashboard-database` |
 | [Dashboard/Card · 卡片列表](https://kalosui.vercel.app/templates/dashboard-card) | 筛选智能体、查看近期任务并控制运行状态 | `npx kalosui@latest add dashboard-card` |
 | [Dashboard/Table · 表格管理](https://kalosui.vercel.app/templates/dashboard-table) | 分页排序、单元格编辑与批量复制粘贴 | `npx kalosui@latest add dashboard-table` |
 | [AIChat/Start · 助手首页](https://kalosui.vercel.app/templates/aichat-start) | 展示建议提示并进入对话的助手首页 | `npx kalosui@latest add aichat-start` |
+| [Agent/AssistantOverview · 助手概览](https://kalosui.vercel.app/templates/agent-assistant-overview) | 查看活跃度与用量，继续对话或打开生成的文件 | `npx kalosui@latest add agent-assistant-overview` |
+| [Agent/PromptExplorer · 提示词探索](https://kalosui.vercel.app/templates/agent-prompt-explorer) | 探索热门提示词，批量分析搜索趋势和品牌提及率 | `npx kalosui@latest add agent-prompt-explorer` |
 | [AIChat/DoubleSidebar · 双侧边栏AI对话](https://kalosui.vercel.app/templates/aichat-double-sidebar) | 带双侧边栏工作区的 AI 对话 | `npx kalosui@latest add aichat-double-sidebar` |
 | [Agent/Thread · 智能体会话](https://kalosui.vercel.app/templates/agent-thread) | 带任务进度和决策操作的智能体会话 | `npx kalosui@latest add agent-thread` |
 | [Agent/WorkflowBuilder · 工作流编辑器](https://kalosui.vercel.app/templates/agent-workflow-builder) | 在画布上连接节点、配置分支并试运行工作流 | `npx kalosui@latest add agent-workflow-builder` |

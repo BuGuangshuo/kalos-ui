@@ -98,8 +98,6 @@
 .ac-menu-sep { display: block; height: 1px; margin: 4px 6px; background: var(--ac-line); }
 .ac-flag { flex: none; width: 16px; height: 11px; overflow: hidden; border-radius: 2.5px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.14); }
 .ac-menu-wide { width: 240px; }
-.ac-menu-user { width: min(320px, calc(100vw - 16px)); }
-.ac-menu-account { width: 244px; }
 .ac-menu-projects { min-width: 220px; }
 .ac-menu-chat { width: 232px; }
 .ac-submenu { min-width: 180px; }

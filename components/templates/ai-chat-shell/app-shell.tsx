@@ -1,12 +1,13 @@
 "use client";
 
 import { WorkspaceLogo } from "@/components/ui/kalos-workspace-logo";
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { useThemeReveal } from "@/components/use-theme-reveal";
 import { ChatTree, type Chat } from "./chat-tree";
-import { CommandDialog, baseCommands, goCommands } from "./command";
+import { CommandDialog, baseCommands, goCommands, type CommandGroup } from "./command";
 import { Icon, type IconName } from "./icons";
-import { Flag, ShellMenu, ShellThemeContext, type MenuEntry, type ShellTheme } from "./menu";
+import { AccountMenu } from "../sidebar-shared/account";
+import { ShellMenu, ShellThemeContext, type MenuEntry, type ShellTheme } from "./menu";
 import { GettingStarted, type GuideGroup } from "./side-cards";
 import { DismissWorkSheet, WorkAreaProvider, WorkPanes, WorkTabs, type WorkArea } from "./workspace";
 
@@ -52,21 +53,13 @@ export const SETUP: GuideGroup[] = [
   },
 ];
 
-const LANGUAGES = [
-  { label: "简体中文", flag: "cn" as const },
-  { label: "English", flag: "gb" as const },
-  { label: "Deutsch", flag: "de" as const },
-  { label: "Français", flag: "fr" as const },
-  { label: "Español", flag: "es" as const },
-];
-
 /* ---------- Theme and notifications ---------- */
 
 type Frame = {
   theme: ShellTheme;
   preference: ThemePreference;
   setPreference: (next: ThemePreference, origin?: Element | null) => void;
-  notify: (message: string) => void;
+  notify: (message: string, icon?: "tick" | "alert") => void;
 };
 const FrameContext = createContext<Frame>({ theme: "light", preference: "system", setPreference: () => {}, notify: () => {} });
 export const useFrame = () => useContext(FrameContext);
@@ -102,7 +95,7 @@ export function ChatFrame({ className, children, lang = "zh-CN" }: {
   const preference = selection.host === host ? selection.preference : host;
   const theme: ShellTheme = preference === "system" ? (systemDark ? "dark" : "light") : preference;
   const reveal = useThemeReveal();
-  const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
+  const [toast, setToast] = useState<{ id: number; text: string; icon: "tick" | "alert" } | null>(null);
 
   useEffect(() => {
     if (!toast) return;
@@ -119,7 +112,7 @@ export function ChatFrame({ className, children, lang = "zh-CN" }: {
       if (dark === (theme === "dark") || !origin) apply();
       else void reveal(origin, apply);
     },
-    notify: (text) => setToast({ id: Date.now(), text }),
+    notify: (text, icon = "tick") => setToast({ id: Date.now(), text, icon }),
   };
 
   return (
@@ -130,7 +123,7 @@ export function ChatFrame({ className, children, lang = "zh-CN" }: {
             {children}
             {toast ? (
               <div key={toast.id} className="ac-toast" role="status">
-                <Icon name="tick" size={14} />
+                <Icon name={toast.icon} size={14} />
                 <span>{toast.text}</span>
               </div>
             ) : null}
@@ -248,21 +241,26 @@ export function AppShell({
   workspaceLogo,
   folderLabel,
   workspaceMeta = "专业版 · 8 位成员",
-  user = { name: "Alex Morgan", initials: "AM" },
+  user,
   nav = [],
   navGroup,
   searchLabel = "搜索…",
+  searchGroups,
+  onCommand,
   projects = [],
   chats,
   chatsLoading,
   onOpenChat,
   setup = SETUP,
   workArea,
+  emptyPanel,
   panelTitle = "工作区",
   defaultPanelOpen = true,
   defaultCollapsed = false,
+  renderNavigation,
   sidebarWidth,
   panelWidth,
+  mailbox,
   sideCards = true,
   rail,
 }: {
@@ -275,25 +273,35 @@ export function AppShell({
   workspaceMeta?: string;
   user?: { name: string; initials: string; email?: string };
   nav?: NavItem[];
-  navGroup?: { label: string; items: NavItem[] };
+  navGroup?: { label: string; items: NavItem[] } | { label: string; items: NavItem[] }[];
   searchLabel?: string;
+  searchGroups?: CommandGroup[];
+  onCommand?: (id: string) => void;
   projects?: string[];
   chats?: Chat[];
   chatsLoading?: boolean;
   onOpenChat?: (chat: Chat) => void;
   setup?: GuideGroup[];
   workArea?: WorkArea;
+  emptyPanel?: ReactNode;
   panelTitle?: string;
   defaultPanelOpen?: boolean;
   defaultCollapsed?: boolean;
+  renderNavigation?: (controls: {
+    collapsed: boolean;
+    toggle: () => void;
+    navigate: (name: string) => void;
+    searching: boolean;
+    openSearch: () => void;
+  }) => ReactNode;
   sidebarWidth?: Partial<Size>;
   panelWidth?: Partial<Size>;
+  mailbox?: ComponentProps<typeof AccountMenu>["mailbox"];
   sideCards?: boolean;
   rail?: Rail;
 }) {
-  const { theme, preference, setPreference, notify } = useFrame();
+  const { theme, setPreference, notify } = useFrame();
   const app = useRef<HTMLDivElement>(null);
-  const userButton = useRef<HTMLButtonElement>(null);
   const overlayLayer = useRef<HTMLDivElement>(null);
   const searchButton = useRef<HTMLButtonElement>(null);
   const side: Size = { default: 272, min: 220, max: 380, ...sidebarWidth };
@@ -312,9 +320,7 @@ export function AppShell({
   const [drawer, setDrawer] = useState(false);
   const [project, setProject] = useState<string | null>(null);
   const [search, setSearch] = useState(false);
-  const [language, setLanguage] = useState("简体中文");
   const [workspaceName, setWorkspaceName] = useState(workspace);
-  const email = user.email ?? `${user.name.split(/\s+/)[0].toLowerCase()}@${workspace.toLowerCase().replace(/[^a-z0-9]/g, "") || "example"}.com`;
   const tabs = workArea?.tabs.length ?? 0;
   const reveal = workArea?.reveal ?? 0;
 
@@ -446,7 +452,7 @@ export function AppShell({
     onNavigate?.(label);
   };
   const openPanel = () => {
-    if (workArea && workArea.tabs.length === 0) workArea.reset();
+    if (!emptyPanel && workArea && workArea.tabs.length === 0) workArea.reset();
     setPanelOpen(true);
   };
 
@@ -491,57 +497,7 @@ export function AppShell({
       }
     />
   );
-  const userMenu = (
-    <ShellMenu
-      side="top"
-      className={rail ? "ac-menu-account" : "ac-menu-user"}
-      header={
-        <span className="ac-account">
-          <span className="ac-initials">{user.initials}</span>
-          <span className="ac-account-text">
-            <b>{user.name}</b>
-            <small>{email}</small>
-          </span>
-        </span>
-      }
-      items={[
-        {
-          label: "语言",
-          icon: "language",
-          divider: true,
-          submenu: LANGUAGES.map((item) => ({ label: item.label, logo: <Flag code={item.flag} />, checked: item.label === language, onSelect: () => setLanguage(item.label) })),
-        },
-        {
-          label: "外观",
-          icon: "palette",
-          submenu: [
-            { label: "跟随系统", icon: "monitor", checked: preference === "system", onSelect: () => setPreference("system", userButton.current) },
-            { label: "浅色", icon: "sun", checked: preference === "light", onSelect: () => setPreference("light", userButton.current) },
-            { label: "深色", icon: "moon", checked: preference === "dark", onSelect: () => setPreference("dark", userButton.current) },
-          ],
-        },
-        { label: "集成", icon: "plug", onSelect: () => go("集成") },
-        { label: "设置", icon: "settings", onSelect: () => go("设置") },
-        { label: "下载应用", icon: "download", divider: true, onSelect: () => notify("正在准备下载") },
-        { label: "更新日志", icon: "clock", divider: true },
-        { label: "了解更多", icon: "info", submenu: [{ label: "文档", icon: "book" }, { label: "帮助与反馈", icon: "help" }] },
-        { label: "退出登录", icon: "logout", divider: true, onSelect: () => notify("已退出登录") },
-      ]}
-      trigger={
-        <button
-          ref={userButton}
-          type="button"
-          className="ac-user"
-          aria-label={rail ? user.name : undefined}
-          title={collapsed || rail ? user.name : undefined}
-        >
-          <span className="ac-initials">{user.initials}</span>
-          <span className="ac-user-name" title={user.name}>{user.name}</span>
-          <Icon name="chevronDown" size={13} />
-        </button>
-      }
-    />
-  );
+  const userMenu = <AccountMenu mailbox={mailbox} theme={theme} collapsed={collapsed} user={user} onAction={mailbox ? undefined : onNavigate ? go : notify} />;
 
   const projectItems: MenuEntry[] = [
     { label: "全部项目", icon: "grid", checked: !project, onSelect: () => setProject(null) },
@@ -579,9 +535,18 @@ export function AppShell({
     </button>
   );
 
+  const groups = Array.isArray(navGroup) ? navGroup : navGroup ? [navGroup] : [];
+  const Side = renderNavigation ? "div" : "aside";
+  const navigation = renderNavigation?.({
+    collapsed,
+    navigate: go,
+    searching: search,
+    toggle: () => narrow ? setDrawer(false) : setCollapsed(!collapsed),
+    openSearch: () => setSearch(true),
+  });
   const sidebar = (
     <>
-      {rail ? (
+      {navigation ?? (rail ? (
         <header className="ac-side-head">
           <ShellMenu
             className="ac-menu-projects"
@@ -639,15 +604,15 @@ export function AppShell({
             <kbd>⌘K</kbd>
           </button>
         </>
-      )}
-      <nav className="ac-nav" aria-label="主菜单">
+      ))}
+      {!renderNavigation && <nav className="ac-nav" aria-label="主菜单">
         <div className="ac-group">{nav.map(navButton)}</div>
-        {navGroup ? (
-          <div className="ac-group">
-            <span className="ac-label">{navGroup.label}</span>
-            {navGroup.items.map(navButton)}
+        {groups.length ? groups.map(group => (
+          <div className="ac-group" key={group.label}>
+            <span className="ac-label">{group.label}</span>
+            {group.items.map(navButton)}
           </div>
-        ) : chats && chatsLoading ? (
+        )) : chats && chatsLoading ? (
           <ChatsSkeleton />
         ) : chats ? (
           <ChatTree
@@ -668,10 +633,10 @@ export function AppShell({
             {projects.map((name, index) => navButton({ label: name, icon: "folderOpen" }, index))}
           </div>
         ) : null}
-      </nav>
+      </nav>}
       <div className="ac-foot">
         {sideCards ? <GettingStarted groups={setup} /> : null}
-        {rail ? null : <span className="ac-user-anchor">{userMenu}</span>}
+        {!rail && userMenu}
       </div>
     </>
   );
@@ -682,7 +647,7 @@ export function AppShell({
         items={workspaceItems}
         trigger={
           <button className="ac-rail-logo" type="button" aria-label={workspaceName} title={workspaceName}>
-            {workspaceName === workspace && workspaceLogo ? workspaceLogo : <WorkspaceLogo size={30} />}
+            {workspaceName === workspace && workspaceLogo ? workspaceLogo : <WorkspaceLogo size={22} />}
           </button>
         }
       />
@@ -690,13 +655,12 @@ export function AppShell({
       {rail.items.map(railButton)}
       <span className="ac-rail-spacer" />
       {rail.bottom?.map(railButton)}
-      {userMenu}
     </nav>
   ) : null;
 
   const commands = [
-    ...baseCommands(theme === "dark"),
-    goCommands([...nav, ...(navGroup?.items ?? []), ...projects.map((name) => ({ label: name, icon: "folderOpen" as IconName }))]),
+    ...(searchGroups ?? baseCommands(theme === "dark")),
+    goCommands([...nav, ...groups.flatMap(group => group.items), ...projects.map((name) => ({ label: name, icon: "folderOpen" as IconName }))]),
   ];
 
   return (
@@ -723,6 +687,7 @@ export function AppShell({
             setSearch(false);
             if (id.startsWith("go:")) go(id.split(":").slice(2).join(":"));
             else if (id === "theme") setPreference(theme === "dark" ? "light" : "dark", searchButton.current);
+            else onCommand?.(id);
           }}
         />
         <button
@@ -748,16 +713,17 @@ export function AppShell({
             if (narrow) setPanelOpen(false);
           }}
         />
-        <aside className="ac-side" inert={sideHidden || overlay === "panel" || undefined}>
+        <Side className="ac-side" inert={sideHidden || overlay === "panel" || undefined}>
           {rail ? (
             <>
               {railNav}
               <div className="ac-side-col" inert={(collapsed && !folding) || undefined}>{sidebar}</div>
+              {userMenu}
             </>
           ) : (
             sidebar
           )}
-        </aside>
+        </Side>
         {!sideHidden && !narrow && !collapsed && !folding ? (
           <Resizer edge="left" label="调整侧栏宽度" value={sideWidth} initial={side.default} min={side.min} max={side.max} onChange={setSideWidth} onDrag={setResizing} root={app} />
         ) : null}
@@ -787,7 +753,7 @@ export function AppShell({
             </header>
             <div className="ac-panel-body">
               <DismissWorkSheet.Provider value={() => { if (narrow) setPanelOpen(false); }}>
-                <WorkPanes area={workArea} />
+                {!tabs && emptyPanel ? emptyPanel : <WorkPanes area={workArea} />}
               </DismissWorkSheet.Provider>
             </div>
           </aside>

@@ -31,7 +31,7 @@ export function NewsCards({ workspace, onMore }: { workspace: string; onMore: ()
             aria-label="关闭"
             onClick={() => {
               if (count === 1) {
-                const next = card.current?.closest(".ac-side, .ac-side-col")?.querySelector<HTMLElement>(".ac-steps, .ac-user");
+                const next = card.current?.closest(".ac-side, .ac-side-col")?.querySelector<HTMLElement>(".ac-steps, .ksb-account > button");
                 window.setTimeout(() => next?.focus({ preventScroll: true }));
               }
               setCount((value) => value - 1);

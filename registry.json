@@ -8322,6 +8322,11 @@
           "type": "registry:file"
         },
         {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/sidebar-resizer.tsx",
           "target": "@components/templates/sidebar-resizer.tsx",
           "type": "registry:component"
@@ -8337,6 +8342,41 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "target": "@ui/kalos-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
+        },
+        {
           "path": "components/templates/sidebar-resizer-colors.css",
           "target": "@components/templates/sidebar-resizer-colors.css",
           "type": "registry:file"
@@ -8345,6 +8385,21 @@
           "path": "components/templates/sidebar-resizer.css",
           "target": "@components/templates/sidebar-resizer.css",
           "type": "registry:file"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-highlight.ts",
+          "target": "@ui/kalos-highlight.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -8477,6 +8532,11 @@
           "type": "registry:component"
         },
         {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/ai-chat-shell/menu.tsx",
           "target": "@components/templates/ai-chat-shell/menu.tsx",
           "type": "registry:component"
@@ -8512,6 +8572,41 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "target": "@ui/kalos-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
+        },
+        {
           "path": "components/templates/ai-chat-shell/doc-editor.tsx",
           "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
           "type": "registry:component"
@@ -8519,6 +8614,16 @@
         {
           "path": "components/templates/ai-chat-shell/sheet.tsx",
           "target": "@components/templates/ai-chat-shell/sheet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
           "type": "registry:component"
         },
         {
@@ -8530,6 +8635,11 @@
           "path": "components/templates/ai-chat-shell/formula.ts",
           "target": "@components/templates/ai-chat-shell/formula.ts",
           "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-highlight.ts",
+          "target": "@ui/kalos-highlight.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -8540,7 +8650,8 @@
       "description": "时间段切换后图表与明细同步刷新；图例可点选组合趋势，点击表格行聚焦单个系列，加载时保留占位。",
       "dependencies": [
         "@base-ui/react@^1.9.0",
-        "@fontsource/inter@^5.3.0"
+        "@fontsource/inter@^5.3.0",
+        "lucide-react@^1.70.0"
       ],
       "devDependencies": [],
       "files": [
@@ -8655,6 +8766,11 @@
           "type": "registry:component"
         },
         {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/ai-chat-shell/side-cards.tsx",
           "target": "@components/templates/ai-chat-shell/side-cards.tsx",
           "type": "registry:component"
@@ -8675,6 +8791,41 @@
           "type": "registry:file"
         },
         {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "target": "@ui/kalos-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
+        },
+        {
           "path": "components/templates/ai-chat-shell/doc-editor.tsx",
           "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
           "type": "registry:component"
@@ -8685,6 +8836,16 @@
           "type": "registry:component"
         },
         {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/ai-chat-shell/toolbar.tsx",
           "target": "@components/templates/ai-chat-shell/toolbar.tsx",
           "type": "registry:component"
@@ -8692,6 +8853,11 @@
         {
           "path": "components/templates/ai-chat-shell/formula.ts",
           "target": "@components/templates/ai-chat-shell/formula.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-highlight.ts",
+          "target": "@ui/kalos-highlight.ts",
           "type": "registry:component"
         }
       ]
@@ -8867,6 +9033,11 @@
           "type": "registry:component"
         },
         {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/ai-chat-shell/side-cards.tsx",
           "target": "@components/templates/ai-chat-shell/side-cards.tsx",
           "type": "registry:component"
@@ -8917,6 +9088,31 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
+        },
+        {
           "path": "components/templates/ai-chat-shell/doc-editor.tsx",
           "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
           "type": "registry:component"
@@ -8939,6 +9135,16 @@
         {
           "path": "components/ui/separator.tsx",
           "target": "@ui/separator.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
           "type": "registry:component"
         },
         {
@@ -9068,6 +9274,11 @@
           "type": "registry:component"
         },
         {
+          "path": "components/templates/dashboard-analytics/brand-icons.tsx",
+          "target": "@components/templates/dashboard-analytics/brand-icons.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/ai-chat-shell/brand.tsx",
           "target": "@components/templates/ai-chat-shell/brand.tsx",
           "type": "registry:component"
@@ -9090,6 +9301,11 @@
         {
           "path": "components/templates/ai-chat-shell/command.tsx",
           "target": "@components/templates/ai-chat-shell/command.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
           "type": "registry:component"
         },
         {
@@ -9138,6 +9354,41 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "target": "@ui/kalos-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
+        },
+        {
           "path": "components/templates/ai-chat-shell/toolbar.tsx",
           "target": "@components/templates/ai-chat-shell/toolbar.tsx",
           "type": "registry:component"
@@ -9163,11 +9414,6 @@
           "type": "registry:component"
         },
         {
-          "path": "components/ui/kalos-styles.ts",
-          "target": "@ui/kalos-styles.ts",
-          "type": "registry:component"
-        },
-        {
           "path": "components/ui/kalos-select-focus.ts",
           "target": "@ui/kalos-select-focus.ts",
           "type": "registry:component"
@@ -9183,6 +9429,16 @@
           "type": "registry:component"
         },
         {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/ui/button.tsx",
           "target": "@ui/button.tsx",
           "type": "registry:component"
@@ -9195,11 +9451,6 @@
         {
           "path": "components/ui/separator.tsx",
           "target": "@ui/separator.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "components/ui/kalos-portal-class.ts",
-          "target": "@ui/kalos-portal-class.ts",
           "type": "registry:component"
         }
       ]
@@ -9425,6 +9676,11 @@
           "type": "registry:component"
         },
         {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/ai-chat-shell/side-cards.tsx",
           "target": "@components/templates/ai-chat-shell/side-cards.tsx",
           "type": "registry:component"
@@ -9530,6 +9786,21 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
+        },
+        {
           "path": "components/templates/ai-chat-shell/doc-editor.tsx",
           "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
           "type": "registry:component"
@@ -9565,6 +9836,11 @@
           "type": "registry:component"
         },
         {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/ai-chat-shell/toolbar.tsx",
           "target": "@components/templates/ai-chat-shell/toolbar.tsx",
           "type": "registry:component"
@@ -9577,12 +9853,788 @@
       ]
     },
     {
+      "name": "kalos-dashboard-mail-inbox",
+      "type": "registry:block",
+      "title": "Dashboard/MailInbox",
+      "description": "按渠道或团队成员查看邮件，分配负责人、批量归档，在独立标签页中起草回复。",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "@fontsource/inter@^5.3.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.2.5",
+        "lucide-react@^1.70.0",
+        "motion@^14.10.1"
+      ],
+      "devDependencies": [],
+      "files": [
+        {
+          "path": "components/templates/dashboard-mail-inbox/addresses.tsx",
+          "target": "@components/templates/dashboard-mail-inbox/addresses.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-mail-inbox/attachment.tsx",
+          "target": "@components/templates/dashboard-mail-inbox/attachment.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-mail-inbox/colors.css",
+          "target": "@components/templates/dashboard-mail-inbox/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-mail-inbox/compose.tsx",
+          "target": "@components/templates/dashboard-mail-inbox/compose.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-mail-inbox/data.ts",
+          "target": "@components/templates/dashboard-mail-inbox/data.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-mail-inbox/index.tsx",
+          "target": "@components/templates/dashboard-mail-inbox/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-mail-inbox/list.tsx",
+          "target": "@components/templates/dashboard-mail-inbox/list.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-mail-inbox/mail-icons.tsx",
+          "target": "@components/templates/dashboard-mail-inbox/mail-icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-mail-inbox/panel.css",
+          "target": "@components/templates/dashboard-mail-inbox/panel.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-mail-inbox/parts.tsx",
+          "target": "@components/templates/dashboard-mail-inbox/parts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-mail-inbox/reader.tsx",
+          "target": "@components/templates/dashboard-mail-inbox/reader.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-mail-inbox/screen.css",
+          "target": "@components/templates/dashboard-mail-inbox/screen.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-mail-inbox/settings.tsx",
+          "target": "@components/templates/dashboard-mail-inbox/settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "LICENSE",
+          "target": "@components/kalos-ui/LICENSE",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/app-shell.tsx",
+          "target": "@components/templates/ai-chat-shell/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/brand.tsx",
+          "target": "@components/templates/ai-chat-shell/brand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.tsx",
+          "target": "@components/templates/ai-chat-shell/menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/index.tsx",
+          "target": "@components/templates/sidebar-shared/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-breadcrumb.tsx",
+          "target": "@components/kalos-breadcrumb.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/icons.tsx",
+          "target": "@components/templates/ai-chat-shell/icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.tsx",
+          "target": "@components/templates/ai-chat-shell/workspace.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/template-mode-context.ts",
+          "target": "@components/templates/template-mode-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/tokens.css",
+          "target": "@components/templates/ai-chat-shell/tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/shell.css",
+          "target": "@components/templates/ai-chat-shell/shell.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.css",
+          "target": "@components/templates/ai-chat-shell/menu.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.css",
+          "target": "@components/templates/ai-chat-shell/command.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.css",
+          "target": "@components/templates/ai-chat-shell/workspace.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-analytics/brand-icons.tsx",
+          "target": "@components/templates/dashboard-analytics/brand-icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "target": "@ui/kalos-workspace-logo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/dialog.tsx",
+          "target": "@ui/dialog.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "target": "@ui/kalos-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-button.tsx",
+          "target": "@components/kalos-button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-input.tsx",
+          "target": "@components/kalos-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-switch.tsx",
+          "target": "@components/kalos-switch.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/colors.css",
+          "target": "@components/templates/dashboard-table/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/use-theme-reveal.ts",
+          "target": "@components/use-theme-reveal.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tree.tsx",
+          "target": "@components/templates/ai-chat-shell/chat-tree.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.tsx",
+          "target": "@components/templates/ai-chat-shell/command.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.tsx",
+          "target": "@components/templates/ai-chat-shell/side-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/sidebar.css",
+          "target": "@components/templates/sidebar-shared/sidebar.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/ui/kalos-glyph.tsx",
+          "target": "@ui/kalos-glyph.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-breadcrumb-styles.ts",
+          "target": "@ui/kalos-breadcrumb-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/doc-editor.tsx",
+          "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/sheet.tsx",
+          "target": "@components/templates/ai-chat-shell/sheet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/template-preview-modes.ts",
+          "target": "@lib/template-preview-modes.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tokens.css",
+          "target": "@components/templates/ai-chat-shell/chat-tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "target": "@ui/button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-field-message.tsx",
+          "target": "@ui/kalos-field-message.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/input-group.tsx",
+          "target": "@ui/input-group.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/field.tsx",
+          "target": "@ui/field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/switch.tsx",
+          "target": "@ui/switch.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/toolbar.tsx",
+          "target": "@components/templates/ai-chat-shell/toolbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/formula.ts",
+          "target": "@components/templates/ai-chat-shell/formula.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/input.tsx",
+          "target": "@ui/input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/label.tsx",
+          "target": "@ui/label.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/separator.tsx",
+          "target": "@ui/separator.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-highlight.ts",
+          "target": "@ui/kalos-highlight.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kalos-dashboard-task-board",
+      "type": "registry:block",
+      "title": "Dashboard/TaskBoard",
+      "description": "拖动任务调整优先级，在看板与列表间切换，按标题或评论数排序。打开任务可分派负责人、跟踪子任务和评论。",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "@fontsource/inter@^5.3.0",
+        "lucide-react@^1.70.0"
+      ],
+      "devDependencies": [],
+      "files": [
+        {
+          "path": "components/templates/dashboard-task-board/colors.css",
+          "target": "@components/templates/dashboard-task-board/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-task-board/data.ts",
+          "target": "@components/templates/dashboard-task-board/data.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-task-board/editor.tsx",
+          "target": "@components/templates/dashboard-task-board/editor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-task-board/fields.tsx",
+          "target": "@components/templates/dashboard-task-board/fields.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-task-board/index.tsx",
+          "target": "@components/templates/dashboard-task-board/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-task-board/screen.css",
+          "target": "@components/templates/dashboard-task-board/screen.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "LICENSE",
+          "target": "@components/kalos-ui/LICENSE",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/app-shell.tsx",
+          "target": "@components/templates/ai-chat-shell/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.tsx",
+          "target": "@components/templates/ai-chat-shell/menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/icons.tsx",
+          "target": "@components/templates/ai-chat-shell/icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/template-mode-context.ts",
+          "target": "@components/templates/template-mode-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/tokens.css",
+          "target": "@components/templates/ai-chat-shell/tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/shell.css",
+          "target": "@components/templates/ai-chat-shell/shell.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.css",
+          "target": "@components/templates/ai-chat-shell/menu.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.css",
+          "target": "@components/templates/ai-chat-shell/command.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.css",
+          "target": "@components/templates/ai-chat-shell/side-cards.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.css",
+          "target": "@components/templates/ai-chat-shell/workspace.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "target": "@ui/kalos-workspace-logo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/use-theme-reveal.ts",
+          "target": "@components/use-theme-reveal.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tree.tsx",
+          "target": "@components/templates/ai-chat-shell/chat-tree.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.tsx",
+          "target": "@components/templates/ai-chat-shell/command.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.tsx",
+          "target": "@components/templates/ai-chat-shell/side-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.tsx",
+          "target": "@components/templates/ai-chat-shell/workspace.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/template-preview-modes.ts",
+          "target": "@lib/template-preview-modes.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tokens.css",
+          "target": "@components/templates/ai-chat-shell/chat-tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/brand.tsx",
+          "target": "@components/templates/ai-chat-shell/brand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "target": "@ui/kalos-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/doc-editor.tsx",
+          "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/sheet.tsx",
+          "target": "@components/templates/ai-chat-shell/sheet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/toolbar.tsx",
+          "target": "@components/templates/ai-chat-shell/toolbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/formula.ts",
+          "target": "@components/templates/ai-chat-shell/formula.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-highlight.ts",
+          "target": "@ui/kalos-highlight.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kalos-dashboard-database",
+      "type": "registry:block",
+      "title": "Dashboard/Database",
+      "description": "按阶段和国家筛选企业，比较团队增长与匹配度，在右侧标签页切换查看企业档案和动态。",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "@fontsource/inter@^5.3.0",
+        "lucide-react@^1.70.0"
+      ],
+      "devDependencies": [],
+      "files": [
+        {
+          "path": "components/templates/dashboard-database/accounts.tsx",
+          "target": "@components/templates/dashboard-database/accounts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-database/colors.css",
+          "target": "@components/templates/dashboard-database/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/dashboard-database/index.tsx",
+          "target": "@components/templates/dashboard-database/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-database/screen.css",
+          "target": "@components/templates/dashboard-database/screen.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "LICENSE",
+          "target": "@components/kalos-ui/LICENSE",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/app-shell.tsx",
+          "target": "@components/templates/ai-chat-shell/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "target": "@ui/kalos-workspace-logo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/icons.tsx",
+          "target": "@components/templates/ai-chat-shell/icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.tsx",
+          "target": "@components/templates/ai-chat-shell/menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.tsx",
+          "target": "@components/templates/ai-chat-shell/workspace.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/template-mode-context.ts",
+          "target": "@components/templates/template-mode-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/tokens.css",
+          "target": "@components/templates/ai-chat-shell/tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/shell.css",
+          "target": "@components/templates/ai-chat-shell/shell.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.css",
+          "target": "@components/templates/ai-chat-shell/menu.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.css",
+          "target": "@components/templates/ai-chat-shell/command.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.css",
+          "target": "@components/templates/ai-chat-shell/side-cards.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.css",
+          "target": "@components/templates/ai-chat-shell/workspace.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/use-theme-reveal.ts",
+          "target": "@components/use-theme-reveal.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tree.tsx",
+          "target": "@components/templates/ai-chat-shell/chat-tree.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.tsx",
+          "target": "@components/templates/ai-chat-shell/command.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.tsx",
+          "target": "@components/templates/ai-chat-shell/side-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/doc-editor.tsx",
+          "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/sheet.tsx",
+          "target": "@components/templates/ai-chat-shell/sheet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/template-preview-modes.ts",
+          "target": "@lib/template-preview-modes.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tokens.css",
+          "target": "@components/templates/ai-chat-shell/chat-tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/brand.tsx",
+          "target": "@components/templates/ai-chat-shell/brand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "target": "@ui/kalos-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/toolbar.tsx",
+          "target": "@components/templates/ai-chat-shell/toolbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/formula.ts",
+          "target": "@components/templates/ai-chat-shell/formula.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-highlight.ts",
+          "target": "@ui/kalos-highlight.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "kalos-aichat-start",
       "type": "registry:block",
       "title": "AIChat/Start",
       "description": "输入框配合快捷操作发起对话，生成内容在右侧工作区并排展开，输入区支持附件。",
       "dependencies": [
-        "@base-ui/react@^1.9.0"
+        "@base-ui/react@^1.9.0",
+        "lucide-react@^1.70.0"
       ],
       "devDependencies": [],
       "files": [
@@ -9722,6 +10774,11 @@
           "type": "registry:component"
         },
         {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/ai-chat-shell/menu.tsx",
           "target": "@components/templates/ai-chat-shell/menu.tsx",
           "type": "registry:component"
@@ -9755,6 +10812,528 @@
           "path": "components/templates/ai-chat-shell/formula.ts",
           "target": "@components/templates/ai-chat-shell/formula.ts",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "target": "@ui/kalos-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-highlight.ts",
+          "target": "@ui/kalos-highlight.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kalos-agent-assistant-overview",
+      "type": "registry:block",
+      "title": "Agent/AssistantOverview",
+      "description": "按天查看对话活跃度和额度用量，继续最近的对话，或在工作区打开生成的文件。",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "lucide-react@^1.70.0"
+      ],
+      "devDependencies": [],
+      "files": [
+        {
+          "path": "components/templates/agent-assistant-overview/activity.tsx",
+          "target": "@components/templates/agent-assistant-overview/activity.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/agent-assistant-overview/board.tsx",
+          "target": "@components/templates/agent-assistant-overview/board.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/agent-assistant-overview/index.tsx",
+          "target": "@components/templates/agent-assistant-overview/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/agent-assistant-overview/overview.css",
+          "target": "@components/templates/agent-assistant-overview/overview.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "LICENSE",
+          "target": "@components/kalos-ui/LICENSE",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/app-shell.tsx",
+          "target": "@components/templates/ai-chat-shell/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/icons.tsx",
+          "target": "@components/templates/ai-chat-shell/icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.tsx",
+          "target": "@components/templates/ai-chat-shell/workspace.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "target": "@ui/kalos-workspace-logo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/template-mode-context.ts",
+          "target": "@components/templates/template-mode-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/assistant-shell.tsx",
+          "target": "@components/templates/ai-chat-shell/assistant-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/composer.tsx",
+          "target": "@components/templates/ai-chat-shell/composer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/aichat-start/index.tsx",
+          "target": "@components/templates/aichat-start/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/aichat-start/data.ts",
+          "target": "@components/templates/aichat-start/data.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/use-theme-reveal.ts",
+          "target": "@components/use-theme-reveal.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tree.tsx",
+          "target": "@components/templates/ai-chat-shell/chat-tree.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.tsx",
+          "target": "@components/templates/ai-chat-shell/command.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.tsx",
+          "target": "@components/templates/ai-chat-shell/menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.tsx",
+          "target": "@components/templates/ai-chat-shell/side-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/doc-editor.tsx",
+          "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/sheet.tsx",
+          "target": "@components/templates/ai-chat-shell/sheet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/template-preview-modes.ts",
+          "target": "@lib/template-preview-modes.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/brand.tsx",
+          "target": "@components/templates/ai-chat-shell/brand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-start.tsx",
+          "target": "@components/templates/ai-chat-shell/chat-start.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/aichat-start/thinking.tsx",
+          "target": "@components/templates/aichat-start/thinking.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/tokens.css",
+          "target": "@components/templates/ai-chat-shell/tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/shell.css",
+          "target": "@components/templates/ai-chat-shell/shell.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.css",
+          "target": "@components/templates/ai-chat-shell/menu.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.css",
+          "target": "@components/templates/ai-chat-shell/command.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.css",
+          "target": "@components/templates/ai-chat-shell/side-cards.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.css",
+          "target": "@components/templates/ai-chat-shell/workspace.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/composer.css",
+          "target": "@components/templates/ai-chat-shell/composer.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/aichat-start/thinking.css",
+          "target": "@components/templates/aichat-start/thinking.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/aichat-start/start.css",
+          "target": "@components/templates/aichat-start/start.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "target": "@ui/kalos-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/toolbar.tsx",
+          "target": "@components/templates/ai-chat-shell/toolbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/formula.ts",
+          "target": "@components/templates/ai-chat-shell/formula.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-start.css",
+          "target": "@components/templates/ai-chat-shell/chat-start.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tokens.css",
+          "target": "@components/templates/ai-chat-shell/chat-tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-highlight.ts",
+          "target": "@ui/kalos-highlight.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kalos-agent-prompt-explorer",
+      "type": "registry:block",
+      "title": "Agent/PromptExplorer",
+      "description": "搜索提示词或输入网页地址，批量对比月搜索量、全年趋势和品牌提及率。",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "@fontsource/inter@^5.3.0",
+        "lucide-react@^1.70.0"
+      ],
+      "devDependencies": [],
+      "files": [
+        {
+          "path": "components/templates/agent-prompt-explorer/colors.css",
+          "target": "@components/templates/agent-prompt-explorer/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/agent-prompt-explorer/data.ts",
+          "target": "@components/templates/agent-prompt-explorer/data.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/agent-prompt-explorer/index.tsx",
+          "target": "@components/templates/agent-prompt-explorer/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/agent-prompt-explorer/lists.tsx",
+          "target": "@components/templates/agent-prompt-explorer/lists.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/agent-prompt-explorer/screen.css",
+          "target": "@components/templates/agent-prompt-explorer/screen.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "LICENSE",
+          "target": "@components/kalos-ui/LICENSE",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/app-shell.tsx",
+          "target": "@components/templates/ai-chat-shell/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/icons.tsx",
+          "target": "@components/templates/ai-chat-shell/icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/template-mode-context.ts",
+          "target": "@components/templates/template-mode-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/tokens.css",
+          "target": "@components/templates/ai-chat-shell/tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/shell.css",
+          "target": "@components/templates/ai-chat-shell/shell.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.css",
+          "target": "@components/templates/ai-chat-shell/menu.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.css",
+          "target": "@components/templates/ai-chat-shell/command.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.css",
+          "target": "@components/templates/ai-chat-shell/side-cards.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.css",
+          "target": "@components/templates/ai-chat-shell/workspace.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/ui/kalos-workspace-logo.tsx",
+          "target": "@ui/kalos-workspace-logo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/use-theme-reveal.ts",
+          "target": "@components/use-theme-reveal.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tree.tsx",
+          "target": "@components/templates/ai-chat-shell/chat-tree.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/command.tsx",
+          "target": "@components/templates/ai-chat-shell/command.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/menu.tsx",
+          "target": "@components/templates/ai-chat-shell/menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/side-cards.tsx",
+          "target": "@components/templates/ai-chat-shell/side-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/workspace.tsx",
+          "target": "@components/templates/ai-chat-shell/workspace.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/template-preview-modes.ts",
+          "target": "@lib/template-preview-modes.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/chat-tokens.css",
+          "target": "@components/templates/ai-chat-shell/chat-tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/brand.tsx",
+          "target": "@components/templates/ai-chat-shell/brand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "target": "@ui/kalos-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/doc-editor.tsx",
+          "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/sheet.tsx",
+          "target": "@components/templates/ai-chat-shell/sheet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/toolbar.tsx",
+          "target": "@components/templates/ai-chat-shell/toolbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/ai-chat-shell/formula.ts",
+          "target": "@components/templates/ai-chat-shell/formula.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-highlight.ts",
+          "target": "@ui/kalos-highlight.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -9764,7 +11343,8 @@
       "title": "AIChat/DoubleSidebar",
       "description": "左侧会话列表切换对话，回复内联展示工具调用，右侧编辑器同时打开生成的文件，两侧可独立滚动。",
       "dependencies": [
-        "@base-ui/react@^1.9.0"
+        "@base-ui/react@^1.9.0",
+        "lucide-react@^1.70.0"
       ],
       "devDependencies": [],
       "files": [
@@ -9899,6 +11479,11 @@
           "type": "registry:component"
         },
         {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/ai-chat-shell/side-cards.tsx",
           "target": "@components/templates/ai-chat-shell/side-cards.tsx",
           "type": "registry:component"
@@ -9929,6 +11514,41 @@
           "type": "registry:file"
         },
         {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "target": "@ui/kalos-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
+        },
+        {
           "path": "components/templates/ai-chat-shell/toolbar.tsx",
           "target": "@components/templates/ai-chat-shell/toolbar.tsx",
           "type": "registry:component"
@@ -9936,6 +11556,21 @@
         {
           "path": "components/templates/ai-chat-shell/formula.ts",
           "target": "@components/templates/ai-chat-shell/formula.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-highlight.ts",
+          "target": "@ui/kalos-highlight.ts",
           "type": "registry:component"
         }
       ]
@@ -10122,6 +11757,11 @@
           "type": "registry:component"
         },
         {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/ai-chat-shell/menu.tsx",
           "target": "@components/templates/ai-chat-shell/menu.tsx",
           "type": "registry:component"
@@ -10157,6 +11797,41 @@
           "type": "registry:file"
         },
         {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "target": "@ui/kalos-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
+        },
+        {
           "path": "components/templates/ai-chat-shell/toolbar.tsx",
           "target": "@components/templates/ai-chat-shell/toolbar.tsx",
           "type": "registry:component"
@@ -10164,6 +11839,21 @@
         {
           "path": "components/templates/ai-chat-shell/formula.ts",
           "target": "@components/templates/ai-chat-shell/formula.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-highlight.ts",
+          "target": "@ui/kalos-highlight.ts",
           "type": "registry:component"
         }
       ]
@@ -10174,7 +11864,8 @@
       "title": "Agent/WorkflowBuilder",
       "description": "节点列表拖入画布并连线，设置与运行面板可调整高度；试运行按顺序高亮节点，画布支持缩放、搜索和评论。",
       "dependencies": [
-        "@base-ui/react@^1.9.0"
+        "@base-ui/react@^1.9.0",
+        "lucide-react@^1.70.0"
       ],
       "devDependencies": [],
       "files": [
@@ -10349,6 +12040,11 @@
           "type": "registry:component"
         },
         {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/ai-chat-shell/side-cards.tsx",
           "target": "@components/templates/ai-chat-shell/side-cards.tsx",
           "type": "registry:component"
@@ -10379,6 +12075,41 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "target": "@ui/kalos-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
+        },
+        {
           "path": "components/templates/ai-chat-shell/doc-editor.tsx",
           "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
           "type": "registry:component"
@@ -10386,6 +12117,16 @@
         {
           "path": "components/templates/ai-chat-shell/sheet.tsx",
           "target": "@components/templates/ai-chat-shell/sheet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
           "type": "registry:component"
         },
         {
@@ -10406,7 +12147,8 @@
       "title": "Agent/AI-WorkflowBuilder",
       "description": "对话逐步驱动画布生成，选中节点可核对输入与输出；确认后在结果视图中查看，对话与画布保持同步。",
       "dependencies": [
-        "@base-ui/react@^1.9.0"
+        "@base-ui/react@^1.9.0",
+        "lucide-react@^1.70.0"
       ],
       "devDependencies": [],
       "files": [
@@ -10551,6 +12293,11 @@
           "type": "registry:component"
         },
         {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/ai-chat-shell/menu.tsx",
           "target": "@components/templates/ai-chat-shell/menu.tsx",
           "type": "registry:component"
@@ -10581,6 +12328,41 @@
           "type": "registry:file"
         },
         {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "target": "@ui/kalos-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
+        },
+        {
           "path": "components/templates/ai-chat-shell/doc-editor.tsx",
           "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
           "type": "registry:component"
@@ -10588,6 +12370,16 @@
         {
           "path": "components/templates/ai-chat-shell/sheet.tsx",
           "target": "@components/templates/ai-chat-shell/sheet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
           "type": "registry:component"
         },
         {
@@ -10599,6 +12391,11 @@
           "path": "components/templates/ai-chat-shell/formula.ts",
           "target": "@components/templates/ai-chat-shell/formula.ts",
           "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-highlight.ts",
+          "target": "@ui/kalos-highlight.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -10608,7 +12405,8 @@
       "title": "Agent/Agent-Run",
       "description": "多个智能体在画布上分工协作，连线标出任务流转；连接申请和失败重试可在智能体卡片或步骤详情中直接处理，完成前可选择发送或保留草稿。",
       "dependencies": [
-        "@base-ui/react@^1.9.0"
+        "@base-ui/react@^1.9.0",
+        "lucide-react@^1.70.0"
       ],
       "devDependencies": [],
       "files": [
@@ -10728,6 +12526,11 @@
           "type": "registry:component"
         },
         {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/ai-chat-shell/menu.tsx",
           "target": "@components/templates/ai-chat-shell/menu.tsx",
           "type": "registry:component"
@@ -10758,6 +12561,41 @@
           "type": "registry:file"
         },
         {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "target": "@ui/kalos-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
+        },
+        {
           "path": "components/templates/ai-chat-shell/doc-editor.tsx",
           "target": "@components/templates/ai-chat-shell/doc-editor.tsx",
           "type": "registry:component"
@@ -10768,6 +12606,16 @@
           "type": "registry:component"
         },
         {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/ai-chat-shell/toolbar.tsx",
           "target": "@components/templates/ai-chat-shell/toolbar.tsx",
           "type": "registry:component"
@@ -10775,6 +12623,11 @@
         {
           "path": "components/templates/ai-chat-shell/formula.ts",
           "target": "@components/templates/ai-chat-shell/formula.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-highlight.ts",
+          "target": "@ui/kalos-highlight.ts",
           "type": "registry:component"
         }
       ]
@@ -10917,8 +12770,8 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/kalos/kalos-dropdown-menu.tsx",
-          "target": "@components/kalos-dropdown-menu.tsx",
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
           "type": "registry:component"
         },
         {
@@ -10932,19 +12785,19 @@
           "type": "registry:component"
         },
         {
-          "path": "components/templates/dashboard-table/avatars.ts",
-          "target": "@components/templates/dashboard-table/avatars.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "components/templates/sidebar-shared/colors.css",
-          "target": "@components/templates/sidebar-shared/colors.css",
-          "type": "registry:file"
-        },
-        {
           "path": "components/templates/sidebar-shared/sidebar.css",
           "target": "@components/templates/sidebar-shared/sidebar.css",
           "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
         },
         {
           "path": "components/ui/kalos-portal-class.ts",
@@ -10957,9 +12810,19 @@
           "type": "registry:component"
         },
         {
-          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
-          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
           "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
         },
         {
           "path": "components/ui/kalos-glyph.tsx",
@@ -10969,6 +12832,16 @@
         {
           "path": "components/ui/kalos-breadcrumb-styles.ts",
           "target": "@ui/kalos-breadcrumb-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
           "type": "registry:component"
         },
         {
@@ -11005,16 +12878,6 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/kalos/kalos-tooltip.tsx",
-          "target": "@components/kalos-tooltip.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "components/ui/kalos-styles.ts",
-          "target": "@ui/kalos-styles.ts",
-          "type": "registry:component"
-        },
-        {
           "path": "components/templates/sidebar-shared/index.tsx",
           "target": "@components/templates/sidebar-shared/index.tsx",
           "type": "registry:component"
@@ -11025,18 +12888,13 @@
           "type": "registry:component"
         },
         {
-          "path": "components/ui/kalos-tooltip-shared.tsx",
-          "target": "@ui/kalos-tooltip-shared.tsx",
-          "type": "registry:component"
-        },
-        {
           "path": "components/templates/dashboard-analytics/brand-icons.tsx",
           "target": "@components/templates/dashboard-analytics/brand-icons.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/kalos/kalos-dropdown-menu.tsx",
-          "target": "@components/kalos-dropdown-menu.tsx",
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
           "type": "registry:component"
         },
         {
@@ -11050,6 +12908,31 @@
           "type": "registry:component"
         },
         {
+          "path": "components/templates/sidebar-shared/sidebar.css",
+          "target": "@components/templates/sidebar-shared/sidebar.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/ui/kalos-styles.ts",
+          "target": "@ui/kalos-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/dashboard-table/avatars.ts",
           "target": "@components/templates/dashboard-table/avatars.ts",
           "type": "registry:component"
@@ -11060,19 +12943,9 @@
           "type": "registry:file"
         },
         {
-          "path": "components/templates/sidebar-shared/sidebar.css",
-          "target": "@components/templates/sidebar-shared/sidebar.css",
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
           "type": "registry:file"
-        },
-        {
-          "path": "components/ui/kalos-portal-class.ts",
-          "target": "@ui/kalos-portal-class.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
-          "target": "@ui/kalos-dropdown-menu-shared.tsx",
-          "type": "registry:component"
         },
         {
           "path": "components/ui/kalos-glyph.tsx",
@@ -11082,6 +12955,16 @@
         {
           "path": "components/ui/kalos-breadcrumb-styles.ts",
           "target": "@ui/kalos-breadcrumb-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
           "type": "registry:component"
         },
         {
@@ -11148,6 +13031,11 @@
           "type": "registry:component"
         },
         {
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/kalos/kalos-breadcrumb.tsx",
           "target": "@components/kalos-breadcrumb.tsx",
           "type": "registry:component"
@@ -11155,6 +13043,21 @@
         {
           "path": "components/ui/kalos-workspace-logo.tsx",
           "target": "@ui/kalos-workspace-logo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/sidebar.css",
+          "target": "@components/templates/sidebar-shared/sidebar.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/ui/kalos-highlight.ts",
+          "target": "@ui/kalos-highlight.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
           "type": "registry:component"
         },
         {
@@ -11168,14 +13071,9 @@
           "type": "registry:file"
         },
         {
-          "path": "components/templates/sidebar-shared/sidebar.css",
-          "target": "@components/templates/sidebar-shared/sidebar.css",
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
           "type": "registry:file"
-        },
-        {
-          "path": "components/ui/kalos-highlight.ts",
-          "target": "@ui/kalos-highlight.ts",
-          "type": "registry:component"
         },
         {
           "path": "components/ui/kalos-glyph.tsx",
@@ -11185,6 +13083,11 @@
         {
           "path": "components/ui/kalos-breadcrumb-styles.ts",
           "target": "@ui/kalos-breadcrumb-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
           "type": "registry:component"
         }
       ]
@@ -11221,8 +13124,8 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/kalos/kalos-dropdown-menu.tsx",
-          "target": "@components/kalos-dropdown-menu.tsx",
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
           "type": "registry:component"
         },
         {
@@ -11236,19 +13139,19 @@
           "type": "registry:component"
         },
         {
-          "path": "components/templates/dashboard-table/avatars.ts",
-          "target": "@components/templates/dashboard-table/avatars.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "components/templates/sidebar-shared/colors.css",
-          "target": "@components/templates/sidebar-shared/colors.css",
-          "type": "registry:file"
-        },
-        {
           "path": "components/templates/sidebar-shared/sidebar.css",
           "target": "@components/templates/sidebar-shared/sidebar.css",
           "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
         },
         {
           "path": "components/ui/kalos-portal-class.ts",
@@ -11261,9 +13164,19 @@
           "type": "registry:component"
         },
         {
-          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
-          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "path": "components/templates/dashboard-table/avatars.ts",
+          "target": "@components/templates/dashboard-table/avatars.ts",
           "type": "registry:component"
+        },
+        {
+          "path": "components/templates/sidebar-shared/colors.css",
+          "target": "@components/templates/sidebar-shared/colors.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
+          "type": "registry:file"
         },
         {
           "path": "components/ui/kalos-glyph.tsx",
@@ -11273,6 +13186,16 @@
         {
           "path": "components/ui/kalos-breadcrumb-styles.ts",
           "target": "@ui/kalos-breadcrumb-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
           "type": "registry:component"
         },
         {
@@ -11319,8 +13242,8 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/kalos/kalos-dropdown-menu.tsx",
-          "target": "@components/kalos-dropdown-menu.tsx",
+          "path": "components/templates/sidebar-shared/account.tsx",
+          "target": "@components/templates/sidebar-shared/account.tsx",
           "type": "registry:component"
         },
         {
@@ -11334,6 +13257,26 @@
           "type": "registry:component"
         },
         {
+          "path": "components/templates/sidebar-shared/sidebar.css",
+          "target": "@components/templates/sidebar-shared/sidebar.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/kalos/kalos-dropdown-menu.tsx",
+          "target": "@components/kalos-dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/kalos/kalos-tooltip.tsx",
+          "target": "@components/kalos-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-portal-class.ts",
+          "target": "@ui/kalos-portal-class.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "components/templates/dashboard-table/avatars.ts",
           "target": "@components/templates/dashboard-table/avatars.ts",
           "type": "registry:component"
@@ -11344,19 +13287,9 @@
           "type": "registry:file"
         },
         {
-          "path": "components/templates/sidebar-shared/sidebar.css",
-          "target": "@components/templates/sidebar-shared/sidebar.css",
+          "path": "components/templates/sidebar-shared/account.css",
+          "target": "@components/templates/sidebar-shared/account.css",
           "type": "registry:file"
-        },
-        {
-          "path": "components/ui/kalos-portal-class.ts",
-          "target": "@ui/kalos-portal-class.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
-          "target": "@ui/kalos-dropdown-menu-shared.tsx",
-          "type": "registry:component"
         },
         {
           "path": "components/ui/kalos-glyph.tsx",
@@ -11366,6 +13299,16 @@
         {
           "path": "components/ui/kalos-breadcrumb-styles.ts",
           "target": "@ui/kalos-breadcrumb-styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-dropdown-menu-shared.tsx",
+          "target": "@ui/kalos-dropdown-menu-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/kalos-tooltip-shared.tsx",
+          "target": "@ui/kalos-tooltip-shared.tsx",
           "type": "registry:component"
         },
         {

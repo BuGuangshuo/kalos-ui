@@ -419,9 +419,14 @@ Templates provide full-page React UI. Each installs independently and can be edi
 | [Dashboard/Usage](https://kalosui.vercel.app/templates/dashboard-usage) | Compare token forecasts and agent rankings, then track workflow progress on a timeline. | `npx kalosui@latest add dashboard-usage` |
 | [Dashboard/Mix-A](https://kalosui.vercel.app/templates/dashboard-mix-a) | Compare model runs, tokens, cost and success rates with linked charts and table rows | `npx kalosui@latest add dashboard-mix-a` |
 | [Dashboard/Mix-B](https://kalosui.vercel.app/templates/dashboard-mix-b) | Compare prompt versions, review changes and replay a test suite | `npx kalosui@latest add dashboard-mix-b` |
+| [Dashboard/MailInbox](https://kalosui.vercel.app/templates/dashboard-mail-inbox) | Filter by channel or teammate, assign messages and draft replies | `npx kalosui@latest add dashboard-mail-inbox` |
+| [Dashboard/TaskBoard](https://kalosui.vercel.app/templates/dashboard-task-board) | Drag tasks between priority columns, switch views and track subtasks | `npx kalosui@latest add dashboard-task-board` |
+| [Dashboard/Database](https://kalosui.vercel.app/templates/dashboard-database) | Filter account signals, compare fit scores and review company profiles | `npx kalosui@latest add dashboard-database` |
 | [Dashboard/Card](https://kalosui.vercel.app/templates/dashboard-card) | Agent roster, recent tasks and run controls | `npx kalosui@latest add dashboard-card` |
 | [Dashboard/Table](https://kalosui.vercel.app/templates/dashboard-table) | Editable CRM tables, multi-cell selection and undo | `npx kalosui@latest add dashboard-table` |
 | [AIChat/Start](https://kalosui.vercel.app/templates/aichat-start) | Assistant home with suggested prompts and chat entry | `npx kalosui@latest add aichat-start` |
+| [Agent/AssistantOverview](https://kalosui.vercel.app/templates/agent-assistant-overview) | Start a chat, review activity and usage, and open generated files | `npx kalosui@latest add agent-assistant-overview` |
+| [Agent/PromptExplorer](https://kalosui.vercel.app/templates/agent-prompt-explorer) | Explore prompts and compare search trends and brand mentions in bulk | `npx kalosui@latest add agent-prompt-explorer` |
 | [AIChat/DoubleSidebar](https://kalosui.vercel.app/templates/aichat-double-sidebar) | AI conversation with a two-sidebar workspace | `npx kalosui@latest add aichat-double-sidebar` |
 | [Agent/Thread](https://kalosui.vercel.app/templates/agent-thread) | Agent conversation with task progress and decisions | `npx kalosui@latest add agent-thread` |
 | [Agent/WorkflowBuilder](https://kalosui.vercel.app/templates/agent-workflow-builder) | Workflow canvas with editable nodes, branches and test runs | `npx kalosui@latest add agent-workflow-builder` |

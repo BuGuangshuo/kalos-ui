@@ -1,0 +1,870 @@
+.mi-screen .ac-panel-body {
+  background: var(--ac-panel);
+  overflow: visible;
+  min-width: 0;
+}
+.mi-screen .ac-pane {
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+.mi-screen .ac-tab-new {
+  display: none;
+}
+.mi-screen .ac-tab-name {
+  mask-image: linear-gradient(to left, transparent 4px, black 20px);
+}
+.mi-tab-icon {
+  color: var(--tone);
+  flex: none;
+}
+.mi-screen .ac-tab-close {
+  right: 4px;
+}
+.mi-screen .ac-tab-wrap {
+  flex-shrink: 0;
+}
+.mi-screen .ac-tabs {
+  overflow: hidden;
+}
+.mi-screen .ac-panel-head > .ac-icon-btn {
+  flex: none;
+}
+.mi-no-mail {
+  height: 100%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+  color: var(--ac-muted);
+}
+.mi-no-mail > div {
+  display: flex;
+  margin-bottom: 18px;
+}
+.mi-no-mail > div > * {
+  display: grid;
+  place-items: center;
+  background: var(--ac-card);
+  border-radius: 9px;
+  box-shadow: var(--ac-card-shadow-hover);
+  width: 36px;
+  height: 36px;
+}
+.mi-no-mail > div svg {
+  padding: 10px;
+  transform: translate(4px, 6px) rotate(-12deg);
+  stroke-width: 1.5;
+}
+.mi-no-mail > div svg:last-child {
+  transform: translate(-4px, 6px) rotate(12deg);
+}
+.mi-no-mail > div > span {
+  z-index: 1;
+}
+.mi-no-mail strong {
+  color: var(--ac-strong);
+  font-size: 14px;
+  font-weight: 500;
+}
+.mi-reader,
+.mi-editor {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  color: var(--ac-ink);
+  font-size: 13px;
+  line-height: 20px;
+}
+.mi-screen .mi-actions {
+  padding: 0 5px 10px;
+  gap: 2px;
+  border-bottom: 1px solid var(--ac-line);
+  margin-top: -2px;
+}
+.mi-actions button {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+}
+.mi-actions button:nth-child(5) {
+  margin-left: 13px;
+  position: relative;
+}
+.mi-actions button:nth-child(5):before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 7px;
+  width: 1px;
+  height: 16px;
+  background: var(--ac-line);
+}
+.mi-screen [data-tip] {
+  position: relative;
+}
+.mi-screen [data-tip]:after {
+  position: absolute;
+  content: attr(data-tip);
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translate(-50%, 3px);
+  background: var(--ac-ink);
+  color: var(--ac-on-ink);
+  border-radius: 6px;
+  box-shadow: var(--ac-pop-shadow);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  padding: 4px 8px;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.13s,
+    transform 0.16s var(--ac-ease);
+  z-index: 5;
+}
+.mi-screen [data-tip]:hover:after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 0.35s;
+}
+.mi-thread {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 38px 12px 24px;
+  overscroll-behavior: contain;
+}
+.mi-thread h2 {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--ac-strong);
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.mi-meta,
+.mi-thread header {
+  font-size: 12px;
+  color: var(--ac-muted);
+}
+.mi-thread .mi-meta {
+  gap: 10px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+.mi-thread article {
+  --time-inset: 14px;
+  padding: 4px var(--time-inset) 4px 0;
+}
+.mi-thread article + article {
+  margin-top: 14px;
+}
+.mi-thread article[data-me] {
+  width: 84%;
+  margin-left: auto;
+  padding: 12px var(--time-inset) 13px;
+  border-radius: 12px;
+  background: var(--ac-chip);
+}
+.mi-thread article[data-sent],
+.mi-arrive {
+  animation: mi-arrive 0.36s var(--ac-ease);
+}
+@keyframes mi-arrive {
+  from {
+    transform: translateY(4px);
+    filter: blur(4px);
+    opacity: 0;
+  }
+}
+.mi-thread header {
+  gap: 10px;
+  line-height: 18px;
+}
+.mi-thread header > div {
+  flex: 1;
+  min-width: 0;
+}
+.mi-thread header > div > div,
+.mi-thread header > small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mi-thread header > small {
+  align-self: flex-start;
+  flex: none;
+  gap: 4px;
+}
+.mi-thread strong {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ac-strong);
+  font-weight: 500;
+  flex: none;
+}
+.mi-thread small {
+  display: block;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 17px;
+}
+.mi-thread p {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.mi-note {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ac-mi-notice);
+  background: var(--ac-mi-notice-bg);
+  padding: 9px 12px 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.mi-note[data-summary] {
+  color: var(--ac-ink);
+  background: var(--ac-chip);
+}
+.mi-note div {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  margin-bottom: 4px;
+}
+.mi-editor {
+  border-radius: 10px;
+  box-shadow: var(--ac-mi-compose-shadow);
+  background: var(--ac-mi-compose);
+  container: mi-editor / inline-size;
+}
+.mi-reply {
+  flex: none;
+  background: var(--ac-mi-reply);
+  box-shadow: var(--ac-mi-reply-shadow);
+}
+.mi-reply .mi-meta {
+  padding: 10px 12px 0;
+}
+.mi-reply .mi-person {
+  height: 24px;
+  font-weight: 500;
+  background: var(--ac-chip);
+  border-radius: 999px;
+  color: var(--ac-ink);
+  padding: 0 8px 0 3px;
+  gap: 6px;
+}
+.mi-chip .mi-avatar,
+.mi-person .mi-avatar {
+  width: 18px;
+  height: 18px;
+  font-size: 8px;
+}
+.mi-agent {
+  margin-left: auto;
+  font-weight: 500;
+  color: var(--ac-mi-pixel);
+}
+.mi-editor :is(input, textarea),
+.mi-contacts input {
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  font: inherit;
+  color: var(--ac-ink);
+  resize: none;
+  box-shadow: none;
+  padding: 0;
+}
+.mi-editor :is(input, textarea)::placeholder,
+.mi-contacts input::placeholder {
+  color: var(--ac-faint);
+}
+.mi-reply textarea {
+  field-sizing: content;
+  width: 100%;
+  min-height: 74px;
+  padding: 10px 12px 4px;
+  max-height: min(25vh, 220px);
+}
+.mi-editor footer {
+  padding: 6px 8px 8px;
+  gap: 4px;
+  flex: none;
+}
+.mi-reply footer {
+  font-size: 12px;
+}
+.mi-editor footer .mi-primary,
+.mi-write {
+  font: inherit;
+  font-weight: 500;
+  color: var(--ac-on-ink);
+  padding: 0 10px 0 12px;
+  border-radius: 7px;
+  height: 28px;
+  gap: 6px;
+}
+.mi-editor footer .mi-primary:disabled {
+  opacity: 0.3;
+}
+.mi-reply .mi-write {
+  display: flex;
+  align-items: center;
+  padding-left: 7px;
+  color: var(--ac-ink);
+  transition: background 0.14s;
+}
+.mi-write:hover {
+  background: var(--ac-chip);
+}
+.mi-pixel {
+  display: grid;
+  grid-template-columns: repeat(3, 3px);
+  grid-auto-rows: 3px;
+  gap: 1.5px;
+  align-content: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--ac-mi-pixel);
+}
+.mi-pixel i {
+  background: currentColor;
+}
+.mi-pixel i:last-child {
+  grid-column: 2;
+}
+.mi-ai[data-busy] i,
+.mi-agent i,
+.mi-prompt i {
+  animation: mi-blink 1.2s ease-in-out infinite both;
+}
+@keyframes mi-blink {
+  0%,
+  100% {
+    opacity: 0.16;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.mi-addresses {
+  padding: 12px 14px 10px 16px;
+  border-bottom: 1px solid var(--ac-line);
+  display: grid;
+  gap: 6px;
+}
+.mi-screen .mi-field {
+  gap: 6px;
+  height: 28px;
+}
+.mi-field > span:first-child {
+  flex: none;
+  width: 48px;
+  line-height: 28px;
+  color: var(--ac-muted);
+}
+.mi-chip,
+.mi-add {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  gap: 6px;
+  padding: 0 8px 0 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: background-color 0.14s;
+  min-width: 0;
+}
+.mi-chip {
+  background: var(--ac-chip);
+  font-weight: 500;
+  position: relative;
+}
+.mi-add {
+  flex: none;
+  color: var(--ac-text);
+}
+.mi-add svg {
+  color: var(--ac-muted);
+  stroke-width: 1.5;
+}
+.mi-field button:is(:hover, [data-popup-open]) {
+  background: var(--ac-chip-hover);
+}
+.mi-avatar + .mi-avatar {
+  margin-left: -12px;
+  box-shadow: 0 0 0 1px var(--ac-card);
+}
+.mi-remove span:nth-child(2) {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.mi-remove > svg {
+  position: absolute;
+  right: 8px;
+  opacity: 0;
+  transition: opacity 0.14s;
+}
+.mi-remove:hover > svg {
+  opacity: 1;
+}
+.mi-remove:hover span:nth-child(2) {
+  mask-image: linear-gradient(to left, transparent 12px, black 28px);
+}
+.mi-screen .mi-subject {
+  padding: 4px 14px 4px 16px;
+  height: 41px;
+  border-bottom: 1px solid var(--ac-line);
+  flex: none;
+}
+.mi-subject input,
+.mi-stream {
+  height: 32px;
+  flex: 1;
+  font-weight: 500;
+  line-height: 32px;
+  color: var(--ac-strong);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.mi-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  line-height: 24px;
+}
+.mi-body textarea,
+.mi-output,
+.mi-mirror {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 12px 16px 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.mi-body textarea[data-mirror] {
+  color: transparent;
+}
+.mi-body mark {
+  color: var(--ac-mi-name);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  padding: 2px 5px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+.mi-stream[data-writing="true"]:after,
+.mi-output[data-writing="true"]:after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 16px;
+  background: var(--ac-mi-draft);
+  vertical-align: -2px;
+  margin-left: 1px;
+  animation: mi-blink 0.85s ease infinite;
+}
+.mi-char {
+  animation: mi-letter 0.1s ease-out both;
+}
+@keyframes mi-letter {
+  from {
+    opacity: 0.15;
+    filter: blur(2px);
+  }
+}
+.mi-compose footer {
+  padding: 4px 12px 12px;
+  gap: 6px;
+}
+.mi-compose footer .mi-primary {
+  border-radius: 6px;
+  padding: 0 10px 0 8px;
+}
+.mi-compose footer > .ac-icon-btn {
+  flex: none;
+}
+.mi-screen .mi-ai {
+  padding: 2px;
+  background: var(--ac-mi-raised);
+  box-shadow: var(--ac-mi-compose-shadow);
+  border-radius: 8px;
+  gap: 1px;
+  transition: background 0.14s;
+}
+.mi-screen .mi-ai:has([aria-expanded="true"]) {
+  background: color-mix(in srgb, var(--ac-mi-raised), var(--ac-strong) 3%);
+}
+.mi-screen .mi-ai button {
+  gap: 6px;
+  padding: 0 8px 0 5px;
+  height: 24px;
+  border-radius: 6px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.14s;
+}
+.mi-screen .mi-ai button + button {
+  position: relative;
+  gap: 3px;
+  padding: 0 5px 0 6px;
+  color: var(--ac-muted);
+}
+.mi-ai button + button:before {
+  position: absolute;
+  left: -1px;
+  content: "";
+  width: 1px;
+  height: 12px;
+  background: var(--ac-line-strong);
+}
+.mi-ai button svg:first-child {
+  width: 16px;
+  height: 16px;
+}
+.mi-ai button:is(:enabled:hover, [aria-expanded="true"]) {
+  background: var(--ac-chip);
+}
+.mi-screen .mi-ai button:disabled {
+  opacity: 1;
+}
+.mi-ai[data-busy] [role="status"] {
+  background: linear-gradient(100deg, var(--ac-text) 34%, var(--ac-strong), var(--ac-text) 66%) 100% 0/250% 100%;
+  background-clip: text;
+  color: transparent;
+  animation:
+    mi-arrive 0.26s var(--ac-ease),
+    mi-shine 2s linear infinite;
+}
+.mi-screen .mi-prompt {
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--ac-mi-raised);
+  margin: 0 12px 10px;
+  padding: 0 6px 0 12px;
+  gap: 8px;
+  box-shadow: var(--ac-card-shadow);
+  transition: box-shadow 0.16s;
+  animation: mi-arrive 0.22s var(--ac-ease) both;
+}
+.mi-screen .mi-prompt:focus-within {
+  box-shadow: var(--ac-mi-ask-shadow);
+}
+.mi-prompt input {
+  height: 40px;
+  flex: 1;
+  text-overflow: ellipsis;
+}
+.mi-prompt input::placeholder {
+  color: var(--ac-muted);
+}
+.mi-prompt button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ac-ink);
+  color: var(--ac-on-ink);
+  transition:
+    background 0.15s,
+    color 0.15s,
+    transform 0.15s;
+}
+.mi-screen .mi-prompt button:disabled {
+  background: var(--ac-chip);
+  color: var(--ac-muted);
+  opacity: 1;
+}
+.mi-prompt button:enabled:hover {
+  background: var(--ac-strong);
+}
+.mi-prompt button:enabled:active {
+  transform: scale(0.92);
+}
+.mi-upload {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  align-self: start;
+  padding: 4px 8px;
+  margin: 4px 12px;
+  background: var(--ac-chip);
+  border-radius: 6px;
+}
+.mi-models.ac-menu {
+  width: 180px;
+}
+@container mi-editor (max-width:310px) {
+  .mi-compose footer > .mi-primary span {
+    display: none;
+  }
+}
+.mi-sender.ac-menu,
+.mi-contacts.ac-menu {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ac-ink);
+}
+.mi-sender.ac-menu {
+  flex-direction: row;
+  align-items: center;
+  padding: 10px;
+  gap: 8px;
+  font-weight: 500;
+}
+.mi-sender .mi-avatar {
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+}
+.mi-sender button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--ac-muted);
+}
+.mi-sender button:hover {
+  color: var(--ac-ink);
+}
+.mi-contacts.ac-menu {
+  width: 320px;
+  padding: 0;
+  overflow: hidden;
+}
+.mi-contacts :is(header, footer),
+.mi-contacts > div button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mi-contacts :is(header, footer) {
+  padding: 8px 10px;
+  min-height: 45px;
+  color: var(--ac-muted);
+  justify-content: space-between;
+}
+.mi-contacts header {
+  border-bottom: 1px solid var(--ac-line);
+}
+.mi-contacts header input {
+  flex: 1;
+}
+.mi-contacts header button {
+  padding: 4px;
+}
+.mi-contacts > div {
+  max-height: 196px;
+  padding: 4px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.mi-contacts > div button {
+  height: 38px;
+  border-radius: 7px;
+  padding: 0 8px;
+  text-align: left;
+  width: 100%;
+  font-weight: 500;
+  line-height: 16px;
+  transition: background 0.14s;
+}
+.mi-contacts > div button[data-active] {
+  background: var(--ac-chip);
+}
+.mi-contacts > div .mi-avatar {
+  width: 24px;
+  height: 24px;
+  font-size: 11px;
+}
+.mi-contacts small {
+  display: block;
+  color: var(--ac-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.mi-contacts > div button > svg {
+  margin-left: auto;
+  color: var(--ac-accent);
+}
+.mi-contacts footer {
+  border-top: 1px solid var(--ac-line);
+}
+.mi-contacts footer button {
+  color: var(--ac-on-ink);
+  background: var(--ac-ink);
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+.mi-contacts p {
+  padding: 10px;
+  color: var(--ac-muted);
+}
+.mi-file {
+  overflow: auto;
+  color: var(--ac-ink);
+  padding: 2px;
+}
+.mi-attachment,
+.mi-file header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  text-align: left;
+  line-height: 16px;
+}
+.mi-attachment {
+  margin-top: 12px;
+  background: var(--ac-card);
+  padding: 7px 14px 7px 7px;
+  border-radius: 10px;
+  box-shadow: var(--ac-card-shadow);
+  transition: box-shadow 0.14s;
+}
+.mi-attachment:hover {
+  box-shadow: var(--ac-card-shadow-hover);
+}
+.mi-file-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--ac-mi-needs);
+  flex: none;
+}
+.mi-file-mark span {
+  position: absolute;
+  top: 52%;
+  font-size: 6px;
+  line-height: 7px;
+  font-weight: 600;
+  background: var(--ac-card);
+}
+:is(.mi-attachment, .mi-file) .mi-file-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.mi-file header {
+  padding: 0 4px 12px;
+  border-bottom: 1px solid var(--ac-line);
+  margin-bottom: 14px;
+}
+.mi-file header > span:nth-last-child(2) {
+  margin-left: auto;
+  color: var(--ac-muted);
+}
+.mi-file header button[data-tip]:after {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+:is(.mi-attachment, .mi-file header) strong {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+:is(.mi-attachment, .mi-file header) small {
+  font-size: 11px;
+  color: var(--ac-muted);
+  line-height: 15px;
+}
+.mi-file article {
+  padding: 24px;
+  box-shadow: var(--ac-card-shadow);
+  border-radius: 10px;
+  background: var(--ac-card);
+  font-size: 12px;
+  line-height: 19px;
+}
+.mi-file article h2 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.mi-file article h3 {
+  font-weight: 600;
+  margin: 18px 0 6px;
+}
+.mi-file ul {
+  list-style: disc;
+  padding-left: 18px;
+}
+.mi-file article > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--ac-line);
+  font-weight: 500;
+}
+.mi-file article > div span {
+  color: var(--ac-muted);
+  font-weight: 400;
+}
+@media print {
+  body:has(.mi-screen .ac-pane:not([hidden]) .mi-file) * {
+    visibility: hidden;
+  }
+  .mi-screen .mi-file article,
+  .mi-screen .mi-file article * {
+    visibility: visible !important;
+  }
+  .mi-file article {
+    position: fixed;
+    inset: 0;
+    box-shadow: none;
+  }
+}
+
+.mi-screen .mi-reader .mi-meta .mi-agent {
+  font-weight: 500;
+}
+.mi-screen .mi-reply footer .mi-btn {
+  height: 28px;
+  font-size: 12px;
+}
+.mi-models .ac-menu-check {
+  color: var(--ac-accent);
+}
+.mi-screen .mi-compose .mi-ai:has([data-popup-open]) {
+  background: var(--ac-mi-raised);
+}
+.mi-screen .mi-compose .mi-ai [data-popup-open] {
+  background: var(--ac-chip);
+}
+.mi-screen .mi-compose .mi-output {
+  scrollbar-width: thin;
+}
+.mi-screen .mi-editor .mi-body textarea {
+  font: inherit;
+}
+.mi-contacts > div button:focus-visible {
+  outline-offset: -2px;
+}
+.mi-screen .mi-file header button[data-tip]:after {
+  bottom: 0;
+  right: 100%;
+}

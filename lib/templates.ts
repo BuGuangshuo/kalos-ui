@@ -22,6 +22,10 @@ type Template = {
   sources: TemplateSources;
 };
 
+export function scalesWithParent(template: Template) {
+  return template.category === "Sidebar" || template.slug === "dashboard-mail-inbox";
+}
+
 export const dashboardAnalyticsTemplate: Template = {
   slug: "dashboard-analytics",
   category: "Dashboard",
@@ -107,6 +111,66 @@ export const dashboardCardTemplate: Template = {
   },
 };
 
+export const dashboardMailInboxTemplate: Template = {
+  slug: "dashboard-mail-inbox",
+  category: "Dashboard",
+  href: "/templates/dashboard-mail-inbox",
+  previewHref: "/templates/dashboard-mail-inbox/preview",
+  english: "Dashboard/MailInbox",
+  title: "邮件收件箱",
+  description: "按渠道或团队成员查看邮件，分配负责人、批量归档，在独立标签页中起草回复。",
+  componentName: "KalosDashboardMailInbox",
+  floatingPreview: true,
+  modes: previewModes,
+  sources: {
+    defaultPage: "overview",
+    pages: {
+      overview: { scope: "overview", file: "components/templates/dashboard-mail-inbox/index.tsx" },
+    },
+    fallback: { scope: "overview", file: "components/templates/dashboard-mail-inbox/index.tsx" },
+  },
+};
+
+export const dashboardTaskBoardTemplate: Template = {
+  slug: "dashboard-task-board",
+  category: "Dashboard",
+  href: "/templates/dashboard-task-board",
+  previewHref: "/templates/dashboard-task-board/preview",
+  english: "Dashboard/TaskBoard",
+  title: "任务看板",
+  description: "拖动任务调整优先级，在看板与列表间切换，按标题或评论数排序。打开任务可分派负责人、跟踪子任务和评论。",
+  componentName: "KalosDashboardTaskBoard",
+  floatingPreview: true,
+  modes: previewModes,
+  sources: {
+    defaultPage: "overview",
+    pages: {
+      overview: { scope: "overview", file: "components/templates/dashboard-task-board/index.tsx" },
+    },
+    fallback: { scope: "overview", file: "components/templates/dashboard-task-board/index.tsx" },
+  },
+};
+
+export const dashboardDatabaseTemplate: Template = {
+  slug: "dashboard-database",
+  category: "Dashboard",
+  href: "/templates/dashboard-database",
+  previewHref: "/templates/dashboard-database/preview",
+  english: "Dashboard/Database",
+  title: "客户数据库",
+  description: "按阶段和国家筛选企业，比较团队增长与匹配度，在右侧标签页切换查看企业档案和动态。",
+  componentName: "KalosDashboardDatabase",
+  floatingPreview: true,
+  modes: previewModes,
+  sources: {
+    defaultPage: "overview",
+    pages: {
+      overview: { scope: "overview", file: "components/templates/dashboard-database/index.tsx" },
+    },
+    fallback: { scope: "overview", file: "components/templates/dashboard-database/index.tsx" },
+  },
+};
+
 export const dashboardTableTemplate: Template = {
   slug: "dashboard-table",
   category: "Dashboard",
@@ -139,6 +203,42 @@ export const aiChatStartTemplate: Template = {
     defaultPage: "overview",
     pages: { overview: { scope: "overview", file: "components/templates/aichat-start/index.tsx" } },
     fallback: { scope: "overview", file: "components/templates/aichat-start/index.tsx" },
+  },
+};
+
+export const agentAssistantOverviewTemplate: Template = {
+  slug: "agent-assistant-overview",
+  category: "Agent",
+  href: "/templates/agent-assistant-overview",
+  previewHref: "/templates/agent-assistant-overview/preview",
+  english: "Agent/AssistantOverview",
+  title: "助手概览",
+  description: "按天查看对话活跃度和额度用量，继续最近的对话，或在工作区打开生成的文件。",
+  componentName: "KalosAgentAssistantOverview",
+  floatingPreview: true,
+  modes: previewModes,
+  sources: {
+    defaultPage: "overview",
+    pages: { overview: { scope: "overview", file: "components/templates/agent-assistant-overview/index.tsx" } },
+    fallback: { scope: "overview", file: "components/templates/agent-assistant-overview/index.tsx" },
+  },
+};
+
+export const agentPromptExplorerTemplate: Template = {
+  slug: "agent-prompt-explorer",
+  category: "Agent",
+  href: "/templates/agent-prompt-explorer",
+  previewHref: "/templates/agent-prompt-explorer/preview",
+  english: "Agent/PromptExplorer",
+  title: "提示词探索",
+  description: "搜索提示词或输入网页地址，批量对比月搜索量、全年趋势和品牌提及率。",
+  componentName: "KalosAgentPromptExplorer",
+  floatingPreview: true,
+  modes: previewModes,
+  sources: {
+    defaultPage: "overview",
+    pages: { overview: { scope: "overview", file: "components/templates/agent-prompt-explorer/index.tsx" } },
+    fallback: { scope: "overview", file: "components/templates/agent-prompt-explorer/index.tsx" },
   },
 };
 
@@ -316,7 +416,12 @@ export const templates = [
   dashboardMixBTemplate,
   dashboardCardTemplate,
   dashboardTableTemplate,
+  dashboardMailInboxTemplate,
+  dashboardTaskBoardTemplate,
+  dashboardDatabaseTemplate,
   aiChatStartTemplate,
+  agentAssistantOverviewTemplate,
+  agentPromptExplorerTemplate,
   aiChatDoubleSidebarTemplate,
   agentThreadTemplate,
   agentWorkflowBuilderTemplate,
@@ -331,7 +436,7 @@ export const templates = [
 // 模版首页每个类型只展示一个代表模版
 export const featuredTemplates = [
   dashboardUsageTemplate,
-  aiChatStartTemplate,
+  agentAssistantOverviewTemplate,
   landingPageSvhitTemplate,
-  sidebarTemplates[0],
+  sidebarTemplates[4],
 ] as const;

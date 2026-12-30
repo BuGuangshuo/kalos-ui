@@ -2,36 +2,24 @@
 
 import { useEffect, useState, createContext, useContext, type ReactNode } from "react";
 import {
-  BookOpen,
   ChevronDown,
-  CircleHelp,
-  Keyboard,
-  LogIn,
-  LogOut,
-  MessageSquare,
-  Palette,
-  Sparkles,
-  UserRound,
   ChevronsLeft,
   ChevronsUpDown,
   PanelLeft,
   Plus,
   Search,
-  Settings2,
-  Settings,
   type LucideIcon,
 } from "lucide-react";
 import { GmailMark, SlackMark, HubSpotMark, NotionMark } from "../dashboard-analytics/brand-icons";
-import { KalosDropdownMenu } from "@/registry/kalos/kalos-dropdown-menu";
+import { AccountMenu } from "./account";
+export { Avatar } from "./account";
 import { KalosBreadcrumb } from "@/registry/kalos/kalos-breadcrumb";
 import { WorkspaceLogo } from "@/components/ui/kalos-workspace-logo";
-import { portraits as avatars } from "../dashboard-table/avatars";
-import "./colors.css";
 import "./sidebar.css";
 
 type Variant = "automation" | "platform" | "research" | "support" | "ops";
 type Selection = { title: string; group: string };
-const Navigation = createContext<{
+export const Navigation = createContext<{
   selected: Selection;
   select: (name: string, group?: string) => void;
   collapsed: boolean;
@@ -53,7 +41,7 @@ export function Dots() {
     </span>
   );
 }
-function StripeMark() {
+export function StripeMark() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect width="24" height="24" rx="6" fill="#635BFF"></rect>
@@ -87,9 +75,6 @@ export function Apps({ names }: { names: (keyof typeof brands)[] }) {
       })}
     </span>
   );
-}
-export function Avatar({ id }: { id: number }) {
-  return <span className="ksb-avatar" style={{ backgroundImage: "url(" + avatars[id] + ")" }} />;
 }
 export function Action({
   icon: Icon,
@@ -219,101 +204,12 @@ export function Create({ research = false }: { research?: boolean }) {
     </div>
   );
 }
-const people = {
-  automation: [0, "陈昊", "运维主管"],
-  platform: [1, "顾远", "平台管理员"],
-  research: [2, "林语", "政策研究室"],
-  support: [3, "苏宁", "客服主管"],
-  ops: [4, "何清", "运维主管"],
-} as const;
-
-const accountIcons = {
-  automation: Settings,
-  platform: null,
-  research: ChevronsUpDown,
-  support: Settings,
-  ops: Settings2,
-};
-
-function AccountMenu({ variant, action }: { variant: Variant; action?: ReactNode }) {
-  const [id, person, role] = people[variant];
-  const Indicator = accountIcons[variant];
-  const { select, collapsed } = useNav();
-  const [signedIn, setSignedIn] = useState(true);
-
-  return (
-    <div className="ksb-account">
-      {signedIn ? (
-        <KalosDropdownMenu
-          side="top"
-          align="start"
-          width="max(232px, var(--anchor-width))"
-          aria-label="账户菜单"
-          triggerProps={{ variant: "ghost", "aria-label": `${person}，账户菜单` }}
-          trigger={
-            <>
-              <Avatar id={id} />
-              <span>
-                {person}
-                <small>{role}</small>
-              </span>
-              {Indicator && <span className="ksb-action"><Indicator aria-hidden /></span>}
-            </>
-          }
-          header={
-            <div className="flex items-center gap-2">
-              <Avatar id={id} />
-              <div className="text-[13px] font-medium leading-[18px]">
-                {person}
-                <div className="text-xs font-normal text-muted-foreground">{role}</div>
-              </div>
-            </div>
-          }
-          items={[
-            { value: "升级订阅套餐", label: "升级订阅套餐", icon: <Sparkles /> },
-            { value: "个性化", label: "个性化", icon: <Palette /> },
-            { value: "个人资料", label: "个人资料", icon: <UserRound /> },
-            { value: "设置", label: "设置", icon: <Settings /> },
-            {
-              value: "帮助",
-              label: "帮助",
-              divider: true,
-              icon: <CircleHelp />,
-              submenu: [
-                { value: "帮助中心", label: "帮助中心", icon: <BookOpen /> },
-                { value: "键盘快捷键", label: "键盘快捷键", icon: <Keyboard /> },
-                { value: "反馈问题", label: "反馈问题", icon: <MessageSquare /> },
-              ],
-            },
-            { value: "退出登录", label: "退出登录", icon: <LogOut />, onSelect: () => setSignedIn(false) },
-          ]}
-          onAction={(value) => select(value, "账户")}
-        />
-      ) : (
-        <button
-          type="button"
-          aria-label="登录"
-          onClick={() => {
-            setSignedIn(true);
-            select(person, "账户");
-          }}
-        >
-          <LogIn aria-hidden />
-          <span>登录</span>
-        </button>
-      )}
-      {signedIn && !collapsed && action}
-    </div>
-  );
-}
-
 export function Shell({
   variant,
   group,
   title,
   children,
   footer,
-  accountAction,
   tools,
   section,
 }: {
@@ -322,7 +218,6 @@ export function Shell({
   title: string;
   children: ReactNode;
   footer?: ReactNode;
-  accountAction?: ReactNode;
   tools?: ReactNode;
   section?: string;
 }) {
@@ -360,7 +255,7 @@ export function Shell({
           <div className="ksb-top">
             <button className="ksb-brand" onClick={() => set({ title, group })}>
               <span>
-                <Logo />
+                {variant === "research" ? <WorkspaceLogo size={24} /> : <Logo />}
               </span>
               Kalos UI{variant === "automation" && <small>Pro</small>}
               {(variant === "automation" || variant === "platform") && <ChevronsUpDown />}
@@ -378,7 +273,7 @@ export function Shell({
           </div>
           <nav>{children}</nav>
           {footer && <div className="ksb-foot">{footer}</div>}
-          <AccountMenu variant={variant} action={accountAction} />
+          <AccountMenu variant={variant} collapsed={collapsed} onAction={(value) => select(value, "账户")} />
         </aside>
         <section className="ksb-content">
           <div key={selected.group + selected.title} aria-live="polite">

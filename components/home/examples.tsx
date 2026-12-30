@@ -9,6 +9,11 @@ import {
   MessagesSquare,
   ChartColumn,
   ChartSpline,
+  Inbox,
+  Kanban,
+  Database,
+  Bot,
+  TextSearch,
   LayoutDashboard,
   Users,
   MessageSquareCode,
@@ -33,6 +38,11 @@ import {
   agentWorkflowBuilderTemplate,
   dashboardCardTemplate,
   dashboardUsageTemplate,
+  dashboardMailInboxTemplate,
+  dashboardTaskBoardTemplate,
+  dashboardDatabaseTemplate,
+  agentAssistantOverviewTemplate,
+  agentPromptExplorerTemplate,
   dashboardMixBTemplate,
   dashboardAnalyticsTemplate,
   dashboardMixATemplate,
@@ -42,6 +52,7 @@ import {
   landingPageAction5ProTemplate,
   landingPageSvhitTemplate,
   sidebarTemplates,
+  scalesWithParent,
 } from "@/lib/templates";
 import { KalosTemplateReveal as TemplateReveal } from "@/registry/kalos/kalos-template-reveal";
 import { ComponentGallery } from "./gallery";
@@ -129,6 +140,11 @@ function PreviewGrid({ items }: { items: (typeof showcaseGroups)[number]["items"
 
 const screens = [
   [dashboardUsageTemplate, ChartSpline],
+  [dashboardMailInboxTemplate, Inbox],
+  [dashboardTaskBoardTemplate, Kanban],
+  [dashboardDatabaseTemplate, Database],
+  [agentAssistantOverviewTemplate, Bot],
+  [agentPromptExplorerTemplate, TextSearch],
   [agentAgentRunTemplate, Users],
   [agentAiWorkflowBuilderTemplate, MessageSquareCode],
   [aiChatStartTemplate, Monitor],
@@ -150,12 +166,26 @@ const screens = [
   [sidebarTemplates[4], Activity],
 ] as const;
 function Screens() {
+  const tabs = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const list = tabs.current;
+    const last = list?.querySelector("button:last-child");
+    if (!list || !last) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      list.toggleAttribute("data-more", entry.intersectionRatio < 0.98);
+    }, { root: list, threshold: 0.98 });
+    observer.observe(last);
+    return () => observer.disconnect();
+  }, []);
+
   const [active, setActive] = useState(0);
   const [current, setCurrent] = useState(0);
   const [finished, setFinished] = useState(false);
   const [requested, setRequested] = useState(() => new Set([0]));
   const [loaded, setLoaded] = useState<Set<number>>(() => new Set());
-  const sliding = active !== current;
+  // A fixed thumbnail cannot match both viewport scales. Slide in the live frame directly.
+  const waiting = scalesWithParent(screens[active][0]) && !loaded.has(active);
+  const sliding = active !== current && !waiting;
 
   // Warm one interactive preview at a time after the reveal. A tab can
   // always jump the queue, even while another frame is still loading.
@@ -339,7 +369,7 @@ function Screens() {
         <p>开箱即用的响应式模板，更快地启动项目。具备高效的灵活性、可编辑性和生产就绪性。</p>
       </div>
       <div className="kh-layout" inert={!finished}>
-        <div className="kh-side kh-screen-tabs" data-ready={started}>
+        <div ref={tabs} className="kh-side kh-screen-tabs" data-ready={started}>
           {finished && (
             <span aria-hidden="true" className="kh-screen-indicator"
               style={{ transform: `translateY(calc(${active} * (100% + var(--tab-gap))))` }} />
@@ -376,13 +406,13 @@ function Screens() {
                 return (
                   <div key={template.slug} className="kh-screen-frame"
                     data-motion={incoming ? "enter" : visible && sliding ? "exit" : undefined}
-                    data-loading={opening ? undefined : !ready}
+                    data-loading={opening || scalesWithParent(template) ? undefined : !ready}
                     style={{
                       visibility: visible || incoming ? "visible" : "hidden",
                       "--thumbnail-light": `url("/templates/${template.slug}-${template.fixedTheme ?? "light"}.webp")`,
                       "--thumbnail-dark": `url("/templates/${template.slug}-${template.fixedTheme ?? "dark"}.webp")`,
                     } as CSSProperties}
-                    inert={!visible || sliding || !ready}
+                    inert={!visible || active !== current || !ready}
                     onAnimationEnd={incoming ? () => setCurrent(index) : undefined}
                   >
                     {requested.has(index) && (

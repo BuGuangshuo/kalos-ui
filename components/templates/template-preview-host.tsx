@@ -10,7 +10,18 @@ const isStandalone = () => window.parent === window;
 const clientSnapshot = () => true;
 const serverSnapshot = () => false;
 
-export function TemplatePreviewHost({ modes, floatingPreview, children }: { modes: readonly TemplatePreviewMode[]; floatingPreview?: boolean; children: ReactNode }) {
+// Run before the template markup paints. The iframe canvas can be much narrower than its host.
+const compactViewport = "(width < 1680px)";
+const initialScale = `if (window.frameElement) {
+  document.documentElement.style.setProperty("--ksb-viewport-scale", window.parent.matchMedia("${compactViewport}").matches ? "0.9" : "1");
+}`;
+
+export function TemplatePreviewHost({ modes, floatingPreview, scaleWithParent, children }: {
+  modes: readonly TemplatePreviewMode[];
+  floatingPreview?: boolean;
+  scaleWithParent: boolean;
+  children: ReactNode;
+}) {
   const hydrated = useSyncExternalStore(subscribeFrame, clientSnapshot, serverSnapshot);
   const defaultView = { mode: modes[0], replay: 0 };
   const [view, setView] = useState<{ mode: TemplatePreviewMode; replay: number }>(() => {
@@ -21,6 +32,18 @@ export function TemplatePreviewHost({ modes, floatingPreview, children }: { mode
   const select = useCallback((mode: TemplatePreviewMode) => {
     setView(previous => previous.mode === mode ? previous : { mode, replay: previous.replay + Number(mode === modes[0]) });
   }, [modes]);
+
+  useEffect(() => {
+    if (!scaleWithParent || !window.frameElement) return;
+    const viewport = window.parent.matchMedia(compactViewport);
+    const syncScale = () => document.documentElement.style.setProperty("--ksb-viewport-scale", viewport.matches ? "0.9" : "1");
+    syncScale();
+    viewport.addEventListener("change", syncScale);
+    return () => {
+      viewport.removeEventListener("change", syncScale);
+      document.documentElement.style.removeProperty("--ksb-viewport-scale");
+    };
+  }, [scaleWithParent]);
 
   useEffect(() => {
     if (isStandalone()) return;
@@ -35,7 +58,11 @@ export function TemplatePreviewHost({ modes, floatingPreview, children }: { mode
 
   // Hydrate with the server's default view before applying the fullscreen link's state.
   return <TemplateModeContext.Provider value={hydrated ? view : defaultView}>
+    {scaleWithParent && <script dangerouslySetInnerHTML={{ __html: initialScale }} />}
     {children}
-    {hydrated && (floatingPreview || isStandalone()) && <TemplateModePicker mode={view.mode} modes={modes} onChange={select} floating />}
+    {hydrated && (floatingPreview || isStandalone()) && <TemplateModePicker mode={view.mode} modes={modes} onChange={mode => {
+      select(mode);
+      if (!isStandalone()) window.parent.postMessage({ type: "kalos-template-mode-changed", mode }, window.location.origin);
+    }} floating />}
   </TemplateModeContext.Provider>;
 }

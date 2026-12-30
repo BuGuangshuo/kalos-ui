@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import tokens from "@/design/tokens.json";
 import sitePackage from "@/package.json";
-import { sidebarTemplates, landingPageSvhitTemplate, landingPageAction5ProTemplate, landingPageIMCTemplate, dashboardUsageTemplate, aiChatStartTemplate, aiChatDoubleSidebarTemplate, agentThreadTemplate, dashboardCardTemplate, dashboardTableTemplate, agentWorkflowBuilderTemplate, agentAiWorkflowBuilderTemplate, agentAgentRunTemplate, dashboardMixATemplate, dashboardMixBTemplate, dashboardAnalyticsTemplate } from "@/lib/templates";
+import { sidebarTemplates, landingPageSvhitTemplate, landingPageAction5ProTemplate, landingPageIMCTemplate, dashboardUsageTemplate, aiChatStartTemplate, agentAssistantOverviewTemplate, agentPromptExplorerTemplate, aiChatDoubleSidebarTemplate, agentThreadTemplate, dashboardCardTemplate, dashboardMailInboxTemplate, dashboardTaskBoardTemplate, dashboardDatabaseTemplate, dashboardTableTemplate, agentWorkflowBuilderTemplate, agentAiWorkflowBuilderTemplate, agentAgentRunTemplate, dashboardMixATemplate, dashboardMixBTemplate, dashboardAnalyticsTemplate } from "@/lib/templates";
 import { templateSourceFile } from "@/lib/template-source";
 
 export type TemplateFile = { path: string; content: string };
@@ -130,7 +130,7 @@ export async function getDashboardAnalyticsSourceFiles(complete = false): Promis
   // Show the same files as shadcn add, using the default standalone project's aliases.
   const files = item.files.map(templateSourceFile);
   if (complete) return standaloneFiles(files, dashboardAnalyticsTemplate);
-  return files.filter(file => file.path.startsWith(`components/templates/${dashboardAnalyticsTemplate.slug}/`) && !file.path.includes("/licenses/"));
+  return files.filter(file => file.path !== "components/kalos-ui/LICENSE");
 }
 
 const sharedShellItems = {
@@ -146,9 +146,26 @@ const sharedShellItems = {
   "dashboard-mix-a": { template: dashboardMixATemplate, load: () => import("@/public/r/base-ui/kalos-dashboard-mix-a.json") },
   "dashboard-mix-b": { template: dashboardMixBTemplate, load: () => import("@/public/r/base-ui/kalos-dashboard-mix-b.json") },
   "aichat-start": { template: aiChatStartTemplate, load: () => import("@/public/r/base-ui/kalos-aichat-start.json") },
+  "agent-assistant-overview": { template: agentAssistantOverviewTemplate, load: () => import("@/public/r/base-ui/kalos-agent-assistant-overview.json") },
+  "agent-prompt-explorer": {
+    template: agentPromptExplorerTemplate,
+    load: () => import("@/public/r/base-ui/kalos-agent-prompt-explorer.json"),
+  },
   "aichat-double-sidebar": { template: aiChatDoubleSidebarTemplate, load: () => import("@/public/r/base-ui/kalos-aichat-double-sidebar.json") },
   "agent-thread": { template: agentThreadTemplate, load: () => import("@/public/r/base-ui/kalos-agent-thread.json") },
   "dashboard-card": { template: dashboardCardTemplate, load: () => import("@/public/r/base-ui/kalos-dashboard-card.json") },
+  "dashboard-task-board": {
+    template: dashboardTaskBoardTemplate,
+    load: () => import("@/public/r/base-ui/kalos-dashboard-task-board.json"),
+  },
+  "dashboard-database": {
+    template: dashboardDatabaseTemplate,
+    load: () => import("@/public/r/base-ui/kalos-dashboard-database.json"),
+  },
+  "dashboard-mail-inbox": {
+    template: dashboardMailInboxTemplate,
+    load: () => import("@/public/r/base-ui/kalos-dashboard-mail-inbox.json"),
+  },
   "dashboard-table": { template: dashboardTableTemplate, load: () => import("@/public/r/base-ui/kalos-dashboard-table.json") },
   "agent-workflow-builder": { template: agentWorkflowBuilderTemplate, load: () => import("@/public/r/base-ui/kalos-agent-workflow-builder.json") },
   "agent-ai-workflow-builder": { template: agentAiWorkflowBuilderTemplate, load: () => import("@/public/r/base-ui/kalos-agent-ai-workflow-builder.json") },
@@ -161,7 +178,7 @@ export async function getShellSourceFiles(slug: keyof typeof sharedShellItems, c
   const { default: item } = await load();
   const files = item.files.map(templateSourceFile);
   if (complete) return standaloneFiles(files, template);
-  if (slug === "dashboard-usage" || slug.startsWith("sidebar-")) return files.filter(file => file.path !== "components/kalos-ui/LICENSE");
+  if (template.category === "Agent" || template.category === "Dashboard" || slug.startsWith("sidebar-")) return files.filter(file => file.path !== "components/kalos-ui/LICENSE");
   return files.filter(file => file.path.startsWith("components/templates/") && !file.path.includes("/licenses/"));
 }
 

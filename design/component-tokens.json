@@ -3275,6 +3275,117 @@
         "shadow": "0 0 0 .5px rgba(255, 255, 255, .12), 0 1px 2px rgba(0, 0, 0, .18)"
       }
     },
+    "agent-prompt-explorer": {
+      "light": {
+        "sky": "#eef2ff",
+        "haze": "#dfe9ff",
+        "blue": "#a5c6f7",
+        "periwinkle": "#c2d5fc",
+        "violet": "#ccd8fc",
+        "box": "#fff",
+        "glow": "rgba(40,60,140,.18)",
+        "shade": "rgba(20,30,80,.28)",
+        "up": "#12a150",
+        "down": "#eb3942",
+        "action": "#007aff",
+        "title": "var(--ac-ink)"
+      },
+      "dark": {
+        "sky": "#131527",
+        "haze": "#263258",
+        "blue": "#385797",
+        "periwinkle": "#242e57",
+        "violet": "#3b4187",
+        "box": "#1c1c1f",
+        "glow": "rgba(0,0,0,.6)",
+        "shade": "rgba(0,0,0,.6)",
+        "up": "#3dd68c",
+        "down": "#ff6369",
+        "action": "#0a84ff",
+        "title": "rgba(255,255,255,.94)"
+      }
+    },
+    "dashboard-database": {
+      "light": {
+        "blue": "#0070e8", "pink": "#e30072", "teal": "#009989", "violet": "#9239eb", "orange": "#db6100", "cyan": "#0098d9",
+        "green": "#10a34a", "gold": "#ff9d00", "peak": "#285fff", "purple": "#7445ff", "rose": "#ff4899", "sun": "#ffcc10", "sea": "#00bddb", "slate": "#64748b",
+        "tag-opacity": "10%", "tile": "var(--ac-card)", "control": "var(--ac-tray)", "agent": "#4087ff"
+      },
+      "dark": {
+        "blue": "#009aff", "pink": "#ff4c9f", "teal": "#16ccba", "violet": "#ba78ff", "orange": "#ff9334", "cyan": "#15baf5",
+        "green": "#21c764", "gold": "#ffa509", "peak": "#3975ff", "purple": "#9664ff", "rose": "#ff70ae", "sun": "#ffd425", "sea": "#00c5e0", "slate": "#8294aa",
+        "tag-opacity": "16%", "tile": "var(--ac-card)", "control": "#232326", "agent": "#4087ff"
+      }
+    },
+    "dashboard-mail-inbox": {
+      "light": {
+        "name": "#6945ec",
+        "compose": "var(--ac-card)",
+        "compose-shadow": "var(--ac-card-shadow)",
+        "reply": "var(--ac-card)",
+        "raised": "var(--ac-card)",
+        "pixel": "#367cff",
+        "notice": "#ca3f44",
+        "notice-bg": "#fdf0f1",
+        "ask-shadow": "0 0 0 .5px rgba(0,0,0,.22), 0 2px 8px -2px rgba(0,0,0,.08)",
+        "reply-shadow": "0 0 0 .5px var(--ac-line), 0 1px 2px var(--ac-line-soft), 0 4px 12px -4px var(--ac-line)",
+        "smart": "#ee3e9e",
+        "smart-hover": "#ca3586",
+        "switch-off": "rgba(0,0,0,.18)",
+        "switch-thumb": "#ffffff",
+        "thumb-shadow": "0 1px 2px rgba(0,0,0,.18), 0 0 0 .5px rgba(0,0,0,.04)",
+        "filter-box": "inset 0 0 0 .5px rgba(0,0,0,.22), 0 1px 1px rgba(0,0,0,.04)",
+        "unread": "#0070d6",
+        "needs": "#e5484d",
+        "draft": "#2885ff",
+        "updates": "#999999",
+        "teal": "#13b3a0",
+        "sky": "#00a2e8",
+        "star": "#efa000",
+        "blue": "#0190fe",
+        "pink": "#ee3e9e",
+        "orange": "#f28a2e",
+        "purple": "#a651f0",
+        "ink": "82%",
+        "wash": "10%",
+        "check": "#ffffff",
+        "selected": "rgba(0,112,214,.07)"
+      },
+      "dark": {
+        "name": "#ba9aff",
+        "smart-hover": "#f15bad",
+        "switch-off": "rgba(255,255,255,.22)",
+        "switch-thumb": "#161618",
+        "thumb-shadow": "none",
+        "filter-box": "inset 0 0 0 .5px rgba(255,255,255,.22)",
+        "compose": "#1c1c1e",
+        "compose-shadow": "0 0 0 .5px var(--ac-line), 0 1px 2px rgba(0,0,0,.4)",
+        "reply": "#222225",
+        "raised": "#28282b",
+        "pixel": "rgba(77,141,255,.85)",
+        "notice": "#ff666a",
+        "notice-bg": "#301c1f",
+        "ask-shadow": "0 0 0 .5px rgba(255,255,255,.22), 0 2px 8px -2px rgba(0,0,0,.08)",
+        "reply-shadow": "0 0 0 .5px var(--ac-line-strong)",
+        "ink": "100%",
+        "wash": "16%",
+        "selected": "rgba(1,144,254,.15)"
+      }
+    },
+    "dashboard-task-board": {
+      "light": {
+        "low": "#47a4ff", "medium": "#f5b000", "high": "#ff4338", "done": "#159453", "progress": "#a651f0", "scrim": "rgba(0,0,0,.16)",
+        "field": "var(--ac-card)",
+        "field-shadow": "0 0 0 0.5px rgba(0,0,0,.08), var(--ac-shadow)",
+        "field-hover": "0 0 0 0.5px rgba(0,0,0,.13), 0 1px 1px -1px rgba(0,0,0,.12), 0 1px 2px var(--ac-line)"
+      },
+      "dark": {
+        "low": "#4fb0fe", "medium": "#ffb92e", "high": "#ff6359", "done": "#3ec876", "progress": "#bc80ff", "scrim": "rgba(0,0,0,.5)",
+        "field": "#1c1c1e",
+        "field-shadow": "var(--ac-wf-field-shadow)",
+        "field-hover": "var(--ac-wf-field-hover)"
+      }
+    },
     "dashboard-table": {
       "light": {
         "crm-selection": "rgba(0,96,226,.05)",
@@ -3286,7 +3397,7 @@
       }
     },
     "ai-chat": {
-      "source": "https://www.affectui.com/screens/assistant-home, https://www.affectui.com/screens/agent-chat-rail",
+      "source": "https://www.affectui.com/screens/assistant-home, https://www.affectui.com/screens/assistant-overview, https://www.affectui.com/screens/agent-chat-rail",
       "layout": {
         "font": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", ui-sans-serif, system-ui, sans-serif",
         "mono": "ui-monospace, SFMono-Regular, Menlo, monospace",
@@ -3376,6 +3487,8 @@
         "team-fail": "rgba(240,68,56,.45)",
         "team-error": "rgba(215,36,0,.855)",
         "team-error-bg": "rgba(245,43,0,.094)",
+        "overview-blue": "#0190fe",
+        "overview-down": "#c4320a",
         "team-research": "#0190fe",
         "team-analyst": "#8b5cf6",
         "team-writer": "#10a37f",
@@ -3408,6 +3521,7 @@
         "skel-sheen": "rgba(255, 255, 255, 0.7)"
       },
       "dark": {
+        "overview-down": "#ff8a7a",
         "tray": "#1d1d20",
         "card": "#1b1b1e",
         "page": "#0e0e10",

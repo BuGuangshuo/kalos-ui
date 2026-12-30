@@ -1,7 +1,7 @@
 "use client";
 
 // Layout, states and interactions reference https://www.affectui.com/screens/assistant-home.
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode, type RefObject } from "react";
 import { useTemplateMode } from "../template-mode-context";
 import { ChatFrame } from "../ai-chat-shell/app-shell";
 import { AssistantShell } from "../ai-chat-shell/assistant-shell";
@@ -112,12 +112,12 @@ function Thread({ messages, scroller, onDone }: { messages: Message[]; scroller:
   );
 }
 
-function Start({ loading }: { loading: boolean }) {
+export function Start({ history, ...startProps }: Omit<ComponentProps<typeof ChatStart>, "onSend"> & { history?: ReactNode }) {
   const [first, setFirst] = useState<Pick<StartMessage, "settings" | "composerTop"> | null>(null);
   const chat = useConversation();
   const scroller = useRef<HTMLDivElement>(null);
-  if (!first) {
-    return <ChatStart loading={loading} onSend={({ text, files, settings, composerTop }) => {
+  if (!first && !history) {
+    return <ChatStart {...startProps} onSend={({ text, files, settings, composerTop }) => {
       setFirst({ settings, composerTop });
       chat.send(text, files.map((file) => file.name));
     }} />;
@@ -126,11 +126,12 @@ function Start({ loading }: { loading: boolean }) {
     <section className="ac-start" data-phase="chat">
       <div ref={scroller} className="ac-start-thread">
         <div className="ac-start-column">
+          {history}
           <Thread messages={chat.messages} scroller={scroller} onDone={chat.finish} />
         </div>
       </div>
       <div className="ac-start-composer">
-        <Composer placeholder="回复…" tray={false} defaultSettings={first.settings} startTop={first.composerTop} sendDisabled={chat.busy} onSend={chat.send} />
+        <Composer placeholder="回复…" tray={false} defaultSettings={first?.settings ?? startProps.settings} startTop={first?.composerTop} sendDisabled={chat.busy} onSend={chat.send} />
       </div>
     </section>
   );

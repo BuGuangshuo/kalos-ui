@@ -138,6 +138,11 @@
   transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.shot[data-template="agent-assistant-overview"]::after {
+  width: 100%;
+  background-size: cover;
+}
+
 .shot[data-template="landing-page-svhit"] {
   display: grid;
   place-items: center;

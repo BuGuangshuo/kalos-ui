@@ -1,0 +1,153 @@
+.ksb-account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 8px;
+  height: 48px;
+  flex: none;
+}
+.ksb-account button[data-popup-open] {
+  background: var(--sb-hover);
+}
+.ksb-account .ksb-action {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+.ksb-account small {
+  display: block;
+  font-weight: 400;
+}
+.ksb-avatar {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: center/cover;
+}
+
+.ksb-account[data-platform] {
+  position: relative;
+  padding-inline: 4px;
+  color: var(--sb-ink);
+  font:
+    400 13px/20px Roboto,
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    sans-serif;
+  white-space: nowrap;
+}
+.ksb-account[data-platform] button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    box-shadow 0.15s,
+    scale 0.15s;
+}
+:is(.ksb, .ac-side, .dashboard01-sidebar) .ksb-account > button {
+  width: 100%;
+  padding: 0 8px;
+  border-radius: 8px;
+  justify-content: flex-start;
+  height: 100%;
+  text-align: left;
+  font-weight: 500;
+  line-height: 18px;
+  gap: 10px;
+}
+.ksb-account[data-platform] button:is(:hover, [data-popup-open]) {
+  background-color: var(--sb-hover);
+  color: var(--sb-ink);
+}
+.ksb-account[data-platform] button:active {
+  scale: 0.98;
+}
+.ksb-account[data-platform] button:focus-visible {
+  outline: 2px solid var(--sb-blue);
+  outline-offset: -2px;
+}
+.ksb-account[data-platform] small {
+  font-size: 12px;
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--sb-muted);
+}
+.ksb-account[data-platform] .lucide {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.4;
+  color: var(--sb-secondary);
+}
+.ksb-account[data-platform] .ksb-avatar {
+  flex: none;
+}
+.ksb-initials {
+  display: grid;
+  place-items: center;
+  background: var(--sb-active);
+}
+.ksb-account button > span + span {
+  min-width: 0;
+  animation: ksb-account-in 0.2s 0.08s backwards;
+}
+.ksb-account[data-platform] button > span + span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 80px);
+}
+@keyframes ksb-account-in {
+  from {
+    opacity: 0;
+  }
+}
+.ksb-account[data-platform] .ksb-quota {
+  position: absolute;
+  right: 10px;
+  display: flex;
+}
+.ksb-account[data-platform] .ksb-quota button {
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--sb-secondary);
+}
+.ksb-account[data-platform] .ksb-quota svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* The dashboard and chat shells already provide the 8px gap above the account. */
+:is(.ac-foot, .dashboard01-sidebar-footer) > .ksb-account {
+  margin: 0 4px 4px 2px;
+}
+.ksb-account[data-platform][data-compact] {
+  padding: 0;
+  justify-content: center;
+}
+:is(.ac-foot, .dashboard01-sidebar-footer) > .ksb-account[data-compact] {
+  width: 48px;
+  margin-inline: -10px 0;
+}
+:is(.ac-side, .dashboard01-sidebar) .ksb-account[data-compact] > button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 6px;
+  justify-content: center;
+}
+.ksb-account[data-compact] button > :is(span, svg) + span {
+  display: none;
+}

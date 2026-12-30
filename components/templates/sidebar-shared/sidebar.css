@@ -1,3 +1,16 @@
+@media (width < 1680px) {
+  :root {
+    --ksb-viewport-scale: 0.9;
+  }
+}
+
+/* MailInbox embeds a second .ksb for navigation. Scale only the outer shell. */
+.ksb:not(.mi-screen .ksb),
+.mi-screen.ac-frame {
+  zoom: var(--ksb-viewport-scale, 1);
+  height: calc(100dvh / var(--ksb-viewport-scale, 1));
+}
+
 .ksb {
   --kalos-brand-fill: currentColor;
   --card-shadow: 0 0 0 0.5px var(--sb-edge), 0 1px 2px var(--sb-shade);
@@ -151,7 +164,6 @@
   background: var(--sb-inset);
 }
 .ksb-top,
-.ksb-account,
 .ksb-create,
 .ksb-heading,
 .ksb-usage > div,
@@ -276,41 +288,6 @@
 }
 .ksb-foot {
   margin-top: 12px;
-}
-.ksb-account {
-  margin-top: 8px;
-  height: 48px;
-  flex: none;
-}
-.ksb .ksb-account > button {
-  width: 100%;
-  padding: 0 8px;
-  border-radius: 8px;
-  justify-content: flex-start;
-  height: 100%;
-  text-align: left;
-  font-weight: 500;
-  line-height: 18px;
-  gap: 10px;
-}
-.ksb-account button[data-popup-open] {
-  background: var(--sb-hover);
-}
-.ksb-account .ksb-action {
-  display: flex;
-  align-items: center;
-  margin-left: auto;
-}
-.ksb-account small {
-  display: block;
-  font-weight: 400;
-}
-.ksb-avatar {
-  display: block;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: center/cover;
 }
 .ksb .ksb-card,
 .ksb .ksb-create .ksb-action,
@@ -486,36 +463,11 @@
   height: 57px;
   margin-top: 10px;
 }
-/* Match the dropdown's minimum distance from the viewport edge. */
-.ksb-platform[data-small="false"] .ksb-account {
-  position: relative;
-  padding-inline: 4px;
-}
-.ksb-platform .ksb-quota {
-  position: absolute;
-  right: 10px;
-  display: flex;
-}
-.ksb-platform .ksb-quota button {
-  width: 32px;
-  height: 32px;
-  justify-content: center;
-  border-radius: 50%;
-  color: var(--sb-secondary);
-}
-.ksb-platform .ksb-quota svg {
-  width: 24px;
-  height: 24px;
-}
 .ksb-research .ksb-top,
 .ksb-ops .ksb-top {
   margin-bottom: 12px;
 }
-.ksb-research .ksb-brand {
-  font-size: 17px;
-}
 .ksb-research .ksb-brand > span {
-  color: inherit;
   background: none;
 }
 .ksb-research .ksb-brand svg {
@@ -708,6 +660,9 @@
   padding-left: 8px;
   height: 28px;
   gap: 6px;
+}
+.ksb-support aside button.ksb-caption {
+  padding-right: 8px;
 }
 .ksb-support .ksb-collapse {
   box-shadow: 0 0 0 0.5px var(--sb-edge);
@@ -944,8 +899,7 @@
 }
 .ksb-label,
 .ksb-end,
-.ksb-brand,
-.ksb-account button > span + span {
+.ksb-brand {
   animation: ksb-in 0.2s 0.08s backwards;
 }
 .ksb[data-small="true"] aside {

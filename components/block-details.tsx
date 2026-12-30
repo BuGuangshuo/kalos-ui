@@ -1,3 +1,4 @@
+import { UseCaseSection } from "@/components/use-case-section";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -42,6 +43,7 @@ export function BlockDetails({ item, pagination, type = "Blocks" }: { item: Bloc
       <BlockPreview key={slug} slug={slug} prompt={prompt} />
     </section>
     <div className="detail-content">
+      <UseCaseSection slug={slug} />
       <ComponentInstallation slug={registryName} demo />
       <section id="usage"><h2>使用</h2><CodeBlock code={usage} language="tsx" /></section>
       <ReferenceTable props={props} keyboard={keyboard} />

@@ -5,6 +5,7 @@ import { blocks } from "../lib/blocks.ts";
 import { catalog } from "../lib/catalog.ts";
 import { componentReference } from "../lib/component-reference.ts";
 import { visuals } from "../lib/visuals.ts";
+import { getUseCases } from "../lib/use-cases.ts";
 import { templates } from "../lib/templates.ts";
 
 const excluded = new Set(["code", "pre", "nav", "aside", "button", "kbd", "script", "style", "CodeBlock", "InstallCommand", "Sidebar", "OnThisPage", "PagePagination", "DocsPagination"]);
@@ -56,6 +57,16 @@ export function extractPageParagraphs(source, { path, title, section }) {
   return [...entries.values()];
 }
 
+function buildUseCaseEntry(item, section) {
+  const href = item.href ?? `/components/${item.slug}`;
+  return {
+    title: `${item.english} ${item.title} · 使用场景`,
+    href: `${href}#use-cases`,
+    section,
+    paragraphs: getUseCases(item.slug),
+  };
+}
+
 export async function buildSearchIndex() {
   const entries = [];
   for (const [file, path, title, section] of [
@@ -81,16 +92,19 @@ export async function buildSearchIndex() {
       section: "模版",
       paragraphs: [...(template.description ? [template.description] : []), identity],
     });
+    entries.push(buildUseCaseEntry(template, "模版"));
   }
   for (const item of visuals) {
     const title = `${item.english} ${item.title}`;
     entries.push({ title, href: item.href, section: "视觉", paragraphs: [item.description] });
+    entries.push(buildUseCaseEntry(item, "视觉"));
     entries.push({ title: `${title} · API`, href: `${item.href}#api`, section: "视觉", paragraphs: item.props.map(row => row[3]) });
   }
   for (const item of catalog) {
     const title = `${item.english} ${item.title}`;
     const href = `/components/${item.slug}`;
     entries.push({ title, href, section: "组件", paragraphs: [item.description] });
+    entries.push(buildUseCaseEntry(item, "组件"));
     const details = [...new Set(componentReference(item.slug).props.map(row => row[3]))];
     entries.push({ title: `${title} · API`, href: `${href}#api`, section: "组件", paragraphs: details });
   }
@@ -98,6 +112,7 @@ export async function buildSearchIndex() {
     const title = `${item.english} ${item.title}`;
     const href = `/components/${item.slug}`;
     entries.push({ title, href, section: "Block", paragraphs: [item.description] });
+    entries.push(buildUseCaseEntry(item, "Block"));
     entries.push({ title: `${title} · API`, href: `${href}#api`, section: "Block", paragraphs: [...new Set(item.props.map(row => row[3]))] });
     if (item.keyboard.length) entries.push({ title: `${title} · 键盘操作`, href: `${href}#keyboard`, section: "Block", paragraphs: item.keyboard.map(row => row[1]) });
   }

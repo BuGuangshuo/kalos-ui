@@ -896,6 +896,7 @@
   padding-top: 8px;
 }
 .kh-layout {
+  --screen-fade: linear-gradient(transparent 62%, var(--kh-page));
   grid-template-columns: 176px minmax(0, 1fr);
   gap: 40px;
   align-items: start;
@@ -1098,6 +1099,29 @@ html.kh-screens-locked {
   .kh-screen-tabs {
     --tab-height: 30px;
     --tab-gap: 1px;
+    position: relative;
+    top: auto;
+    align-self: stretch;
+    contain: size;
+    overflow-y: auto;
+    scrollbar-width: none;
+    grid-area: 1 / 1;
+  }
+  .kh-layout:has(.kh-screen-tabs)::after {
+    content: "";
+    grid-area: 1 / 1;
+    align-self: stretch;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--screen-fade);
+    opacity: 0;
+    transition: opacity 0.42s var(--out);
+  }
+  .kh-layout:has(.kh-screen-tabs[data-more]:not(:hover, :focus-within))::after {
+    opacity: 1;
+  }
+  .kh-screen-tabs button {
+    flex: none;
   }
   .kh-screen-indicator {
     display: block;
@@ -1178,7 +1202,7 @@ html.kh-screens-locked {
   pointer-events: none;
   background:
     linear-gradient(90deg, transparent 54%, var(--kh-page)),
-    linear-gradient(transparent 62%, var(--kh-page));
+    var(--screen-fade);
   transform-origin: top left;
   transition: transform 0.42s var(--out);
 }

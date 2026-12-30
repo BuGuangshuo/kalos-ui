@@ -28,8 +28,13 @@ Templates use the same `add` command as components and Blocks. For example, run 
 | Dashboard/Mix-A | `dashboard-mix-a` | `KalosDashboardMixA` |
 | Dashboard/Mix-B | `dashboard-mix-b` | `KalosDashboardMixB` |
 | AIChat/Start | `aichat-start` | `KalosAiChatStart` |
+| Agent/AssistantOverview | `agent-assistant-overview` | `KalosAgentAssistantOverview` |
+| Agent/PromptExplorer | `agent-prompt-explorer` | `KalosAgentPromptExplorer` |
 | AIChat/DoubleSidebar | `aichat-double-sidebar` | `KalosAiChatDoubleSidebar` |
 | Agent/Thread | `agent-thread` | `KalosAgentThread` |
+| Dashboard/MailInbox | `dashboard-mail-inbox` | `KalosDashboardMailInbox` |
+| Dashboard/TaskBoard | `dashboard-task-board` | `KalosDashboardTaskBoard` |
+| Dashboard/Database | `dashboard-database` | `KalosDashboardDatabase` |
 | Dashboard/Card | `dashboard-card` | `KalosDashboardCard` |
 | Dashboard/Table | `dashboard-table` | `KalosDashboardTable` |
 | Agent/WorkflowBuilder | `agent-workflow-builder` | `KalosAgentWorkflowBuilder` |

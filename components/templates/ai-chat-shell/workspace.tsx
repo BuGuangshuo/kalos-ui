@@ -14,7 +14,7 @@ export type Artifact = {
 };
 export type Source = { id: string; title: string; source: string; mark: ReactNode; artifact?: string };
 export type Tool = { id: string; label: string; icon: IconName; shortcut?: string };
-export type WorkPage = { id: string; title: string; icon?: IconName; content: ReactNode };
+export type WorkPage = { id: string; title: string; icon?: IconName; glyph?: ReactNode; content: ReactNode };
 type Tab = { key: string; artifact?: string; from?: string; page?: string };
 
 const extension = (name: string) => (name.includes(".") ? name.slice(name.lastIndexOf(".") + 1).toLowerCase() : "");
@@ -154,7 +154,7 @@ function describe(area: WorkArea, tab: Tab): { title: string; label?: ReactNode;
   }
   if (tab.page !== undefined) {
     const page = area.page(tab.page);
-    return { title: page?.title ?? tab.page, glyph: <Icon name={page?.icon ?? "apps"} size={14} /> };
+    return { title: page?.title ?? tab.page, glyph: page?.glyph ?? <Icon name={page?.icon ?? "apps"} size={14} /> };
   }
   return { title: "新标签页", glyph: <Icon name="globe" size={14} /> };
 }

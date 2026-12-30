@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Loading, Skel } from "./app-shell";
 import { FolderGlyph } from "./brand";
 import { COMPOSER_APPS, COMPOSER_FOLDERS, Composer, DEFAULT_COMPOSER_SETTINGS, type ComposerSettings } from "./composer";
@@ -88,9 +88,21 @@ function Tray({ loading, settings, onChange }: {
   );
 }
 
-export function ChatStart({ loading = false, onSend }: { loading?: boolean; onSend: (message: StartMessage) => void }) {
+export function ChatStart({ loading = false, onSend, heading, children, settings: controlled, onSettingsChange }: {
+  heading?: ReactNode;
+  children?: ReactNode;
+  settings?: ComposerSettings;
+  onSettingsChange?: (settings: ComposerSettings) => void;
+  loading?: boolean;
+  onSend: (message: StartMessage) => void;
+}) {
   const [leaving, setLeaving] = useState(false);
-  const [settings, setSettings] = useState(DEFAULT_COMPOSER_SETTINGS);
+  const [local, setLocal] = useState(DEFAULT_COMPOSER_SETTINGS);
+  const settings = controlled ?? local;
+  const setSettings = (next: ComposerSettings) => {
+    if (!controlled) setLocal(next);
+    onSettingsChange?.(next);
+  };
   const [files, setFiles] = useState<File[]>([]);
   const chooser = useRef<HTMLInputElement>(null);
   const composer = useRef<HTMLDivElement>(null);
@@ -108,7 +120,7 @@ export function ChatStart({ loading = false, onSend }: { loading?: boolean; onSe
   let index = 0;
   return (
     <section className="ac-start" data-phase={leaving ? "leaving" : "start"}>
-      <h1 className="ac-start-title">{hello && `${hello}接下来要做什么？`}</h1>
+      <h1 className="ac-start-title">{heading ?? (hello && `${hello}接下来要做什么？`)}</h1>
       <div className="ac-start-composer">
         {files.length > 0 && (
           <ul className="ac-start-files" aria-label="附件">
@@ -147,7 +159,7 @@ export function ChatStart({ loading = false, onSend }: { loading?: boolean; onSe
           }}
         />
       </div>
-      {loading ? (
+      {children ?? (loading ? (
         <Loading label="正在加载推荐" className="ac-chips">
           {CHIP_SKELETONS.map((row, rowIndex) => (
             <div key={rowIndex} className="ac-chips-row">
@@ -173,7 +185,7 @@ export function ChatStart({ loading = false, onSend }: { loading?: boolean; onSe
             </div>
           ))}
         </div>
-      )}
+      ))}
     </section>
   );
 }

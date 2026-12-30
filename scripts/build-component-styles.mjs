@@ -32,7 +32,8 @@ const select = inventory.defaults.select;
 const dropdown = inventory.defaults["dropdown-menu"];
 const dropdownMapping = { "dropdown-danger": "danger", "dropdown-danger-highlight": "danger-highlight", "dropdown-muted": "muted", "dropdown-focus": "focus" };
 const dropdownVars = vars("dropdown-menu", dropdownMapping);
-const switchVars = vars("switch", Object.fromEntries(["off", "off-hover", "on", "on-hover", "thumb", "thumb-shadow", "ease"].map(k => [k, `--ui-swc-${k}`])));
+const switchMapping = Object.fromEntries(["off", "off-hover", "on", "on-hover", "thumb", "thumb-shadow", "ease"].map(k => [k, `--ui-swc-${k}`]));
+const switchVars = vars("switch", switchMapping);
 const checkVars = vars("checkbox", Object.fromEntries(["surface", "edge", "edge-hover", "fill", "on-fill", "ease"].map(k => [k, `--ui-chkc-${k}`])));
 const tabVars = vars("segmented-control", Object.fromEntries(["ink", "text", "track", "card", "card-shadow", "ease"].map(k => [k, `--ui-segc-${k}`])));
 const segmentVars = vars("segmented-control", Object.fromEntries(["ink", "text", "hover-text", "line", "wash", "fill", "pill-track", "pill-text", "pill-hover", "pill-fill", "pill-ink", "pill-ease", "track", "card", "card-shadow", "accent", "accent-soft", "focus", "ease"].map(k => [k, `--ui-segc-${k}`])));
@@ -709,6 +710,19 @@ for (const [slug, prefix] of [["dashboard-mix-a", "d02"], ["dashboard-mix-b", "m
   ].join("\n"));
 }
 
+for (const [slug, prefix] of [["dashboard-database", "db"], ["dashboard-mail-inbox", "mi"], ["dashboard-task-board", "tb"], ["agent-prompt-explorer", "pe"]]) {
+  const colors = Object.entries(inventory.components[slug]).map(([mode, values]) => {
+    const theme = mode === "light" ? "" : ':is([data-theme="dark"], :where(html.dark) [data-theme="inherit"])';
+    const variables = Object.entries(values).map(([key, value]) => [`${prefix}-${key}`, value]);
+    const scope = slug === "dashboard-mail-inbox" ? ":is(.mi-screen, .mi-filters)" : `.${prefix}-screen`;
+    return `${scope}${theme} {\n${aiChatVariables(Object.fromEntries(variables))}\n}`;
+  });
+  if (slug === "dashboard-mail-inbox") {
+    colors.push(`.mi-screen[data-theme=light] .kalos-breadcrumb{${breadcrumbVars(breadcrumbTheme.light)}}`);
+  }
+  await writeFile(`components/templates/${slug}/colors.css`, `/* Generated from design/component-tokens.json */\n${colors.join("\n")}\n`);
+}
+
 const crm = inventory.components["dashboard-table"];
 const crmVariables = mode => {
   const tones = Object.entries(inventory.components.table[mode])
@@ -735,6 +749,9 @@ ${crmVariables("dark")}
   --foreground: var(--popover-foreground);
   --background: var(--popover);
   --accent: ${inventory.components.select.light["--ui-selc-glow"]};
+}
+.crm-controls.light [data-slot="switch"] {
+${lightVars("switch", switchMapping)}
 }
 .crm-controls.light [role="dialog"] {
   --k-dialog-shadow: ${inventory.components.select.light["--ui-selc-shadow-menu"]};
@@ -896,7 +913,22 @@ export const styleText = ${JSON.stringify(styles)};
 }
 
 const sidebarThemes = Object.entries(inventory.components["sidebar-template"]).map(([mode, values]) => {
-  const selector = mode === "dark" ? ":is(.dark, [data-theme=dark]) .ksb" : ".ksb";
+  const selector = mode === "dark" ? ":is(.dark, [data-theme=dark]) .ksb:where(:not(.mi-screen[data-theme=light] *)), .mi-screen:is([data-theme=dark], :where(html.dark) [data-theme=inherit]) .ac-app, .ksb-account[data-account-theme=dark]" : ".ksb, .mi-screen .ac-app, .ksb-account[data-account-theme]";
   return [selector + " {", ...Object.entries(values).map(([key, value]) => `  --sb-${key}: ${value};`), "}"].join("\n");
 });
+// Portals render outside the template, which may override the host theme.
+sidebarThemes.push(`.ksb-account-popup.light {
+  --muted-foreground: ${themeTokens.light["muted-foreground"]};
+  --border: ${themeTokens.light.border};
+}
+.ksb-account-popup.light :is([role="menu"], [role="dialog"]) {
+${lightVars("select", menuMapping)}
+${lightVars("dropdown-menu", dropdownMapping)}
+}
+.ksb-account-popup.light[role="tooltip"] {
+${lightGroup("tooltip", "k-tooltip")}
+}
+.ksb-account-popup.dark[role="tooltip"] {
+${Object.entries(inventory.components.tooltip.dark).map(([key, value]) => `  --k-tooltip-${key}: ${value};`).join("\n")}
+}`);
 await writeFile("components/templates/sidebar-shared/colors.css", "/* Generated from design/component-tokens.json */\n" + sidebarThemes.join("\n") + "\n");

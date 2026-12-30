@@ -19,7 +19,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { KalosToaster } from "@/registry/kalos/kalos-toast";
 import { site } from "@/lib/site";
 import { TemplatePreviewHost } from "@/components/templates/template-preview-host";
-import { templates } from "@/lib/templates";
+import { scalesWithParent, templates } from "@/lib/templates";
 import { installerCommand, type InstallationMode } from "@/lib/installer";
 import { CopyButton } from "@/components/copy-button";
 import { BrandLogo, GithubIcon } from "@/components/brand";
@@ -141,7 +141,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     typeof window !== "undefined" && window.parent === window;
   if (previewTemplate) return <PreviewThemeProvider defaultTheme={standaloneLanding ? "system" : "dark"}>
     <main id="main-content" ref={focusPreview}>
-      <TemplatePreviewHost key={previewTemplate.slug} modes={previewTemplate.modes} floatingPreview={previewTemplate.floatingPreview}>{children}</TemplatePreviewHost>
+      <TemplatePreviewHost
+        key={previewTemplate.slug}
+        modes={previewTemplate.modes}
+        floatingPreview={previewTemplate.floatingPreview}
+        scaleWithParent={scalesWithParent(previewTemplate)}
+      >
+        {children}
+      </TemplatePreviewHost>
     </main>
   </PreviewThemeProvider>;
 

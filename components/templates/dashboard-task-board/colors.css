@@ -1,0 +1,23 @@
+/* Generated from design/component-tokens.json */
+.tb-screen {
+  --ac-tb-low: #47a4ff;
+  --ac-tb-medium: #f5b000;
+  --ac-tb-high: #ff4338;
+  --ac-tb-done: #159453;
+  --ac-tb-progress: #a651f0;
+  --ac-tb-scrim: rgba(0,0,0,.16);
+  --ac-tb-field: var(--ac-card);
+  --ac-tb-field-shadow: 0 0 0 0.5px rgba(0,0,0,.08), var(--ac-shadow);
+  --ac-tb-field-hover: 0 0 0 0.5px rgba(0,0,0,.13), 0 1px 1px -1px rgba(0,0,0,.12), 0 1px 2px var(--ac-line);
+}
+.tb-screen:is([data-theme="dark"], :where(html.dark) [data-theme="inherit"]) {
+  --ac-tb-low: #4fb0fe;
+  --ac-tb-medium: #ffb92e;
+  --ac-tb-high: #ff6359;
+  --ac-tb-done: #3ec876;
+  --ac-tb-progress: #bc80ff;
+  --ac-tb-scrim: rgba(0,0,0,.5);
+  --ac-tb-field: #1c1c1e;
+  --ac-tb-field-shadow: var(--ac-wf-field-shadow);
+  --ac-tb-field-hover: var(--ac-wf-field-hover);
+}
