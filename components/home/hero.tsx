@@ -5,6 +5,7 @@ import { GithubIcon } from "@/components/brand";
 import { AgentElapsed } from "./agent-elapsed";
 import { technologies } from "./technology-icons";
 import { groups } from "./groups";
+import { visuals } from "@/lib/visuals";
 
 function Measure({ name, width }: { name: string; width: number }) {
   return (
@@ -113,7 +114,7 @@ export function Hero() {
       <div className="kh-copy">
         <Link href="#library" className="kh-eyebrow">
           {/* <strong>UI</strong> */}
-          {groups.reduce((sum, g) => sum + g.items.length, 0)} 个组件、Block 和模版 <ArrowRight size={14} />
+          {groups.reduce((sum, g) => sum + g.items.length, 0) + visuals.length} 个组件、Block、模版和视觉效果 <ArrowRight size={14} />
         </Link>
         <h1>UI for AI agents</h1>
         <p>为智能体对话、工具调用、任务审批和工作流打造的 React 组件库。</p>
